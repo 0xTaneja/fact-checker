@@ -1,0 +1,178 @@
+{
+ "claim_id": "real-52",
+ "claim": "OpenAI announced the merchandise launch on July 15, 2026, marking the first time its merchandise has been made publicly available outside corporate events.",
+ "story_date": "2026-07-22T08:44:00Z",
+ "expected": "supported",
+ "engine": {
+  "name": "gemini",
+  "model": "gemini-3-flash-preview",
+  "verdict": "supported",
+  "confidence": 0.95,
+  "rationale": "Independent reports from CNET, Inc., and Forbes confirm that OpenAI launched its 'Supply Co.' merchandise store and its first hardware product (Codex Micro) on July 15, 2026. While a limited-time opening occurred in December 2025 for the company's 10th anniversary, these sources distinguish the July 2026 launch as the first general public availability outside of specific corporate milestones.",
+  "sources": [
+   {
+    "url": "https://www.cnet.com/tech/services-software/openais-first-hardware-release-turns-out-to-be-keypad-for-codex/",
+    "title": "OpenAI's First Hardware Release Turns Out to Be Keypad for Codex",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Confirms OpenAI launched the Codex Micro and the Supply Co. merch store on July 15, 2026."
+   },
+   {
+    "url": "https://www.inc.com/article/openai-supply-co-merch-launch.html",
+    "title": "'Who Asked for This?' OpenAI Is the Latest Tech Giant to Get in the Merch Game",
+    "type": "news",
+    "stance": "supporting",
+    "note": "States that OpenAI launched Supply Co. to the broader public in July 2026, noting previous availability was limited to employees and a brief 10th-anniversary event."
+   },
+   {
+    "url": "https://www.forbes.com/sites/stevenbertoni/2026/07/16/the-booming-secondary-market-for-used-openai-and-anthropic-swag/",
+    "title": "The Booming Secondary Market For Used OpenAI and Anthropic Swag",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Reports on OpenAI leaning into public merchandise sales via Supply Co. as a revenue line starting in July 2026."
+   },
+   {
+    "url": "https://www.highsnobiety.com/p/openai-supply-co-merch-drop/",
+    "title": "OpenAI's Merch Line Proves Tech Bros' Taste Is Stuck in 2022",
+    "type": "blog",
+    "stance": "supporting",
+    "note": "Discusses the July 2026 public merchandise drop from OpenAI Supply Co. as a transition from internal-only apparel."
+   },
+   {
+    "url": "https://thursdai.com/july-2026-ai-releases-openai-google-deepmind-anthropic-meta-ai/",
+    "title": "July 2026 AI Releases: OpenAI, Google DeepMind, Anthropic, Meta AI",
+    "type": "blog",
+    "stance": "supporting",
+    "note": "Lists July 15, 2026, as the specific date OpenAI shipped its first hardware and associated Supply Co. merchandise."
+   }
+  ]
+ },
+ "evidence_verdict": "refuted",
+ "disagreement": true,
+ "stance_model": "gemini",
+ "supporting": [
+  {
+   "url": "https://www.instagram.com/p/Da1FJAUD4Zg",
+   "title": "Instagram",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Researchers wearing merch inspired by research & deployment, now available to everyone at openai.com/supply/",
+   "content_note": null
+  },
+  {
+   "url": "https://tech.yahoo.com/ai/chatgpt/articles/openais-merch-store-offers-glimpse-174216233.html",
+   "title": "OpenAI's merch store offers a glimpse inside the company's vibe",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2025-12-12T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.9,
+   "quote": "But this appears to be the first time ChatGPT users who aren't employees can actually buy something from it.",
+   "content_note": null
+  },
+  {
+   "url": "https://dev.to/alexgetmancom/openai-just-dropped-merch-tees-hoodies-caps-socks-and-yes-even-a-basketball-40bb",
+   "title": "OpenAI just dropped merch: tees, hoodies, caps, socks, and yes, even a basketball - DEV Community",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-07-15T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.9,
+   "quote": "OpenAI just dropped merch: tees, hoodies, caps, socks, and yes, even a basketball",
+   "content_note": null
+  }
+ ],
+ "opposing": [
+  {
+   "url": "https://qz.com/openai-supply-co-merch-store-public-launch-072326",
+   "title": "OpenAI Supply Co. merch store opens to the public",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Thu, 23 Jul 2026 17:36:33 GMT",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "OpenAI had briefly opened the store to the public in December 2025 to mark its 10th anniversary.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.pymnts.com/news/artificial-intelligence/2026/ais-biggest-flex-isnt-a-model-its-a-cap",
+   "title": "PYMNTS | AI’s Biggest Flex Isn’t a Model. It’s a Cap.",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Thu, 23 Jul 2026 23:21:08 GMT",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "The company had briefly opened the store to the public once before, for a limited window in December to mark its 10th anniversary, Business Insider reported.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.inc.com/rebecca-deczynski/who-asked-for-this-openai-is-the-latest-tech-giant-to-get-in-the-merch-game/91376125",
+   "title": "‘Who Asked for This?’ OpenAI Is the Latest Tech Giant to Get in the Merch Game",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Previously, OpenAI merch was available for sale to employees, though the company temporarily opened its store to the broader public for a limited time in December 2025, in recognition of its 10th anniversary.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.pymnts.com/news/artificial-intelligence/2026/ais-biggest-flex-isnt-a-model-its-a-cap/",
+   "title": "AI's Biggest Flex Isn't a Model. It's a Cap.",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-07-23T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 0.95,
+   "quote": "The company had briefly opened the store to the public once before, for a limited window in December to mark its 10th anniversary, Business Insider reported.",
+   "content_note": null
+  },
+  {
+   "url": "https://openai.com/news/product-releases/",
+   "title": "OpenAI Newsroom | Product | OpenAI",
+   "via": "brave:web",
+   "modality": "web",
+   "date": "6 days ago",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 0.9,
+   "quote": null,
+   "content_note": null
+  },
+  {
+   "url": "https://vogue.com/article/openai-tech-corporate-merch-swag",
+   "title": "OpenAI Has Entered the Swag Chat—Here’s What Tech Bro Merch Really Signals | Vogue",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "2 weeks ago",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 0.95,
+   "quote": "It’s from the artificial intelligence company OpenAI’s new line of merch, a garment that very much exists and, not only that, will set you back $175.",
+   "content_note": null
+  }
+ ],
+ "context": [
+  {
+   "url": "https://openai.com/supply/shop/",
+   "title": "Shop Supply Co. | OpenAI",
+   "via": "exa:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "context",
+   "confidence": 0.9,
+   "quote": "OpenAI © 2015–2026",
+   "content_note": null
+  }
+ ],
+ "pruned_irrelevant": 2,
+ "stance_errors": 0
+}

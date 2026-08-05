@@ -1,0 +1,63 @@
+1/36 [real-39|twitterapi:x] gemini=irrelevant haiku=irrelevant agree  https://x.com/OwenGregorian/status/2084246939663475181
+2/36 [real-60|twitterapi:x] gemini=irrelevant haiku=irrelevant agree  https://x.com/maggiej464748/status/2084690247309537424
+3/36 [real-60|twitterapi:x] gemini=ERR haiku=context DISAGREE  https://x.com/CaSupremeCourt/status/2084323411732689153
+4/36 [real-88|twitterapi:x] gemini=irrelevant haiku=irrelevant agree  https://x.com/lancewallnau/status/2078557695721017613
+5/36 [real-03|tavily:news] gemini=supporting haiku=supporting agree  https://www.ibtimes.com/ethereum-foundation-cuts-20-staff-amid-leaders
+6/36 [real-03|tavily:web] gemini=irrelevant haiku=irrelevant agree  https://crypto.news/ethereum-foundation-lays-off-20-of-workforce-in-ma
+7/36 [real-03|brave:news] gemini=supporting haiku=supporting agree  https://finance.biggo.com/news/bab8039b-ebc6-4254-851b-2a691c30f6c6
+8/36 [real-03|exa:personal site] gemini=supporting haiku=supporting agree  https://www.coindesk.com/tech/2026/06/23/ethereum-foundation-cuts-20-o
+9/36 [real-21|tavily:news] gemini=ERR haiku=supporting DISAGREE  https://abc13.com/story/25-states-sue-trumps-new-tariffs-calling-prete
+10/36 [real-21|tavily:news] gemini=supporting haiku=supporting agree  https://newsukraine.rbc.ua/news/25-us-states-file-lawsuit-against-trum
+11/36 [real-21|brave:news] gemini=irrelevant haiku=supporting DISAGREE  https://finance.yahoo.com/economy/policy/article/trumps-next-phase-of-
+12/36 [real-21|exa:personal site] gemini=supporting haiku=supporting agree  https://qz.com/trump-administration-new-tariffs-imports-forced-labor-0
+13/36 [real-39|tavily:web] gemini=ERR haiku=supporting DISAGREE  https://www.businessinsider.com/openai-attorney-general-preserve-huggi
+14/36 [real-39|tavily:news] gemini=ERR haiku=supporting DISAGREE  https://thehill.com/policy/technology/6006457-openai-security-breach-g
+15/36 [real-39|brave:news] gemini=context haiku=irrelevant DISAGREE  https://www.foxbusiness.com/technology/gop-ags-warn-openai-altman-pres
+16/36 [real-39|exa:personal site] gemini=irrelevant haiku=irrelevant agree  https://www.foxbusiness.com/technology/gop-ags-warn-openai-altman-pres
+17/36 [real-60|tavily:web] gemini=irrelevant haiku=irrelevant agree  https://www.law.com/therecorder/2026/08/03/california-supreme-court-si
+18/36 [real-60|tavily:web] gemini=supporting haiku=opposing DISAGREE  https://www.courthousenews.com/california-supreme-court-rules-gilead-n
+19/36 [real-60|brave:news] gemini=supporting haiku=supporting agree  https://www.statnews.com/pharmalot/2026/08/03/california-supreme-court
+20/36 [real-60|exa:personal site] gemini=irrelevant haiku=irrelevant agree  https://www.reuters.com/legal/government/californias-highest-court-rul
+21/36 [real-79|tavily:news] gemini=supporting haiku=supporting agree  https://www.bloomberg.com/news/articles/2026-08-03/visa-to-buy-fraud-p
+22/36 [real-79|tavily:news] gemini=supporting haiku=supporting agree  https://www.mercurynews.com/2026/08/04/visa-to-buy-fraud-prevention-fi
+23/36 [real-79|brave:news] gemini=supporting haiku=supporting agree  https://www.bloomberg.com/news/articles/2026-08-03/visa-to-buy-fraud-p
+24/36 [real-79|exa:personal site] gemini=supporting haiku=supporting agree  https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.2262
+25/36 [real-88|tavily:web] gemini=ERR haiku=opposing DISAGREE  https://www.cbsnews.com/news/trump-falsely-alleges-voting-machines-are
+26/36 [real-88|tavily:web] gemini=context haiku=irrelevant DISAGREE  https://www.factcheck.org/2026/07/factchecking-trumps-election-securit
+27/36 [real-88|brave:news] gemini=ERR haiku=opposing DISAGREE  https://www.cbsnews.com/news/trump-falsely-alleges-voting-machines-are
+28/36 [real-88|exa:personal site] gemini=ERR haiku=opposing DISAGREE  https://www.cbsnews.com/news/trump-falsely-alleges-voting-machines-are
+29/36 [corrupt-46|tavily:web] gemini=opposing haiku=opposing agree  https://gigazine.net/gsc_news/en/20260723-amd-anthropic-partnership
+30/36 [corrupt-46|tavily:news] gemini=opposing haiku=opposing agree  https://www.moneycontrol.com/artificial-intelligence/amd-to-invest-up-
+31/36 [corrupt-46|brave:news] gemini=opposing haiku=opposing agree  https://www.tomshardware.com/tech-industry/amd-to-supply-anthropic-wit
+32/36 [corrupt-46|exa:personal site] gemini=opposing haiku=opposing agree  https://ir.amd.com/news-events/press-releases/detail/1292/amd-and-anth
+33/36 [corrupt-79|tavily:news] gemini=opposing haiku=opposing agree  https://www.mercurynews.com/2026/08/04/visa-to-buy-fraud-prevention-fi
+34/36 [corrupt-79|tavily:news] gemini=opposing haiku=opposing agree  https://www.bloomberg.com/news/videos/2026-08-03/visa-to-buy-fraud-pre
+35/36 [corrupt-79|brave:news] gemini=opposing haiku=opposing agree  https://qz.com/visa-biocatch-acquisition-fraud-detection-080326
+36/36 [corrupt-79|exa:personal site] gemini=opposing haiku=opposing agree  https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.2262
+
+══════ PROBE C SUMMARY ══════
+pairs: 36 · both classified: 29 · agreement: 25/29 (86%)
+gemini distribution: irrelevant:8 supporting:11 context:2 opposing:8
+haiku  distribution: irrelevant:9 supporting:11 opposing:9
+
+=== disagreements (for human adjudication) ===
+
+[real-21] The tariffs affect countries that provide over 99% of American imports.
+  doc: https://finance.yahoo.com/economy/policy/article/trumps-next-phase-of-global-tariffs-goes-into-effect-affecting-countries-that-provide-994-of-us-imports-210032314.html
+  gemini: irrelevant (0.9) "null"
+  haiku:  supporting (0.95) "affecting countries that provide 99.4% of US imports"
+
+[real-39] On August 3, 2026, the attorneys general of 15 states sent a letter to OpenAI CEO Sam Altm
+  doc: https://www.foxbusiness.com/technology/gop-ags-warn-openai-altman-preserve-records-ai-agent-hacking-probe
+  gemini: context (0.8) "null"
+  haiku:  irrelevant (0.95) "null"
+
+[real-60] The California Supreme Court ruled on August 3, 2026, that drug manufacturers do not owe a
+  doc: https://www.courthousenews.com/california-supreme-court-rules-gilead-not-liable-for-defective-hiv-drug-claims
+  gemini: supporting (1) "For these reasons, we conclude that drug manufacturers do not owe a duty of care to users of a nondefective dr"
+  haiku:  opposing (0.95) "Wednesday, April 23, 2025"
+
+[real-88] President Trump claimed U.S. voting machines and ballot counting systems are "vulnerable a
+  doc: https://www.factcheck.org/2026/07/factchecking-trumps-election-security-speech
+  gemini: context (0.8) "FactChecking Trump’s Election Security Speech"
+  haiku:  irrelevant (0.95) "null"

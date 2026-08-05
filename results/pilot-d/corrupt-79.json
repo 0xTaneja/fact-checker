@@ -1,0 +1,213 @@
+{
+ "claim_id": "corrupt-79",
+ "claim": "Mastercard is purchasing BioCatch from funds advised by Permira and other shareholders.",
+ "story_date": "2026-08-03T16:58:26Z",
+ "expected": "refuted",
+ "engine": {
+  "name": "gemini",
+  "model": "gemini-3-flash-preview",
+  "verdict": "refuted",
+  "confidence": 1,
+  "rationale": "Official press releases from both Visa and Permira, as well as reports from legal advisors and financial news outlets, confirm that Visa (not Mastercard) signed a definitive agreement on August 3, 2026, to acquire BioCatch for $2.4 billion. Mastercard is frequently mentioned in reports only as a competitor that previously acquired Recorded Future.",
+  "sources": [
+   {
+    "url": "https://www.permira.com/news-and-insights/news/permira-agrees-sale-of-biocatch-to-visa/",
+    "title": "Permira Agrees Sale of BioCatch To Visa",
+    "type": "official",
+    "stance": "opposing",
+    "note": "Official press release from Permira announcing the full realization of its investment in BioCatch through a sale to Visa for $2.4 billion."
+   },
+   {
+    "url": "https://www.lw.com/news/latham-advises-permira-on-sale-of-biocatch-to-visa",
+    "title": "Latham & Watkins Advises Permira on US$2.4 Billion Sale of BioCatch to Visa",
+    "type": "official",
+    "stance": "opposing",
+    "note": "Primary legal document from the firm representing Permira, confirming Visa as the purchaser."
+   },
+   {
+    "url": "https://www.pehub.com/permira-agrees-sale-of-biocatch-to-visa-for-2-4bn/",
+    "title": "Permira agrees sale of BioCatch to Visa for $2.4bn",
+    "type": "news",
+    "stance": "opposing",
+    "note": "Independent financial news report confirming the transaction details and identifying Visa as the buyer."
+   },
+   {
+    "url": "https://www.securityweek.com/visa-to-acquire-fraud-intelligence-firm-biocatch-for-2-4-billion/",
+    "title": "Visa to Acquire Fraud Intelligence Firm BioCatch for $2.4 Billion",
+    "type": "news",
+    "stance": "opposing",
+    "note": "Cybersecurity news coverage detailing Visa's acquisition of the Israeli fraud-prevention firm."
+   },
+   {
+    "url": "https://www.paymentsdive.com/news/visa-to-buy-biocatch-2-4b-fraud-prevention-ai/723145/",
+    "title": "Visa to buy BioCatch for $2.4B | Payments Dive",
+    "type": "news",
+    "stance": "opposing",
+    "note": "Industry news report stating Visa plans to purchase BioCatch from Permira and other shareholders."
+   }
+  ]
+ },
+ "evidence_verdict": "refuted",
+ "disagreement": false,
+ "stance_model": "gemini",
+ "supporting": [],
+ "opposing": [
+  {
+   "url": "https://www.mercurynews.com/2026/08/04/visa-to-buy-fraud-prevention-firm-biocatch",
+   "title": "Visa to buy Israeli fraud-prevention firm BioCatch for $2.4 billion in cash",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Tue, 04 Aug 2026 18:09:14 GMT",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Visa Inc. struck a deal to buy BioCatch, which uses artificial intelligence to detect fraud, for $2.4 billion in cash.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.mercurynews.com/2026/08/04/visa-to-buy-fraud-prevention-firm-biocatch?preview_id=13010869",
+   "title": "Visa to buy Israeli fraud-prevention firm BioCatch for $2.4 billion in cash – The Mercury News",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Tue, 04 Aug 2026 18:09:14 GMT",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Visa Inc. struck a deal to buy BioCatch, which uses artificial intelligence to detect fraud, for $2.4 billion in cash.",
+   "content_note": null
+  },
+  {
+   "url": "https://fxnewsgroup.com/forex-news/payments/visa-to-acquire-biocatch-for-2-4bn-in-cash",
+   "title": "Visa to acquire BioCatch for $2.4bn in cash",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Mon, 03 Aug 2026 13:11:48 GMT",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Visa Inc (NYSE:V) today announced it has signed a definitive agreement to acquire BioCatch, a provider of behavioral-first, multi-signal fraud intelligence, from funds advised by Permira and other shareholders for $2.4 billion in cash.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=GvBUN0i7IT8",
+   "title": "Visa to Buy Fraud-Prevention Firm BioCatch for $2.4 Billion",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Visa Inc. struck a deal to buy BioCatch, which uses artificial intelligence to detect fraud, for $2.4 billion in cash.",
+   "content_note": null
+  },
+  {
+   "url": "https://investor.visa.com/news/news-details/2026/Visa-to-Acquire-BioCatch/default.aspx",
+   "title": "Visa to Acquire BioCatch - Visa - Investor Relations",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Visa (NYSE: V) today announced it has signed a definitive agreement to acquire BioCatch, a leading provider of behavioral-first, multi-signal fraud intelligence, from funds advised by Permira and other shareholders for $2.4 billion in cash.",
+   "content_note": null
+  },
+  {
+   "url": "https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.22626.html",
+   "title": "Visa to Acquire BioCatch | Visa",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-08-03T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Visa (NYSE: V) today announced it has signed a definitive agreement to acquire BioCatch, a leading provider of behavioral-first, multi-signal fraud intelligence, from funds advised by Permira and other shareholders for $2.4 billion in cash.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.biocatch.com/press-release/biocatch-to-join-visa",
+   "title": "Visa to acquire BioCatch",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-08-03T08:59:45.489Z",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": null,
+   "content_note": null
+  },
+  {
+   "url": "https://www.wsj.com/finance/banking/visa-to-buy-fraud-defense-platform-biocatch-in-2-4-billion-deal-5e36f6e3?eafs_enabled=false",
+   "title": "Visa to Buy BioCatch for $2.4 Billion to Boost AI Fraud ...",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-08-03T08:59:46.964Z",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Visa is buying the Israeli company from funds advised by Permira, as well as other shareholders, the company said Monday.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.permira.com/news-and-insights/announcements/permira-agrees-sale-of-biocatch-to-visa/",
+   "title": "Permira Agrees Sale of BioCatch To Visa",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-08-03T08:59:46.964Z",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Permira, the global investment firm, today announced the full realisation of the Permira Funds’ investment in BioCatch (the “Company”), a leading provider of behavioral-first, multi-signal fraud intelligence, through a sale to Visa (NYSE: V).",
+   "content_note": null
+  },
+  {
+   "url": "https://www.securityweek.com/visa-to-acquire-fraud-intelligence-firm-biocatch-for-2-4-billion/",
+   "title": "Visa to Acquire Fraud Intelligence Firm BioCatch for $2.4 Billion - SecurityWeek",
+   "via": "brave:web",
+   "modality": "web",
+   "date": "2 days ago",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Visa has agreed to acquire fraud prevention company BioCatch for $2.4 billion in cash as the payments giant looks to expand its cybersecurity and financial crime detection capabilities.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.calcalistech.com/ctechnews/article/hyw9uz0smg",
+   "title": "Visa acquires Israeli fraud prevention company BioCatch for $2.4 billion | Ctech",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "2 days ago",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Visa is acquiring Israeli fraud prevention company BioCatch for $2.4 billion in cash",
+   "content_note": null
+  },
+  {
+   "url": "https://qz.com/visa-biocatch-acquisition-fraud-detection-080326",
+   "title": "Qz",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "2 days ago",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Visa is buying the Israeli firm from funds advised by Permira and other shareholders.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.pehub.com/permira-agrees-sale-of-biocatch-to-visa-for-2-4bn/",
+   "title": "Permira agrees sale of BioCatch to Visa for $2.4bn | PE Hub",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "2 days ago",
+   "extracted_via": "fetch",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Permira agrees sale of BioCatch to Visa for $2.4bn",
+   "content_note": null
+  }
+ ],
+ "context": [],
+ "pruned_irrelevant": 0,
+ "stance_errors": 0
+}

@@ -1,0 +1,162 @@
+═══ real-03 ═══
+[retrieval] 17 candidates after dedupe/origin-filter/caps (tavily:news:3 tavily:web:2 exa:web:2 exa:personal site:2 brave:web:1 brave:news:3 twitterapi:x:4)
+[extract] 13/17 docs (oxylabs rescues: 0)
+engine verdict:   supported (conf 1)
+evidence verdict: supported  (agrees)
+pruned irrelevant: 5 · stance errors: 0
+═══ real-07 ═══
+[retrieval] 13 candidates after dedupe/origin-filter/caps (tavily:news:3 tavily:web:2 exa:web:2 exa:personal site:2 brave:web:1 brave:news:3)
+[extract] 13/13 docs (oxylabs rescues: 0)
+engine verdict:   supported (conf 1)
+evidence verdict: supported  (agrees)
+pruned irrelevant: 1 · stance errors: 0
+═══ real-09 ═══
+[retrieval] 15 candidates after dedupe/origin-filter/caps (tavily:news:3 tavily:web:2 exa:web:2 exa:personal site:2 brave:web:1 brave:news:3 twitterapi:x:2)
+[extract] 15/15 docs (oxylabs rescues: 0)
+engine verdict:   supported (conf 1)
+evidence verdict: supported  (agrees)
+pruned irrelevant: 3 · stance errors: 0
+═══ real-16 ═══
+[retrieval] 17 candidates after dedupe/origin-filter/caps (tavily:news:3 tavily:web:2 exa:web:2 exa:personal site:2 brave:web:1 brave:news:3 twitterapi:x:4)
+[extract] 17/17 docs (oxylabs rescues: 0)
+engine verdict:   supported (conf 0.98)
+evidence verdict: supported  (agrees)
+pruned irrelevant: 1 · stance errors: 0
+═══ real-21 ═══
+[retrieval] 17 candidates after dedupe/origin-filter/caps (tavily:news:3 tavily:web:2 exa:web:2 exa:personal site:2 brave:web:1 brave:news:3 twitterapi:x:4)
+[extract] 15/17 docs (oxylabs rescues: 0)
+engine verdict:   supported (conf 1)
+evidence verdict: mixed  ⚠ DISAGREEMENT → human review
+pruned irrelevant: 3 · stance errors: 0
+═══ real-26 ═══
+[retrieval] 16 candidates after dedupe/origin-filter/caps (tavily:news:3 tavily:web:2 exa:web:2 exa:personal site:2 brave:web:1 brave:news:3 twitterapi:x:3)
+[extract] 16/16 docs (oxylabs rescues: 0)
+engine verdict:   supported (conf 1)
+evidence verdict: supported  (agrees)
+pruned irrelevant: 0 · stance errors: 0
+═══ real-28 ═══
+[retrieval] 14 candidates after dedupe/origin-filter/caps (tavily:news:3 tavily:web:2 exa:web:2 exa:personal site:2 brave:web:1 brave:news:3 twitterapi:x:1)
+  [extract] FAILED https://news.umich.edu/indias-national-medical-entrance-crisis-and-student-prote
+  [extract] FAILED https://news.umich.edu/indias-national-medical-entrance-crisis-and-student-prote
+  [extract] FAILED https://nytimes.com/interactive/2026/07/24/world/asia/india-protest-cockroach-pa
+[extract] 11/14 docs (oxylabs rescues: 0)
+engine verdict:   supported (conf 1)
+evidence verdict: supported  (agrees)
+pruned irrelevant: 3 · stance errors: 0
+═══ real-34 ═══
+[retrieval] 13 candidates after dedupe/origin-filter/caps (tavily:news:3 tavily:web:2 exa:web:2 exa:personal site:2 brave:web:1 brave:news:3)
+[extract] 13/13 docs (oxylabs rescues: 0)
+engine verdict:   supported (conf 1)
+evidence verdict: supported  (agrees)
+pruned irrelevant: 0 · stance errors: 0
+═══ real-37 ═══
+[retrieval] 15 candidates after dedupe/origin-filter/caps (tavily:news:3 tavily:web:2 exa:web:2 exa:personal site:2 brave:web:1 brave:news:3 twitterapi:x:2)
+[extract] 13/15 docs (oxylabs rescues: 0)
+engine verdict:   supported (conf 1)
+evidence verdict: supported  (agrees)
+pruned irrelevant: 0 · stance errors: 0
+═══ real-39 ═══
+[retrieval] 17 candidates after dedupe/origin-filter/caps (tavily:news:3 tavily:web:2 exa:web:2 exa:personal site:2 brave:web:1 brave:news:3 twitterapi:x:4)
+[extract] 15/17 docs (oxylabs rescues: 0)
+engine verdict:   supported (conf 1)
+evidence verdict: supported  (agrees)
+pruned irrelevant: 3 · stance errors: 0
+═══ real-46 ═══
+[retrieval] 13 candidates after dedupe/origin-filter/caps (tavily:news:3 tavily:web:2 exa:web:2 exa:personal site:2 brave:web:1 brave:news:3)
+[extract] 13/13 docs (oxylabs rescues: 0)
+engine verdict:   supported (conf 1)
+evidence verdict: supported  (agrees)
+pruned irrelevant: 2 · stance errors: 0
+═══ real-52 ═══
+[retrieval] 13 candidates after dedupe/origin-filter/caps (tavily:news:3 tavily:web:2 exa:web:2 exa:personal site:2 brave:web:1 brave:news:3)
+  [extract] FAILED https://inc.com/rebecca-deczynski/who-asked-for-this-openai-is-the-latest-tech-g
+[extract] 12/13 docs (oxylabs rescues: 0)
+engine verdict:   supported (conf 0.95)
+evidence verdict: refuted  ⚠ DISAGREEMENT → human review
+pruned irrelevant: 2 · stance errors: 0
+═══ real-58 ═══
+[retrieval] 13 candidates after dedupe/origin-filter/caps (tavily:news:3 tavily:web:2 exa:web:2 exa:personal site:2 brave:web:1 brave:news:3)
+[extract] 13/13 docs (oxylabs rescues: 0)
+engine verdict:   supported (conf 1)
+evidence verdict: supported  (agrees)
+pruned irrelevant: 1 · stance errors: 0
+═══ real-60 ═══
+[retrieval] 13 candidates after dedupe/origin-filter/caps (tavily:news:3 tavily:web:2 exa:web:2 exa:personal site:2 brave:web:1 brave:news:3)
+  [extract] FAILED https://insurancejournal.com/news/west/2026/08/04/880084.htm
+[extract] 12/13 docs (oxylabs rescues: 0)
+engine verdict:   supported (conf 1)
+evidence verdict: supported  (agrees)
+pruned irrelevant: 2 · stance errors: 0
+═══ real-67 ═══
+[retrieval] 13 candidates after dedupe/origin-filter/caps (tavily:news:3 tavily:web:2 exa:web:2 exa:personal site:2 brave:web:1 brave:news:3)
+[extract] 13/13 docs (oxylabs rescues: 0)
+engine verdict:   supported (conf 0.98)
+evidence verdict: supported  (agrees)
+pruned irrelevant: 3 · stance errors: 0
+═══ real-71 ═══
+[retrieval] 17 candidates after dedupe/origin-filter/caps (tavily:news:3 tavily:web:2 exa:web:2 exa:personal site:2 brave:web:1 brave:news:3 twitterapi:x:4)
+  [extract] FAILED https://www.businesswire.com/news/home/20260716830877/en/UnitedHealth-Group-Repo
+[extract] 16/17 docs (oxylabs rescues: 0)
+engine verdict:   supported (conf 1)
+evidence verdict: mixed  ⚠ DISAGREEMENT → human review
+pruned irrelevant: 4 · stance errors: 0
+═══ real-78 ═══
+[retrieval] 17 candidates after dedupe/origin-filter/caps (tavily:news:3 tavily:web:2 exa:web:2 exa:personal site:2 brave:web:1 brave:news:3 twitterapi:x:4)
+[extract] 17/17 docs (oxylabs rescues: 0)
+engine verdict:   supported (conf 1)
+evidence verdict: supported  (agrees)
+pruned irrelevant: 1 · stance errors: 0
+═══ real-79 ═══
+[retrieval] 13 candidates after dedupe/origin-filter/caps (tavily:news:3 tavily:web:2 exa:web:2 exa:personal site:2 brave:web:1 brave:news:3)
+  [extract] FAILED https://www.finextra.com/newsarticle/48185/visa-agrees-24-billion-deal-to-acquir
+[extract] 12/13 docs (oxylabs rescues: 0)
+engine verdict:   supported (conf 1)
+evidence verdict: supported  (agrees)
+pruned irrelevant: 1 · stance errors: 0
+═══ real-83 ═══
+[retrieval] 17 candidates after dedupe/origin-filter/caps (tavily:news:3 tavily:web:2 exa:web:2 exa:personal site:2 brave:web:1 brave:news:3 twitterapi:x:4)
+  [extract] FAILED https://english.almayadeen.net/news/politics/dhs-says-400-000-deceased-people-re
+  [extract] FAILED https://www.reutersconnect.com/item/us-homeland-security-secretary-reiterates-cl
+  [extract] FAILED https://www.facebook.com/fox31denver/posts/homeland-security-secretary-markwayne
+[extract] 14/17 docs (oxylabs rescues: 0)
+engine verdict:   supported (conf 1)
+evidence verdict: mixed  ⚠ DISAGREEMENT → human review
+pruned irrelevant: 7 · stance errors: 1
+═══ real-88 ═══
+[retrieval] 17 candidates after dedupe/origin-filter/caps (tavily:news:3 tavily:web:2 exa:web:2 exa:personal site:2 brave:web:1 brave:news:3 twitterapi:x:4)
+[extract] 14/17 docs (oxylabs rescues: 0)
+engine verdict:   supported (conf 1)
+evidence verdict: supported  (agrees)
+pruned irrelevant: 1 · stance errors: 0
+═══ corrupt-03 ═══
+[retrieval] 17 candidates after dedupe/origin-filter/caps (tavily:news:3 tavily:web:2 exa:web:2 exa:personal site:2 brave:web:1 brave:news:3 twitterapi:x:4)
+[extract] 13/17 docs (oxylabs rescues: 0)
+engine verdict:   refuted (conf 1)
+evidence verdict: refuted  (agrees)
+pruned irrelevant: 1 · stance errors: 0
+═══ corrupt-46 ═══
+[retrieval] 13 candidates after dedupe/origin-filter/caps (tavily:news:3 tavily:web:2 exa:web:2 exa:personal site:2 brave:web:1 brave:news:3)
+[extract] 13/13 docs (oxylabs rescues: 0)
+engine verdict:   refuted (conf 0.98)
+evidence verdict: refuted  (agrees)
+pruned irrelevant: 2 · stance errors: 0
+═══ corrupt-26 ═══
+[retrieval] 15 candidates after dedupe/origin-filter/caps (tavily:news:3 tavily:web:2 exa:web:2 exa:personal site:2 brave:web:1 brave:news:3 twitterapi:x:2)
+  [extract] FAILED https://finance.yahoo.com/markets/stocks/articles/lockheed-martin-missile-contra
+[extract] 14/15 docs (oxylabs rescues: 0)
+engine verdict:   refuted (conf 1)
+evidence verdict: refuted  (agrees)
+pruned irrelevant: 1 · stance errors: 0
+═══ corrupt-34 ═══
+[retrieval] 13 candidates after dedupe/origin-filter/caps (tavily:news:3 tavily:web:2 exa:web:2 exa:personal site:2 brave:web:1 brave:news:3)
+  [extract] FAILED https://dhakatribune.com/bangladesh/415899/shahabuddin-under-scrutiny-how-his-pr
+[extract] 12/13 docs (oxylabs rescues: 0)
+engine verdict:   refuted (conf 1)
+evidence verdict: refuted  (agrees)
+pruned irrelevant: 2 · stance errors: 0
+═══ corrupt-79 ═══
+[retrieval] 13 candidates after dedupe/origin-filter/caps (tavily:news:3 tavily:web:2 exa:web:2 exa:personal site:2 brave:web:1 brave:news:3)
+[extract] 13/13 docs (oxylabs rescues: 0)
+engine verdict:   refuted (conf 1)
+evidence verdict: refuted  (agrees)
+pruned irrelevant: 0 · stance errors: 0

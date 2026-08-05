@@ -1,0 +1,133 @@
+{
+ "claim_id": "real-03",
+ "claim": "The Ethereum Foundation also recently laid off 20% of its workforce amid a strategic restructuring.",
+ "story_date": "2026-08-04T06:01:29.854Z",
+ "expected": "supported",
+ "engine": {
+  "name": "gemini",
+  "model": "gemini-3-flash-preview",
+  "verdict": "supported",
+  "confidence": 1,
+  "rationale": "Independent reports from Galaxy, The Defiant, and CoinMarketCap confirm that the Ethereum Foundation announced a 20% workforce reduction (54 employees) on June 23, 2026. This move was part of a strategic reorganization into five operational clusters to transition the organization into a leaner, endowment-style model.",
+  "sources": [
+   {
+    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGVjF2gg7VrQ2l8Hm3X41QhVZ2CUSNggUmJ2-dnG3NWykFOoyZOmXYixINvuNDhUmMb0l-qUNNdm4azkGhcXChR8C-o8TgiSL3rzPlBC6R8xF1J26uRLO9Z-Gn3wigdu6ga7wuI2TU6vLDSW2aZ4lCmYEocdX7PX5SObG6GJppLpnnvjRZEy6PGTsnrBqKjtVQsL_w8uSinXR-sWTXRywnZd7_uFw==",
+    "title": "Ethereum Foundation Cuts 20% of Workforce as Chain Enters 'Third Iteration' - Galaxy",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Reports the 20% workforce reduction (54 people) as part of a strategic restructuring into five clusters."
+   },
+   {
+    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFbx-8sWdjb6-oxvDIQpa216aSrlevotEo3gVwl2hKEQ8xouYNAnSD6z744Loy7ta8D-HOdM3XKZIfLUEXwTUn-Hmlpgqvysr1T5ATaTlTKiDTxv8bU9UlKC0d5MJ9FEowJZJ40MEu4L1ZZXZwp0cy8Bfr8lFdOGTszmS-oPWFHocfb_FMFIVO0d78HcdJmt8Q33__GgA==",
+    "title": "Ethereum Foundation Cuts 20% of Staff in Sweeping Reorganization - The Defiant",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Confirms the layoff of 54 employees and a 40% budget cut to align with a new treasury management policy."
+   }
+  ]
+ },
+ "evidence_verdict": "supported",
+ "disagreement": false,
+ "stance_model": "gemini",
+ "supporting": [
+  {
+   "url": "https://www.ibtimes.com/ethereum-foundation-cuts-20-staff-amid-leadership-exodus-3804450",
+   "title": "Ethereum Foundation Cuts 20% Of Staff Amid Leadership Exodus | IBTimes",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Tue, 23 Jun 2026 21:57:01 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The Ethereum Foundation has cut roughly 20% of its workforce, eliminating 54 positions as part of a months-long restructuring linked to its updated mandate and treasury strategy.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.coindesk.com/tech/2026/06/23/ethereum-foundation-cuts-20-of-staff-amid-leadership-exodus",
+   "title": "Ethereum (ETH) news: Foundation cuts 20% of staff amid leadership exodus",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Mon, 06 Jul 2026 08:00:00 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The Ethereum Foundation is cutting roughly 20% of its workforce, eliminating 54 positions as part of a broad restructuring that comes amid sustained senior leadership turnover and growing fragmentation across the wider Ethereum ecosystem.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.hindustantimes.com/world-news/us-news/ethereum-foundation-layoffs-20-workforce-cut-54-jobs-eliminated-in-major-restructuring-101782225191438.html",
+   "title": "Ethereum Foundation layoffs: 20% workforce cut, 54 jobs eliminated in major restructuring | Hindustan Times",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The Ethereum Foundation is cutting 20% of its workforce, eliminating 54 positions as part of a major restructuring.",
+   "content_note": null
+  },
+  {
+   "url": "https://cryptobriefing.com/ethereum-foundation-restructuring-second-decade",
+   "title": "Ethereum marks entry into second decade amid foundation upheaval",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The Ethereum Foundation has slashed its budget by roughly 40%, laid off about 20% of its workforce, and watched a parade of senior researchers head for the exits.",
+   "content_note": null
+  },
+  {
+   "url": "https://blog.ethereum.org/2026/06/23/ef-structure",
+   "title": "The EF’s new structure | Ethereum Foundation Blog",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-06-23T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "We come out of this process with the structure, activities, and people necessary for execution on the critical tasks ahead of us, but also with 54 fewer colleagues, roughly 20% of the EF, many of whom will be finding ways to contribute to Ethereum from outside the EF in the coming weeks.",
+   "content_note": null
+  },
+  {
+   "url": "https://finance.biggo.com/news/bab8039b-ebc6-4254-851b-2a691c30f6c6",
+   "title": "Ethereum Foundation Slashes 20% of Workforce in Historic Overhaul as Japan Recasts Crypto as Financial Product — BigGo Finance",
+   "via": "brave:web",
+   "modality": "web",
+   "date": "2 weeks ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The Ethereum Foundation cut roughly 20% of its workforce, eliminating 54 positions and reducing its annual operating budget by about 40% in the largest restructuring in its 12-year history.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.coindesk.com/tech/2026/07/30/ethereum-enters-its-second-decade-after-a-year-of-upheaval-at-the-foundation",
+   "title": "Ethereum enters its second decade after a year of upheaval at the foundation",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "6 days ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.9,
+   "quote": "Ethereum's 11th year was defined by a dramatic transformation of the Ethereum Foundation, with leadership departures, layoffs, a new CROPS mandate, and the spinout of EthLabs, Ethereum Systems, and Ethereum Institutional as the organization sought to decentralize its own role in the ecosystem.",
+   "content_note": null
+  }
+ ],
+ "opposing": [],
+ "context": [
+  {
+   "url": "https://bitcoinfoundation.org/news/ethereum/ef-investments/",
+   "title": "Ethereum Institutional Closes Funding, EF Adds New Member",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "6 days ago",
+   "extracted_via": "tavily",
+   "stance": "context",
+   "confidence": 0.9,
+   "quote": "Separately, the Ethereum Foundation (EF) has appointed Pascal Coversacchio, co-founder of emergency crypto security service SEAL 911, to its board of directors.",
+   "content_note": null
+  }
+ ],
+ "pruned_irrelevant": 5,
+ "stance_errors": 0
+}

@@ -1,0 +1,177 @@
+{
+ "claim_id": "real-67",
+ "claim": "The market for PCSK9-inhibitor drugs is currently dominated by injectables like Amgen's Repatha and Regeneron and Sanofi's Praluent.",
+ "story_date": "2026-07-16T10:45:00Z",
+ "expected": "supported",
+ "engine": {
+  "name": "gemini",
+  "model": "gemini-3-flash-preview",
+  "verdict": "supported",
+  "confidence": 0.98,
+  "rationale": "Independent financial reports from Amgen and Regeneron in late July and early August 2026 confirm that Repatha and Praluent continue to lead the PCSK9 market with significant revenue growth. While the FDA approved the first oral PCSK9 inhibitor, Lipfendra (enlicitide), on July 16, 2026, industry analysts and news reports confirm that the established injectables remain the dominant therapies as the new oral option begins its market entry.",
+  "sources": [
+   {
+    "url": "https://www.amgen.com/newsroom/press-releases/2026/08/amgen-reports-second-quarter-2026-financial-results",
+    "title": "AMGEN REPORTS SECOND QUARTER 2026 FINANCIAL RESULTS",
+    "type": "official",
+    "stance": "supporting",
+    "note": "Reports Repatha sales of $953 million for Q2 2026, a 37% year-over-year increase, confirming its leading market position."
+   },
+   {
+    "url": "https://investor.regeneron.com/news-releases/news-release-details/regeneron-reports-second-quarter-2026-financial-and-operating",
+    "title": "Regeneron Reports Second Quarter 2026 Financial and Operating Results",
+    "type": "official",
+    "stance": "supporting",
+    "note": "Confirms Praluent U.S. net sales of $75 million in Q2 2026, up 14% year-over-year."
+   },
+   {
+    "url": "https://www.fiercepharma.com/pharma/amgen-rides-repatha-renaissance-cardio-wins-keep-cholesterol-meds-momentum-rolling",
+    "title": "Amgen rides Repatha renaissance as cardio wins keep cholesterol med's momentum rolling",
+    "type": "news",
+    "stance": "supporting",
+    "note": "States that Repatha remains the leader in the PCSK9 scene, with Praluent and Leqvio as its chief injectable rivals, even after the approval of Merck's oral drug."
+   },
+   {
+    "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-oral-pcsk9-inhibitor-lower-ldl-cholesterol-adults-high-cholesterol",
+    "title": "FDA Approves First Oral PCSK9 Inhibitor to Lower LDL Cholesterol in Adults with High Cholesterol",
+    "type": "official",
+    "stance": "context",
+    "note": "Announces the approval of Lipfendra (enlicitide) on July 16, 2026, noting that PCSK9 inhibitors were previously available only as injectables."
+   },
+   {
+    "url": "https://www.tctmd.com/news/fda-approves-enlicitide-oral-pcsk9-inhibitor-ldl-lowering",
+    "title": "FDA Approves Enlicitide, an Oral PCSK9 Inhibitor, for LDL-Lowering",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Reports that the new oral drug joins several established injectable PCSK9 inhibitors already on the market, including Repatha and Praluent."
+   }
+  ]
+ },
+ "evidence_verdict": "supported",
+ "disagreement": false,
+ "stance_model": "gemini",
+ "supporting": [
+  {
+   "url": "https://www.cnbc.com/2026/07/16/mercks-cholesterol-pill-gets-us-fda-approval.html",
+   "title": "Merck's cholesterol pill Lipfendra gets U.S. FDA approval",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Thu, 16 Jul 2026 11:46:11 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "With the U.S. Food and Drug Administration's ‌approval, Lipfendra, also called enlicitide, would become the first oral PCSK9 inhibitor to enter the market, offering an alternative ​to a class of cholesterol-lowering drugs long dominated by injectables.",
+   "content_note": null
+  },
+  {
+   "url": "https://finance.biggo.com/news/e68cda3e-0e6d-46a5-8feb-eb2c59342856",
+   "title": "Merck’s Oral Cholesterol Pill Lipfendra Wins FDA Nod, Threatening Amgen’s $3 Billion Injectable Franchise — BigGo Finance",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Fri, 17 Jul 2026 18:38:47 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Lipfendra is a PCSK9 inhibitor, the same class of drugs that has been dominated for years by Amgen’s Repatha and Regeneron/Sanofi’s Praluent, both of which require self-injection every two to four weeks.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.gminsights.com/industry-analysis/pcsk9-inhibitor-market",
+   "title": "PCSK9 Inhibitor Market Size, Growth Analysis 2026-2035",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Tue, 15 Apr 2025 00:00:00 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "Top 5 players in this market include Amgen, Sanofi, Novartis, Regeneron Pharmaceuticals, Innovent Biologics, which collectively held a market share of 97% in 2025.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.delveinsight.com/report-store/pcsk9-inhibitors-market",
+   "title": "PCSK9 Inhibitor Market Size, Forecast, Outlook, Companies",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Among current marketed PCSK9-targeted therapies, REPATHA, PRALUENT, and LEQVIO, monoclonal antibodies (REPATHA, PRALUENT) remain the dominant class, delivering ~58–63% LDL-C reduction with proven cardiovascular benefits but limited real-world access.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.living.tech/data-visual/annual-revenue-of-fda-approved-pcsk9-inhibitors",
+   "title": "Annual Revenue of FDA-Approved PCSK9 Inhibitors | Solt DB",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The antibody drug Repatha from Amgen dominates the market with $2.2 billion in global revenue last year.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.mordorintelligence.com/industry-reports/pcsk9-inhibitor-market",
+   "title": "PCSK9 Inhibitor Market Size, Share & 2030 Trends Report",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2025-08-07T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "By route of administration, subcutaneous injection accounted for 88.77% of the PCSK9 inhibitor market size in 2024 and is forecast to post a 21.47% CAGR to 2030.",
+   "content_note": null
+  },
+  {
+   "url": "https://pharmadossier.com/blog/pcsk9-inhibitor-access-landscape",
+   "title": "PCSK9 inhibitor access landscape: Repatha, Praluent, Leqvio, and Lerochol in 2026 · PharmaDossier",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-05-25T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Repatha generated $2.2 billion in global revenue in 2024, making it the dominant PCSK9 agent.",
+   "content_note": null
+  },
+  {
+   "url": "https://noah-news.com/next-generation-oral-and-long-acting-pcsk9-therapies-set-to-disrupt-cardiovascul/",
+   "title": "Next-generation oral and long-acting PCSK9 therapies set to disrupt cardiovascular treatment market by 2034 | Noah Intelligence",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-07-07T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Current sales are dominated by injectable monoclonal antibodies such as Repatha and Praluent, while Leqvio’s twice-yearly dosing has helped it gain traction.",
+   "content_note": null
+  },
+  {
+   "url": "https://news.latestusfinancialnews.com/story/567995/pcsk9-inhibitors-market-size-expected-to-witness-significant-growth-by-2034-estimates-delveinsight.html",
+   "title": "PCSK9 Inhibitors Market Size Expected to Witness Significant Growth by 2034, estimates DelveInsight – Latestus Financial News",
+   "via": "exa:personal site",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Currently marketed options are dominated by monoclonal antibodies REPATHA (evolocumab, Amgen) and PRALUENT (alirocumab, Sanofi/Regeneron), which deliver substantial LDL-C reduction but require frequent injections and face real-world access constraints.",
+   "content_note": null
+  }
+ ],
+ "opposing": [],
+ "context": [
+  {
+   "url": "https://www.delveinsight.com/blog/pcsk9-therapies-in-cardiovascular-care",
+   "title": "Future of PCSK9 Therapies in Cardiovascular Care",
+   "via": "brave:web",
+   "modality": "web",
+   "date": "May 14, 2026",
+   "extracted_via": "tavily",
+   "stance": "context",
+   "confidence": 0.8,
+   "quote": "PCSK9 Inhibition in Cardiovascular Care: Unmet Needs, Market Evolution, and Emerging Players",
+   "content_note": null
+  }
+ ],
+ "pruned_irrelevant": 3,
+ "stance_errors": 0
+}

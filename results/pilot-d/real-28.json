@@ -1,0 +1,153 @@
+{
+ "claim_id": "real-28",
+ "claim": "The leak of a national medical college entrance test in May affected about two million students.",
+ "story_date": "2026-07-23T17:41:27Z",
+ "expected": "supported",
+ "engine": {
+  "name": "gemini",
+  "model": "gemini-3-flash-preview",
+  "verdict": "supported",
+  "confidence": 1,
+  "rationale": "Multiple independent news organizations and official reports confirm that the NEET-UG 2026 medical entrance exam, held on May 3, 2026, was cancelled due to a paper leak. These sources consistently report that the cancellation affected approximately 2.3 million students, who were subsequently required to sit for a re-examination in June.",
+  "sources": [
+   {
+    "url": "https://www.straitstimes.com/asia/south-asia/indian-federal-police-file-charges-against-13-over-exam-paper-leaks",
+    "title": "Indian federal police file charges against 13 over exam paper leaks",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Confirms that about two million students took the NEET in May before it was cancelled due to paper leaks."
+   },
+   {
+    "url": "https://www.thehindu.com/news/national/neet-ug-2026-over-27-lakh-candidates-skipped-re-test-highest-ever/article68414234.ece",
+    "title": "NEET UG 2026: Over 2.7 lakh candidates skipped re-test, highest ever",
+    "type": "news",
+    "stance": "supporting",
+    "note": "States that nearly 25 lakh (2.5 million) candidates registered for the May 3 exam which was cancelled due to a leak."
+   },
+   {
+    "url": "https://www.indiatoday.in/education-today/news/story/neet-2026-cancelled-after-rajasthan-paper-leak-row-cbi-ordered-to-probe-exam-scam-2538145-2026-05-12",
+    "title": "NEET 2026 Cancelled After Rajasthan Paper Leak Row, CBI Ordered To Probe Exam Scam",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Reports the cancellation of the May 3 NEET UG 2026 exam following widespread paper leak allegations."
+   },
+   {
+    "url": "http://en.people.cn/n3/2026/0512/c90000-20168344.html",
+    "title": "India's medical entrance exam cancelled amid paper leak charges",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Confirms over 2.2 million students appeared for the May test which was cancelled due to a paper leak."
+   },
+   {
+    "url": "https://www.firstpost.com/world/vantage-neet-ug-2026-exam-cancelled-after-paper-leak-allegations-protests-erupt-13769844.html",
+    "title": "NEET UG 2026 Exam Cancelled After Paper Leak Allegations, Protests Erupt",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Reports that around 22.8 lakh students registered for the medical entrance test cancelled due to leak allegations."
+   }
+  ]
+ },
+ "evidence_verdict": "supported",
+ "disagreement": false,
+ "stance_model": "gemini",
+ "supporting": [
+  {
+   "url": "https://x.com/HateDetectors/status/2055551492162244850",
+   "title": "@HateDetectors: Claiming a major breakthrough in its investigation into the NEET exam paper leak, which has affected the future of nearl",
+   "via": "twitterapi:x",
+   "modality": "x-post",
+   "date": "Sat May 16 07:30:40 +0000 2026",
+   "extracted_via": "x-text",
+   "stance": "supporting",
+   "confidence": 0.85,
+   "quote": "Claiming a major breakthrough in its investigation into the NEET exam paper leak, which has affected the future of nearl",
+   "content_note": null
+  },
+  {
+   "url": "https://tribune.com.pk/story/2619955/indias-youth-leaders-to-talk-with-government-but-press-on-with-nationwide-protests",
+   "title": "Indian govt seeks time on minister resignation demand after talks with youth protest leaders",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Fri, 24 Jul 2026 12:35:09 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "But it grew to pull in millions of online followers after the cancellation of a national medical college entrance test in May after the ‌question paper was ⁠leaked, affecting about 2 milli",
+   "content_note": null
+  },
+  {
+   "url": "https://www.aljazeera.com/news/2026/7/24/indias-cockroach-leaders-hold-talks-with-govt-as-protests-continue",
+   "title": "India’s ‘Cockroach’ leaders hold talks with gov’t as protests continue | Protests News | Al Jazeera",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Fri, 24 Jul 2026 08:33:55 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "But it grew to pull in millions of online followers after the cancellation of a national medical college entrance test in May, after the question paper was leaked, affecting about two million students.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.universityworldnews.com/post.php?story=20260515113742157",
+   "title": "Medical entrance exam taken by 2.3m cancelled due to leak",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Over 2.3 million students appeared on 3 May for the National Eligibility Entrance Test (Undergraduate), or NEET-UG, which is required for entry into the medical colleges.",
+   "content_note": null
+  },
+  {
+   "url": "https://thepienews.com/explained-how-indias-biggest-medical-entrance-exam-descended-into-crisis",
+   "title": "Explained: How India's biggest medical entrance exam descended into crisis - The PIE News",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "More than two million candidates sat the nationwide re-examination for the National Eligibility cum Entrance Test (NEET-UG) after authorities cancelled the results of the original May 3 exam over allegations that question papers had been leaked.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.bbc.co.uk/news/articles/ckgpdge641po",
+   "title": "NEET 2026: India's aspiring doctors heartbroken by exam paper leak - BBC News",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-05-13T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Nearly 2.28 million candidates sat the exam on 3 May at more than 5,000 centres across India.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.aljazeera.com/amp/news/2026/5/26/come-back-my-son-indian-exam-leak-leaves-trail-of-death-despair-anger",
+   "title": "'Come back, my son': Indian exam leak leaves trail of death, despair, anger",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-05-26T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "More than two million aspiring doctors took India’s NEET examination. However, the test was compromised and cancelled, leaving in its wake suicides, mourning families and shattered dreams.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.business-standard.com/education/news/india-s-next-pharma-leap-will-be-built-on-smarter-global-regulations-126051201586_1.html",
+   "title": "NTA cancels 2026 NEET (UG); CBI opens investigation into 'paper leak' | Education News - Business Standard",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-05-12T00:00:00.000Z",
+   "extracted_via": "fetch",
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "The cancellation affects over 2.4 million medical aspirants and comes amid fresh questions over the conduct of national-level entrance examinations by NTA.",
+   "content_note": null
+  }
+ ],
+ "opposing": [],
+ "context": [],
+ "pruned_irrelevant": 3,
+ "stance_errors": 0
+}

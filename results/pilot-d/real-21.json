@@ -1,0 +1,202 @@
+{
+ "claim_id": "real-21",
+ "claim": "The tariffs affect countries that provide over 99% of American imports.",
+ "story_date": "2026-08-03T20:19:44Z",
+ "expected": "supported",
+ "engine": {
+  "name": "gemini",
+  "model": "gemini-3-flash-preview",
+  "verdict": "supported",
+  "confidence": 1,
+  "rationale": "Multiple independent news organizations and economic research groups confirm that the Section 301 tariffs implemented by the Trump administration in July 2026 target 60 trading partners. Official figures from the U.S. Trade Representative (USTR) specify that these countries account for 99.4% of all American imports.",
+  "sources": [
+   {
+    "url": "https://www.clickorlando.com/news/politics/2026/08/03/25-states-sue-over-trumps-new-tariffs-calling-them-pretext-to-replace-his-old-ones/",
+    "title": "25 states sue over Trump's new tariffs, calling them 'pretext' to replace his old ones",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Associated Press report stating the Section 301 tariffs hit countries that provide 99% of American imports."
+   },
+   {
+    "url": "https://gvwire.com/2026/08/03/democratic-us-states-sue-to-challenge-trumps-latest-tariffs/",
+    "title": "Democratic US States Sue to Challenge Trump's Latest Tariffs",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Reuters report confirming that the tariffs imposed in July 2026 affect over 99% of U.S. imports."
+   },
+   {
+    "url": "https://taxnews.ey.com/news/2026-1456-ustr-takes-final-action-imposing-tariffs-on-60-trading-partners-as-section-122-tariffs-expire",
+    "title": "USTR takes final action imposing tariffs on 60 trading partners as Section 122 tariffs expire",
+    "type": "official",
+    "stance": "supporting",
+    "note": "Quotes the USTR stating the action applies to the top 60 U.S. trade partners covering 99.4% of U.S. imports."
+   },
+   {
+    "url": "https://www.coface.com/news-economy-and-insights/united-states-washington-is-tightening-its-tariff-measures-and-is-already-preparing-its-next-steps",
+    "title": "United States: Washington is tightening its tariff measures and is already preparing its next steps",
+    "type": "other",
+    "stance": "supporting",
+    "note": "Economic research firm Coface reports the new duties apply to 60 countries accounting for 99% of US imports of goods."
+   },
+   {
+    "url": "https://www.americanactionforum.org/daily-summary/third-tariff-regimes-the-charm/",
+    "title": "Third Tariff Regime's the Charm",
+    "type": "blog",
+    "stance": "supporting",
+    "note": "Policy analysis stating the Section 301 tariffs were imposed on countries representing over 99 percent of all U.S. imports."
+   }
+  ]
+ },
+ "evidence_verdict": "mixed",
+ "disagreement": true,
+ "stance_model": "gemini",
+ "supporting": [
+  {
+   "url": "https://www.pbs.org/newshour/politics/25-states-sue-over-trump-administrations-latest-tariffs-citing-supreme-court-ruling",
+   "title": "25 states sue over Trump administration's latest tariffs, citing Supreme Court ruling",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Mon, 03 Aug 2026 20:52:11 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.9,
+   "quote": "The administration invoked Section 301 to impose the forced-labor tariffs, which range 10% to 12.5% and hit countries that provide 99% of American imports.",
+   "content_note": null
+  },
+  {
+   "url": "https://newsukraine.rbc.ua/news/25-us-states-file-lawsuit-against-trump-over-1785812946.html",
+   "title": "Trump’s new tariffs trigger lawsuit from 25 US states | RBC-Ukraine",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Tue, 04 Aug 2026 08:00:00 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The new tariffs were imposed under Section 301 of the Trade Act of 1974. Their rates range from 10% to 12.5%, and the measures affect countries that account for approximately 99% of US imports.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.wvtm13.com/article/trump-administration-imposes-new-tariffs-99-us-imports/73254826",
+   "title": "Trump imposes new tariffs accounting for 99% of US imports - WVTM",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "These latest tariffs account for 99% of U.S. imports, and U.S. Trade Rep. Jamieson Greer said the targeted countries have not adequately enforced bans on goods produced by forced labor.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.kcra.com/article/trump-announces-10-125-tariffs-60-us-trade-partners-list-countries/73257095",
+   "title": "Trump announces new tariffs on 60 trade partners - KCRA",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Trump administration imposes new tariffs accounting for 99% of US imports",
+   "content_note": null
+  },
+  {
+   "url": "https://qz.com/trump-administration-new-tariffs-imports-forced-labor-072326",
+   "title": "Trump unveils new tariffs on 99.4% of U.S. imports",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-07-23T21:24:29.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "New Section 301 tariffs of 10%-12.5% now apply to 99.4% of all U.S. imports",
+   "content_note": null
+  },
+  {
+   "url": "https://www.wbaltv.com/article/trump-administration-imposes-new-tariffs-99-us-imports/73254826",
+   "title": "Trump administration imposes new tariffs accounting for 99% of US imports",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-07-24T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "These latest tariffs account for 99% of U.S. imports, and U.S. Trade Rep. Jamieson Greer said the targeted countries have not adequately enforced bans on goods produced by forced labor.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.newsweek.com/products-most-impacted-by-donald-trumps-new-tariffs-on-80-countries-12240442",
+   "title": "Products most impacted by Donald Trump's new tariffs on 80 countries - Newsweek",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-07-24T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "As of 12:01 a.m. on Friday, levies of between 10 and 12.5 percent are being placed on over 80 nations in total—including Canada, China, and the 27 which make up the European Union (EU)—who together account for nearly all the country’s imports.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.wdsu.com/article/trump-administration-imposes-new-tariffs-99-us-imports/73254826",
+   "title": "Trump administration imposes new tariffs accounting for 99% of US imports",
+   "via": "brave:web",
+   "modality": "web",
+   "date": "2 weeks ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "These latest tariffs account for 99% of U.S. imports, and U.S. Trade Rep. Jamieson Greer said the targeted countries have not adequately enforced bans on goods produced by forced labor.",
+   "content_note": null
+  },
+  {
+   "url": "https://pbs.org/newshour/politics/25-states-sue-over-trump-administrations-latest-tariffs-citing-supreme-court-ruling",
+   "title": "25 states sue over Trump administration's latest tariffs, citing Supreme Court ruling | PBS News",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "1 day ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The administration invoked Section 301 to impose the forced-labor tariffs, which range 10% to 12.5% and hit countries that provide 99% of American imports.",
+   "content_note": null
+  },
+  {
+   "url": "https://nbcnews.com/news/us-news/25-states-sue-trumps-new-tariffs-calling-pretext-replace-old-ones-rcna590694",
+   "title": "25 states sue over Trump’s new tariffs, calling them ‘pretext’ to replace his old ones",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "1 day ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.9,
+   "quote": "Invoking the 1977 International Emergency Economic Powers Act, or IEEPA, he imposed double-digit tariffs on imports from almost every country, saying America’s longstanding trade deficit amounted to a national emergency.",
+   "content_note": null
+  }
+ ],
+ "opposing": [
+  {
+   "url": "https://abc13.com/story/25-states-sue-trumps-new-tariffs-calling-pretext-replace-old-ones/19620694",
+   "title": "25 states sue over Trump's new tariffs, calling them 'pretext' to replace his old ones - ABC13 Houston",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Mon, 03 Aug 2026 21:50:34 GMT",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 0.9,
+   "quote": "The administration invoked Section 301 to impose the forced-labor tariffs, which range from 10% to 12.5% and hit countries that provide 99% of American imports.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.scrippsnews.com/politics/the-president/trump-imposes-double-digit-tariffs-on-dozens-of-countries-as-his-10-levies-are-set-to-expire-friday",
+   "title": "Trump imposes double-digit tariffs on dozens of countries",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-07-23T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 0.9,
+   "quote": "The United States will slap taxes of 10% to 12.5% on imports from 60 countries accounting for 99% of U.S. imports, charging that they have inadequately enforced bans on goods produced by forced labor.",
+   "content_note": null
+  }
+ ],
+ "context": [],
+ "pruned_irrelevant": 3,
+ "stance_errors": 0
+}

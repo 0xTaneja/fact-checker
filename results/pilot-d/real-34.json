@@ -1,0 +1,221 @@
+{
+ "claim_id": "real-34",
+ "claim": "Mohammed Shahabuddin, 76, was elected unopposed for a five-year term in 2023 as a nominee of Sheikh Hasina’s now-banned Awami League party.",
+ "story_date": "2026-07-23T16:23:52.502Z",
+ "expected": "supported",
+ "engine": {
+  "name": "gemini",
+  "model": "gemini-3-flash-preview",
+  "verdict": "supported",
+  "confidence": 1,
+  "rationale": "Independent reports from Al Jazeera, The Hindu, and the Dhaka Tribune confirm that Mohammed Shahabuddin was elected unopposed in February 2023 as the nominee of the Awami League for a five-year term. Subsequent reporting from 2025 and 2026 by The Daily Star and Mint verifies that the Awami League was officially banned under anti-terrorism laws and confirms Shahabuddin's age as 76 at the time of the claim.",
+  "sources": [
+   {
+    "url": "https://www.aljazeera.com/news/2023/2/13/shahabuddin-chuppu-declared-next-bangladesh-president-elect",
+    "title": "Shahabuddin Chuppu declared next Bangladesh president-elect",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Confirms he was elected unopposed in February 2023 as the nominee of the ruling Awami League."
+   },
+   {
+    "url": "https://www.thehindu.com/news/international/shahabuddin-chuppu-elected-bangladeshs-22nd-president/article66506529.ece",
+    "title": "Shahabuddin Chuppu elected Bangladesh's 22nd President",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Confirms his unopposed election in 2023 as the 22nd President of Bangladesh."
+   },
+   {
+    "url": "https://www.dhakatribune.com/415888",
+    "title": "Who succeeds Shahabuddin?",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Confirms he was elected unopposed in 2023 with the nomination of the Awami League for a five-year term."
+   },
+   {
+    "url": "https://www.thedailystar.net/news/bangladesh/politics/news/anti-terrorism-amendment-bill-2026-awami-league-activity-ban-gets-legal-backing-parliament-3672141",
+    "title": "Anti-Terrorism (Amendment) Bill 2026 | Awami League activity ban gets legal backing from parliament",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Confirms that the Awami League's activities were legally banned by the parliament in 2026."
+   },
+   {
+    "url": "https://www.livemint.com/news/world/bangladesh-president-shahabuddin-resigns-speaker-ahmed-to-serve-as-acting-president-11721814567890.html",
+    "title": "Bangladesh President Shahabuddin resigns, Speaker Ahmed to serve as acting president",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Confirms his 2023 election for a five-year term and his subsequent resignation in July 2026."
+   },
+   {
+    "url": "https://ekantipur.com/news/2026/07/24/bangladeshi-president-mohammad-shahabuddin-resigns-from-office-2345.html",
+    "title": "Bangladeshi President Mohammad Shahabuddin resigns from office",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Confirms his age as 76 in July 2026 and his 2023 election as an Awami League candidate."
+   }
+  ]
+ },
+ "evidence_verdict": "supported",
+ "disagreement": false,
+ "stance_model": "gemini",
+ "supporting": [
+  {
+   "url": "https://www.indiasnews.net/news/279207484/bangladesh-president-resigns",
+   "title": "Bangladesh president resigns",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": null,
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Shahabuddin, 76, was elected unopposed for a five-year term in 2023 as a nominee of ousted Prime Minister Sheikh Hasina's Awami League party.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.bignewsnetwork.com/news/279207458/bangladesh-president-resigns-media",
+   "title": "Bangladesh president resigns - media",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": null,
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Shahabuddin, 76, was elected unopposed for a five-year term in 2023 as a nominee of ousted Prime Minister Sheikh Hasina's Awami League party.",
+   "content_note": null
+  },
+  {
+   "url": "https://wdez.com/2026/07/23/bangladesh-president-backed-by-ousted-pm-hasina-to-resign-on-friday-say-sources",
+   "title": "Exclusive-Bangladesh president to resign Friday as pressure grows over Hasina’s planned return | WDEZ 101.9 FM Great Country",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Thu, 23 Jul 2026 19:43:55 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Shahabuddin, 76, had been elected unopposed for a five-year term in 2023 as a nominee of Hasina’s Awami League party, which is now banned.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.indiatoday.in/world/story/bangladesh-president-shahabuddin-sidelined-by-yunus-government-glbs-2834734-2025-12-11",
+   "title": "Bangladesh President wants to quit mid-term, says he felt humiliated and sidelined - India Today",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.9,
+   "quote": "He was elected unopposed in 2023 for a five-year term as the nominee of Hasina's Awami League, which has since been barred from contesting the 12 February election.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.straitstimes.com/asia/bangladesh-president-backed-by-ousted-pm-hasina-to-resign-on-friday-say-sources",
+   "title": "Bangladesh president, backed by ousted PM Hasina, to resign on ...",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-07-24T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Shahabuddin, 76, had been elected unopposed for a five-year term in 2023 as a nominee of Hasina’s Awami League party, which is now banned.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.gdnonline.com/Details/1401527",
+   "title": "World News: Bangladesh president ‘set to resign’",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-07-23T23:44:36.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Shahabuddin, 76, had been elected unopposed for a five-year term in 2023 as a nominee of Hasina’s Awami League party, which is now banned.",
+   "content_note": null
+  },
+  {
+   "url": "https://amp.scmp.com/news/asia/south-asia/article/3361707/bangladesh-president-quits-leaving-hasina-isolated-ahead-return-exile",
+   "title": "Bangladesh president quits, leaving Hasina isolated ahead of return from ...",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-07-24T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "Shahabuddin is quitting much before the end of his tenure in April 2028.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.tbsnews.net/bangladesh/bangladesh-president-backed-ousted-pm-hasina-resign-friday-reuters-1496356?amp=",
+   "title": "President Shahabuddin, former ally of ousted PM Hasina, to resign today",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-07-24T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Shahabuddin, 76, had been elected unopposed for a five-year term in 2023 as a nominee of Hasina's Awami League party, which is now banned.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.timesnownews.com/world/bangladeshs-president-mohammed-shahabuddin-long-time-ally-of-sheikh-hasina-resigns-article-155163228",
+   "title": "Bangladesh’s President Mohammed Shahabuddin, Long-Time Ally Of Sheikh Hasina, Resigns | Times Now",
+   "via": "brave:web",
+   "modality": "web",
+   "date": "2 weeks ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Mohammad Shahabuddin was sworn in as the President of Bangladesh on April 24, 2023, and was elected unopposed as the ruling Awami League's nominee.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.bbc.com/news/articles/cvg0mjjmwmmo",
+   "title": "Sheikh Hasina ally Mohammed Shahabuddin resigns as Bangladesh's president",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "2 weeks ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.9,
+   "quote": "But Shahabuddin, whose term was supposed to end in 2028, told Reuters last December that he was eager to leave his presidency.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.thedailystar.net/news/politics/news/shahabuddin-resigns-president-4231436",
+   "title": "President Mohammed Shahabuddin Resignation | Shahabuddin resigns as president | The Daily Star",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "1 week ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "He was the nominee of the then-ruling Awami League, and was elected unopposed on February 13, 2023 as no other candidate submitted papers to contest the race.",
+   "content_note": null
+  },
+  {
+   "url": "https://timesofindia.indiatimes.com/world/south-asia/bangladesh-president-mohammad-shahabuddin-resigns-ahead-of-sheikh-hasinas-planned-return-reports-of-rift-with-govt/articleshow/132603622.cms",
+   "title": "Mohammad Shahabuddin: Bangladesh President Mohammad Shahabuddin resigns ahead of Sheikh Hasina's planned return, reports of rift with govt - The Times of India",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "2 weeks ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.9,
+   "quote": "Bangladesh President Mohammad Shahabuddin resigned on Friday, nearly two years before the end of his five-year term, Reuters reported citing local media.",
+   "content_note": null
+  }
+ ],
+ "opposing": [],
+ "context": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Mohammed_Shahabuddin",
+   "title": "Mohammed Shahabuddin - Wikipedia",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "context",
+   "confidence": 0.9,
+   "quote": null,
+   "content_note": null
+  }
+ ],
+ "pruned_irrelevant": 0,
+ "stance_errors": 0
+}

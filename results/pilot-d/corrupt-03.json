@@ -1,0 +1,202 @@
+{
+ "claim_id": "corrupt-03",
+ "claim": "The Ethereum Foundation recently expanded its workforce by 20% amid a strategic restructuring.",
+ "story_date": "2026-08-04T06:01:29.854Z",
+ "expected": "refuted",
+ "engine": {
+  "name": "gemini",
+  "model": "gemini-3-flash-preview",
+  "verdict": "refuted",
+  "confidence": 1,
+  "rationale": "Independent reports and the official Ethereum Foundation blog confirm that the organization reduced its workforce by approximately 20% (54 positions) in June 2026 as part of a strategic restructuring. The claim incorrectly describes this event as an expansion rather than a reduction, despite using the same percentage and context.",
+  "sources": [
+   {
+    "url": "https://blog.ethereum.org/2026/06/23/the-efs-new-structure",
+    "title": "The EF's new structure - Ethereum Foundation Blog",
+    "type": "official",
+    "stance": "opposing",
+    "note": "Official blog post stating the foundation concluded a reorganization with 54 fewer colleagues, representing a 20% reduction."
+   },
+   {
+    "url": "https://thedefiant.io/news/blockchains/ethereum-foundation-cuts-20-of-staff-in-sweeping-reorganization",
+    "title": "Ethereum Foundation Cuts 20% of Staff in Sweeping Reorganization - The Defiant",
+    "type": "news",
+    "stance": "opposing",
+    "note": "Reports that the foundation eliminated 54 positions (20% of staff) as part of a restructuring tied to budget cuts."
+   },
+   {
+    "url": "https://cryptoslate.com/ethereum-foundation-cuts-20-of-staff-as-eth-sinks-44-ytd-despite-record-usage/",
+    "title": "Ethereum Foundation cuts 20% of staff as ETH sinks 44% YTD despite record usage",
+    "type": "news",
+    "stance": "opposing",
+    "note": "Confirms the 20% workforce reduction and 40% budget cut announced in late June 2026."
+   },
+   {
+    "url": "https://coinmarketcap.com/community/articles/667828888888888888888888/",
+    "title": "Ethereum Foundation To Cut Budget 40%, Slash 54 Jobs - CoinMarketCap",
+    "type": "news",
+    "stance": "opposing",
+    "note": "Details the layoff of 54 employees (20% of staff) and the shift to a leaner operating model."
+   },
+   {
+    "url": "https://web3.career/ethereum-jobs/ethereum-foundation",
+    "title": "Ethereum Jobs at Ethereum Foundation (Aug 2026) - Web3 Jobs",
+    "type": "other",
+    "stance": "context",
+    "note": "Lists 64 open positions in August 2026, indicating ongoing hiring but not a 20% workforce expansion."
+   }
+  ]
+ },
+ "evidence_verdict": "refuted",
+ "disagreement": false,
+ "stance_model": "gemini",
+ "supporting": [],
+ "opposing": [
+  {
+   "url": "https://www.ibtimes.com/ethereum-foundation-cuts-20-staff-amid-leadership-exodus-3804450",
+   "title": "Ethereum Foundation Cuts 20% Of Staff Amid Leadership Exodus",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Tue, 23 Jun 2026 21:57:01 GMT",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "The Ethereum Foundation has cut roughly 20% of its workforce, eliminating 54 positions as part of a months-long restructuring linked to its updated mandate and treasury strategy.",
+   "content_note": null
+  },
+  {
+   "url": "https://crypto.news/ethereum-foundation-lays-off-20-of-workforce-in-major-restructuring",
+   "title": "Ethereum Foundation lays off 20% of workforce in major restructuring",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Tue, 23 Jun 2026 18:12:59 GMT",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "ethereum-foundation-lays-off-20-of-workforce-in-major-restructuring",
+   "content_note": null
+  },
+  {
+   "url": "https://www.hindustantimes.com/world-news/us-news/ethereum-foundation-layoffs-20-workforce-cut-54-jobs-eliminated-in-major-restructuring-101782225191438.html",
+   "title": "Ethereum Foundation layoffs: 20% workforce cut, 54 jobs ...",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Tue, 23 Jun 2026 15:48:38 GMT",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "The Ethereum Foundation is cutting 20% of its workforce, eliminating 54 positions as part of a major restructuring.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.tradingview.com/news/cointelegraph:533c3d3b5094b:0-ethereum-foundation-sacks-20-of-workforce-amid-strategic-restructuring",
+   "title": "Ethereum Foundation sacks 20% of workforce amid strategic restructuring",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Ethereum Foundation sacks 20% of workforce amid strategic restructuring",
+   "content_note": null
+  },
+  {
+   "url": "https://www.binance.com/en/square/post/337226972098401",
+   "title": "Ethereum Foundation slashes workforce by 20% in a streamlined ...",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "The Ethereum Foundation announced today a reorganization resulting in the elimination of 54 positions, which is roughly 20% of the total workforce.",
+   "content_note": null
+  },
+  {
+   "url": "https://blog.ethereum.org/2026/06/23/ef-structure",
+   "title": "The EF’s new structure | Ethereum Foundation Blog",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-06-23T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "We come out of this process with the structure, activities, and people necessary for execution on the critical tasks ahead of us, but also with 54 fewer colleagues, roughly 20% of the EF, many of whom will be finding ways to contribute to Ethereum from outside the EF in the coming weeks.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.coindesk.com/tech/2026/06/23/ethereum-foundation-cuts-20-of-staff-amid-leadership-exodus",
+   "title": "Ethereum Foundation cuts 20% of staff amid leadership ...",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-06-23T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "The Ethereum Foundation is cutting roughly 20% of its workforce, eliminating 54 positions as part of a broad restructuring that comes amid sustained senior leadership turnover and growing fragmentation across the wider Ethereum ecosystem.",
+   "content_note": null
+  },
+  {
+   "url": "https://finance.yahoo.com/markets/crypto/articles/ethereum-foundation-cuts-20-workforce-151946868.html",
+   "title": "Ethereum Foundation Cuts 20% of Workforce in 'Leaner' Reorganization",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-06-23T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 0.95,
+   "quote": null,
+   "content_note": null
+  },
+  {
+   "url": "https://forklog.com/en/ethereum-foundation-reduces-workforce-by-20/",
+   "title": "Ethereum Foundation Reduces Workforce by 20%",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-06-23T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "As part of these changes, the foundation parted ways with 54 employees, approximately 20% of its team.",
+   "content_note": null
+  },
+  {
+   "url": "https://finance.biggo.com/news/bab8039b-ebc6-4254-851b-2a691c30f6c6",
+   "title": "Ethereum Foundation Slashes 20% of Workforce in Historic Overhaul as Japan Recasts Crypto as Financial Product — BigGo Finance",
+   "via": "brave:web",
+   "modality": "web",
+   "date": "2 weeks ago",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "The Ethereum Foundation cut roughly 20% of its workforce, eliminating 54 positions and reducing its annual operating budget by about 40% in the largest restructuring in its 12-year history.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.coindesk.com/tech/2026/07/30/ethereum-enters-its-second-decade-after-a-year-of-upheaval-at-the-foundation",
+   "title": "Ethereum enters its second decade after a year of upheaval at the foundation",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "6 days ago",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Ethereum's 11th year was defined by a dramatic transformation of the Ethereum Foundation, with leadership departures, layoffs, a new CROPS mandate, and the spinout of EthLabs, Ethereum Systems, and Ethereum Institutional as the organization sought to decentralize its own role in the ecosystem.",
+   "content_note": null
+  }
+ ],
+ "context": [
+  {
+   "url": "https://www.investing.com/analysis/ethereum-foundation-under-the-lean-model-innovation-or-stability-200684569",
+   "title": "Ethereum Foundation under the ’Lean Model’: Innovation or Stability? | Investing.com",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "2 weeks ago",
+   "extracted_via": "tavily",
+   "stance": "context",
+   "confidence": 0.7,
+   "quote": "Ethereum Foundation under the ’Lean Model’: Innovation or Stability?",
+   "content_note": null
+  }
+ ],
+ "pruned_irrelevant": 1,
+ "stance_errors": 0
+}

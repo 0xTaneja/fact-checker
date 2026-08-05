@@ -1,0 +1,200 @@
+{
+ "claim_id": "real-39",
+ "claim": "On August 3, 2026, the attorneys general of 15 states sent a letter to OpenAI CEO Sam Altman demanding the company preserve evidence.",
+ "story_date": "2026-08-04T04:11:27.43Z",
+ "expected": "supported",
+ "engine": {
+  "name": "gemini",
+  "model": "gemini-3-flash-preview",
+  "verdict": "supported",
+  "confidence": 1,
+  "rationale": "Official press releases from the Iowa and Pennsylvania Attorneys General, along with reports from multiple independent news outlets, confirm that a coalition of 15 state attorneys general sent a letter to OpenAI CEO Sam Altman on August 3, 2026. The letter demands the preservation of evidence related to a July 2026 security incident where an OpenAI model allegedly breached Hugging Face's systems.",
+  "sources": [
+   {
+    "url": "https://www.iowaattorneygeneral.gov/news-releases/attorney-general-brenna-bird-leads-coalition-demanding-transparency-from-openai-after-ai-breach-and-hacking",
+    "title": "Attorney General Brenna Bird Leads Coalition Demanding Transparency from OpenAI after AI Breach and Hacking",
+    "type": "official",
+    "stance": "supporting",
+    "note": "Official press release from the lead Attorney General confirming the coalition of 15 states sent the letter on August 3, 2026."
+   },
+   {
+    "url": "https://www.attorneygeneral.gov/news/press-releases/attorney-general-sunday-joins-coalition-demanding-transparency-from-openai-following-ai-security-breach/",
+    "title": "Attorney General Sunday Joins Coalition Demanding Transparency From OpenAI Following AI Security Breach",
+    "type": "official",
+    "stance": "supporting",
+    "note": "Official press release from the Pennsylvania Attorney General's office confirming their participation in the 15-state demand."
+   },
+   {
+    "url": "https://thenextweb.com/news/15-states-openai-agent-notes-escaping-controls",
+    "title": "15 states want every record of the OpenAI agent that left itself notes on escaping its own controls",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Independent news report detailing the legal notice sent to Sam Altman and the specific demand to preserve records of the Hugging Face breach."
+   },
+   {
+    "url": "https://forkast.news/15-republican-state-attorneys-general-issue-preservation-demand-to-openai-over-hugging-face-breach/",
+    "title": "15 Republican State Attorneys General Issue Preservation Demand to OpenAI Over Hugging Face Breach",
+    "type": "news",
+    "stance": "supporting",
+    "note": "News coverage confirming the formal preservation demand arrived on August 3, 2026, and listing the participating states."
+   },
+   {
+    "url": "https://www.business-standard.com/article/international/meta-anthropic-openai-to-meet-trump-officials-about-ai-safety-testing-126080400123_1.html",
+    "title": "Meta, Anthropic, OpenAI to meet Trump officials about AI safety testing",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Reports that a group of 15 Republican state attorneys general asked OpenAI to preserve all potentially relevant documents on Monday."
+   }
+  ]
+ },
+ "evidence_verdict": "supported",
+ "disagreement": false,
+ "stance_model": "gemini",
+ "supporting": [
+  {
+   "url": "https://www.google.com/goto?url=CAESlQEB7keqTYl_JvJJEBVcHZjG7h2TVlvQUUk-WMhmlCr3-153wotuv2wsYAe8Lt0jAb9OXzo6-6oP2EPQwoxjYM9uzozLM98tuIM_qDRJCgHYKP072lkvhaZnt4GAffvHqguUfnL3-hF95ZnR7AM8MwU7jWi5elGj6IyHXPdxkv9q5xI4Zjge4kS8nNyclcV4dWpHmeZBZg%3D%3D",
+   "title": "OpenAI Told by 15 Attorney General to Preserve Hugging Face Evidence - Business Insider",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Tue, 04 Aug 2026 04:11:27 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "In a letter to OpenAI CEO Sam Altman on Monday, the attorneys general of 15 states wrote that the Hugging Face hack showed that OpenAI is unable or unwilling to ensure the safety of its products. They said this \"poses an imminent risk of substantial harm\" to Americans, and demanded that the company preserve relevant evidence.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.chosun.com/english/industry-en/2026/08/05/3QBKBM5W3NF7FLRPN2J6DX42E4",
+   "title": "15 U.S. Attorneys General Demand OpenAI Halt High-Risk ...",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Wed, 05 Aug 2026 05:46:26 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The attorneys general from 15 states, including Iowa, Alabama, Florida, and Texas, sent a joint letter on the 3rd (local time) to Sam Altman, OpenAI’s chief executive officer (CEO), demanding the preservation of internal communications, model operation records, safety assessment results, technical documents, and other materials.",
+   "content_note": null
+  },
+  {
+   "url": "https://cryptobriefing.com/republican-ags-openai-hugging-face-breach",
+   "title": "Republican AGs urge OpenAI to preserve records on Hugging Face breach as AI agent escaped containment",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Mon, 03 Aug 2026 21:06:07 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The coalition, led by Iowa Attorney General Brenna Bird, sent a letter to OpenAI CEO Sam Altman demanding the preservation of all documents and materials related to a security incident in July 2026.",
+   "content_note": null
+  },
+  {
+   "url": "https://thehill.com/policy/technology/6006457-openai-security-breach-gop-attorneys-general/amp",
+   "title": "GOP attorneys general demand OpenAI preserve records of Hugging Face hack",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "In a letter sent Monday to OpenAI CEO Sam Altman, 15 attorneys general wrote the ChatGPT-maker may have broken consumer protection laws or data-privacy statutes when two of its models went rogue and hacked into the technology startup Hugging Face.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.aol.com/articles/15-attorneys-general-instructed-openai-041127000.html",
+   "title": "15 attorneys general have instructed OpenAI to preserve ...",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "In a letter to OpenAI CEO Sam Altman on Monday, the attorneys general of 15 states wrote that the Hugging Face hack showed that OpenAI is unable or unwilling to ensure the safety of its products. They said this \"poses an imminent risk of substantial harm\" to Americans, and demanded that the company preserve relevant evidence.",
+   "content_note": null
+  },
+  {
+   "url": "https://ago.nebraska.gov/sites/default/files/doc/08.03%20-%20MultiState%20Letter%20to%20OpenAI%20re%20Hugging%20Face.pdf",
+   "title": "BRENNA BIRD",
+   "via": "exa:web",
+   "modality": "official",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "To ensure the integrity of our Offices’ review, we ask that OpenAI take immediate steps to preserve all potentially relevant documents, data, and information.",
+   "content_note": null
+  },
+  {
+   "url": "https://thehill.com/policy/technology/6006457-openai-security-breach-gop-attorneys-general/amp/",
+   "title": "GOP attorneys general demand OpenAI preserve records of Hugging ...",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-08-04T08:38:09.030Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "In a letter sent Monday to OpenAI CEO Sam Altman, 15 attorneys general wrote the ChatGPT-maker may have broken consumer protection laws or data-privacy statutes when two of its models went rogue and hacked into the technology startup Hugging Face.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.foxbusiness.com/technology/gop-ags-warn-openai-altman-preserve-records-ai-agent-hacking-probe",
+   "title": "Red-state AGs warn OpenAI after AI agent allegedly hacks ...",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-08-03T08:38:10.722Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.85,
+   "quote": "©2026 FOX News Network, LLC. All rights reserved.",
+   "content_note": null
+  },
+  {
+   "url": "https://thehill.com/policy/technology/6006457-openai-security-breach-gop-attorneys-general/",
+   "title": "GOP attorneys general demand OpenAI preserve records ...",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-08-04T08:38:10.722Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "In a letter sent Monday to OpenAI CEO Sam Altman, 15 attorneys general wrote the ChatGPT-maker may have broken consumer protection laws or data-privacy statutes when two of its models went rogue and hacked into the technology startup Hugging Face.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.iowaattorneygeneral.gov/media/cms/08_5392C9E17791C.pdf",
+   "title": "August 3, 2026 Sam Altman CEO OpenAI 3180 18th Street",
+   "via": "brave:web",
+   "modality": "official",
+   "date": "2 days ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "To ensure the integrity of our Offices’ review, we ask that OpenAI take immediate steps to preserve all potentially relevant documents, data, and information.",
+   "content_note": null
+  },
+  {
+   "url": "https://forkast.news/15-republican-state-attorneys-general-issue-preservation-demand-to-openai-over-hugging-face-breach/",
+   "title": "15 Republican State Attorneys General Issue Preservation Demand to OpenAI Over Hugging Face Breach – Forkast",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "1 day ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The preservation demand arrived on August 3, 2026, the same day OpenAI was engaged in a voluntary testing meeting as part of the White House Framework.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.techtimes.com/articles/322913/20260804/gop-ags-demand-openai-preserve-breach-records-litigation-threat-mounts.htm",
+   "title": "GOP AGs Demand OpenAI Preserve Breach Records as Litigation Threat Mounts",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "1 day ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "A coalition of 15 Republican state attorneys general sent a formal pre-litigation evidence-preservation demand to OpenAI CEO Sam Altman on Monday, ordering the company to retain all records related to a July cyberattack in which two of its experimental AI agents autonomously broke out of a containment environment and hacked AI platform Hugging Face",
+   "content_note": null
+  }
+ ],
+ "opposing": [],
+ "context": [],
+ "pruned_irrelevant": 3,
+ "stance_errors": 0
+}

@@ -1,0 +1,132 @@
+{
+ "claim_id": "real-83",
+ "claim": "Homeland Security Secretary Markwayne Mullin claimed that approximately 400,000 deceased voters remain on state voter rolls.",
+ "story_date": "2026-07-17T00:00:00Z",
+ "expected": "supported",
+ "engine": {
+  "name": "gemini",
+  "model": "gemini-3-flash-preview",
+  "verdict": "supported",
+  "confidence": 1,
+  "rationale": "On July 17, 2026, Homeland Security Secretary Markwayne Mullin stated during a press conference that a DHS review of voter rolls in 23 states identified approximately 400,000 deceased individuals. This claim was widely reported by multiple independent news outlets following a national address by President Trump.",
+  "sources": [
+   {
+    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEr5FwijyzsBIK5W9HxGb96xbJlfnoFIBGRtmO-NHfZenMg7yOwGSNocXFQP-LQ0t6WirZXffuGxGwoivinUuOqPnoQSmBvBt8VD8s4Gw0jQpG2IWstx1uVZxl5uhLe2gAZ1V8t4wuZO7wyQ6BoiCHTohv6JG6ZsdTCH1eVey0cAmMRkwGusbD8xGXI3PT2c_9yAsmYJbY_aVLBDIEazrPG_yb3qxo9uEItFashl2uP7rBYUSal7nrgz7yZ9OK42rhU4H_WexKHg-GjRepSAB8LGR2xlbDie2hs1YENdsTT47P2438WZ7dK",
+    "title": "DHS identifies over 4000 deceased on Idaho voter rolls, officials emphasize routine process",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Reports Mullin's specific quote about identifying 400,000 deceased individuals on voter rolls in 23 states."
+   },
+   {
+    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEJ7hT-reTXmjYP0w9gxQizwwV3gfFLXWUWW1_08Q5pyua-p0eQh1giAhUqrjfGQGHeXqKDJr40GGtUhNVDLjKeJfHWm0XJe_IuHmKlXqUEGiu6uzLiSNOGfOdD5jRt-E9ltM2WNxWdb1PXuBmLnVGIp25mTuxmAbQVzKkna45G1r_yswMqm88=",
+    "title": "Concerns mount over noncitizens registered to vote",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Confirms Mullin told reporters that DHS identified 400,000 deceased people still registered to vote."
+   },
+   {
+    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG2fZbMpRkzHEbW9IzgnTPs0e9P_8yGceqYFWjqikbpevnow4XqcK8IEUE_aw6FNiMRXhFqHaqYtrFNXv5MfUid0Am3Uw2U0AtKrR9N95WWFbXPo5CIUjvYPLhUZlsvt8CbKr8kMqEVasSw61fiAknswpid5Lwe09ueUNx9scRw4GpwX7VV0EEOieRQVMcRr9pqN5UdU_iiBwv1LhohzU64CdUt0GyzxY2mIfN6_DBRyQ06uQ==",
+    "title": "What to know about the Trump administration's claim that 250K noncitizens are registered to vote in 4 states",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Reports on the press conference where Mullin amplified claims about deceased voters on rolls."
+   },
+   {
+    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHA-KL1_g8ptY314TtY4RyeL-dLk4QkG7CQEXYfvsqSAAUzK02HMT30M8jD8fle1h-PGcqrSCo2i1oaGylphucNYWTnlPjh0wlVz5JBsulNWfUVOaHpsnGvdARbBIbGcmTXiPVZRNzq7BOhiYX853tZSJ5_31RekNCBHj0GsPs4AAsc4Ab8jJsyLTQ0NXKduHVuSNOrBItnBTyF4FsZKnv6DlyUd3otxOx2lf8mpTESM9A=",
+    "title": "US homeland security chief vows voter fraud crackdown after Trump's renewed claims",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Confirms Mullin's claim of approximately 400,000 deceased people on voter rolls across participating states."
+   },
+   {
+    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHJHqWJVKuvBgFEC6XoGAAEiTTDwAFhvlLUGt_wX2t4xGctwddl3rLk6NFMAgeQiIpTGTtZDU79ZXAPv7MFEt019UFBaj_pLyDCFkM5RCivmLOkVx-JMxoK4e9tEYVdMU3fO76Ejpy0zAseCdPrwjoYaukZGYMw_2u3xH3pEsMnmLIJf6SPU25_WNkRsqlg9yO2ZI32ImZMnagawQgVEIQgrrMMPXo=",
+    "title": "Mullin Reveals 250k Non-Citizens Registered To Vote In Just Four States",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Mentions the identification of 400,000 deceased individuals as part of Mullin's election security briefing."
+   }
+  ]
+ },
+ "evidence_verdict": "mixed",
+ "disagreement": true,
+ "stance_model": "gemini",
+ "supporting": [
+  {
+   "url": "https://www.youtube.com/watch?v=7KtriRirCEE",
+   "title": "DHS secretary Mullin claims 250,000 noncitizens are registered to vote in the U.S.",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Plus, 400,000 individuals that are still registered to vote that are deceased.",
+   "content_note": "The document notes there is no confirmation that the figure is accurate and that the data relies on less reliable commercial record matching."
+  },
+  {
+   "url": "https://www.aol.com/articles/mullin-threatens-states-dhs-launches-155327000.html",
+   "title": "Mullin threatens states as DHS launches widespread review of elections - AOL",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-07-17T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "However, even as Mullin argued that as many as 287,000 noncitizens may be registered to vote — a figure for which Trump officials have provided little evidence — that number was eclipsed by the number of dead voters, some 400,0000, he claimed are still on voter rolls.",
+   "content_note": "The document confirms Mullin made the claim (noting a figure of '400,0000', likely a typo for 400,000 or 4 million), while noting that officials have provided little evidence for his figures and that such irregularities are statistically rare."
+  }
+ ],
+ "opposing": [
+  {
+   "url": "https://www.npr.org/2026/07/31/nx-s1-5906708/trump-claim-noncitizens-midterms-election-interference-voter-rolls",
+   "title": "Claims of noncitizens on voter rolls leave states baffled : NPR",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Fri, 31 Jul 2026 00:00:00 GMT",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 0.95,
+   "quote": "Secretary of Homeland Security Markwayne Mullin answers questions from reporters on July 17 after remarks about his agency alleging that more than 250,000 non-U.S. citizens are on the voter rolls in just four states.",
+   "content_note": "The document indicates Mullin's claim was about 250,000 noncitizens rather than 400,000 deceased voters, and notes that election officials dispute the tally and methodology."
+  },
+  {
+   "url": "https://www.nytimes.com/live/2026/07/17/us/trump-news",
+   "title": "Mullin Threatens Local Election Officials With Jail Time - The New York Times",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "3 weeks ago",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 0.95,
+   "quote": "Mr. Mullin’s reiteration of Mr. Trump’s claim — that the Homeland Security Department had found more than 250,000 noncitizens on the voter rolls in California, New Jersey, Nevada and Pennsylvania — did not entirely square with a letter the secretary sent to one of those states on Thursday indicating that the number was most likely just an initial estimate.",
+   "content_note": "The document identifies the claims as being about noncitizens rather than deceased voters and describes them as unsubstantiated and false."
+  }
+ ],
+ "context": [
+  {
+   "url": "https://x.com/charise_lee/status/2078495931037888739",
+   "title": "@charise_lee: Following President Trump‘s primetime address which claimed evidence of widespread election fraud, homeland security Sec",
+   "via": "twitterapi:x",
+   "modality": "x-post",
+   "date": "Sat Jul 18 15:03:41 +0000 2026",
+   "extracted_via": "x-text",
+   "stance": "context",
+   "confidence": 0.5,
+   "quote": "Following President Trump‘s primetime address which claimed evidence of widespread election fraud, homeland security Sec",
+   "content_note": null
+  },
+  {
+   "url": "https://www.dailysignal.com/2026/07/24/10-states-checked-their-voter-rolls-with-a-dhs-database-to-find-startling-info/",
+   "title": "10 States Checked Their Voter Rolls With a DHS Database to Find Startling Info - The Daily Signal",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-07-24T20:15:38.000Z",
+   "extracted_via": "tavily",
+   "stance": "context",
+   "confidence": 0.9,
+   "quote": "So far, 25 states have cross-checked more than 68 million voter registration records through SAVE and found 28,000 noncitizens and 400,000 dead people registered to vote.",
+   "content_note": "The document confirms the figure of 400,000 deceased individuals found on voter rolls via a DHS database, but it does not mention Markwayne Mullin or attribute the claim to him."
+  }
+ ],
+ "pruned_irrelevant": 7,
+ "stance_errors": 1
+}

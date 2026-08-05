@@ -1,0 +1,578 @@
+[
+ {
+  "claim_id": "real-39",
+  "claim": "On August 3, 2026, the attorneys general of 15 states sent a letter to OpenAI CEO Sam Altman demanding the company preserve evidence.",
+  "url": "https://x.com/OwenGregorian/status/2084246939663475181",
+  "via": "twitterapi:x",
+  "gemini": {
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null
+  },
+  "haiku": {
+   "stance": "irrelevant",
+   "confidence": 0.95,
+   "quote": null
+  }
+ },
+ {
+  "claim_id": "real-60",
+  "claim": "The California Supreme Court ruled on August 3, 2026, that drug manufacturers do not owe a duty to patients to develop safer alternative drugs if their existing drugs are considered safe.",
+  "url": "https://x.com/maggiej464748/status/2084690247309537424",
+  "via": "twitterapi:x",
+  "gemini": {
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null
+  },
+  "haiku": {
+   "stance": "irrelevant",
+   "confidence": 0.95,
+   "quote": null
+  }
+ },
+ {
+  "claim_id": "real-60",
+  "claim": "The California Supreme Court ruled on August 3, 2026, that drug manufacturers do not owe a duty to patients to develop safer alternative drugs if their existing drugs are considered safe.",
+  "url": "https://x.com/CaSupremeCourt/status/2084323411732689153",
+  "via": "twitterapi:x",
+  "gemini": {
+   "stance": "context",
+   "confidence": 0.9,
+   "quote": "Opinions filed today, Monday, August 3, 2026, in Gilead Tenofovir Cases and Los Angeles County Employees Retirement Assn"
+  },
+  "haiku": {
+   "stance": "context",
+   "confidence": 0.85,
+   "quote": "Opinions filed today, Monday, August 3, 2026, in Gilead Tenofovir Cases and Los Angeles County Employees Retirement Assn"
+  }
+ },
+ {
+  "claim_id": "real-88",
+  "claim": "President Trump claimed U.S. voting machines and ballot counting systems are \"vulnerable and easily compromised.\"",
+  "url": "https://x.com/lancewallnau/status/2078557695721017613",
+  "via": "twitterapi:x",
+  "gemini": {
+   "stance": "irrelevant",
+   "confidence": 0.95,
+   "quote": "In a prime-time address, President Donald Trump announced the declassification of intelligence"
+  },
+  "haiku": {
+   "stance": "irrelevant",
+   "confidence": 0.95,
+   "quote": null
+  }
+ },
+ {
+  "claim_id": "real-03",
+  "claim": "The Ethereum Foundation also recently laid off 20% of its workforce amid a strategic restructuring.",
+  "url": "https://www.ibtimes.com/ethereum-foundation-cuts-20-staff-amid-leadership-exodus-3804450",
+  "via": "tavily:news",
+  "gemini": {
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The Ethereum Foundation has cut roughly 20% of its workforce, eliminating 54 positions as part of a months-long restructuring linked to its updated mandate and treasury strategy."
+  },
+  "haiku": {
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "The Ethereum Foundation has cut roughly 20% of its workforce, eliminating 54 positions as part of a months-long restructuring linked to its updated mandate and treasury strategy."
+  }
+ },
+ {
+  "claim_id": "real-03",
+  "claim": "The Ethereum Foundation also recently laid off 20% of its workforce amid a strategic restructuring.",
+  "url": "https://crypto.news/ethereum-foundation-lays-off-20-of-workforce-in-major-restructuring",
+  "via": "tavily:web",
+  "gemini": {
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null
+  },
+  "haiku": {
+   "stance": "irrelevant",
+   "confidence": 0.95,
+   "quote": null
+  }
+ },
+ {
+  "claim_id": "real-03",
+  "claim": "The Ethereum Foundation also recently laid off 20% of its workforce amid a strategic restructuring.",
+  "url": "https://finance.biggo.com/news/bab8039b-ebc6-4254-851b-2a691c30f6c6",
+  "via": "brave:news",
+  "gemini": {
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The Ethereum Foundation, the steward of the world’s second-largest blockchain by market value, is executing the most drastic restructuring in its 12-year history, eliminating 54 positions to shrink its staff by roughly 20%."
+  },
+  "haiku": {
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "The Ethereum Foundation, the steward of the world's second-largest blockchain by market value, is executing the most drastic restructuring in its 12-year history, eliminating 54 positions to shrink its staff by roughly 20%."
+  }
+ },
+ {
+  "claim_id": "real-03",
+  "claim": "The Ethereum Foundation also recently laid off 20% of its workforce amid a strategic restructuring.",
+  "url": "https://www.coindesk.com/tech/2026/06/23/ethereum-foundation-cuts-20-of-staff-amid-leadership-exodus",
+  "via": "exa:personal site",
+  "gemini": {
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The Ethereum Foundation is cutting roughly 20% of its workforce, eliminating 54 positions as part of a broad restructuring that comes amid sustained senior leadership turnover and growing fragmentation across the wider Ethereum ecosystem."
+  },
+  "haiku": {
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "The Ethereum Foundation is cutting roughly 20% of its workforce, eliminating 54 positions as part of a broad restructuring that comes amid sustained senior leadership turnover and growing fragmentation across the wider Ethereum ecosystem."
+  }
+ },
+ {
+  "claim_id": "real-21",
+  "claim": "The tariffs affect countries that provide over 99% of American imports.",
+  "url": "https://abc13.com/story/25-states-sue-trumps-new-tariffs-calling-pretext-replace-old-ones/19620694",
+  "via": "tavily:news",
+  "gemini": {
+   "stance": "opposing",
+   "confidence": 0.95,
+   "quote": "The administration invoked Section 301 to impose the forced-labor tariffs, which range from 10% to 12.5% and hit countries that provide 99% of American imports."
+  },
+  "haiku": {
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "The administration invoked Section 301 to impose the forced-labor tariffs, which range from 10% to 12.5% and hit countries that provide 99% of American imports."
+  }
+ },
+ {
+  "claim_id": "real-21",
+  "claim": "The tariffs affect countries that provide over 99% of American imports.",
+  "url": "https://newsukraine.rbc.ua/news/25-us-states-file-lawsuit-against-trump-over-1785812946.html",
+  "via": "tavily:news",
+  "gemini": {
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "Their rates range from 10% to 12.5%, and the measures affect countries that account for approximately 99% of US imports."
+  },
+  "haiku": {
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "the measures affect countries that account for approximately 99% of US imports."
+  }
+ },
+ {
+  "claim_id": "real-21",
+  "claim": "The tariffs affect countries that provide over 99% of American imports.",
+  "url": "https://finance.yahoo.com/economy/policy/article/trumps-next-phase-of-global-tariffs-goes-into-effect-affecting-countries-that-provide-994-of-us-imports-210032314.html",
+  "via": "brave:news",
+  "gemini": {
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null
+  },
+  "haiku": {
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "affecting countries that provide-994-of-us-imports"
+  }
+ },
+ {
+  "claim_id": "real-21",
+  "claim": "The tariffs affect countries that provide over 99% of American imports.",
+  "url": "https://qz.com/trump-administration-new-tariffs-imports-forced-labor-072326",
+  "via": "exa:personal site",
+  "gemini": {
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "New Section 301 tariffs of 10%-12.5% now apply to 99.4% of all U.S. imports"
+  },
+  "haiku": {
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "Tariffs of 10% to 12.5% reaching nearly the entirety of U.S. import volume — 99.4%, by the Trade Representative's count — are now in force after the Trump administration unveiled the measures targeting roughly 60 trading partners"
+  }
+ },
+ {
+  "claim_id": "real-39",
+  "claim": "On August 3, 2026, the attorneys general of 15 states sent a letter to OpenAI CEO Sam Altman demanding the company preserve evidence.",
+  "url": "https://www.businessinsider.com/openai-attorney-general-preserve-hugging-face-evidence-2026-8",
+  "via": "tavily:web",
+  "gemini": {
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The attorneys general of 15 states wrote a letter to Sam Altman asking him to preserve evidence related to the Hugging Face breach."
+  },
+  "haiku": {
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "In a letter to OpenAI CEO Sam Altman on Monday, the attorneys general of 15 states wrote that the Hugging Face hack showed that OpenAI is unable or unwilling to ensure the safety of its products."
+  }
+ },
+ {
+  "claim_id": "real-39",
+  "claim": "On August 3, 2026, the attorneys general of 15 states sent a letter to OpenAI CEO Sam Altman demanding the company preserve evidence.",
+  "url": "https://thehill.com/policy/technology/6006457-openai-security-breach-gop-attorneys-general",
+  "via": "tavily:news",
+  "gemini": {
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "In a letter sent Monday to OpenAI CEO Sam Altman, 15 attorneys general wrote the ChatGPT-maker may have broken consumer protection laws or data-privacy statutes when two of its models went rogue and hacked into the technology startup Hugging Face."
+  },
+  "haiku": {
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "In a letter sent Monday to OpenAI CEO Sam Altman, 15 attorneys general wrote the ChatGPT-maker may have broken consumer protection laws or data-privacy statutes when two of its models went rogue and hacked into the technology startup Hugging Face."
+  }
+ },
+ {
+  "claim_id": "real-39",
+  "claim": "On August 3, 2026, the attorneys general of 15 states sent a letter to OpenAI CEO Sam Altman demanding the company preserve evidence.",
+  "url": "https://www.foxbusiness.com/technology/gop-ags-warn-openai-altman-preserve-records-ai-agent-hacking-probe",
+  "via": "brave:news",
+  "gemini": {
+   "stance": "context",
+   "confidence": 0.9,
+   "quote": "©2026 FOX News Network, LLC."
+  },
+  "haiku": {
+   "stance": "irrelevant",
+   "confidence": 0.95,
+   "quote": null
+  }
+ },
+ {
+  "claim_id": "real-39",
+  "claim": "On August 3, 2026, the attorneys general of 15 states sent a letter to OpenAI CEO Sam Altman demanding the company preserve evidence.",
+  "url": "https://www.foxbusiness.com/technology/gop-ags-warn-openai-altman-preserve-records-ai-agent-hacking-probe",
+  "via": "exa:personal site",
+  "gemini": {
+   "stance": "context",
+   "confidence": 0.9,
+   "quote": "©2026 FOX News Network, LLC."
+  },
+  "haiku": {
+   "stance": "irrelevant",
+   "confidence": 0.95,
+   "quote": null
+  }
+ },
+ {
+  "claim_id": "real-60",
+  "claim": "The California Supreme Court ruled on August 3, 2026, that drug manufacturers do not owe a duty to patients to develop safer alternative drugs if their existing drugs are considered safe.",
+  "url": "https://www.law.com/therecorder/2026/08/03/california-supreme-court-sides-with-gilead-in-duty-to-produce-case",
+  "via": "tavily:web",
+  "gemini": {
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null
+  },
+  "haiku": {
+   "stance": "irrelevant",
+   "confidence": 0.95,
+   "quote": null
+  }
+ },
+ {
+  "claim_id": "real-60",
+  "claim": "The California Supreme Court ruled on August 3, 2026, that drug manufacturers do not owe a duty to patients to develop safer alternative drugs if their existing drugs are considered safe.",
+  "url": "https://www.courthousenews.com/california-supreme-court-rules-gilead-not-liable-for-defective-hiv-drug-claims",
+  "via": "tavily:web",
+  "gemini": {
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "For these reasons, we conclude that drug manufacturers do not owe a duty of care to users of a nondefective drug when making decisions about whether and when to commercialize an allegedly safer alternative drug."
+  },
+  "haiku": {
+   "stance": "opposing",
+   "confidence": 0.95,
+   "quote": "Wednesday, April 23, 2025"
+  }
+ },
+ {
+  "claim_id": "real-60",
+  "claim": "The California Supreme Court ruled on August 3, 2026, that drug manufacturers do not owe a duty to patients to develop safer alternative drugs if their existing drugs are considered safe.",
+  "url": "https://www.statnews.com/pharmalot/2026/08/03/california-supreme-court-sides-with-gilead-in-duty-to-innovate-case/",
+  "via": "brave:news",
+  "gemini": {
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The California Supreme Court sided with Gilead Sciences in a closely watched case brought by thousands of patients who argued the company was negligent for slow-walking development of an HIV medicine that was safer than another drug it was already selling."
+  },
+  "haiku": {
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "In a 6-1 decision, the court overturned a state appeals court ruling two years ago that Gilead could be held liable, raising alarm in the pharmaceutical industry that drug development decisions could be influenced by the fear of legal liability."
+  }
+ },
+ {
+  "claim_id": "real-60",
+  "claim": "The California Supreme Court ruled on August 3, 2026, that drug manufacturers do not owe a duty to patients to develop safer alternative drugs if their existing drugs are considered safe.",
+  "url": "https://www.reuters.com/legal/government/californias-highest-court-rules-gilead-says-drugmakers-dont-have-duty-innovate-2026-08-03/",
+  "via": "exa:personal site",
+  "gemini": {
+   "stance": "supporting",
+   "confidence": 0.9,
+   "quote": null
+  },
+  "haiku": {
+   "stance": "irrelevant",
+   "confidence": 0.95,
+   "quote": null
+  }
+ },
+ {
+  "claim_id": "real-79",
+  "claim": "Visa is purchasing BioCatch from funds advised by Permira and other shareholders.",
+  "url": "https://www.bloomberg.com/news/articles/2026-08-03/visa-to-buy-fraud-prevention-firm-biocatch-for-2-4-billion",
+  "via": "tavily:news",
+  "gemini": {
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The company is purchasing BioCatch from funds advised by Permira and other shareholders, and the transaction is expected to close in the fiscal second quarter of 2027, according to a statement Monday."
+  },
+  "haiku": {
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "The company is purchasing BioCatch from funds advised by Permira and other shareholders, and the transaction is expected to close in the fiscal second quarter of 2027, according to a statement Monday."
+  }
+ },
+ {
+  "claim_id": "real-79",
+  "claim": "Visa is purchasing BioCatch from funds advised by Permira and other shareholders.",
+  "url": "https://www.mercurynews.com/2026/08/04/visa-to-buy-fraud-prevention-firm-biocatch",
+  "via": "tavily:news",
+  "gemini": {
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The company is purchasing BioCatch from funds advised by Permira and other shareholders, and the transaction is expected to close in the fiscal second quarter of 2027, according to a statement Monday."
+  },
+  "haiku": {
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "The company is purchasing BioCatch from funds advised by Permira and other shareholders, and the transaction is expected to close in the fiscal second quarter of 2027, according to a statement Monday."
+  }
+ },
+ {
+  "claim_id": "real-79",
+  "claim": "Visa is purchasing BioCatch from funds advised by Permira and other shareholders.",
+  "url": "https://www.bloomberg.com/news/articles/2026-08-03/visa-to-buy-fraud-prevention-firm-biocatch-for-2-4-billion",
+  "via": "brave:news",
+  "gemini": {
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The company is purchasing BioCatch from funds advised by Permira and other shareholders, and the transaction is expected to close in the fiscal second quarter of 2027, according to a statement Monday."
+  },
+  "haiku": {
+   "stance": "supporting",
+   "confidence": 0.99,
+   "quote": "The company is purchasing BioCatch from funds advised by Permira and other shareholders, and the transaction is expected to close in the fiscal second quarter of 2027, according to a statement Monday."
+  }
+ },
+ {
+  "claim_id": "real-79",
+  "claim": "Visa is purchasing BioCatch from funds advised by Permira and other shareholders.",
+  "url": "https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.22626.html",
+  "via": "exa:personal site",
+  "gemini": {
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Visa (NYSE: V) today announced it has signed a definitive agreement to acquire BioCatch, a leading provider of behavioral-first, multi-signal fraud intelligence, from funds advised by Permira and other shareholders for $2.4 billion in cash."
+  },
+  "haiku": {
+   "stance": "supporting",
+   "confidence": 0.99,
+   "quote": "Visa (NYSE: V) today announced it has signed a definitive agreement to acquire BioCatch, a leading provider of behavioral-first, multi-signal fraud intelligence, from funds advised by Permira and other shareholders for $2.4 billion in cash."
+  }
+ },
+ {
+  "claim_id": "real-88",
+  "claim": "President Trump claimed U.S. voting machines and ballot counting systems are \"vulnerable and easily compromised.\"",
+  "url": "https://www.cbsnews.com/news/trump-falsely-alleges-voting-machines-are-vulnerable-and-easily-compromised",
+  "via": "tavily:web",
+  "gemini": {
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "\"They're vulnerable and they're easily compromised, and people within our government knew that,\" the president said during the speech."
+  },
+  "haiku": {
+   "stance": "opposing",
+   "confidence": 0.95,
+   "quote": "But some of the newly released documents are tied to a company that largely isn't used in the United States, and experts say voting machines are subject to intense controls."
+  }
+ },
+ {
+  "claim_id": "real-88",
+  "claim": "President Trump claimed U.S. voting machines and ballot counting systems are \"vulnerable and easily compromised.\"",
+  "url": "https://www.factcheck.org/2026/07/factchecking-trumps-election-security-speech",
+  "via": "tavily:web",
+  "gemini": {
+   "stance": "context",
+   "confidence": 0.85,
+   "quote": "FactChecking Trump’s Election Security Speech"
+  },
+  "haiku": {
+   "stance": "irrelevant",
+   "confidence": 0.95,
+   "quote": null
+  }
+ },
+ {
+  "claim_id": "real-88",
+  "claim": "President Trump claimed U.S. voting machines and ballot counting systems are \"vulnerable and easily compromised.\"",
+  "url": "https://www.cbsnews.com/news/trump-falsely-alleges-voting-machines-are-vulnerable-and-easily-compromised/",
+  "via": "brave:news",
+  "gemini": {
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "\"They're vulnerable and they're easily compromised, and people within our government knew that,\" the president said during the speech."
+  },
+  "haiku": {
+   "stance": "opposing",
+   "confidence": 0.95,
+   "quote": "But some of the newly released documents are tied to a company that largely isn't used in the United States, and experts say voting machines are subject to intense controls."
+  }
+ },
+ {
+  "claim_id": "real-88",
+  "claim": "President Trump claimed U.S. voting machines and ballot counting systems are \"vulnerable and easily compromised.\"",
+  "url": "https://www.cbsnews.com/news/trump-falsely-alleges-voting-machines-are-vulnerable-and-easily-compromised/",
+  "via": "exa:personal site",
+  "gemini": {
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "\"They're vulnerable and they're easily compromised, and people within our government knew that,\" the president said during the speech."
+  },
+  "haiku": {
+   "stance": "opposing",
+   "confidence": 0.95,
+   "quote": "Trump falsely alleges voting machines are \"vulnerable\" and \"easily compromised\""
+  }
+ },
+ {
+  "claim_id": "corrupt-46",
+  "claim": "Anthropic will purchase and deploy up to 20 gigawatts of AMD's latest-generation Instinct MI450 chips.",
+  "url": "https://gigazine.net/gsc_news/en/20260723-amd-anthropic-partnership",
+  "via": "tavily:web",
+  "gemini": {
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Anthropic plans to purchase up to 2GW worth of 'Instinct MI450' series GPUs."
+  },
+  "haiku": {
+   "stance": "opposing",
+   "confidence": 0.95,
+   "quote": "Anthropic plans to purchase up to 2GW worth of 'Instinct MI450' series GPUs."
+  }
+ },
+ {
+  "claim_id": "corrupt-46",
+  "claim": "Anthropic will purchase and deploy up to 20 gigawatts of AMD's latest-generation Instinct MI450 chips.",
+  "url": "https://www.moneycontrol.com/artificial-intelligence/amd-to-invest-up-to-5-billion-in-anthropic-deploy-chips-article-13980545.html",
+  "via": "tavily:news",
+  "gemini": {
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Under terms of the agreement announced Wednesday, Anthropic will buy as much as 2 gigawatts of AMD’s latest-generation chips, called the Instinct MI450, beginning in the first half of 2027."
+  },
+  "haiku": {
+   "stance": "opposing",
+   "confidence": 0.95,
+   "quote": "Anthropic will buy as much as 2 gigawatts of AMD's latest-generation chips, called the Instinct MI450, beginning in the first half of 2027."
+  }
+ },
+ {
+  "claim_id": "corrupt-46",
+  "claim": "Anthropic will purchase and deploy up to 20 gigawatts of AMD's latest-generation Instinct MI450 chips.",
+  "url": "https://www.tomshardware.com/tech-industry/amd-to-supply-anthropic-with-2-gigawatts-of-instinct-mi450-gpus",
+  "via": "brave:news",
+  "gemini": {
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "AMD will deploy up to 2 gigawatts of Instinct MI450 Series GPUs for Anthropic and make a strategic equity investment of up to $5 billion in the Claude developer; the companies have announced in a joint press release."
+  },
+  "haiku": {
+   "stance": "opposing",
+   "confidence": 0.95,
+   "quote": "AMD will deploy up to 2 gigawatts of Instinct MI450 Series GPUs for Anthropic and make a strategic equity investment of up to $5 billion in the Claude developer"
+  }
+ },
+ {
+  "claim_id": "corrupt-46",
+  "claim": "Anthropic will purchase and deploy up to 20 gigawatts of AMD's latest-generation Instinct MI450 chips.",
+  "url": "https://ir.amd.com/news-events/press-releases/detail/1292/amd-and-anthropic-announce-strategic-partnership-to-deploy-up-to-2-gigawatts-of-amd-instinct-mi450-series-gpus",
+  "via": "exa:personal site",
+  "gemini": {
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "AMD and Anthropic today announced a strategic partnership to deploy up to 2 gigawatts of AMD Instinct MI450 Series GPUs in AMD Helios rack-scale solutions, with deployment of the first gigawatt beginning in the first half of 2027."
+  },
+  "haiku": {
+   "stance": "opposing",
+   "confidence": 0.99,
+   "quote": "AMD and Anthropic today announced a strategic partnership to deploy up to 2 gigawatts of AMD Instinct MI450 Series GPUs in AMD Helios rack-scale solutions"
+  }
+ },
+ {
+  "claim_id": "corrupt-79",
+  "claim": "Mastercard is purchasing BioCatch from funds advised by Permira and other shareholders.",
+  "url": "https://www.mercurynews.com/2026/08/04/visa-to-buy-fraud-prevention-firm-biocatch",
+  "via": "tavily:news",
+  "gemini": {
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Visa Inc. struck a deal to buy BioCatch, which uses artificial intelligence to detect fraud, for $2.4 billion in cash."
+  },
+  "haiku": {
+   "stance": "opposing",
+   "confidence": 0.99,
+   "quote": "Visa Inc. struck a deal to buy BioCatch, which uses artificial intelligence to detect fraud, for $2.4 billion in cash."
+  }
+ },
+ {
+  "claim_id": "corrupt-79",
+  "claim": "Mastercard is purchasing BioCatch from funds advised by Permira and other shareholders.",
+  "url": "https://www.bloomberg.com/news/videos/2026-08-03/visa-to-buy-fraud-prevention-firm-biocatch-for-2-4b-video",
+  "via": "tavily:news",
+  "gemini": {
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "https://www.bloomberg.com/news/videos/2026-08-03/visa-to-buy-fraud-prevention-firm-biocatch-for-2-4b-video"
+  },
+  "haiku": {
+   "stance": "opposing",
+   "confidence": 0.95,
+   "quote": "visa-to-buy-fraud-prevention-firm-biocatch-for-2-4b"
+  }
+ },
+ {
+  "claim_id": "corrupt-79",
+  "claim": "Mastercard is purchasing BioCatch from funds advised by Permira and other shareholders.",
+  "url": "https://qz.com/visa-biocatch-acquisition-fraud-detection-080326",
+  "via": "brave:news",
+  "gemini": {
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Visa is buying the Israeli firm from funds advised by Permira and other shareholders."
+  },
+  "haiku": {
+   "stance": "opposing",
+   "confidence": 0.95,
+   "quote": "Visa is buying AI-powered fraud detection company BioCatch for $2.4 billion"
+  }
+ },
+ {
+  "claim_id": "corrupt-79",
+  "claim": "Mastercard is purchasing BioCatch from funds advised by Permira and other shareholders.",
+  "url": "https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.22626.html",
+  "via": "exa:personal site",
+  "gemini": {
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Visa (NYSE: V) today announced it has signed a definitive agreement to acquire BioCatch, a leading provider of behavioral-first, multi-signal fraud intelligence, from funds advised by Permira and other shareholders for $2.4 billion in cash."
+  },
+  "haiku": {
+   "stance": "opposing",
+   "confidence": 0.95,
+   "quote": "Visa (NYSE: V) today announced it has signed a definitive agreement to acquire BioCatch, a leading provider of behavioral-first, multi-signal fraud intelligence, from funds advised by Permira and other shareholders for $2.4 billion in cash."
+  }
+ }
+]

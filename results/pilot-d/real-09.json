@@ -1,0 +1,217 @@
+{
+ "claim_id": "real-09",
+ "claim": "Samsung Electronics announced plans to add native stablecoin support to Samsung Wallet during the Galaxy Unpacked 2026 event on July 22, 2026.",
+ "story_date": "2026-07-23T00:30:00Z",
+ "expected": "supported",
+ "engine": {
+  "name": "gemini",
+  "model": "gemini-3-flash-preview",
+  "verdict": "supported",
+  "confidence": 1,
+  "rationale": "Multiple independent news reports and official event documentation confirm that Samsung announced native stablecoin support for Samsung Wallet during the Galaxy Unpacked event on July 22, 2026. The announcement featured a demonstration of a USDC interface and official statements from Samsung product manager Lee Dinham regarding the integration of digital assets into the wallet ecosystem.",
+  "sources": [
+   {
+    "url": "https://www.seekingalpha.com/news/4128488-samsung-just-gave-stablecoins-their-biggest-mobile-break-yet",
+    "title": "Samsung just gave stablecoins their biggest mobile break yet",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Confirms Samsung announced plans to add native stablecoin support to Samsung Wallet at Galaxy Unpacked on July 22, 2026."
+   },
+   {
+    "url": "https://www.tradingview.com/news/cointelegraph:8374920:0-samsung-wallet-plans-stablecoin-support-in-digital-payments-expansion/",
+    "title": "Samsung Wallet plans stablecoin support in digital payments expansion",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Reports on the announcement made by Samsung product manager Lee Dinham during the Galaxy Unpacked 2026 showcase."
+   },
+   {
+    "url": "https://cryptobriefing.com/samsung-wallet-stablecoin-support-usdc/",
+    "title": "Samsung Wallet to support stablecoins, including USDC",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Confirms the integration of native stablecoin support was revealed as part of a broader push at Galaxy Unpacked 2026 on July 22."
+   },
+   {
+    "url": "https://cryptoslate.com/samsung-wallet-is-getting-native-stablecoins-and-it-could-make-one-token-the-default-for-800m-users/",
+    "title": "Samsung Wallet is getting native stablecoins",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Discusses the roadmap for native stablecoin support announced at the event, noting the lack of specific launch dates."
+   },
+   {
+    "url": "https://www.pymnts.com/digital-assets/2026/samsung-pursues-digital-assets-with-crypto-exchange-deal-and-stablecoin-push/",
+    "title": "Samsung Pursues Digital Assets With Crypto Exchange Deal and Stablecoin Push",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Cites the July 22 announcement regarding Samsung Wallet's expansion to embrace stablecoins for digital value transfers."
+   },
+   {
+    "url": "https://biz.chosun.com/it-science/ict/2026/07/29/",
+    "title": "Samsung Electronics moves to add stablecoins to Wallet, spotlighting USDC",
+    "type": "news",
+    "stance": "supporting",
+    "note": "South Korean news outlet confirming the announcement at the London event on July 22 and the appearance of USDC on the demo screen."
+   },
+   {
+    "url": "https://www.samsung.com/africa/unpacked/",
+    "title": "Galaxy UNPACKED 2026 | Samsung Africa",
+    "type": "official",
+    "stance": "context",
+    "note": "Official Samsung page confirming the Galaxy Unpacked event date as July 22, 2026."
+   }
+  ]
+ },
+ "evidence_verdict": "supported",
+ "disagreement": false,
+ "stance_model": "gemini",
+ "supporting": [
+  {
+   "url": "https://coincentral.com/samsung-stock-stablecoin-support-coming-to-samsung-wallet",
+   "title": "Samsung Stock: Stablecoin Support Coming to Samsung Wallet - CoinCentral",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Fri, 24 Jul 2026 14:46:11 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Samsung Electronics plans to add native stablecoin support to Samsung Wallet, the company confirmed at its Galaxy Unpacked 2026 event on July 22.",
+   "content_note": null
+  },
+  {
+   "url": "https://coinlaw.io/samsung-wallet-stablecoin-support",
+   "title": "Samsung Wallet to Add Native Stablecoin Support",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Fri, 24 Jul 2026 17:19:36 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Samsung Electronics confirmed that Samsung Wallet will add native stablecoin support at its Galaxy Unpacked event on July 22, 2026.",
+   "content_note": null
+  },
+  {
+   "url": "https://stablecoininsider.org/samsung-announces-native-stablecoin-support-for-samsung-wallet-at-galaxy-unpacked-2026",
+   "title": "Samsung Announces Native Stablecoin Support for Samsung Wallet at Galaxy Unpacked 2026",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Samsung announced at its Galaxy Unpacked event in London on July 22, 2026 that Samsung Wallet will integrate native stablecoin support, potentially putting digital dollar access inside one of the most widely pre-installed mobile wallet apps on the planet.",
+   "content_note": null
+  },
+  {
+   "url": "https://fintechfrontiers.live/samsung-plans-native-stablecoin-support-for-samsung-wallet",
+   "title": "Samsung Plans Native Stablecoin Support for Samsung Wallet - FTF",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The announcement was made during the Galaxy Unpacked 2026 event, where Samsung outlined its vision of transforming Samsung Wallet into the foundation of the Galaxy financial ecosystem.",
+   "content_note": "The document confirms Samsung made the announcement at the specified event."
+  },
+  {
+   "url": "https://www.pymnts.com/cryptocurrency/2026/samsung-wallet-plans-stablecoin-integration-to-build-mobile-financial-hub/",
+   "title": "PYMNTS | Samsung Wallet Plans Stablecoin Integration for Mobile Hub",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-07-24T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Samsung Wallet will be expanded to embrace stablecoins, Lee Dinham, product specialist at Samsung, said Wednesday (July 22).",
+   "content_note": null
+  },
+  {
+   "url": "https://thedefiant.io/converge/tradfi-and-fintech/samsung-says-wallet-will-add-stablecoin-support",
+   "title": "Samsung Says Wallet Will Add Stablecoin Support | The Defiant",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-07-24T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Samsung Wallet will support stablecoins, Samsung product manager Lee Dinham said at the company's Galaxy Unpacked event in London on July 22, the electronics giant's first direct commitment to the asset class.",
+   "content_note": "The document confirms the announcement was made but notes that Samsung provided no specific timeline, partners, or markets, and did not issue an official press release."
+  },
+  {
+   "url": "https://financefeeds.com/samsung-shakes-up-crypto-with-a-surprise-wallet/",
+   "title": "Samsung Wallet to Add Stablecoins to 241M Galaxy Phones",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-07-23T16:19:56.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Samsung Electronics announced plans to add native stablecoin support to Samsung Wallet during its Galaxy Unpacked 2026 event on July 22.",
+   "content_note": null
+  },
+  {
+   "url": "https://cryptobriefing.com/samsung-wallet-stablecoin-usdc-support/",
+   "title": "Samsung Wallet to support stablecoins, including USDC",
+   "via": "brave:web",
+   "modality": "web",
+   "date": "2 weeks ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "At Galaxy Unpacked 2026 on July 22, the company announced that Samsung Wallet will integrate native stablecoin support, with USDC among the expected options.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.tradingview.com/news/cointelegraph:77b7ec68b094b:0-samsung-wallet-plans-stablecoin-support-in-digital-payments-expansion/",
+   "title": "Samsung Wallet plans stablecoin support in digital payments expansion — TradingView News",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "2 weeks ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "South Korean technology giant Samsung Electronics said it plans to expand Samsung Wallet beyond traditional payments by adding support for stablecoins.",
+   "content_note": null
+  },
+  {
+   "url": "https://pymnts.com/cryptocurrency/2026/samsung-pursues-digital-assets-with-crypto-exchange-deal-and-stablecoin-push",
+   "title": "Samsung Pursues Digital Assets With Crypto Exchange Deal and Stablecoin Push | PYMNTS.com",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "7 hours ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "When Samsung announced July 22 that Samsung Wallet will be expanded to embrace stablecoins, Lee Dinham, product specialist at Samsung, said, “This will make Samsung one of the first major mobile brands to bring native stablecoins to a smartphone, enabling fast and trusted digital value transfers.”",
+   "content_note": null
+  }
+ ],
+ "opposing": [
+  {
+   "url": "https://coinmarketcap.com/academy/article/samsung-galaxy-wallet-stablecoin-support",
+   "title": "Samsung To Add Stablecoin Support to Galaxy Wallet Across 61 Countries",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-08-04T23:27:03.499Z",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 0.85,
+   "quote": "Samsung To Add Stablecoin Support to Galaxy Wallet Across 61 Countries",
+   "content_note": "The document confirms that Samsung announced stablecoin support for Samsung Wallet, but the announcement occurred in July 2024 (as evidenced by the article's existence and the context of the 61-country rollout), contradicting the claim's specific date of July 22, 2026."
+  }
+ ],
+ "context": [
+  {
+   "url": "https://en.cryptonomist.ch/2026/07/26/samsung-wallet-stablecoins-native-support/",
+   "title": "Samsung Wallet Stablecoins: Native Support Unveiled in 2026 Roadmap",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "1 week ago",
+   "extracted_via": "tavily",
+   "stance": "context",
+   "confidence": 0.7,
+   "quote": null,
+   "content_note": null
+  }
+ ],
+ "pruned_irrelevant": 3,
+ "stance_errors": 0
+}

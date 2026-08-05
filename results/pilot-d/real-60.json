@@ -1,0 +1,177 @@
+{
+ "claim_id": "real-60",
+ "claim": "The California Supreme Court ruled on August 3, 2026, that drug manufacturers do not owe a duty to patients to develop safer alternative drugs if their existing drugs are considered safe.",
+ "story_date": "2026-08-03T18:52:04Z",
+ "expected": "supported",
+ "engine": {
+  "name": "gemini",
+  "model": "gemini-3-flash-preview",
+  "verdict": "supported",
+  "confidence": 1,
+  "rationale": "On August 3, 2026, the California Supreme Court issued a 6-1 ruling in the 'Gilead Tenofovir Cases' (S283862), authored by Justice Joshua Groban. The court held that drug manufacturers do not owe a duty of care to users of a non-defective drug to develop or commercialize a safer alternative more quickly, rejecting the 'duty to innovate' theory.",
+  "sources": [
+   {
+    "url": "https://www.courts.ca.gov/opinions-drupal-list.htm",
+    "title": "Supreme Court opinion for case Gilead Tenofovir Cases 8/3/26 SC",
+    "type": "official",
+    "stance": "supporting",
+    "note": "Official court record showing the opinion in S283862 was filed on August 3, 2026."
+   },
+   {
+    "url": "https://www.gibsondunn.com/california-supreme-court-holds-that-drug-manufacturers-cannot-be-held-liable-for-selling-nondefective-drugs/",
+    "title": "California Supreme Court Holds That Drug Manufacturers Cannot Be Held Liable For Selling Nondefective Drugs...",
+    "type": "official",
+    "stance": "supporting",
+    "note": "Legal alert detailing the ruling that manufacturers do not owe a duty to commercialize safer alternatives to non-defective drugs."
+   },
+   {
+    "url": "https://www.orrick.com/en/Insights/2026/08/Gilead-Sciences-Secures-Landmark-California-Supreme-Court-Victory",
+    "title": "Gilead Sciences Secures Landmark California Supreme Court Victory...",
+    "type": "official",
+    "stance": "supporting",
+    "note": "Press release from the law firm representing Gilead, confirming the August 3, 2026 ruling and its implications."
+   },
+   {
+    "url": "https://www.wlf.org/2026/08/03/in-victory-for-common-sense-california-supreme-court-rejects-novel-liability-theory-for-prescription-drugs/",
+    "title": "In Victory for Common Sense, California Supreme Court Rejects Novel Liability Theory For Prescription Drugs",
+    "type": "official",
+    "stance": "supporting",
+    "note": "Press release from the Washington Legal Foundation confirming the 6-1 decision on August 3, 2026."
+   },
+   {
+    "url": "https://www.courts.ca.gov/newsroom",
+    "title": "News Links - California Courts Newsroom",
+    "type": "official",
+    "stance": "supporting",
+    "note": "Official judicial branch newsroom linking to a San Francisco Chronicle report on the Gilead ruling from August 3, 2026."
+   }
+  ]
+ },
+ "evidence_verdict": "supported",
+ "disagreement": false,
+ "stance_model": "gemini",
+ "supporting": [
+  {
+   "url": "https://molawyersmedia.com/2026/08/04/california-supreme-court-no-duty-to-innovate-gilead",
+   "title": "California Supreme Court affirms no duty to innovate for drugmakers in Gilead case",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Tue, 04 Aug 2026 17:41:03 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.9,
+   "quote": null,
+   "content_note": null
+  },
+  {
+   "url": "https://www.orrick.com/en/News/2026/08/Gilead-Sciences-Secures-Landmark-California-Supreme-Court",
+   "title": "Gilead Sciences Secures Landmark California Supreme Court Victory, Eliminating Nearly 23,000 \"Duty to Innovate\" Cases",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Tue, 04 Aug 2026 20:00:00 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "On August 3rd, the California Supreme Court ruled in favor of Gilead Sciences, Inc. in a historic product liability decision that held that a drug manufacturer does not owe a duty of care to users of a nondefective drug when making decisions about whether and when to develop and commercialize an alternative drug.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.statnews.com/pharmalot/2026/08/03/california-supreme-court-sides-with-gilead-in-duty-to-innovate-case",
+   "title": "California Supreme Court sides with Gilead in ‘duty’ to innovate case | STAT",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Mon, 03 Aug 2026 20:56:25 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The California Supreme Court sided with Gilead Sciences in a closely watched case brought by thousands of patients who argued the company was negligent for slow-walking development of an HIV medicine that was safer than another drug it was already selling.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.gibsondunn.com/california-supreme-court-holds-holds-that-drug-manufacturers-cannot-be-held-liable-for-selling-nondefective-drugs-on-the-theory-that-they-should-have-made-safer-drugs-available-sooner",
+   "title": "California Supreme Court Holds That Drug Manufacturers Cannot Be Held Liable For Selling Nondefective Drugs On The Theory That They Should Have Made Safer Drugs Available Sooner - Gibson Dunn",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "[W]e conclude that drug manufacturers do not owe a duty of care to users of a nondefective drug when making decisions about whether and when to commercialize an allegedly safer alternative drug.",
+   "content_note": null
+  },
+  {
+   "url": "https://trial.medpath.com/news/california-supreme-court-rules-drugmakers-have-no-duty-to-innovate-in-landmark-gilead-hiv-drug-case",
+   "title": "California Supreme Court Rules Drugmakers Have No 'Duty to Innovate' in Landmark Gilead HIV Drug Case - MedPath Trial",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The California Supreme Court ruled 6-1 that drug manufacturers do not owe a duty of care to patients using a nondefective drug to develop or commercialize an allegedly safer alternative sooner.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.courthousenews.com/wp-content/uploads/2026/08/ca-supreme-court-ruling-gilead-tenofovir-cases.pdf",
+   "title": "IN THE SUPREME COURT OF CALIFORNIA",
+   "via": "exa:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "That precedent lends support for Gilead’s view that a manufacturer’s duty of reasonable care under section 1714 is limited to designing, manufacturing, and marketing products that are free from defects, such that a manufacturer cannot be held liable for injuries caused by a nondefective product.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.courthousenews.com/california-supreme-court-rules-gilead-not-liable-for-defective-hiv-drug-claims/",
+   "title": "California Supreme Court rules Gilead not liable for defective HIV drug claims | Courthouse News Service",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-08-03T22:34:38.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "For these reasons, we conclude that drug manufacturers do not owe a duty of care to users of a nondefective drug when making decisions about whether and when to commercialize an allegedly safer alternative drug.",
+   "content_note": null
+  },
+  {
+   "url": "https://gvwire.com/2026/08/03/californias-highest-court-rules-for-gilead-in-duty-to-innovate-case",
+   "title": "California's Highest Court Rules for Gilead in 'Duty to Innovate' Case - GV Wire",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "2 days ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": null,
+   "content_note": null
+  },
+  {
+   "url": "https://www.statnews.com/pharmalot/2026/08/03/california-supreme-court-sides-with-gilead-in-duty-to-innovate-case/",
+   "title": "California Supreme Court sides with Gilead in ‘duty’ to innovate case | STAT",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "1 day ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The California Supreme Court sided with Gilead Sciences in a closely watched case brought by thousands of patients who argued the company was negligent for slow-walking development of an HIV medicine that was safer than another drug it was already selling.",
+   "content_note": null
+  }
+ ],
+ "opposing": [
+  {
+   "url": "https://www.regionalmedianews.com/news/national/health/californias-highest-court-rules-for-gilead-says-drugmakers-dont-have-duty-to-innovate/",
+   "title": "California’s highest court rules for Gilead, says drugmakers don’t have ‘duty to innovate’ - Regional Media News",
+   "via": "brave:web",
+   "modality": "web",
+   "date": "2 days ago",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 0.95,
+   "quote": "The decision reversed a February 2024 ruling by a mid-level state appeals court finding a duty to innovate.",
+   "content_note": null
+  }
+ ],
+ "context": [],
+ "pruned_irrelevant": 2,
+ "stance_errors": 0
+}

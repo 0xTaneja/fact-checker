@@ -1,0 +1,190 @@
+{
+ "claim_id": "corrupt-46",
+ "claim": "Anthropic will purchase and deploy up to 20 gigawatts of AMD's latest-generation Instinct MI450 chips.",
+ "story_date": "2026-07-22T12:30:00Z",
+ "expected": "refuted",
+ "engine": {
+  "name": "gemini",
+  "model": "gemini-3-flash-preview",
+  "verdict": "refuted",
+  "confidence": 0.98,
+  "rationale": "Independent sources, including AMD's official press release and technical news reports, confirm that the strategic partnership between AMD and Anthropic involves the deployment of up to 2 gigawatts of Instinct MI450 series GPUs, not 20 gigawatts. The 20 gigawatt figure refers to either AMD's total disclosed customer pipeline across all partners (including Meta and OpenAI) or a separate $35 billion infrastructure platform led by Broadcom, Apollo, and Blackstone.",
+  "sources": [
+   {
+    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEJf0Ua2BFd1ScTwASnjC_ZRD--7Q55L9mZ4nAsg_WaeuAcjp_E051DUWTF--fz2uz1hHXw574Tivg6e4i3bqTCBfrMysmZafwO6yO8mV-8c6urU3MoJ3NyKNhjf4vrvZNl0oDBu2gfllbCfSSuqy5naRujT9k2zcs=",
+    "title": "AMD and Anthropic Announce Strategic Partnership to Deploy up to 2 Gigawatts of AMD Instinct MI450 Series GPUs - AMD Newsroom",
+    "type": "official",
+    "stance": "opposing",
+    "note": "Official AMD press release stating the deal with Anthropic is for up to 2 gigawatts of MI450 Series GPUs."
+   },
+   {
+    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFxPhWpDJnqdfDgsWrx7CzV4PgwF1GAaLCUsFPSQ1FtaWH2IHm1pjSKwu3YxFQn9rHUyMgzhHEyP7eMoRtgUS_vy-ird8R57YvpFDSzQS1zt-SqPtmLj1P0RdKRB_EKx6dAze8KZBiKccL6cIYfQ1HR0xmvb3tO9xD_KHZF8edqvMv1utGbE8Uhn9hSAn98Gnk620EthfPvnKHPCydJImgO",
+    "title": "AMD to supply Anthropic with 2 gigawatts of Instinct MI450 GPUs",
+    "type": "news",
+    "stance": "opposing",
+    "note": "Reports the partnership involves up to 2 gigawatts of MI450 GPUs and a $5 billion investment from AMD."
+   },
+   {
+    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEI3SgKhNXkKGfhbcnrBvLxdOo5WD2u6NVQ2ERbo_JI9IdJX0ds7xq-Jdye6UahXZTtRoOjeKQ_McJq6e4_t4AMW7AzrlJTsU5kphqeZABexeyMKqksY8xK7rYsFyWkvO7k7meJ6E5r2DfLfMCv3wgm5rr2fD_NI1FEUyNnekHCQdgD4lTTglM=",
+    "title": "Anthropic to buy up to 2 gigawatts of GPU capacity from AMD - SiliconANGLE",
+    "type": "news",
+    "stance": "opposing",
+    "note": "Confirms Anthropic will purchase up to 2 gigawatts' worth of graphics cards from AMD."
+   },
+   {
+    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEnDBWy2EdHxFRxcxfjTqv4JauoUqabWQ092Lcj6VM7XL8rBN4My-ZI1fgIFqm6u3dr4Znyf7rCzJvFvLgDrpJXQRuiU83_649mibePw2dGTnbBpqMdaOgqEc5syRJNi8X8pxkb_CUQwL0jWCRXf_YpHIEihPmH57I3FKrzvk614LL96An_1OP6I5ZyyuX3WvxlmOoAkdr1JMYnAY-8eFB_qeEaFOl9xjesV8z9gT_ndpnx2A==",
+    "title": "Broadcom, Apollo, and Blackstone Establish Landmark Strategic Platform to Accelerate More Than 20 Gigawatts of Global AI Deployments",
+    "type": "official",
+    "stance": "context",
+    "note": "Explains that the 20 gigawatt figure refers to a Broadcom-led infrastructure platform for multiple labs, including Anthropic."
+   },
+   {
+    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGUJT9TtWlQXrYe52BGMJ1n-imCBHXwcVOSWDCfNcWtYv-Xi9V6uKl5GiQ4TEnWYHbKaXHNP9MYLWNz-GNQQ4vVOcSE_HFKcwU6do1eQerhEq-DU2PqIi6Vj1SWrsiseSKxaBxx7QpbUZ6ChrJkWMQ2dTkfP_XDlqZ3QBIYyYu-GF__Vm-pq7Hnp5J7aU2fO5lbKYr2hW4=",
+    "title": "AMD: Management's Guidance Implies GPUs Are The Main Story For Now - Seeking Alpha",
+    "type": "news",
+    "stance": "context",
+    "note": "Clarifies that AMD's total disclosed customer pipeline across all major partners reaches roughly 20 gigawatts."
+   }
+  ]
+ },
+ "evidence_verdict": "refuted",
+ "disagreement": false,
+ "stance_model": "gemini",
+ "supporting": [
+  {
+   "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262047368-amd-anthropic-ai-cpu-gpu-nvda-instinct-mi450-tradingkey",
+   "title": "AMD to Invest $5 Billion in Anthropic, Signs Multi- ...",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Wed, 22 Jul 2026 08:00:00 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.9,
+   "quote": "AMD to Invest $5 Billion in Anthropic, Signs Multi-Billion Dollar AI Chip Orders, Striking at Heart of Nvidia’s Monopoly",
+   "content_note": null
+  }
+ ],
+ "opposing": [
+  {
+   "url": "https://gigazine.net/gsc_news/en/20260723-amd-anthropic-partnership",
+   "title": "Anthropic has signed an investment agreement worth up to $5 billion to purchase AMD's latest generation chip, the 'Instinct MI450'. - GIGAZINE",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Wed, 22 Jul 2026 08:00:00 GMT",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Anthropic plans to purchase up to 2GW worth of 'Instinct MI450' series GPUs.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.moneycontrol.com/artificial-intelligence/amd-to-invest-up-to-5-billion-in-anthropic-deploy-chips-article-13980545.html",
+   "title": "AMD to invest up to $5 billion in Anthropic, deploy chips",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Wed, 22 Jul 2026 14:30:23 GMT",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Under terms of the agreement announced Wednesday, Anthropic will buy as much as 2 gigawatts of AMD’s latest-generation chips, called the Instinct MI450, beginning in the first half of 2027.",
+   "content_note": null
+  },
+  {
+   "url": "https://ir.amd.com/news-events/press-releases/detail/1292/amd-and-anthropic-announce-strategic-partnership-to-deploy-up-to-2-gigawatts-of-amd-instinct-mi450-series-gpus",
+   "title": "AMD and Anthropic Announce Strategic Partnership to ...",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "AMD and Anthropic today announced a strategic partnership to deploy up to 2 gigawatts of AMD Instinct MI450 Series GPUs in AMD Helios rack-scale solutions, with deployment of the first gigawatt beginning in the first half of 2027.",
+   "content_note": null
+  },
+  {
+   "url": "https://hothardware.com/news/amd-partners-anthropic-2-gigawatt-mi450-chip-deal",
+   "title": "AMD And Anthropic Strike Huge 2-Gigawatt MI450 Chip Deal And Up To $5B Stake",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": null,
+   "content_note": null
+  },
+  {
+   "url": "https://www.cnbc.com/amp/2026/07/22/amd-anthropic-ai-chip-investment.html",
+   "title": "AMD to invest up to $5B in Anthropic as part of computing power deal",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-07-22T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "As part of the deal, Anthropic will deploy 2 gigawatts of the AMD Instinct MI450 Series GPUs in AMD Helios rack-scale solutions.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.globenewswire.com/news-release/2026/07/22/3331418/0/en/AMD-and-Anthropic-Announce-Strategic-Partnership-to-Deploy-Up-to-2-Gigawatts-of-AMD-Instinct-MI450-Series-GPUs.html",
+   "title": "AMD and Anthropic Announce Strategic Partnership to Deploy",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-07-22T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "AMD (NASDAQ: AMD) and Anthropic today announced a strategic partnership to deploy up to 2 gigawatts of AMD Instinct MI450 Series GPUs in AMD Helios rack-scale solutions, with deployment of the first gigawatt beginning in the first half of 2027.",
+   "content_note": null
+  },
+  {
+   "url": "https://wccftech.com/amd-lands-anthropic-in-2gw-instinct-mi450-deal-backing-it-with-a-5-billion-equity-bet/",
+   "title": "AMD Lands Anthropic In 2GW Instinct MI450 Deal, Backing It With A $5 Billion Equity Bet",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-07-22T14:40:11.000Z",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "AMD and Anthropic have announced a strategic partnership to deploy up to 2 Gigawatts of AMD Instinct MI450 GPUs through Helios AI racks.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.tomshardware.com/tech-industry/amd-to-supply-anthropic-with-2-gigawatts-of-instinct-mi450-gpus",
+   "title": "AMD to supply Anthropic with 2 gigawatts of Instinct MI450 GPUs — will invest up to $5 billion in the Claude developer, which is already using MI355X GPUs | Tom's Hardware",
+   "via": "brave:web",
+   "modality": "web",
+   "date": "2 weeks ago",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "AMD will deploy up to 2 gigawatts of Instinct MI450 Series GPUs for Anthropic and make a strategic equity investment of up to $5 billion in the Claude developer; the companies have announced in a joint press release.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.cnbc.com/2026/07/22/amd-anthropic-ai-chip-investment.html",
+   "title": "AMD to invest up to $5 billion in Anthropic as part of computing power deal",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "2 weeks ago",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "As part of the deal, Anthropic will deploy 2 gigawatts of the AMD Instinct MI450 Series GPUs in AMD Helios rack-scale solutions.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.theverge.com/ai-artificial-intelligence/969285/amd-anthropic-ai-infrastructure-deal",
+   "title": "AMD commits up to $5 billion to Anthropic | The Verge",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "2 weeks ago",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "As part of the agreement, Anthropic will deploy up to 2 gigawatts of AMD’s AI GPUs.",
+   "content_note": null
+  }
+ ],
+ "context": [],
+ "pruned_irrelevant": 2,
+ "stance_errors": 0
+}

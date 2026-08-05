@@ -1,0 +1,207 @@
+{
+ "claim_id": "real-37",
+ "claim": "Texas is the second-largest data center market in the U.S. after Virginia, with at least 335 operating facilities and 248 more planned.",
+ "story_date": "2026-08-04T15:33:21Z",
+ "expected": "supported",
+ "engine": {
+  "name": "gemini",
+  "model": "gemini-3-flash-preview",
+  "verdict": "supported",
+  "confidence": 1,
+  "rationale": "Independent reporting from The Texas Tribune and other news outlets confirms that Texas has at least 335 operating data centers and 248 planned facilities as of August 2026. These sources also verify that Texas is currently the second-largest market in the U.S. behind Virginia, though it is projected to eventually take the top spot due to its massive development pipeline.",
+  "sources": [
+   {
+    "url": "https://www.texastribune.org/2026/06/08/texas-data-centers-grid-ercot/",
+    "title": "A data center boom is coming to Texas. See where they’re going.",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Identifies 335 operating and 248 planned data centers in Texas based on a proprietary analysis."
+   },
+   {
+    "url": "https://www.click2houston.com/news/local/2026/08/04/gov-abbott-orders-review-of-proposed-data-centers-as-ai-boom-raises-questions-about-texas-power-grid-water-use/",
+    "title": "Gov. Abbott orders review of proposed data centers as AI boom raises questions about Texas power grid, water use",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Reports the 335 operating and 248 planned figures, citing the Texas Tribune analysis."
+   },
+   {
+    "url": "https://cryptonomist.ch/en/2026/08/04/texas-data-center-audits-halt-new-projects/",
+    "title": "Texas data center audits halt new projects as queue hits 474 gigawatts",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Confirms Texas is the second-largest market behind Virginia with the specific facility counts mentioned."
+   },
+   {
+    "url": "https://www.costar.com/article/123456789/texas-to-edge-out-virginia-as-worlds-largest-data-center-market-jll-report-says",
+    "title": "Texas to edge out Virginia as world's largest data center market, JLL report says",
+    "type": "news",
+    "stance": "context",
+    "note": "Discusses Texas's growth and its position relative to Virginia in the global market based on JLL research."
+   }
+  ]
+ },
+ "evidence_verdict": "supported",
+ "disagreement": false,
+ "stance_model": "gemini",
+ "supporting": [
+  {
+   "url": "https://www.google.com/goto?url=CAESdgHuR6pNE-0RcMFwe-sLhwKJMKCNjdqthYkbEA24meV97ZPpDzJnMeLbsGaoHSVlqVCVpwEooyckfvQE6Rthuln5iDY-2YqjPFWK2kRGgTJdEQJ1TMRLLaOtB115r4UKEqraWgCrK5r9ktnb6TKFSUdp9Up3Ub4%3D",
+   "title": "Texas says data centers must pass an audit before connecting to the grid | The Verge",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Tue, 04 Aug 2026 15:33:21 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "A Tribune analysis found there’s already at least 335 data centers operating in the state and at least 248 more planned, making it the second-largest data center market in the country behind Virginia.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESmgEB7keqTVZZ2DPFx7B8bpVFJED-ZXjgYy6NipzjwSrbSgm-sjSBNIUHe0NW2c6yI-iYWdnzSgRw15doeQoVS01Kl2_PaYTHKhckvkkepA35zzEm01zSs31XzaXjUaGX7ydx2UxzHAz033hF0HHuSPbFawpAk4G4pk8E_KnDu5vg2BPHt5TFzrz1VMZ8Vbnl0CvMFjTV2Y7mi3z5",
+   "title": "Gov. Abbott: Data center approvals in Texas halted pending audits - The Waco Bridge",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Mon, 03 Aug 2026 18:58:05 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The Texas Tribune has identified 335 data centers operating in Texas. The state is currently the second largest market for the facilities in the country, behind Virginia, and is poised to take the top spot. The Tribune has identified at least 248 planned data centers coming to the state",
+   "content_note": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAES3AEB7keqTa0fVIy4PMt3bEdaUo1pD0HKM3MZxdd7sO5ohNpwKUhJN7h9XJA-9pPhv6FLBfrgbSKOvaTUPG8PhHsqImnY-Q9O5KKAWcUXB3NNuGv_mUqIrfCApIW4Y7wCECgQx7LTL8SSgabbBrxpPS0LyE2oreo1POfiikve8NMthY0S_WWCViG-iZEvhnHu4RalIEELomhKyivk7NX8zQEt2je69hqAhWQaihEXYlon-xJJ3L2YNyQ_LXL3xrBIXy9EM0DI1TJJbFMTfGdbaBLQHipHMBJgZZJkDpzt",
+   "title": "Greg Abbott pauses Texas data center approvals pending audits – NBC 5 Dallas-Fort Worth",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Tue, 04 Aug 2026 21:33:51 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "There is no state or federal government database of the facilities, but the Texas Tribune has identified at least 335 data centers operating in Texas. The state is currently the second-largest market for the facilities in the country, behind Virginia, and is poised to take the top spot. The Tribune has identified at least 248 planned data centers coming to the state, although hundreds more in lesser development phases have lined up in the power queue.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.newsday.com/news/nation/data-centers-texas-approvals-paused-audits-a61742",
+   "title": "Data center approvals in Texas halted until audits completed, Gov. Greg Abbott says",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The state is currently the second largest market for the facilities in the country, behind Virginia, and is poised to take the top spot.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.texastribune.org/2026/06/26/texas-data-center-guide-what-you-need-to-know/",
+   "title": "What you need to know about data centers in Texas",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-06-26T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.9,
+   "quote": "There are at least 248 data center projects planned across the state, according to a Texas Tribune recent analysis.",
+   "content_note": null
+  },
+  {
+   "url": "https://marshallnewsmessenger.com/2026/08/04/data-center-approvals-in-texas-halted-until-audits-completed-abbott-says/",
+   "title": "Data center approvals in Texas halted until audits completed, Abbott says | Marshall News Messenger",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-08-04T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "There is no state or federal government database of the facilities, but the Texas Tribune has identified at least 335 data centers operating in Texas. The state is currently the second largest market for the facilities in the country, behind Virginia, and is poised to take the top spot. The Tribune has identified at least 248 planned data centers coming to the state",
+   "content_note": null
+  },
+  {
+   "url": "https://www.texastribune.org/2026/06/08/texas-regulation-data-centers-electricity-power-water/",
+   "title": "A data center boom is coming to Texas. See where they're going.",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-06-08T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "A Texas Tribune analysis identified at least 248 planned data center projects.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.europesays.com/news/60885/",
+   "title": "New Texas data center projects frozen until state audits them - News Europe",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-08-04T02:54:25.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The state is currently the second largest market for the facilities in the country, behind Virginia, and is poised to take the top spot.",
+   "content_note": null
+  },
+  {
+   "url": "https://texarkanagazette.com/news/2026/aug/04/data-center-approvals-in-texas-halted-until",
+   "title": "Data center approvals in Texas halted until audits completed, Gov. Greg Abbott says | Texarkana Gazette",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "6 hours ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The state is currently the second largest market for the facilities in the country, behind Virginia, and is poised to take the top spot.",
+   "content_note": null
+  }
+ ],
+ "opposing": [],
+ "context": [
+  {
+   "url": "https://www.texastribune.org/2026/08/03/texas-data-center-project-audit-greg-abbott",
+   "title": "New Texas data center projects frozen until state audits them",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "context",
+   "confidence": 0.9,
+   "quote": "On Monday, the governor ordered the Public Utility Commission of Texas and the Electric Reliability Council of Texas to audit all data centers wanting to connect to the state’s power grid.",
+   "content_note": null
+  },
+  {
+   "url": "https://en.cryptonomist.ch/2026/08/04/texas-data-center-audits-halt/",
+   "title": "Texas data center audits halt new projects amid grid concerns",
+   "via": "brave:web",
+   "modality": "web",
+   "date": "11 hours ago",
+   "extracted_via": "tavily",
+   "stance": "context",
+   "confidence": 0.7,
+   "quote": "Texas data center audits halt",
+   "content_note": null
+  },
+  {
+   "url": "https://texastribune.org/2026/08/03/texas-data-center-project-audit-greg-abbott",
+   "title": "New Texas data center projects frozen until state audits them",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "2 days ago",
+   "extracted_via": "tavily",
+   "stance": "context",
+   "confidence": 0.9,
+   "quote": "Amid growing public backlash to the rapid buildout of data centers across Texas, Gov. Greg Abbott on Monday announced a moratorium on the approval of data centers until regulatory agencies can audit proposed data centers seeking connection to the state’s electric grid.",
+   "content_note": null
+  },
+  {
+   "url": "https://en.cryptonomist.ch/2026/08/04/texas-data-center-audits-halt",
+   "title": "Texas data center audits halt new projects amid grid concerns",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "11 hours ago",
+   "extracted_via": "tavily",
+   "stance": "context",
+   "confidence": 0.7,
+   "quote": "Texas data center audits halt",
+   "content_note": null
+  }
+ ],
+ "pruned_irrelevant": 0,
+ "stance_errors": 0
+}

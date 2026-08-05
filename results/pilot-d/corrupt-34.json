@@ -1,0 +1,180 @@
+{
+ "claim_id": "corrupt-34",
+ "claim": "Mohammed Shahabuddin, 76, was elected in a closely contested vote in 2023 as a nominee of Sheikh Hasina's party.",
+ "story_date": "2026-07-23T16:23:52.502Z",
+ "expected": "refuted",
+ "engine": {
+  "name": "gemini",
+  "model": "gemini-3-flash-preview",
+  "verdict": "refuted",
+  "confidence": 1,
+  "rationale": "While Mohammed Shahabuddin was indeed 76 years old in July 2026 and was elected in 2023 as the nominee of Sheikh Hasina's Awami League party, he was elected unopposed. Multiple independent sources confirm that no other candidates were nominated for the presidency, directly contradicting the claim that it was a 'closely contested vote'.",
+  "sources": [
+   {
+    "url": "https://www.dhakatribune.com/bangladesh/politics/352825/shahabuddin-under-scrutiny-how-his-presidency",
+    "title": "Shahabuddin under scrutiny: How his presidency sparked political debate - Dhaka Tribune",
+    "type": "news",
+    "stance": "opposing",
+    "note": "States that Mohammed Shahabuddin was elected president in February 2023 as the sole nominee and was unopposed."
+   },
+   {
+    "url": "https://www.aljazeera.com/news/2023/2/13/shahabuddin-chuppu-declared-next-bangladesh-president-elect",
+    "title": "Shahabuddin Chuppu declared next Bangladesh president-elect - Al Jazeera",
+    "type": "news",
+    "stance": "opposing",
+    "note": "Reports that the Election Commission declared him elected unopposed as no other candidate was put forward."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Mohammed_Shahabuddin",
+    "title": "Mohammed Shahabuddin - Wikipedia",
+    "type": "other",
+    "stance": "opposing",
+    "note": "Confirms he was elected unopposed in 2023 and notes his birth date as December 10, 1949, making him 76 in July 2026."
+   },
+   {
+    "url": "https://www.newsonair.gov.in/bangladesh-president-mohammed-shahabuddin-says-he-intends-to-step-down-after-february-election/",
+    "title": "Bangladesh President Mohammed Shahabuddin says he intends to step down after February election | Akashvani News",
+    "type": "news",
+    "stance": "opposing",
+    "note": "Confirms he was elected unopposed in 2023 as the Awami League's nominee."
+   },
+   {
+    "url": "https://www.caproasia.com/2026/07/25/bangladesh-president-mohammed-shahabuddin-age-76-resigns-due-to-serious-health-issues-served-as-bangladesh-president-from-2023-to-2026-24-7-26-bangladesh-gdp-at-510-billion-with-177-million-populati/",
+    "title": "Bangladesh President Mohammed Shahabuddin (Age 76) Resigns Due to Serious Health Issues",
+    "type": "news",
+    "stance": "context",
+    "note": "Confirms his age as 76 and his tenure as President starting in 2023."
+   }
+  ]
+ },
+ "evidence_verdict": "refuted",
+ "disagreement": false,
+ "stance_model": "gemini",
+ "supporting": [
+  {
+   "url": "https://www.aljazeera.com/news/2026/7/24/bangladesh-president-mohammed-shahabuddin-resigns",
+   "title": "Bangladesh President Mohammed Shahabuddin resigns | Politics News | Al Jazeera",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "2 weeks ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.9,
+   "quote": "Shahabuddin, 76, cited health reasons for leaving two years before his five year term was meant to expire.",
+   "content_note": null
+  }
+ ],
+ "opposing": [
+  {
+   "url": "https://ca.news.yahoo.com/bangladesh-president-backed-ousted-pm-162336108.html",
+   "title": "Exclusive-Bangladesh president to resign Friday as pressure grows over Hasina's planned return - Yahoo News Canada",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-07-23T19:07:32.000Z",
+   "extracted_via": "fetch",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Shahabuddin, 76, ​had been elected unopposed for a five-year term in 2023 ​as a nominee of Hasina's Awami League party, which is now banned.",
+   "content_note": null
+  },
+  {
+   "url": "https://en.prothomalo.com/bangladesh/v7du0ml03h",
+   "title": "Mohammad Shahabuddin elected 22nd president of Bangladesh | Prothom Alo",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2023-02-13T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Kazi Habibul Awal said that only one candidate submitted the nomination paper for the post of president.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.aljazeera.com/amp/news/2023/2/13/shahabuddin-chuppu-declared-next-bangladesh-president-elect",
+   "title": "Shahabuddin Chuppu declared next Bangladesh president-elect",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2023-02-13T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Speaking to reporters in the capital, Dhaka, Election Commissioner Kazi Habibul Awal said the ruling Awami League (AL) party’s nominee was elected unopposed as the 22nd president.",
+   "content_note": null
+  },
+  {
+   "url": "https://theprint.in/world/shahabuddin-chuppu-elected-bangladeshs-22nd-president/1369776/",
+   "title": "Shahabuddin Chuppu elected Bangladesh's 22nd President – ThePrint – PTIFeed",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2023-02-13T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Mohammad Shahabuddin Chuppu, a former judge and freedom fighter was elected unopposed as the country’s 22nd President, the Chief Election Commission said on Monday.",
+   "content_note": null
+  },
+  {
+   "url": "https://tribune.com.pk/story/2620011/bangladeshs-president-shahabuddin-76-resigns-citing-health-concerns",
+   "title": "Bangladesh's President Shahabuddin, 76, resigns citing health concerns | The Express Tribune",
+   "via": "brave:web",
+   "modality": "web",
+   "date": "2 weeks ago",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Shahabuddin had been elected unopposed for a five-year term in 2023 as a nominee of Hasina’s Awami League party, which is now banned.",
+   "content_note": null
+  }
+ ],
+ "context": [
+  {
+   "url": "https://saudigazette.com.sa/article/663221",
+   "title": "Bangladesh president set to resign as ally Hasina likely to return home and face trial - Latest News from Saudi Arabia and the World",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Fri, 24 Jul 2026 05:14:39 GMT",
+   "extracted_via": "tavily",
+   "stance": "context",
+   "confidence": 0.9,
+   "quote": "Mohammed Shahabuddin, who became president in 2023, is one of former leader Sheikh Hasina's only allies left in power",
+   "content_note": null
+  },
+  {
+   "url": "https://frontline.thehindu.com/politics/sheikh-hasina-return-bangladesh/article71300667.ece/amp",
+   "title": "Sheikh Hasina’s Return Could Upend Bangladesh Politics - Frontline",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Tue, 04 Aug 2026 07:15:45 GMT",
+   "extracted_via": "tavily",
+   "stance": "context",
+   "confidence": 0.9,
+   "quote": "...an election to fill the vacancy arising from the resignation of President Mohammed Shahabuddin.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.bbc.com/news/articles/cvg0mjjmwmmo",
+   "title": "Sheikh Hasina ally resigns as Bangladesh's president",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Fri, 24 Jul 2026 03:21:55 GMT",
+   "extracted_via": "tavily",
+   "stance": "context",
+   "confidence": 0.8,
+   "quote": "Shahabuddin was one of the few allies to remain in office.",
+   "content_note": null
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Mohammed_Shahabuddin",
+   "title": "Mohammed Shahabuddin",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "context",
+   "confidence": 0.9,
+   "quote": "3.1 Election",
+   "content_note": null
+  }
+ ],
+ "pruned_irrelevant": 2,
+ "stance_errors": 0
+}

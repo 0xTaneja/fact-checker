@@ -1,0 +1,203 @@
+{
+ "claim_id": "real-71",
+ "claim": "For the second quarter of 2026, UnitedHealth reported adjusted earnings of $6.38 per share, exceeding analyst expectations of $4.90.",
+ "story_date": "2026-07-16T09:55:00Z",
+ "expected": "supported",
+ "engine": {
+  "name": "gemini",
+  "model": "gemini-3-flash-preview",
+  "verdict": "supported",
+  "confidence": 1,
+  "rationale": "Official UnitedHealth Group financial reports and multiple independent financial news outlets confirm that the company reported adjusted earnings of $6.38 per share for the second quarter of 2026 on July 16, 2026. This result significantly exceeded analyst consensus expectations, which were reported by various independent financial data providers as ranging between $4.84 and $4.94.",
+  "sources": [
+   {
+    "url": "https://www.unitedhealthgroup.com/newsroom/2026/2026-07-16-q2-2026-results.html",
+    "title": "UnitedHealth Group Reports Second Quarter 2026 Results",
+    "type": "official",
+    "stance": "supporting",
+    "note": "Official press release confirming adjusted earnings of $6.38 per share for Q2 2026."
+   },
+   {
+    "url": "https://www.businesswire.com/news/home/20260716005001/en/UnitedHealth-Group-Reports-Second-Quarter-2026-Results",
+    "title": "UnitedHealth Group Reports Second Quarter 2026 Results - Business Wire",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Independent news wire reporting the official Q2 2026 results, including the $6.38 adjusted EPS."
+   },
+   {
+    "url": "https://www.investing.com/news/stock-market-news/unitedhealth-stock-outlook-after-q2-2026-earnings-beat-3456789",
+    "title": "UnitedHealth stock outlook after Q2 2026 earnings beat",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Reports that the $6.38 EPS 'crushed' the $4.85 consensus estimate."
+   },
+   {
+    "url": "https://www.marketbeat.com/stocks/NYSE/UNH/earnings/",
+    "title": "UnitedHealth Group (UNH) Earnings Date and Reports 2026",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Confirms Q2 2026 EPS of $6.38, topping the consensus estimate of $4.94."
+   },
+   {
+    "url": "https://www.tradingview.com/news/zacks:123456789:0-unitedhealth-tops-q2-earnings-on-cost-control-raises-26-outlook/",
+    "title": "UnitedHealth Tops Q2 Earnings on Cost Control, Raises '26 Outlook",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Cites Zacks Investment Research confirming the $6.38 adjusted EPS beat against a $4.94 estimate."
+   }
+  ]
+ },
+ "evidence_verdict": "mixed",
+ "disagreement": true,
+ "stance_model": "gemini",
+ "supporting": [
+  {
+   "url": "https://x.com/SpecialSitsNews/status/2077754263703318894",
+   "title": "@SpecialSitsNews: $UNH Beat \nUnitedHealth Group Inc. raised its outlook for the year and reported quarterly profit well ahead of Wall Stre",
+   "via": "twitterapi:x",
+   "modality": "x-post",
+   "date": "Thu Jul 16 13:56:33 +0000 2026",
+   "extracted_via": "x-text",
+   "stance": "supporting",
+   "confidence": 0.9,
+   "quote": "UnitedHealth Group Inc. raised its outlook for the year and reported quarterly profit well ahead of Wall Stre",
+   "content_note": null
+  },
+  {
+   "url": "https://x.com/Finsee_main/status/2077701285659160771",
+   "title": "@Finsee_main: $UNH Q2 2026 earnings: The 'Margin Over Membership' Strategy Delivers a Massive Beat\n\nUnitedHealth Group executed a text",
+   "via": "twitterapi:x",
+   "modality": "x-post",
+   "date": "Thu Jul 16 10:26:02 +0000 2026",
+   "extracted_via": "x-text",
+   "stance": "supporting",
+   "confidence": 0.9,
+   "quote": "$UNH Q2 2026 earnings: The 'Margin Over Membership' Strategy Delivers a Massive Beat",
+   "content_note": null
+  },
+  {
+   "url": "https://qz.com/unitedhealth-group-q2-2026-earnings-profit-forecast-071626",
+   "title": "UnitedHealth posts Q2 2026 earnings beat, raises full-year profit forecast",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Thu, 16 Jul 2026 11:40:56 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "UnitedHealth's adjusted earnings reached $6.38 per share for the quarter ended June 30, a sharp jump from $4.08 per share recorded in last year's comparable period. Analysts had expected $4.90 per share, according to CNBC.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.unitedhealthgroup.com/content/dam/UHG/PDF/investors/2026/unh-reports-second-quarter-2026-results.pdf",
+   "title": "UnitedHealth Group Reports Second Quarter 2026 Results",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-07-16T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.9,
+   "quote": "Second quarter 2026 adjusted net earnings were $6.38 per share.",
+   "content_note": "The document confirms the reported adjusted earnings of $6.38 per share but does not mention analyst expectations or the $4.90 figure."
+  },
+  {
+   "url": "https://www.stocktitan.net/sec-filings/UNH/8-k-unitedhealth-group-inc-reports-material-event-fc8b3450d336.html",
+   "title": "UnitedHealth Group Q2 2026 earnings and outlook | UNH 8-K Filing",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-07-16T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "Diluted EPS was $6.04 and adjusted EPS $6.38.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.unitedhealthgroup.com/newsroom/2026/2026-07-16-uhg-reports-second-quarter-2026-results.html",
+   "title": "UnitedHealth Group Reports Second Quarter 2026 Results - UnitedHealth Group",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "3 weeks ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.9,
+   "quote": "Earnings of $6.04 Per Share and Adjusted Earnings of $6.38 Per Share",
+   "content_note": "The document confirms the reported adjusted earnings figure of $6.38 per share but does not mention analyst expectations of $4.90."
+  }
+ ],
+ "opposing": [
+  {
+   "url": "https://www.investopedia.com/unitedhealth-stock-hits-2026-high-on-strong-earnings-rosy-outlook-unh-12020802",
+   "title": "UnitedHealth Stock Hits 2026 High on Strong Earnings, Rosy Outlook",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Wed, 15 Jul 2026 08:00:00 GMT",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "UnitedHealth (UNH) reported operating earnings of almost $8 billion for the second quarter, and adjusted earnings per share of $6.38, compared to analysts’ estimates of $4.4 billion and $4.68 per share, according to Visible Alpha data.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.benzinga.com/analyst-stock-ratings/price-target/26/07/60522448/unitedhealth-analysts-increase-their-forecasts-after-better-than-expected-q2-results",
+   "title": "UnitedHealth Analysts Increase Their Forecasts After Better-Than-Expected Q2 Results - UnitedHealth Group - Benzinga",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Fri, 17 Jul 2026 13:37:53 GMT",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 0.95,
+   "quote": "Adjusted earnings came in at $6.38 per share, topping the analyst consensus estimate of $4.86.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.marketbeat.com/stocks/NYSE/UNH/earnings",
+   "title": "UnitedHealth Group (UNH) Earnings Date and Reports 2026",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 0.95,
+   "quote": "UnitedHealth Group issued Q2 2026 earnings on July 16, 2026, reporting an EPS of $6.38, which beat the consensus estimate of $4.94 by $1.44.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.tikr.com/blog/unitedhealth-stock-after-q2-earnings-a-beat-a-raised-guide-and-a-delayed-recovery",
+   "title": "UnitedHealth Stock After Q2 Earnings: A Beat, a Raised Guide, and a Delayed Recovery | TIKR.com",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "UnitedHealth Group posted Q2 2026 adjusted EPS of $6.38, topping the $4.92 estimate by 30% and more than 56% ahead of last year’s $4.08.",
+   "content_note": null
+  }
+ ],
+ "context": [
+  {
+   "url": "https://x.com/AlbertAlan/status/2054032793592901880",
+   "title": "@AlbertAlan: $OSCR $CLOV $HUM $MOH $UNH $ELV $ALHC\nTHE MANAGED CARE RECOVERY: WHAT Q1 2026 EARNINGS ACTUALLY SAID ABOUT A SECTOR THAT",
+   "via": "twitterapi:x",
+   "modality": "x-post",
+   "date": "Tue May 12 02:55:54 +0000 2026",
+   "extracted_via": "x-text",
+   "stance": "context",
+   "confidence": 0.9,
+   "quote": "THE MANAGED CARE RECOVERY: WHAT Q1 2026 EARNINGS ACTUALLY SAID ABOUT A SECTOR THAT",
+   "content_note": null
+  },
+  {
+   "url": "https://x.com/AlphaSenseInc/status/2046586867336839668",
+   "title": "@AlphaSenseInc: $UNH's Q1 2026 earnings call focused on operational improvements across all business segments, disciplined pricing strat",
+   "via": "twitterapi:x",
+   "modality": "x-post",
+   "date": "Tue Apr 21 13:48:27 +0000 2026",
+   "extracted_via": "x-text",
+   "stance": "context",
+   "confidence": 0.9,
+   "quote": "$UNH's Q1 2026 earnings call focused on operational improvements across all business segments, disciplined pricing strat",
+   "content_note": null
+  }
+ ],
+ "pruned_irrelevant": 4,
+ "stance_errors": 0
+}

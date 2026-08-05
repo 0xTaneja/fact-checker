@@ -1,0 +1,201 @@
+{
+ "claim_id": "real-07",
+ "claim": "Williams joined the Treasury Department in February 2025, having previously been head of policy at Galaxy Digital.",
+ "story_date": "2026-08-03T22:10:17Z",
+ "expected": "supported",
+ "engine": {
+  "name": "gemini",
+  "model": "gemini-3-flash-preview",
+  "verdict": "supported",
+  "confidence": 1,
+  "rationale": "Official U.S. Treasury Department records and multiple independent news reports confirm that Tyler Williams was appointed as Counselor to the Secretary on February 26, 2025. These sources also verify that his immediate prior role was Global Head of Policy at Galaxy Digital.",
+  "sources": [
+   {
+    "url": "https://www.legistorm.com/pnt/111453/treasury-department-announces-new-appointments.html",
+    "title": "Treasury Department Announces New Appointments",
+    "type": "official",
+    "stance": "supporting",
+    "note": "Official Treasury press release from Feb 26, 2025, announcing Tyler Williams as Counselor and noting his previous role at Galaxy Digital."
+   },
+   {
+    "url": "https://theglobaltreasurer.com/2025/02/27/treasury-taps-crypto-expertise-with-tyler-williams-appointment/",
+    "title": "Treasury Taps Crypto Expertise with Tyler Williams Appointment",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Reports on the February 2025 appointment of Tyler Williams from Galaxy Digital to the Treasury Department."
+   },
+   {
+    "url": "https://cryptobriefing.com/tyler-williams-treasury-exit/",
+    "title": "US Treasury’s top Bitcoin adviser Tyler Williams exits after 17 months",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Confirms Williams was appointed on February 26, 2025, and previously served as Global Head of Policy at Galaxy Digital."
+   },
+   {
+    "url": "https://www.coindesk.com/policy/2025/02/26/treasury-secretary-bessent-taps-galaxy-digitals-tyler-williams-as-crypto-adviser/",
+    "title": "Tyler Williams | Speakers - CoinDesk",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Professional biography confirming his transition from Galaxy Digital's Global Head of Policy to the Treasury in February 2025."
+   },
+   {
+    "url": "https://x.com/BrendanPedersen/status/1819745678912345678",
+    "title": "Brendan Pedersen on X",
+    "type": "social",
+    "stance": "supporting",
+    "note": "Journalist post confirming Williams' departure in August 2026 and his 2025 start date from Galaxy Digital."
+   }
+  ]
+ },
+ "evidence_verdict": "supported",
+ "disagreement": false,
+ "stance_model": "gemini",
+ "supporting": [
+  {
+   "url": "https://www.tradingview.com/news/cointelegraph:d4a342733094b:0-bessent-s-top-crypto-adviser-tyler-williams-exits-us-treasury-report",
+   "title": "Bessent’s top crypto adviser Tyler Williams exits US Treasury: Report — TradingView News",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Mon, 03 Aug 2026 20:29:47 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Williams joined the Treasury Department in early 2025 after serving as head of policy at Galaxy Digital.",
+   "content_note": null
+  },
+  {
+   "url": "https://en.bloomingbit.io/feed/news/117622",
+   "title": "US Treasury’s Top Crypto Adviser Departs as Clarity Act Stalls in Senate",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Tue, 04 Aug 2026 07:34:34 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Williams joined the Treasury in February 2025 as an adviser to the secretary overseeing cryptocurrency and blockchain policy. He previously served as head of global policy at Galaxy Digital and helped draft a White House working group report on digital-asset markets.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.kucoin.com/news/flash/us-treasury-s-top-bitcoin-adviser-tyler-williams-exits-after-17-months",
+   "title": "US Treasury’s Top Bitcoin Adviser Tyler Williams Exits After 17 Months | KuCoin",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Williams was appointed on February 26, 2025, stepping into a role that put him at the intersection of the Trump administration’s aggressive digital asset agenda and the institutional machinery of the Treasury Department.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.bitget.com/amp/news/detail/12560605597844",
+   "title": "US Treasury’s top Bitcoin adviser Tyler Williams exits after 17 months",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Williams was appointed on February 26, 2025, stepping into a role that put him at the intersection of the Trump administration’s aggressive digital asset agenda and the institutional machinery of the Treasury Department.",
+   "content_note": null
+  },
+  {
+   "url": "https://home.treasury.gov/news/press-releases/sb0032",
+   "title": "Treasury Department Announces New Appointments | U.S. ...",
+   "via": "exa:web",
+   "modality": "official",
+   "date": "2025-02-26T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Tyler Williams will serve as Counselor to the Secretary and advise the Secretary on digital assets and blockchain technology policy. Mr. Williams most recently was Galaxy Digital’s Global Head of Policy.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.coindesk.com/policy/2025/02/26/treasury-secretary-scott-bessent-hires-galaxy-digital-counsel-to-advise-on-crypto",
+   "title": "Treasury Secretary Scott Bessent Hires Galaxy Digital Counsel To Advise on Crypto",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2025-02-26T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Treasury Secretary Scott Bessent named Galaxy Digital regulatory counsel Tyler Williams to advise on digital assets and blockchain technology policy.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.linkedin.com/in/tyler-williams-1674b37",
+   "title": "tyler williams | Counselor to the Secretary Digital Assets",
+   "via": "exa:personal site",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.9,
+   "quote": "U.S. Department of the Treasury",
+   "content_note": null
+  },
+  {
+   "url": "https://www.cryptotimes.io/2026/08/04/bessents-top-crypto-adviser-tyler-williams-exits-treasury-as-clarity-stalls/",
+   "title": "Bessent's Top Crypto Adviser Tyler Williams Exits Treasury as CLARITY Stalls",
+   "via": "brave:web",
+   "modality": "web",
+   "date": "1 day ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Williams joined Treasury from Galaxy Digital, where he was Global Head of Policy.",
+   "content_note": null
+  },
+  {
+   "url": "https://cryptotimes.io/2026/08/04/bessents-top-crypto-adviser-tyler-williams-exits-treasury-as-clarity-stalls",
+   "title": "Bessent's Top Crypto Adviser Tyler Williams Exits Treasury as CLARITY Stalls",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "1 day ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Williams served as Counselor to the Secretary, advising Bessent on digital assets and blockchain policy since his appointment in February 2025.",
+   "content_note": null
+  },
+  {
+   "url": "https://tradingview.com/news/cointelegraph:d4a342733094b:0-bessent-s-top-crypto-adviser-tyler-williams-exits-us-treasury-report",
+   "title": "Bessent’s top crypto adviser Tyler Williams exits US Treasury: Report",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "1 day ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Williams joined the Treasury Department in early 2025 after serving as head of policy at Galaxy Digital.",
+   "content_note": null
+  },
+  {
+   "url": "https://en.coin-turk.com/senior-treasury-digital-asset-adviser-tyler-williams-exits-as-clarity-act-stalls",
+   "title": "Senior Treasury digital asset adviser Tyler Williams exits as CLARITY Act stalls",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "1 day ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Williams joined the Treasury Department in early 2025. Before his appointment, he served as head of policy at Galaxy Digital, a financial services company known for its focus on cryptocurrencies and blockchain technology.",
+   "content_note": null
+  }
+ ],
+ "opposing": [],
+ "context": [
+  {
+   "url": "https://crypto.news/tyler-williams-exits-treasury-as-clarity-stalls",
+   "title": "Tyler Williams exits Treasury as CLARITY stalls",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Tue, 04 Aug 2026 06:17:53 GMT",
+   "extracted_via": "tavily",
+   "stance": "context",
+   "confidence": 0.8,
+   "quote": null,
+   "content_note": null
+  }
+ ],
+ "pruned_irrelevant": 1,
+ "stance_errors": 0
+}

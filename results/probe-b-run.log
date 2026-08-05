@@ -1,0 +1,425 @@
+
+════ real-03 [crypto/fresh/real] ════
+claim: The Ethereum Foundation also recently laid off 20% of its workforce amid a strategic restructuring.
+  [tavily] 18 results | new-vs-ProbeA: 13 urls / 10 hosts | modalities: web:18
+    - [web|tavily:news] Ethereum Foundation Cuts 20% Of Staff Amid Leadership Exodus | IBTimes https://www.ibtimes.com/ethereum-foundation-cuts-20-staff-amid-leadership-exodus-3804450
+    - [web|tavily:web] Ethereum Foundation lays off 20% of workforce in major restructuring https://crypto.news/ethereum-foundation-lays-off-20-of-workforce-in-major-restructuring
+    - [web|tavily:web] Ethereum Foundation cuts 20% of staff amid leadership exodus https://www.coindesk.com/tech/2026/06/23/ethereum-foundation-cuts-20-of-staff-amid-leadership-exodus (seen in A)
+    - [web|tavily:news] Binance booted from EU, EthLabs rises up to save Ethereum: Hodler's Digest June 14-28 — Tr https://www.tradingview.com/news/cointelegraph:c4478efef094b:0-binance-booted-from-eu-ethlabs-rises-up-to-save-ethereum-hodler-s-digest-june-14-28
+    - [web|tavily:news] Ethereum Foundation Cuts 20% of Workforce in 'Leaner' Reorganization https://decrypt.co/371864/ethereum-foundation-cuts-20-of-workforce-in-leaner-reorganization
+    - [web|tavily:news] Ethereum backers launch nonprofit to lead institutional adoption efforts — TradingView New https://www.tradingview.com/news/cointelegraph:b802fa584094b:0-ethereum-backers-launch-nonprofit-to-lead-institutional-adoption-efforts
+    - [web|tavily:news] Ethereum (ETH) news: Foundation cuts 20% of staff amid leadership exodus https://www.google.com/goto?url=CAESnAEB7keqTWZoK_Aur4coBNmRf2bL7tqO3ISgK2Oxk80uKz3kFBI8CEfMFPh9P0vPlDaKa6YUsmzgkXWKt5QHr-5mPP8Cj9aKtQt1a6Ozbt1ELveV_bLFGd2WiWJNggAo1jI79s-GMmzp3VGPf2zbmuSrsPaUEVCb8T5UUAVKx0htgl36elOM4dFUy5v3k2pNAb2w0TcYQwIUW8Thygc%3D
+    - [web|tavily:news] Ethereum Foundation cuts 20% of staff amid leadership shakeup https://www.google.com/goto?url=CAESqAEB7keqTYWO8Y6md4fLYbigGv58Kgvirfsz_LN4qnohSOQ-yqlgRZ2xwFo4DjGuOdKOHLDEytAfg_iE3vwpnxIIkdNsYJ2KmBGx6ON4DqhJYgaHxIkH_ihDkvMJQgV0L7ji2hs-kP0TRlHrGz5U14f5sQGDdE0DfDuLxXCqTMrXGG1m-AhstkcbSDkYaYnt2d9tIzSmMuNHIwVxLQguG3_hH1hGQMR068s%3D
+    - [web|tavily:news] Ethereum Foundation cuts 20% of staff amid leadership shakeup https://americanbazaaronline.com/2026/06/23/ethereum-foundation-cuts-20-of-staff-amid-leadership-shakeup-483367
+    - [web|tavily:news] Ethereum Foundation dissolves key protocol coordination team https://www.google.com/goto?url=CAESiQEB7keqTbsDNPxUAb_7PaHyTkM1yA2HbSFqgh-uNed5p2h2FEvEnQgDw55WVWeTy7ulBLij2OgtcMC6f98vz4pnmx0grIovjfiGK1ysEFh-dIH0a_rzTLPT1vK13482IkR4ma3GKaoiBxwedysrJxulLnl-bEzImPGGJ1DZuiDlykqq4YJUpwNhVw%3D%3D
+    - [web|tavily:web] Ethereum Foundation's Major Budget Cuts and Strategic Restructuring Explained | Value The  https://www.valuethemarkets.com/cryptocurrency/news/ethereum-foundations-major-budget-cuts-and-strategic-restructuring-explained
+    - [web|tavily:web] Ethereum Foundation eliminates 54 positions in sweeping reorganization - Cryptopolitan https://www.cryptopolitan.com/ethereum-foundation-eliminates-54-positions
+  [exa] 18 results | new-vs-ProbeA: 11 urls / 9 hosts | modalities: web:18 | ERRORS 1: exa[tweet] 400: {"requestId":"b09da73a943878403510a023242dad0a","error":"Invalid request body | The \"tweet\" category is no longer supported.","tag":"INVALID_REQUEST
+    - [web|exa:web] The EF’s new structure | Ethereum Foundation Blog https://blog.ethereum.org/2026/06/23/ef-structure (seen in A)
+    - [web|exa:personal site] Ethereum Foundation cuts 20% of staff amid leadership ... https://www.coindesk.com/tech/2026/06/23/ethereum-foundation-cuts-20-of-staff-amid-leadership-exodus (seen in A)
+    - [web|exa:web] Ethereum Foundation Lays off 54 Employees as Buterin Reveals 40% Budget Cut https://cointelegraph.com/news/ethereum-foundation-cuts-20-of-staff-in-major-organizational-overhaul
+    - [web|exa:web] Ethereum Foundation Cuts 20% of Workforce in 'Leaner' Reorganization - Decrypt https://decrypt.co/371864/ethereum-foundation-cuts-20-of-workforce-in-leaner-reorganization
+    - [web|exa:web] Ethereum Foundation Cuts 20% of Workforce in 'Leaner' Reorganization https://finance.yahoo.com/markets/crypto/articles/ethereum-foundation-cuts-20-workforce-151946868.html
+    - [web|exa:web] Ethereum Foundation Restructures With 5 Clusters After Cutting 20% of Workforce https://news.bitcoin.com/ethereum-foundation-restructures-with-5-clusters-after-cutting-20-of-workforce/
+    - [web|exa:web] Ethereum Foundation lays off 20% of workforce in major restructuring https://crypto.news/ethereum-foundation-lays-off-20-of-workforce-in-major-restructuring/ (seen in A)
+    - [web|exa:web] Ethereum Foundation cuts 20% of staff as ETH sinks 44% YTD despite record usage https://cryptoslate.com/ethereum-foundation-cuts-20-of-staff-as-eth-sinks-44-ytd-despite-record-usage/ (seen in A)
+    - [web|exa:web] Eight Executives Gone, 54 Jobs Cut: What's Happening at the Ethereum Foundation? | IBTimes https://www.ibtimes.co.uk/ethereum-foundation-restructures-54-jobs-cut-1804655
+    - [web|exa:personal site] Ethereum Foundation Cuts 20% of Workforce as Chain Enters ... https://www.galaxy.com/insights/research/ethereum-foundation-layoffs-20-percent-workforce-third-iteration-2026 (seen in A)
+    - [web|exa:personal site] Ethereum Foundation eliminates 54 positions in sweeping ... https://www.cryptopolitan.com/ethereum-foundation-eliminates-54-positions/ (seen in A)
+    - [web|exa:personal site] Ethereum marks entry into second decade amid foundation upheaval https://cryptobriefing.com/ethereum-foundation-restructuring-second-decade/
+  [brave] 17 results | new-vs-ProbeA: 9 urls / 3 hosts | modalities: web:17
+    - [web|brave:news] Ethereum Foundation Slashes 20% of Workforce in Historic Overhaul as Japan Recasts Crypto  https://finance.biggo.com/news/bab8039b-ebc6-4254-851b-2a691c30f6c6
+    - [web|brave:web] Ethereum Foundation Cuts 20% of Workforce as Chain Enters 'Third Iteration' | Galaxy https://www.galaxy.com/insights/research/ethereum-foundation-layoffs-20-percent-workforce-third-iteration-2026 (seen in A)
+    - [web|brave:news] Ethereum (ETH) news: Foundation cuts 20% of staff amid leadership exodus https://www.coindesk.com/tech/2026/06/23/ethereum-foundation-cuts-20-of-staff-amid-leadership-exodus (seen in A)
+    - [web|brave:web] Ethereum Foundation lays off 20% of workforce in major restructuring https://crypto.news/ethereum-foundation-lays-off-20-of-workforce-in-major-restructuring/ (seen in A)
+    - [web|brave:web] Ethereum Foundation Cuts 20% of Staff in Sweeping Reorganization - "The Defiant" https://thedefiant.io/news/blockchains/ethereum-foundation-cuts-20-percent-staff-reorganization (seen in A)
+    - [web|brave:web] Ethereum Foundation Cuts 20% of Workforce Amid Leadership Shake-Up and Strategic Restructu https://www.cryptowisser.com/news/ethereum-foundation-cuts-20-percent-of-workforce-amid-leadership-shakeup-and-strategic-restructuring
+    - [web|brave:web] Ethereum Foundation Cuts 20% of Staff in Major Restructuring as ETH Price Remains Weak | K https://www.kucoin.com/news/flash/ethereum-foundation-cuts-20-of-staff-in-major-restructuring-as-eth-price-remains-weak (seen in A)
+    - [web|brave:news] Ethereum enters its second decade after a year of upheaval at the foundation https://www.coindesk.com/tech/2026/07/30/ethereum-enters-its-second-decade-after-a-year-of-upheaval-at-the-foundation
+    - [web|brave:web] Ethereum Foundation cuts 20% of staff in sweeping restructure By Investing.com https://www.investing.com/news/cryptocurrency-news/ethereum-foundation-cuts-20-of-staff-in-sweeping-restructure-4756082 (seen in A)
+    - [web|brave:web] Ethereum Foundation cuts 20% of staff in big reorganization move | MEXC News https://www.mexc.com/news/1168150 (seen in A)
+    - [web|brave:news] Ethereum Foundation lays off 20% of workforce in major restructuring https://crypto.news/ethereum-foundation-lays-off-20-of-workforce-in-major-restructuring
+    - [web|brave:news] Ethereum Institutional Closes Funding, EF Adds New Member https://bitcoinfoundation.org/news/ethereum/ef-investments/
+  [xsearch] 9 results | new-vs-ProbeA: 9 urls / 0 hosts | modalities: x-post:9
+    - [x-post|twitterapi:x] @WebTigerX: https://t.co/RjAXLMqUrl https://x.com/WebTigerX/status/2058209841446015402
+    - [x-post|twitterapi:x] @wolfepereira: https://t.co/KMyPnGvUFr https://x.com/wolfepereira/status/2048792246737354901
+    - [x-post|twitterapi:x] @EricCLFung: https://t.co/GFtuvtnb3Q https://x.com/EricCLFung/status/2035354627697447278
+    - [x-post|twitterapi:x] @FourPillarsFP: https://t.co/3EUpcReKuh https://x.com/FourPillarsFP/status/2034454753749647449
+    - [x-post|twitterapi:x] @Montreal_AI: https://t.co/DmDJ74AV6J https://x.com/Montreal_AI/status/2028999462899593684
+    - [x-post|twitterapi:x] @Montreal_AI: https://t.co/88Jtel93Ys https://x.com/Montreal_AI/status/2025394455843385663
+    - [x-post|twitterapi:x] @CryptoCrafter_L: Weekly Recap | Ethereum Foundation Chair and Executive Director Changes; https://x.com/CryptoCrafter_L/status/1896103894008414481
+    - [x-post|twitterapi:x] @0x_knight: https://t.co/z9lfQIjBjV https://x.com/0x_knight/status/1894015396107387021
+    - [x-post|twitterapi:x] @RobSamuelsIR: https://t.co/ICWgqiu1su https://x.com/RobSamuelsIR/status/1880314799114056075
+
+════ real-21 [world-affairs/fresh/real] ════
+claim: The tariffs affect countries that provide over 99% of American imports.
+  [tavily] 20 results | new-vs-ProbeA: 16 urls / 13 hosts | modalities: web:19 official:1
+    - [web|tavily:news] 25 states sue over Trump's new tariffs, calling them 'pretext' to replace his old ones - A https://abc13.com/story/25-states-sue-trumps-new-tariffs-calling-pretext-replace-old-ones/19620694
+    - [web|tavily:news] 25 US states file lawsuit against Trump over new tariffs https://newsukraine.rbc.ua/news/25-us-states-file-lawsuit-against-trump-over-1785812946.html
+    - [web|tavily:news] A forced-labor crackdown or an end-run around Congress? Dissecting Trump's new tariffs - A https://abcnews.com/US/wireStory/forced-labor-crackdown-end-run-congress-dissecting-trumps-135095523
+    - [web|tavily:news] US and Indonesia finalise deal to cut tariffs to 19% https://www.bbc.com/news/articles/cgk2d7yxm2zo
+    - [web|tavily:news] Trump to impose double-digit tariffs on dozens of countries https://www.npr.org/2026/07/23/g-s1-135388/trump-tariffs-trade-country (seen in A)
+    - [web|tavily:news] Trump’s New Tariffs Countries Map | National News | U.S. News https://www.usnews.com/news/national-news/articles/2026-07-24/trumps-new-tariffs-countries-map (seen in A)
+    - [web|tavily:news] Trump to impose double-digit tariffs on dozens of countries : NPR https://www.google.com/goto?url=CAESfgHuR6pNBUarddCHE-Puagg_o18sHm0uRzafM5wGTbieUTl0ToT5T73tbRqxqb5HNEZaDIfzWwFBqlxzg13BAapPZuiBVT4aVAgs_JdJMmTt8SOKpmQeWDuRa_Pqz8T2RbOlndxVmKLX476LOoACEKQ9HzLDLKTa1no_QUr1uQ%3D%3D
+    - [web|tavily:news] What Trump's new tariffs could mean for American consumer https://www.usatoday.com/story/money/personalfinance/2026/07/24/new-trump-tariffs-consumer-impact/91039231007
+    - [web|tavily:news] Trump set to impose sweeping tariffs on 60 trade partners - ABC News https://abcnews.com/Business/trump-set-impose-sweeping-tariffs-60-trade-partners/story?id=135020049
+    - [web|tavily:news] Trump admin announces 10% to 12.5% tariffs on 60 nations over forced labor imports https://nypost.com/2026/07/23/us-news/trump-admin-announces-10-to-12-5-tariffs-on-60-nations-over-forced-labor-imports
+    - [web|tavily:web] Trump imposes new tariffs accounting for 99% of US imports - WJCL https://www.wjcl.com/article/trump-administration-imposes-new-tariffs-99-us-imports/73254826
+    - [web|tavily:web] New tariffs target imports tied to forced labor as trade policy takes effect https://www.youtube.com/watch?v=7UNa2X3h4FM
+  [exa] 16 results | new-vs-ProbeA: 16 urls / 13 hosts | modalities: web:16 | ERRORS 1: exa[tweet] 400: {"requestId":"2f96fd0b57cb6a225703bc5e8650190d","error":"Invalid request body | The \"tweet\" category is no longer supported.","tag":"INVALID_REQUEST
+    - [web|exa:personal site] Trump unveils new tariffs on 99.4% of U.S. imports https://qz.com/trump-administration-new-tariffs-imports-forced-labor-072326
+    - [web|exa:personal site] Trump imposes double-digit tariffs on dozens of countries https://www.scrippsnews.com/politics/the-president/trump-imposes-double-digit-tariffs-on-dozens-of-countries-as-his-10-levies-are-set-to-expire-friday
+    - [web|exa:personal site] Trump administration imposes new tariffs accounting for 99% of US imports https://www.wbaltv.com/article/trump-administration-imposes-new-tariffs-99-us-imports/73254826
+    - [web|exa:personal site] Trump just announced new tariffs on dozens of countries. Here's what they'll mean for you. https://au.news.yahoo.com/trump-just-announced-new-tariffs-on-dozens-of-countries-heres-what-theyll-mean-for-you-231224777.html
+    - [web|exa:web] 99% of U.S. Imports Impacted by New Tariffs | Supply Chain Intelligence Brief https://getsupplybrief.com/story/99-percent-imports-tariffs-supply-chain
+    - [web|exa:web] US Imposes 10% Tariff On India Under Section 301 Probe - Sarkaritel | Government News, PSU https://www.sarkaritel.com/us-imposes-10-percent-tariff-on-india-section-301/
+    - [web|exa:web] How Trump's import taxes are impacting global commerce | AP News https://apnews.com/article/trump-tariffs-economy-liberation-day-d3458da225c1fdfade97ed494b23e868
+    - [web|exa:web] Trump administration imposes new tariffs accounting for 99 ... https://www.youtube.com/watch?v=7VW1BbW7Jq8
+    - [web|exa:web] The new tariffs affect more than 60 countries and nearly all ... https://www.facebook.com/NBCBayArea/posts/the-new-tariffs-affect-more-than-60-countries-and-nearly-all-us-imports/1504375665058084/
+    - [web|exa:web] State of U.S. Tariffs: July 10, 2025 | The Budget Lab https://budgetlab.yale.edu/research/state-us-tariffs-july-10-2025
+    - [web|exa:personal site] Products most impacted by Donald Trump's new tariffs on 80 countries - Newsweek https://www.newsweek.com/products-most-impacted-by-donald-trumps-new-tariffs-on-80-countries-12240442
+    - [web|exa:personal site] Some of the products that may get price increases due to tariffs | AP News https://apnews.com/article/impact-trump-tariffs-consumer-prices-11a60663140aab0b79c20bb8e2a5f3a7
+  [brave] 19 results | new-vs-ProbeA: 17 urls / 13 hosts | modalities: web:19
+    - [web|brave:web] Trump administration imposes new tariffs accounting for 99% of US imports https://www.wdsu.com/article/trump-administration-imposes-new-tariffs-99-us-imports/73254826
+    - [web|brave:news] Trump's next phase of global tariffs goes into effect, affecting countries that provide 99 https://finance.yahoo.com/economy/policy/article/trumps-next-phase-of-global-tariffs-goes-into-effect-affecting-countries-that-provide-994-of-us-imports-210032314.html
+    - [web|brave:web] Trump to impose double-digit tariffs on dozens of countries : NPR https://www.npr.org/2026/07/23/g-s1-135388/trump-tariffs-trade-country (seen in A)
+    - [web|brave:web] Trump administration imposes new tariffs accounting for 99% of US imports https://www.wgal.com/article/trump-administration-imposes-new-tariffs-99-us-imports/73254826
+    - [web|brave:web] Trump administration imposes new tariffs accounting for 99% of US imports https://www.mynbc5.com/article/trump-administration-imposes-new-tariffs-99-us-imports/73254826
+    - [web|brave:web] Trump administration imposes new tariffs accounting for 99% of US imports https://www.wvtm13.com/article/trump-administration-imposes-new-tariffs-99-us-imports/73254826
+    - [web|brave:web] Trump administration imposes new tariffs accounting for 99% of US imports https://www.wesh.com/article/trump-administration-imposes-new-tariffs-99-us-imports/73254826
+    - [web|brave:web] Trump administration imposes new tariffs accounting for 99% of US imports https://www.ksbw.com/article/trump-administration-imposes-new-tariffs-99-us-imports/73254826
+    - [web|brave:web] Trump administration imposes new tariffs accounting for 99% of US imports https://www.wyff4.com/article/trump-administration-imposes-new-tariffs-99-us-imports/73254826
+    - [web|brave:web] Trump administration imposes new tariffs accounting for 99% of US imports https://www.wapt.com/article/trump-administration-imposes-new-tariffs-99-us-imports/73254826
+    - [web|brave:news] 25 states sue over Trump’s new tariffs, calling them ‘pretext’ to replace his old ones https://nbcnews.com/news/us-news/25-states-sue-trumps-new-tariffs-calling-pretext-replace-old-ones-rcna590694
+    - [web|brave:news] 25 states sue over Trump administration's latest tariffs, citing Supreme Court ruling | PB https://pbs.org/newshour/politics/25-states-sue-over-trump-administrations-latest-tariffs-citing-supreme-court-ruling
+  [xsearch] 15 results | new-vs-ProbeA: 15 urls / 15 hosts | modalities: x-post:15
+    - [x-post|twitterapi:x] @mo_newsletter: https://t.co/gHI3iQ3ogt https://x.com/mo_newsletter/status/2084681227638854121
+    - [x-post|twitterapi:x] @EpochPremium: https://t.co/233RFig4tE https://x.com/EpochPremium/status/2080753478721307073
+    - [x-post|twitterapi:x] @Glen4Climate: Dear @StephenMoore 
+
+When President Trump was elected to a second term, rou https://x.com/Glen4Climate/status/2080047775924867474
+    - [x-post|twitterapi:x] @ContolloInc: Canada cannot simply replace the U.S. market with Asia and India.
+
+🇨🇦 sell https://x.com/ContolloInc/status/2072110927005245633
+    - [x-post|twitterapi:x] @KagutaMuseveni: https://t.co/Sjrgb251X4 https://x.com/KagutaMuseveni/status/2065114995625529638
+    - [x-post|twitterapi:x] @drewcrawford_: https://t.co/IeGQDwDKE0 https://x.com/drewcrawford_/status/2050183638847734119
+    - [x-post|twitterapi:x] @Contrary_Res: https://t.co/OWXXNZ3ZSe https://x.com/Contrary_Res/status/2043741605652508966
+    - [x-post|twitterapi:x] @RoleighMartin: https://t.co/urvmindGiZ https://x.com/RoleighMartin/status/2042726307931287738
+    - [x-post|twitterapi:x] @PeptideList: https://t.co/2VG4EkRGoW https://x.com/PeptideList/status/2040262306316103961
+    - [x-post|twitterapi:x] @JosephFordCotto: 𝐅𝐑𝐎𝐌 𝐓𝐑𝐀𝐃𝐄 𝐖𝐈𝐍𝐒 𝐓𝐎 𝐀𝐈 𝐋𝐄𝐀𝐃𝐄𝐑𝐒𝐇𝐈𝐏: 𝐇𝐎𝐖 𝐏𝐑 https://x.com/JosephFordCotto/status/2025498565632532724
+    - [x-post|twitterapi:x] @RightWingTool: The Trump Report has tirelessly compiled a condensed yet concise list of P https://x.com/RightWingTool/status/2014367051499122905
+    - [x-post|twitterapi:x] @WhiteHouse: https://t.co/K3JWEtYSqc https://x.com/WhiteHouse/status/2013680036956545222
+
+════ real-39 [ai/fresh/real] ════
+claim: On August 3, 2026, the attorneys general of 15 states sent a letter to OpenAI CEO Sam Altman demanding the com
+  [tavily] 16 results | new-vs-ProbeA: 9 urls / 5 hosts | modalities: web:15 official:1
+    - [web|tavily:web] OpenAI Told by 15 Attorney General to Preserve Hugging ... https://www.businessinsider.com/openai-attorney-general-preserve-hugging-face-evidence-2026-8 (seen in A)
+    - [web|tavily:news] GOP attorneys general demand OpenAI preserve records ... https://thehill.com/policy/technology/6006457-openai-security-breach-gop-attorneys-general
+    - [web|tavily:web] 15 states put OpenAI on notice over the Hugging Face hack https://thenextweb.com/news/openai-15-attorneys-general-preserve-evidence-hugging-face-hack (seen in A)
+    - [web|tavily:web] 15 Republican State Attorneys General Issue Preservation ... https://forkast.news/15-republican-state-attorneys-general-issue-preservation-demand-to-openai-over-hugging-face-breach
+    - [web|tavily:news] GOP AGs Demand OpenAI Preserve Breach Records as Litigation Threat Mounts https://www.techtimes.com/articles/322913/20260804/gop-ags-demand-openai-preserve-breach-records-litigation-threat-mounts.htm (seen in A)
+    - [web|tavily:news] White House Finalizes Advanced AI Security Verification Plan, to Hold Closed-Door Talks wi https://news.sbs.co.kr/amp/news.amp?news_id=N1008688994
+    - [web|tavily:web] AG Marshall joins 15-state demand for OpenAI records after AI agent hacks Hugging Face https://yellowhammernews.com/ag-marshall-joins-15-state-demand-for-openai-records-after-ai-agent-hacks-hugging-face
+    - [web|tavily:news] Anthropic, OpenAI to Gather at White House for AI ... https://en.sedaily.com/international/2026/08/04/anthropic-openai-to-gather-at-white-house-for-ai
+    - [web|tavily:news] White House finalizes AI security testing framework, plans closed-door talks with top deve https://mbiz.heraldcorp.com/article/10829916
+    - [web|tavily:news] GOP AGs warn OpenAI's Altman to preserve records in AI agent hacking probe https://www.foxbusiness.com/technology/gop-ags-warn-openai-altman-preserve-records-ai-agent-hacking-probe (seen in A)
+    - [web|tavily:web] 15 attorneys general have instructed OpenAI to preserve all materials related to the Huggi https://www.yahoo.com/news/politics/articles/15-attorneys-general-instructed-openai-041127037.html (seen in A)
+    - [web|tavily:web] GOP attorneys general demand OpenAI preserve records of Hugging Face hack https://thehill.com/policy/technology/6006457-openai-security-breach-gop-attorneys-general/amp
+  [exa] 15 results | new-vs-ProbeA: 5 urls / 3 hosts | modalities: official:1 web:14 | ERRORS 1: exa[tweet] 400: {"requestId":"f7e31ce9eb23354cdea26384faace19e","error":"Invalid request body | The \"tweet\" category is no longer supported.","tag":"INVALID_REQUEST
+    - [official|exa:web] BRENNA BIRD https://www.iowaattorneygeneral.gov/media/cms/08_5392C9E17791C.pdf (seen in A)
+    - [web|exa:web] GOP attorneys general demand OpenAI preserve records of Hugging ... https://thehill.com/policy/technology/6006457-openai-security-breach-gop-attorneys-general/amp/
+    - [web|exa:personal site] Red-state AGs warn OpenAI after AI agent allegedly hacks ... https://www.foxbusiness.com/technology/gop-ags-warn-openai-altman-preserve-records-ai-agent-hacking-probe (seen in A)
+    - [web|exa:web] 15 AGs tell OpenAI to preserve records on Hugging Face hack. | The Verge https://www.theverge.com/ai-artificial-intelligence/974901/15-ags-tell-openai-to-preserve-records-on-hugging-face-hack (seen in A)
+    - [web|exa:personal site] OpenAI Told by 15 Attorney General to Preserve Hugging ... https://www.businessinsider.com/openai-attorney-general-preserve-hugging-face-evidence-2026-8 (seen in A)
+    - [web|exa:personal site] 15 states want every record of the OpenAI agent that left ... https://thenextweb.com/news/openai-15-attorneys-general-preserve-evidence-hugging-face-hack (seen in A)
+    - [web|exa:personal site] GOP AGs Demand OpenAI Preserve Breach Records as Litigation Threat Mounts https://www.techtimes.com/articles/322913/20260804/gop-ags-demand-openai-preserve-breach-records-litigation-threat-mounts.htm (seen in A)
+    - [web|exa:web] Red-state AGs warn OpenAI after AI agent allegedly hacks Hugging Face https://www.foxbusiness.com/technology/gop-ags-warn-openai-altman-preserve-records-ai-agent-hacking-probe.amp
+    - [web|exa:personal site] 15 Republican State Attorneys General Issue Preservation ... https://forkast.news/15-republican-state-attorneys-general-issue-preservation-demand-to-openai-over-hugging-face-breach/ (seen in A)
+    - [web|exa:web] Republican attorneys general urge OpenAI to preserve records on Hugging Face breach https://www.yahoo.com/news/politics/articles/republican-attorneys-general-urge-openai-205429803.html (seen in A)
+    - [web|exa:personal site] GOP attorneys general demand OpenAI preserve records ... https://thehill.com/policy/technology/6006457-openai-security-breach-gop-attorneys-general/ (seen in A)
+    - [web|exa:personal site] Republican AGs urge OpenAI to preserve records on Hugging Face breach as AI agent escaped  https://cryptobriefing.com/republican-ags-openai-hugging-face-breach/ (seen in A)
+  [brave] 14 results | new-vs-ProbeA: 4 urls / 2 hosts | modalities: official:1 web:12 x-post:1
+    - [official|brave:web] August 3, 2026 Sam Altman CEO OpenAI 3180 18th Street https://www.iowaattorneygeneral.gov/media/cms/08_5392C9E17791C.pdf (seen in A)
+    - [web|brave:news] Red-state AGs warn OpenAI after AI agent allegedly hacks Hugging Face | Fox Business https://www.foxbusiness.com/technology/gop-ags-warn-openai-altman-preserve-records-ai-agent-hacking-probe (seen in A)
+    - [web|brave:news] 15 Republican State Attorneys General Issue Preservation Demand to OpenAI Over Hugging Fac https://forkast.news/15-republican-state-attorneys-general-issue-preservation-demand-to-openai-over-hugging-face-breach/ (seen in A)
+    - [web|brave:news] 15 attorneys general have instructed OpenAI to preserve all materials related to the Huggi https://www.businessinsider.com/openai-attorney-general-preserve-hugging-face-evidence-2026-8 (seen in A)
+    - [web|brave:news] 15 states want every record of the OpenAI agent that left itself notes on escaping its own https://thenextweb.com/news/openai-15-attorneys-general-preserve-evidence-hugging-face-hack (seen in A)
+    - [web|brave:web] Republican attorneys general urge OpenAI to preserve records on Hugging Face breach https://thehill.com/policy/technology/6006457-openai-security-breach-gop-attorneys-general/ (seen in A)
+    - [web|brave:web] Republican attorneys general urge OpenAI to preserve records on Hugging Face breach https://www.yahoo.com/news/politics/articles/republican-attorneys-general-urge-openai-205429803.html (seen in A)
+    - [web|brave:web] 15 AGs tell OpenAI to preserve records on Hugging Face hack. | The Verge https://www.theverge.com/ai-artificial-intelligence/974901/15-ags-tell-openai-to-preserve-records-on-hugging-face-hack (seen in A)
+    - [web|brave:news] GOP AGs Demand OpenAI Preserve Breach Records as Litigation Threat Mounts https://www.techtimes.com/articles/322913/20260804/gop-ags-demand-openai-preserve-breach-records-litigation-threat-mounts.htm (seen in A)
+    - [x-post|brave:news] Andrew Curran on X: "15 Attorneys General have sent a letter to Sam Altman demanding that  https://x.com/AndrewCurran_/status/2084420761033564657 (seen in A)
+    - [web|brave:news] Republican attorneys general urge OpenAI to preserve records on Hugging Face breach - AOL https://aol.com/articles/republican-attorneys-general-urge-openai-205429000.html
+    - [web|brave:news] Republican attorneys general warn OpenAI could face legal action over breach https://thehill.com/newsletters/technology/6006706-openai-republican-attorneys-general/
+  [xsearch] 15 results | new-vs-ProbeA: 15 urls / 0 hosts | modalities: x-post:15
+    - [x-post|twitterapi:x] @BondoroInsights: https://t.co/rzzvTLT1Ea https://x.com/BondoroInsights/status/2084337010328653848
+    - [x-post|twitterapi:x] @OwenGregorian: California AI Transparency Act Operative: Midjourney Has No Watermark, Fin https://x.com/OwenGregorian/status/2084246939663475181
+    - [x-post|twitterapi:x] @RAPHOOPTX: https://t.co/PoqIqOldhO https://x.com/RAPHOOPTX/status/2083945020038557849
+    - [x-post|twitterapi:x] @MansaTesla: https://t.co/R1Xv2mHIkJ https://x.com/MansaTesla/status/2083937073938215351
+    - [x-post|twitterapi:x] @DM262564474451: Can we truly trust that our Texas leadership will ease the property tax b https://x.com/DM262564474451/status/2083641497061138467
+    - [x-post|twitterapi:x] @MagiBlackChaos: https://t.co/AWl0p7BcQt https://x.com/MagiBlackChaos/status/2083244576349757521
+    - [x-post|twitterapi:x] @ThomAsterJourno: The CLARITY Act is a 616-page bill that's supposed to bring "clarity" to https://x.com/ThomAsterJourno/status/2081047261572686071
+    - [x-post|twitterapi:x] @PhaganKean: https://t.co/bWMTbTbtxl https://x.com/PhaganKean/status/2079088678107021805
+    - [x-post|twitterapi:x] @Wikitube911: https://t.co/XF92WNRuGx https://x.com/Wikitube911/status/2078924099061952681
+    - [x-post|twitterapi:x] @PhaganKean: https://t.co/W3Zw8MWNhZ https://x.com/PhaganKean/status/2078246597146878247
+    - [x-post|twitterapi:x] @BskiMike22802: https://t.co/ZCg0RZs7cu https://x.com/BskiMike22802/status/2078126100400541724
+    - [x-post|twitterapi:x] @RealLRichardson: https://t.co/GHILNT7gLF https://x.com/RealLRichardson/status/2077791979346313319
+
+════ real-60 [health/fresh/real] ════
+claim: The California Supreme Court ruled on August 3, 2026, that drug manufacturers do not owe a duty to patients to
+  [tavily] 13 results | new-vs-ProbeA: 12 urls / 6 hosts | modalities: web:13
+    - [web|tavily:web] California Supreme Court Sides With Gilead in Duty-to-Produce Case https://www.law.com/therecorder/2026/08/03/california-supreme-court-sides-with-gilead-in-duty-to-produce-case
+    - [web|tavily:web] California Supreme Court rules Gilead not liable for defective HIV drug claims https://www.courthousenews.com/california-supreme-court-rules-gilead-not-liable-for-defective-hiv-drug-claims
+    - [web|tavily:news] Drugmakers don’t have ‘duty to innovate’, California court rules, backing Gilead in HIV dr https://www.fiercepharma.com/pharma/drugmakers-dont-have-duty-innovate-california-supreme-court-rules-backing-gilead-after-years
+    - [web|tavily:news] California's highest court rules for Gilead, says drugmakers don't have 'duty to innovate' https://www.devdiscourse.com/article/health/3959078-californias-highest-court-rules-for-gilead-says-drugmakers-dont-have-duty-to-innovate
+    - [web|tavily:news] Opinion | Gilead Beats the Plaintiff Bar https://www.wsj.com/opinion/gilead-beats-the-plaintiff-bar-d1155a6f
+    - [web|tavily:web] California's highest court rules for Gilead, says drugmakers don't have 'duty to innovate' https://www.aol.com/articles/californias-highest-court-rules-gilead-185204000.html
+    - [web|tavily:web] California Supreme Court Holds That Drug Manufacturers Cannot Be Held ... https://www.gibsondunn.com/california-supreme-court-holds-holds-that-drug-manufacturers-cannot-be-held-liable-for-selling-nondefective-drugs-on-the-theory-that-they-should-have-made-safer-drugs-available-sooner
+    - [web|tavily:web] California's highest court rules for Gilead, says drugmakers don't have 'duty to innovate' https://www.reuters.com/legal/government/californias-highest-court-rules-gilead-says-drugmakers-dont-have-duty-innovate-2026-08-03
+    - [web|tavily:web] California Supreme Court sides with Gilead in 'duty' to innovate case https://www.statnews.com/pharmalot/2026/08/03/california-supreme-court-sides-with-gilead-in-duty-to-innovate-case
+    - [web|tavily:web] California Supreme Court to Consider Duty to Innovate in Drug Development | Reuters Legal  https://www.linkedin.com/posts/reuters-legal_the-california-supreme-court-will-consider-activity-7457853045234876417-xWdY
+    - [web|tavily:web] Calif. Justices Back Gilead Over Nondefective Drug Liability https://www.law360.com/amp/articles/2509061
+    - [web|tavily:web] California's highest court rules for Gilead in 'duty to innovate' case https://www.reuters.com/world/californias-highest-court-rules-gilead-duty-innovate-case-2026-08-03
+  [exa] 14 results | new-vs-ProbeA: 6 urls / 6 hosts | modalities: web:14 | ERRORS 1: exa[tweet] 400: {"requestId":"99ab2a7dcc10c2fe991c7d993328b6cc","error":"Invalid request body | The \"tweet\" category is no longer supported.","tag":"INVALID_REQUEST
+    - [web|exa:personal site] California's highest court rules for Gilead, says drugmakers don't have ' ... https://www.reuters.com/legal/government/californias-highest-court-rules-gilead-says-drugmakers-dont-have-duty-innovate-2026-08-03/ (seen in A)
+    - [web|exa:personal site] California Supreme Court rules Gilead not liable for defective HIV drug claims | Courthous https://www.courthousenews.com/california-supreme-court-rules-gilead-not-liable-for-defective-hiv-drug-claims/ (seen in A)
+    - [web|exa:personal site] Drugmakers don’t have ‘duty to innovate’, California court rules, backing Gilead in HIV dr https://www.fiercepharma.com/pharma/drugmakers-dont-have-duty-innovate-california-supreme-court-rules-backing-gilead-after-years
+    - [web|exa:personal site] California Supreme Court Sides With Gilead in Duty-to-Produce Case https://www.law.com/therecorder/2026/08/03/california-supreme-court-sides-with-gilead-in-duty-to-produce-case/ (seen in A)
+    - [web|exa:web] Gilead wins key ruling in suit over AIDS medication side effects https://www.sfchronicle.com/politics/article/gilead-wins-key-ruling-suit-aids-medication-side-22371943.php
+    - [web|exa:web] Gilead Defeats California Patients’ Novel Negligence Theory (2) https://news.bloomberglaw.com/litigation/california-patients-negligence-theory-against-gilead-rejected
+    - [web|exa:web] Gilead Avoids Landmark Negligence Expansion: California Brief https://news.bloomberglaw.com/california-brief/gilead-avoids-landmark-negligence-expansion-california-brief
+    - [web|exa:personal site] California Supreme Court shields drugmakers from liability over ... https://www.dailyjournal.com/article/393437-california-supreme-court-shields-drugmakers-from-liability-over-delayed-safer-drugs (seen in A)
+    - [web|exa:web] California Supreme Court Rules for Gilead, Says Drugmakers Don’t Have ‘Duty to Innovate’ https://www.insurancejournal.com/news/west/2026/08/04/880084.htm (seen in A)
+    - [web|exa:personal site] California Supreme Court Holds That Drug Manufacturers Cannot Be Held ... https://www.gibsondunn.com/california-supreme-court-holds-holds-that-drug-manufacturers-cannot-be-held-liable-for-selling-nondefective-drugs-on-the-theory-that-they-should-have-made-safer-drugs-available-sooner/ (seen in A)
+    - [web|exa:personal site] California Supreme Court sides with Gilead in 'duty' to innovate case https://www.statnews.com/pharmalot/2026/08/03/california-supreme-court-sides-with-gilead-in-duty-to-innovate-case/ (seen in A)
+    - [web|exa:personal site] Manufacturers can't be sued for not rushing 'better' products to market https://www.legalnewsline.com/northern-california-record/manufacturers-can-t-be-sued-for-not-rushing-better-products-to-market-ca-supreme-court/article_bbc8c077-058a-44bc-b5e8-b112c1e9ec80.html (seen in A)
+  [brave] 18 results | new-vs-ProbeA: 9 urls / 3 hosts | modalities: web:18
+    - [web|brave:web] IN THE SUPREME COURT OF CALIFORNIA GILEAD TENOFOVIR CASES. S283862 https://www.statnews.com/wp-content/uploads/2026/08/2026.08.03-TDF-TAF-California-SC-decision.pdf (seen in A)
+    - [web|brave:web] California’s highest court rules for Gilead, says drugmakers don’t have ‘duty to innovate’ https://www.regionalmedianews.com/news/national/health/californias-highest-court-rules-for-gilead-says-drugmakers-dont-have-duty-to-innovate/ (seen in A)
+    - [web|brave:web] California’s highest court rules for Gilead in ‘duty to innovate’ case - Regional Media Ne https://www.regionalmedianews.com/news/national/health/californias-highest-court-rules-for-gilead-in-duty-to-innovate-case/ (seen in A)
+    - [web|brave:web] California's Highest Court Rules for Gilead in 'Duty to Innovate' Case - GV Wire https://gvwire.com/2026/08/03/californias-highest-court-rules-for-gilead-in-duty-to-innovate-case/ (seen in A)
+    - [web|brave:news] California Supreme Court sides with Gilead in ‘duty’ to innovate case | STAT https://www.statnews.com/pharmalot/2026/08/03/california-supreme-court-sides-with-gilead-in-duty-to-innovate-case/ (seen in A)
+    - [web|brave:web] California Supreme Court Rules for Gilead, Says Drugmakers Don't Have 'Duty to Innovate' https://www.insurancejournal.com/news/west/2026/08/04/880084.htm (seen in A)
+    - [web|brave:web] California’s highest court rules for Gilead, says drugmakers don’t have ’duty to innovate’ https://www.investing.com/news/stock-market-news/californias-highest-court-rules-for-gilead-says-drugmakers-dont-have-duty-to-innovate-4832104 (seen in A)
+    - [web|brave:news] California Supreme Court Holds That Drug Manufacturers Cannot Be Held Liable For Selling N https://www.gibsondunn.com/california-supreme-court-holds-holds-that-drug-manufacturers-cannot-be-held-liable-for-selling-nondefective-drugs-on-the-theory-that-they-should-have-made-safer-drugs-available-sooner/ (seen in A)
+    - [web|brave:web] Gilead wins California Supreme Court decision that it calls 'a victory for all' drug devel https://www.bizjournals.com/sanfrancisco/news/2026/08/03/hiv-aids-gilead-sciences-supreme-court-decision.html
+    - [web|brave:web] Tenofovir Cases :: 2026 :: Supreme Court of California Decisions :: California Case Law :: https://law.justia.com/cases/california/supreme-court/2026/s283862.html (seen in A)
+    - [web|brave:news] California Supreme Court rules Gilead not liable for defective HIV drug claims | Courthous https://courthousenews.com/california-supreme-court-rules-gilead-not-liable-for-defective-hiv-drug-claims
+    - [web|brave:news] California's Highest Court Rules for Gilead in 'Duty to Innovate' Case - GV Wire https://gvwire.com/2026/08/03/californias-highest-court-rules-for-gilead-in-duty-to-innovate-case
+  [xsearch] 15 results | new-vs-ProbeA: 15 urls / 15 hosts | modalities: x-post:15
+    - [x-post|twitterapi:x] @maggiej464748: Here’s a concise list of major ongoing issues with broader real-world impa https://x.com/maggiej464748/status/2084690247309537424
+    - [x-post|twitterapi:x] @CaSupremeCourt: Opinions filed today, Monday, August 3, 2026, in Gilead Tenofovir Cases a https://x.com/CaSupremeCourt/status/2084323411732689153
+    - [x-post|twitterapi:x] @drewcrawford_: https://t.co/ZFELOPzU9t https://x.com/drewcrawford_/status/2084305184381890856
+    - [x-post|twitterapi:x] @WebsterGTarpley: WORLD CRISIS RADIO PODCAST AUGUST 1 2026-AUDIO AT https://t.co/NelZn7k8A https://x.com/WebsterGTarpley/status/2083661763786993802
+    - [x-post|twitterapi:x] @rayfortraders: https://t.co/QqerE2J1FL https://x.com/rayfortraders/status/2083532688049529268
+    - [x-post|twitterapi:x] @JoeyZhuo777: https://t.co/lLeT97QHdr https://x.com/JoeyZhuo777/status/2083296672394948916
+    - [x-post|twitterapi:x] @LoneCactus1370: https://t.co/b2vLsE8Bs6 https://x.com/LoneCactus1370/status/2083160872328081540
+    - [x-post|twitterapi:x] @Unite4Freedom: SCOTUS ELECTION BREAKING: Key Deadline Set in High-Stakes Mail-In Voting F https://x.com/Unite4Freedom/status/2082878456765767900
+    - [x-post|twitterapi:x] @ShameonSpokane: Washington State's Supreme Court has violated our trust.  Rather than a c https://x.com/ShameonSpokane/status/2082832366939046180
+    - [x-post|twitterapi:x] @ShameonSpokane: Washington State's Supreme Court has violated our trust.  Rather than a c https://x.com/ShameonSpokane/status/2082477528770306245
+    - [x-post|twitterapi:x] @faith3155: The Federalist Papers
+
+The Supreme Court now has an opportunity to let the Tru https://x.com/faith3155/status/2082230624912539703
+    - [x-post|twitterapi:x] @Pink_Meeces: In March 2026, Trump signed Executive Order 14399 ("Ensuring Citizenship Ver https://x.com/Pink_Meeces/status/2082125039575478498
+
+════ real-79 [us-politics/fresh/real] ════
+claim: Visa is purchasing BioCatch from funds advised by Permira and other shareholders.
+  [tavily] 19 results | new-vs-ProbeA: 10 urls / 6 hosts | modalities: web:19
+    - [web|tavily:news] Visa (V) to Buy Fraud-Prevention Firm BioCatch for $2.4 Billion - Bloomberg https://www.bloomberg.com/news/articles/2026-08-03/visa-to-buy-fraud-prevention-firm-biocatch-for-2-4-billion (seen in A)
+    - [web|tavily:news] Visa to buy Israeli fraud-prevention firm BioCatch for $2.4 billion in cash – The Mercury  https://www.mercurynews.com/2026/08/04/visa-to-buy-fraud-prevention-firm-biocatch
+    - [web|tavily:news] Visa Acquires Behavioral Biometrics Innovator BioCatch for $2.4 Billion - Finovate https://finovate.com/visa-acquires-behavioral-biometrics-innovator-biocatch-for-2-4-billion
+    - [web|tavily:news] Watch Visa to Buy Fraud-Prevention Firm BioCatch for $2.4 Billion - Bloomberg https://www.bloomberg.com/news/videos/2026-08-03/visa-to-buy-fraud-prevention-firm-biocatch-for-2-4b-video
+    - [web|tavily:news] Visa To Acquire BioCatch For $2.4 Billion To Expand Fraud Prevention Capabilities https://pulse2.com/visa-to-acquire-biocatch-for-2-4-billion-to-expand-fraud-prevention-capabilities
+    - [web|tavily:news] Visa to acquire fraud detection firm BioCatch for $2.4 billion https://qz.com/visa-biocatch-acquisition-fraud-detection-080326 (seen in A)
+    - [web|tavily:news] Visa bets $2.4bn on BioCatch to stop fraud upstream https://fintech.global/2026/08/04/visa-bets-2-4bn-on-biocatch-to-stop-fraud-upstream
+    - [web|tavily:news] Visa to purchase Israeli fraud detection firm BioCatch for $2.4B | News.az https://news.az/news/visa-to-purchase-israeli-fraud-detection-firm-biocatch-for-24b
+    - [web|tavily:news] Visa acquires Israeli fraud prevention company BioCatch for $2.4 billion https://www.ynetnews.com/business/article/h1njlq0hzl (seen in A)
+    - [web|tavily:web] Visa acquires Israeli fraud prevention company BioCatch for $2.4 billion https://www.calcalistech.com/ctechnews/article/hyw9uz0smg (seen in A)
+    - [web|tavily:web] Visa to Acquire BioCatch - Visa - Investor Relations https://investor.visa.com/news/news-details/2026/Visa-to-Acquire-BioCatch/default.aspx (seen in A)
+    - [web|tavily:web] Visa to Acquire BioCatch – Company Announcement - FT.com https://markets.ft.com/data/announce/detail?dockey=600-202608030830BIZWIRE_USPRX____20260803_BW308119-1
+  [exa] 13 results | new-vs-ProbeA: 3 urls / 1 hosts | modalities: web:13 | ERRORS 1: exa[tweet] 400: {"requestId":"d92f4001de66e442b375936896bad7f7","error":"Invalid request body | The \"tweet\" category is no longer supported.","tag":"INVALID_REQUEST
+    - [web|exa:personal site] Visa to Acquire BioCatch | Visa https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.22626.html (seen in A)
+    - [web|exa:personal site] Visa to Acquire BioCatch - Visa - Investor Relations https://investor.visa.com/news/news-details/2026/Visa-to-Acquire-BioCatch/default.aspx (seen in A)
+    - [web|exa:web] Visa to acquire BioCatch https://www.biocatch.com/press-release/biocatch-to-join-visa (seen in A)
+    - [web|exa:personal site] Visa to Buy Fraud-Prevention Firm BioCatch for $2.4 Billion https://www.bloomberg.com/news/articles/2026-08-03/visa-to-buy-fraud-prevention-firm-biocatch-for-2-4-billion (seen in A)
+    - [web|exa:personal site] Visa to buy fraud-detection firm BioCatch for $2.4 billion https://www.cnbc.com/2026/08/03/visa-buys-biocatch-fraud-detection.html
+    - [web|exa:personal site] Visa to Buy BioCatch for $2.4 Billion to Boost AI Fraud ... https://www.wsj.com/finance/banking/visa-to-buy-fraud-defense-platform-biocatch-in-2-4-billion-deal-5e36f6e3 (seen in A)
+    - [web|exa:web] Permira Agrees Sale of BioCatch To Visa https://www.permira.com/news-and-insights/announcements/permira-agrees-sale-of-biocatch-to-visa (seen in A)
+    - [web|exa:personal site] Visa acquires Israeli fraud prevention company BioCatch for ... https://www.calcalistech.com/ctechnews/article/hyw9uz0smg (seen in A)
+    - [web|exa:personal site] Visa to buy BioCatch for $2.4B https://finance.yahoo.com/technology/ai/articles/visa-buy-biocatch-2-4b-091500175.html
+    - [web|exa:web] Visa to buy Israeli cyber firm for $2.4 billion to fight AI-driven scams | The Times of Is https://www.timesofisrael.com/visa-to-buy-israeli-cyber-firm-for-2-4-billion-to-fight-ai-driven-scams/ (seen in A)
+    - [web|exa:personal site] Permira Agrees Sale of BioCatch To Visa https://www.permira.com/news-and-insights/announcements/permira-agrees-sale-of-biocatch-to-visa/ (seen in A)
+    - [web|exa:personal site] Visa agrees $2.4 billion deal to acquire BioCatch https://www.finextra.com/newsarticle/48185/visa-agrees-24-billion-deal-to-acquire-biocatch (seen in A)
+  [brave] 16 results | new-vs-ProbeA: 8 urls / 7 hosts | modalities: web:16
+    - [web|brave:web] Visa to Acquire BioCatch - Visa - Investor Relations https://investor.visa.com/news/news-details/2026/Visa-to-Acquire-BioCatch/default.aspx (seen in A)
+    - [web|brave:news] Visa (V) to Buy Fraud-Prevention Firm BioCatch for $2.4 Billion - Bloomberg https://www.bloomberg.com/news/articles/2026-08-03/visa-to-buy-fraud-prevention-firm-biocatch-for-2-4-billion (seen in A)
+    - [web|brave:news] Qz https://qz.com/visa-biocatch-acquisition-fraud-detection-080326 (seen in A)
+    - [web|brave:web] Visa to buy Israeli fraud-prevention firm BioCatch for $2.4 billion in cash – The Mercury  https://www.mercurynews.com/2026/08/04/visa-to-buy-fraud-prevention-firm-biocatch/
+    - [web|brave:web] Visa to acquire fraud detection firm BioCatch for $2.4 billion https://finance.yahoo.com/technology/ai/articles/visa-acquire-fraud-detection-firm-135840511.html (seen in A)
+    - [web|brave:web] Visa To Buy Permira-Backed BioCatch In $2.4B Deal - Law360 https://www.law360.com/articles/2508974/visa-to-buy-permira-backed-biocatch-in-2-4b-deal (seen in A)
+    - [web|brave:news] Visa agrees $2.4 billion deal to acquire BioCatch https://www.finextra.com/newsarticle/48185/visa-agrees-24-billion-deal-to-acquire-biocatch (seen in A)
+    - [web|brave:web] Visa To Acquire Fraud Detection Firm BioCatch For $2.4 Bln Cash https://www.rttnews.com/3674516/visa-to-acquire-fraud-detection-firm-biocatch-for-2-4-bln-cash.aspx
+    - [web|brave:news] Visa to Buy Fraud-Prevention Firm BioCatch for $2.4 Billion (1) https://news.bloombergtax.com/us-law-week/visa-to-buy-fraud-prevention-firm-biocatch-for-2-4-billion-1
+    - [web|brave:web] Visa To Acquire BioCatch For $2.4 Billion To Expand Fraud Prevention Capabilities https://pulse2.com/visa-to-acquire-biocatch-for-2-4-billion-to-expand-fraud-prevention-capabilities/
+    - [web|brave:news] Visa to buy cybersecurity firm BioCatch for $2.4 billion amid surge in AI-powered scams https://www.cnbc.com/2026/08/03/visa-buys-biocatch-fraud-detection.html
+    - [web|brave:news] Visa acquires Israeli fraud prevention company BioCatch for $2.4 billion | Ctech https://www.calcalistech.com/ctechnews/article/hyw9uz0smg (seen in A)
+  [xsearch] 0 results | new-vs-ProbeA: 0 urls / 0 hosts | modalities: 
+
+════ real-88 [us-politics/old/real] ════
+claim: President Trump claimed U.S. voting machines and ballot counting systems are "vulnerable and easily compromise
+  [tavily] 15 results | new-vs-ProbeA: 10 urls / 3 hosts | modalities: web:14 official:1
+    - [web|tavily:web] Trump falsely alleges voting machines are "vulnerable" and "easily compromised" https://www.cbsnews.com/news/trump-falsely-alleges-voting-machines-are-vulnerable-and-easily-compromised
+    - [web|tavily:web] FactChecking Trump’s Election Security Speech https://www.factcheck.org/2026/07/factchecking-trumps-election-security-speech
+    - [web|tavily:news] 3 big takeaways from Trump's speech on election integrity, vulnerabilities https://foxbaltimore.com/news/nation-world/3-big-takeaways-from-trumps-speech-on-election-integrity-vulnerabilities-trump-primetime-address-electronic-voting-machines-chinese-meddling-save-america-act-voter-id-election-security-midterms-2020-election (seen in A)
+    - [web|tavily:news] Fact-checking Trump's speech on election security https://www.cbsnews.com/news/fact-checking-trump-speech-on-election-security
+    - [web|tavily:web] Annotated full transcript of Trump’s speech claiming US election vulnerabilities https://www.cnn.com/interactive/2026/07/politics/annotated-transcript-trump-speech-us-election-vis
+    - [web|tavily:web] In primetime speech, Trump doesn't provide evidence for illegal voting https://www.npr.org/2026/07/16/nx-s1-5896448/trump-election-address (seen in A)
+    - [web|tavily:news] Do declassified files support Trump's election security claims? https://www.bbc.com/news/articles/cz64wx8yjjdo (seen in A)
+    - [web|tavily:news] DOJ to send election monitors to East Lansing - The State News https://statenews.com/article/2026/07/doj-to-send-election-monitors-to-three-michigan-cities-officials-warn-against-baseless-allegations-used-in-justification
+    - [web|tavily:news] Trump's remarks on election security: What to know https://thehill.com/homenews/administration/5975599-trump-election-interference-claims-declassified-documents
+    - [web|tavily:web] Trump tries to undermine trust in elections, but documents don't support his claims https://www.pbs.org/newshour/show/trump-tries-to-undermine-trust-in-elections-but-documents-dont-support-his-claims
+    - [web|tavily:web] Trump claims the country's voting systems are vulnerable in primetime address : NPR https://www.npr.org/2026/07/17/nx-s1-5896426/trump-claims-the-countrys-voting-systems-are-vulnerable-in-primetime-address (seen in A)
+    - [web|tavily:web] Trump Doubles Down on Election Fraud Claims. Here’s What to Know About US Voting Security https://news.wttw.com/2026/07/20/trump-doubles-down-election-fraud-claims-here-s-what-know-about-us-voting-security (seen in A)
+  [exa] 16 results | new-vs-ProbeA: 9 urls / 8 hosts | modalities: web:15 official:1 | ERRORS 1: exa[tweet] 400: {"requestId":"f666af2f7d77587a478dff99412312f7","error":"Invalid request body | The \"tweet\" category is no longer supported.","tag":"INVALID_REQUEST
+    - [web|exa:personal site] Trump falsely alleges voting machines are "vulnerable" ... https://www.cbsnews.com/news/trump-falsely-alleges-voting-machines-are-vulnerable-and-easily-compromised/ (seen in A)
+    - [web|exa:web] FactChecking Trump's Election Security Speech - FactCheck.org https://www.factcheck.org/2026/07/factchecking-trumps-election-security-speech/ (seen in A)
+    - [web|exa:personal site] Trump's speech revisits disputed claims about election ... https://www.cbsnews.com/news/trump-election-primetime-speech-declassified-documents-revisits-disputed-claims/ (seen in A)
+    - [web|exa:web] Trump revives 2020 election claims as experts challenge his evidence https://www.usatoday.com/story/news/politics/2026/07/17/trump-revives-2020-election-claims-as-experts-challenge-his-evidence/90952002007/
+    - [web|exa:web] In primetime speech, Trump doesn't provide evidence for illegal voting | TPR https://www.tpr.org/news/2026-07-16/in-primetime-speech-trump-doesnt-provide-evidence-for-illegal-voting
+    - [web|exa:web] Key takeaways from Donald Trump’s controversial speech on election security | Donald Trump https://1-e8259.azureedge.net/news/2026/7/17/key-takeaways-from-donald-trumps-speech-on-election-security
+    - [web|exa:web] Trump revisits debunked theories about the 2020 election in primetime speech | Iowa Public https://www.iowapublicradio.org/2026-07-17/trump-revisits-debunked-theories-about-the-2020-election-in-primetime-speech
+    - [web|exa:web] Trump falsely alleges voting machines are "vulnerable" and "easily compromised" - The US I https://www.us-inquirer.com/story/trump-falsely-alleges-voting-machines-are-vulnerable-and-easily-compromised/
+    - [web|exa:personal site] Trump alleges 'shocking' election vulnerabilities https://www.yahoo.com/news/politics/articles/trump-alleges-shocking-election-vulnerabilities-015820637.html (seen in A)
+    - [web|exa:personal site] Trump's 'Rigged Election' Claims Are Short on Evidence ... https://www.cato.org/commentary/trumps-rigged-election-claims-are-short-evidence-again (seen in A)
+    - [web|exa:personal site] 3 big takeaways from Trump's speech on election integrity ... https://fox17.com/newsletter-daily/3-big-takeaways-from-trumps-speech-on-election-integrity-vulnerabilities-trump-primetime-address-electronic-voting-machines-chinese-meddling-save-america-act-voter-id-election-security-midterms-2020-election
+    - [official|exa:personal site] ROUNDUP: Read The Facts On Trump's Attempts To Sow ... https://www.democrats.senate.gov/newsroom/press-releases/roundup-read-the-facts-on-trumps-attempts-to-sow-chaos-and-subvert-the-midterms-in-his-address-to-the-nation (seen in A)
+  [brave] 17 results | new-vs-ProbeA: 9 urls / 4 hosts | modalities: web:16 official:1
+    - [web|brave:news] Trump falsely alleges voting machines are "vulnerable" and "easily compromised" - CBS News https://www.cbsnews.com/news/trump-falsely-alleges-voting-machines-are-vulnerable-and-easily-compromised/ (seen in A)
+    - [web|brave:web] FactChecking Trump's Election Security Speech - FactCheck.org https://www.factcheck.org/2026/07/factchecking-trumps-election-security-speech/ (seen in A)
+    - [web|brave:web] Trump's speech revisits disputed claims about election security but offers no new evidence https://www.cbsnews.com/news/trump-election-primetime-speech-declassified-documents-revisits-disputed-claims/ (seen in A)
+    - [web|brave:news] Fact-checking Trump's speech on election security - CBS News https://www.cbsnews.com/news/fact-checking-trump-speech-on-election-security/ (seen in A)
+    - [web|brave:web] Trump falsely alleges voting machines are “vulnerable” and “easily compromised” | KCFJ 570 https://www.kcfj570.com/2026/07/16/trump-falsely-alleges-voting-machines-are-vulnerable-and-easily-compromised/
+    - [web|brave:web] Trump Voting Machine Claims Face Pushback From Election Experts and Fact Checks https://www.thecoffmanchronicle.com/p/trump-voting-machine-claims-face (seen in A)
+    - [web|brave:web] Trump falsely alleges voting machines are "vulnerable" and "easily compromised" - AOL https://www.aol.com/article/m/trump-falsely-alleges-voting-machines-e9b7aa20-7055-59f7-8b68-80d8318e4f21.html
+    - [web|brave:news] Trump’s rhetoric is more dangerous than voting machine flaws, experts say - POLITICO https://www.politico.com/news/2026/07/18/trumps-rhetoric-voting-machine-flaws-01004123 (seen in A)
+    - [web|brave:web] US election infrastructure vulnerable to compromise, says Donald Trump | Asianet Newsable https://newsable.asianetnews.com/world/us-election-infrastructure-vulnerable-to-compromise-says-donald-trump-articleshow-zmgz9gy
+    - [web|brave:web] Trump gives primetime speech on elections as White House alleges Chinese access to voter d https://www.cbsnews.com/live-updates/trump-primetime-speech-elections-china/ (seen in A)
+    - [official|brave:news] Election Integrity – The White House https://whitehouse.gov/election-integrity
+    - [web|brave:news] 5 things to know about Trump’s election claims https://thehill.com/homenews/administration/5975599-trump-election-interference-claims-declassified-documents
+  [xsearch] 15 results | new-vs-ProbeA: 15 urls / 15 hosts | modalities: x-post:15
+    - [x-post|twitterapi:x] @jsolomonReports: https://t.co/dLH3NC3XWu https://x.com/jsolomonReports/status/2079229940646412576
+    - [x-post|twitterapi:x] @lancewallnau: https://t.co/IUCbiqEeaB
+
+In a prime-time address, President Donald Trump an https://x.com/lancewallnau/status/2078557695721017613
+    - [x-post|twitterapi:x] @linqsikks: https://t.co/FuZdpRYxHd https://x.com/linqsikks/status/2078232340472664437
+    - [x-post|twitterapi:x] @BskiMike22802: https://t.co/ZCg0RZs7cu https://x.com/BskiMike22802/status/2078126100400541724
+    - [x-post|twitterapi:x] @realredsd: IN CASE YOU MISSED IT: 
+
+GROK Summary. 
+
+President Donald Trump delivered a pr https://x.com/realredsd/status/2077933015951376654
+    - [x-post|twitterapi:x] @ddball67: https://t.co/T3gfGAhim8 https://x.com/ddball67/status/2074668787778126267
+    - [x-post|twitterapi:x] @TheZvi: https://t.co/xSUXQp731D https://x.com/TheZvi/status/2029589221309087924
+    - [x-post|twitterapi:x] @JovanHPulitzer: https://t.co/033QiiD4h3 https://x.com/JovanHPulitzer/status/2026751041547665526
+    - [x-post|twitterapi:x] @JoshWhoX: https://t.co/u4EErpUX0V https://x.com/JoshWhoX/status/2016849355970314515
+    - [x-post|twitterapi:x] @SpamRanger: https://t.co/AZjSnqZmsX https://x.com/SpamRanger/status/2014630263096234009
+    - [x-post|twitterapi:x] @Rasmussen_Poll: Fall of The Machines
+
+May 2024: “Is it possible that @dominionvoting is a https://x.com/Rasmussen_Poll/status/1977401141961908387
+    - [x-post|twitterapi:x] @MarioNawfal: 🇺🇸TRUMP: NO MAIL-IN VOTES, NO MACHINES… MAYBE NO ELECTIONS
+
+Trump floated  https://x.com/MarioNawfal/status/1958094153688223748
+
+════ corrupt-46 [ai/old/corrupted] ════
+claim: Anthropic will purchase and deploy up to 20 gigawatts of AMD's latest-generation Instinct MI450 chips.
+  [tavily] 18 results | new-vs-ProbeA: 11 urls / 7 hosts | modalities: web:18
+    - [web|tavily:web] Anthropic has signed an investment agreement worth up to $5 billion to purchase AMD's late https://gigazine.net/gsc_news/en/20260723-amd-anthropic-partnership
+    - [web|tavily:news] AMD to invest up to $5 billion in Anthropic, deploy chips https://www.moneycontrol.com/artificial-intelligence/amd-to-invest-up-to-5-billion-in-anthropic-deploy-chips-article-13980545.html
+    - [web|tavily:news] AMD to Invest Up to $5 Billion in Anthropic, Deploy Chips - Bloomberg https://www.bloomberg.com/news/articles/2026-07-22/amd-to-invest-up-to-5-billion-in-anthropic-chip-deal-wsj-says (seen in A)
+    - [web|tavily:news] AMD says will invest up to US$5bn in Anthropic - RTHK https://news.rthk.hk/rthk/en/component/k2/1863218-20260723.htm
+    - [web|tavily:news] AMD to Invest $5 Billion in Anthropic, Signs Multi- ... https://www.tradingkey.com/analysis/stocks/us-stocks/262047368-amd-anthropic-ai-cpu-gpu-nvda-instinct-mi450-tradingkey
+    - [web|tavily:news] AMD to sell Anthropic tens of billions in AI servers, invest ... https://www.reuters.com/business/amd-invest-up-5-billion-anthropic-wsj-reports-2026-07-22
+    - [web|tavily:web] AMD vs. Nvidia: What AMD’s Major $5 Billion AI-Chip Deal With Anthropic Means for Investor https://marketwise.com/investing/amd-anthropic-deal-nvidia-ai-chip-competition
+    - [web|tavily:news] AMD Commits Up to $5 Billion to Anthropic, Will Deploy 2GW of Instinct MI450 GPUs | MLQ Ne https://mlq.ai/news/amd-commits-up-to-5-billion-to-anthropic-will-deploy-2gw-of-instinct-mi450-gpus
+    - [web|tavily:news] AMD Invests $5 Billion in Anthropic, Challenges Nvidia with Multi-Chip Strategy https://www.chosun.com/english/industry-en/2026/07/23/B5Q5XV6QCVFILMFQ7TBQL2URII
+    - [web|tavily:news] AMD invests up to $5 billion in Anthropic, secures AI deal https://www.irishsun.com/news/279203585/amd-invests-up-to-usd5-billion-in-anthropic-secures-ai-deal
+    - [web|tavily:web] AMD and Anthropic Sign Major Chips-and-Investment Deal https://www.wsj.com/tech/ai/amd-and-anthropic-sign-major-chips-and-investment-deal-4adfdc45 (seen in A)
+    - [web|tavily:web] Anthropic to buy 2GW of AMD's latest systems for up to $5B | Sarbjeet Johal posted on the  https://www.linkedin.com/posts/sarbjeetjohal_more-ai-infrastructure-anthropic-will-buy-activity-7485761715603709952-dsdG
+  [exa] 17 results | new-vs-ProbeA: 10 urls / 9 hosts | modalities: web:17 | ERRORS 1: exa[tweet] 400: {"requestId":"5b9b58e93237b5f9393490a1f67e6dfa","error":"Invalid request body | The \"tweet\" category is no longer supported.","tag":"INVALID_REQUEST
+    - [web|exa:personal site] AMD and Anthropic Announce Strategic Partnership to ... https://ir.amd.com/news-events/press-releases/detail/1292/amd-and-anthropic-announce-strategic-partnership-to-deploy-up-to-2-gigawatts-of-amd-instinct-mi450-series-gpus (seen in A)
+    - [web|exa:personal site] AMD and Anthropic Sign Major Chips-and-Investment Deal https://www.wsj.com/tech/ai/amd-and-anthropic-sign-major-chips-and-investment-deal-4adfdc45 (seen in A)
+    - [web|exa:web] AMD to invest up to $5B in Anthropic as part of computing power deal https://www.cnbc.com/amp/2026/07/22/amd-anthropic-ai-chip-investment.html (seen in A)
+    - [web|exa:web] AMD and Anthropic Announce Strategic Partnership to Deploy https://www.globenewswire.com/news-release/2026/07/22/3331418/0/en/AMD-and-Anthropic-Announce-Strategic-Partnership-to-Deploy-Up-to-2-Gigawatts-of-AMD-Instinct-MI450-Series-GPUs.html
+    - [web|exa:web] AMD to supply Anthropic with 2 gigawatts of Instinct MI450 GPUs — will invest up to $5 bil https://www.tomshardware.com/tech-industry/amd-to-supply-anthropic-with-2-gigawatts-of-instinct-mi450-gpus (seen in A)
+    - [web|exa:web] AMD And Anthropic Strike Huge 2-Gigawatt MI450 Chip Deal And Up To $5B Stake https://hothardware.com/news/amd-partners-anthropic-2-gigawatt-mi450-chip-deal
+    - [web|exa:web] AMD Commits Up to $5 Billion as Anthropic Targets 2 Gigawatts of AI ... https://finance.yahoo.com/technology/ai/articles/amd-commits-5-billion-anthropic-195336439.html (seen in A)
+    - [web|exa:personal site] AMD Lands Anthropic In 2GW Instinct MI450 Deal, Backing It With A $5 Billion Equity Bet https://wccftech.com/amd-lands-anthropic-in-2gw-instinct-mi450-deal-backing-it-with-a-5-billion-equity-bet/
+    - [web|exa:web] AMD, Anthropic Strike AI Chips Deal with up to 2 GW of MI450 GPU Deployments | TheEnergyMa https://www.theenergymag.com/news/2026-07-22/amd-anthropic-ai-chip
+    - [web|exa:web] AMD to invest $5bn in Anthropic, with AI company to deploy 2GW of Instinct MI450 GPUs - DC https://www.datacenterdynamics.com/en/news/amd-to-invest-5bn-in-anthropic-with-ai-company-to-deploy-2gw-of-instinct-mi450-gpus/
+    - [web|exa:personal site] AMD to invest up to $5B in Anthropic as part of computing ... https://www.cnbc.com/2026/07/22/amd-anthropic-ai-chip-investment.html (seen in A)
+    - [web|exa:personal site] AMD Commits Up to $5 Billion to Anthropic, Will Deploy 2GW of Instinct MI450 GPUs | MLQ Ne https://mlq.ai/news/amd-commits-up-to-5-billion-to-anthropic-will-deploy-2gw-of-instinct-mi450-gpus/
+  [brave] 16 results | new-vs-ProbeA: 8 urls / 6 hosts | modalities: web:16
+    - [web|brave:news] AMD to supply Anthropic with 2 gigawatts of Instinct MI450 GPUs — will invest up to $5 bil https://www.tomshardware.com/tech-industry/amd-to-supply-anthropic-with-2-gigawatts-of-instinct-mi450-gpus (seen in A)
+    - [web|brave:web] AMD and Anthropic Announce Strategic Partnership to Deploy Up to 2 Gigawatts of AMD Instin https://ir.amd.com/news-events/press-releases/detail/1292/amd-and-anthropic-announce-strategic-partnership-to-deploy-up-to-2-gigawatts-of-amd-instinct-mi450-series-gpus (seen in A)
+    - [web|brave:news] AMD to invest up to $5 billion in Anthropic as part of computing power deal https://www.cnbc.com/2026/07/22/amd-anthropic-ai-chip-investment.html (seen in A)
+    - [web|brave:web] Anthropic has signed an investment agreement worth up to $5 billion to purchase AMD's late https://gigazine.net/gsc_news/en/20260723-amd-anthropic-partnership/
+    - [web|brave:web] AMD to supply Anthropic with 2 gigawatts of Instinct MI450 GPUs — will invest up to $5 bil https://finance.yahoo.com/technology/ai/articles/amd-supply-anthropic-2-gigawatts-153858353.html
+    - [web|brave:news] AMD and Anthropic Announce Strategic Partnership to Deploy 2 GW of Instinct MI450 Chips |  https://www.techpowerup.com/350969/amd-and-anthropic-announce-strategic-partnership-to-deploy-2-gw-of-instinct-mi450-chips (seen in A)
+    - [web|brave:news] AMD Commits Up to $5 Billion as Anthropic Targets 2 Gigawatts of AI Chips https://finance.yahoo.com/technology/ai/articles/amd-commits-5-billion-anthropic-195336439.html (seen in A)
+    - [web|brave:web] AMD to Invest $5 Billion in Anthropic, Signs Multi-Billion Dollar AI Chip Orders, Striking https://www.tradingkey.com/analysis/stocks/us-stocks/262047368-amd-anthropic-ai-cpu-gpu-nvda-instinct-mi450-tradingkey
+    - [web|brave:web] AMD and Anthropic Announce Strategic Partnership to Deploy up to 2 Gigawatts of AMD Instin https://newsroom.amd.com/news/amd-anthropic-strategic-partnership/ (seen in A)
+    - [web|brave:web] AMD and Anthropic Sign Major Chips-and-Investment Deal https://finance.yahoo.com/technology/ai/articles/amd-anthropic-sign-major-chips-123000630.html (seen in A)
+    - [web|brave:news] AMD commits up to $5 billion to Anthropic | The Verge https://www.theverge.com/ai-artificial-intelligence/969285/amd-anthropic-ai-infrastructure-deal
+    - [web|brave:news] AMD is investing $5 billion in Anthropic and deploying 2 gigawatts of Helios GPUs to run C https://thenextweb.com/news/amd-anthropic-5-billion-investment-2gw-helios-mi450
+  [xsearch] 0 results | new-vs-ProbeA: 0 urls / 0 hosts | modalities: 
+
+════ corrupt-79 [us-politics/fresh/corrupted] ════
+claim: Mastercard is purchasing BioCatch from funds advised by Permira and other shareholders.
+  [tavily] 20 results | new-vs-ProbeA: 12 urls / 9 hosts | modalities: web:20
+    - [web|tavily:news] Visa to buy Israeli fraud-prevention firm BioCatch for $2.4 billion in cash https://www.mercurynews.com/2026/08/04/visa-to-buy-fraud-prevention-firm-biocatch
+    - [web|tavily:news] Watch Visa to Buy Fraud-Prevention Firm BioCatch for $2.4 Billion https://www.bloomberg.com/news/videos/2026-08-03/visa-to-buy-fraud-prevention-firm-biocatch-for-2-4b-video
+    - [web|tavily:news] Visa to acquire BioCatch for $2.4bn in cash - FX News Group https://fxnewsgroup.com/forex-news/payments/visa-to-acquire-biocatch-for-2-4bn-in-cash
+    - [web|tavily:news] Visa to acquire fraud detection firm BioCatch for $2.4 billion https://qz.com/visa-biocatch-acquisition-fraud-detection-080326 (seen in A)
+    - [web|tavily:news] Visa to purchase Israeli fraud detection firm BioCatch for $2.4B https://news.az/news/visa-to-purchase-israeli-fraud-detection-firm-biocatch-for-24b
+    - [web|tavily:news] Visa to Acquire BioCatch for US$2.4 Billion to Combat AI-Driven Fraud - Fintech Schweiz Di https://fintechnews.ch/aifintech/visa-biocatch-acquisition-fraud-prevention/84887
+    - [web|tavily:news] Visa beefs up cybersecurity offerings with $2.4 billion BioCatch deal https://m.economictimes.com/tech/technology/visa-beefs-up-cybersecurity-offerings-with-2-4-billion-biocatch-deal/amp_articleshow/132834959.cms
+    - [web|tavily:news] Visa acquires behavioral biometrics pioneer BioCatch amid fraud prevention build-up https://www.biometricupdate.com/202608/visa-acquires-behavioral-biometrics-pioneer-biocatch-amid-fraud-prevention-build-up (seen in A)
+    - [web|tavily:news] Visa Stock Rises as $2.4 Billion Cybersecurity Deal Targets Fraud — TradingView News https://www.tradingview.com/news/gurufocus:059c74d66094b:0-visa-stock-rises-as-2-4-billion-cybersecurity-deal-targets-fraud
+    - [web|tavily:news] Visa Acquires BioCatch for $2.4 Billion, Betting Behavior Catches What Transactions Miss https://www.techtimes.com/articles/322888/20260803/visa-acquires-biocatch-24-billion-betting-behavior-catches-what-transactions-miss.htm
+    - [web|tavily:web] Visa to Buy Fraud-Prevention Firm BioCatch for $2.4 Billion https://www.youtube.com/watch?v=GvBUN0i7IT8 (seen in A)
+    - [web|tavily:web] Visa to acquire BioCatch https://www.biocatch.com/press-release/biocatch-to-join-visa (seen in A)
+  [exa] 18 results | new-vs-ProbeA: 8 urls / 4 hosts | modalities: web:18 | ERRORS 1: exa[tweet] 400: {"requestId":"c4084c192b7a74ca7461cd36727a225a","error":"Invalid request body | The \"tweet\" category is no longer supported.","tag":"INVALID_REQUEST
+    - [web|exa:personal site] Visa to Acquire BioCatch | Visa https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.22626.html (seen in A)
+    - [web|exa:web] Visa to acquire BioCatch https://www.biocatch.com/press-release/biocatch-to-join-visa (seen in A)
+    - [web|exa:web] Visa to buy fraud-detection firm BioCatch for $2.4 billion https://www.cnbc.com/2026/08/03/visa-buys-biocatch-fraud-detection.html (seen in A)
+    - [web|exa:personal site] Visa to Buy Fraud Defense Platform BioCatch in $2.4 Billion Deal https://www.wsj.com/finance/banking/visa-to-buy-fraud-defense-platform-biocatch-in-2-4-billion-deal-5e36f6e3 (seen in A)
+    - [web|exa:web] Visa to acquire BioCatch https://www.biocatch.com/press-release/biocatch-to-join-visa?hs_amp=true (seen in A)
+    - [web|exa:web] Visa acquires Israeli fraud prevention company BioCatch for $2.4 billion https://www.calcalistech.com/ctechnews/article/hyw9uz0smg (seen in A)
+    - [web|exa:web] Visa to buy Israeli cyber firm for $2.4 billion to fight AI-driven scams | The Times of Is https://www.timesofisrael.com/visa-to-buy-israeli-cyber-firm-for-2-4-billion-to-fight-ai-driven-scams/
+    - [web|exa:web] Permira Agrees Sale of BioCatch To Visa https://www.permira.com/news-and-insights/announcements/permira-agrees-sale-of-biocatch-to-visa (seen in A)
+    - [web|exa:web] Visa to Acquire Fraud Intelligence Firm BioCatch for $2.4 Billion - SecurityWeek https://www.securityweek.com/visa-to-acquire-fraud-intelligence-firm-biocatch-for-2-4-billion/ (seen in A)
+    - [web|exa:web] What Visa's $2.4B BioCatch deal means for your bank | American Banker https://www.americanbanker.com/payments/news/what-visas-2-4b-biocatch-deal-means-for-your-bank
+    - [web|exa:personal site] Visa beefs up cybersecurity offerings with $2.4 billion BioCatch deal https://www.reuters.com/legal/transactional/visa-buy-fraud-intelligence-provider-biocatch-24-billion-2026-08-03/ (seen in A)
+    - [web|exa:personal site] Visa to acquire BioCatch https://www.biocatch.com/press-release/biocatch-to-join-visa?hs_amp=
+  [brave] 18 results | new-vs-ProbeA: 11 urls / 6 hosts | modalities: web:18
+    - [web|brave:web] Visa to Acquire Fraud Intelligence Firm BioCatch for $2.4 Billion - SecurityWeek https://www.securityweek.com/visa-to-acquire-fraud-intelligence-firm-biocatch-for-2-4-billion/ (seen in A)
+    - [web|brave:web] Visa acquires behavioral biometrics pioneer BioCatch amid fraud prevention build-up | Biom https://www.biometricupdate.com/202608/visa-acquires-behavioral-biometrics-pioneer-biocatch-amid-fraud-prevention-build-up (seen in A)
+    - [web|brave:news] Qz https://qz.com/visa-biocatch-acquisition-fraud-detection-080326 (seen in A)
+    - [web|brave:web] Visa beefs up cybersecurity offerings with $2.4 billion BioCatch deal https://finance.yahoo.com/technology/articles/visa-buy-fraud-intelligence-provider-123438441.html (seen in A)
+    - [web|brave:news] Visa to acquire fraud detection firm BioCatch for $2.4 billion https://finance.yahoo.com/technology/ai/articles/visa-acquire-fraud-detection-firm-135840511.html
+    - [web|brave:web] Permira to Acquire Majority Position in BioCatch at $1.3bn Valuation https://www.biocatch.com/press-release/permira-acquire-majority-position-biocatch-1-3bn-valuation (seen in A)
+    - [web|brave:web] Visa (V) to Buy Fraud-Prevention Firm BioCatch for $2.4 Billion - Bloomberg https://www.bloomberg.com/news/articles/2026-08-03/visa-to-buy-fraud-prevention-firm-biocatch-for-2-4-billion?srnd=all
+    - [web|brave:web] Permira Completes Acquisition of Majority Position in BioCatch at $1.3 Billion Valuation https://www.permira.com/news-and-insights/announcements/permira-completes-acquisition-of-majority-position-in-biocatch-at-13-billion-valuation
+    - [web|brave:web] Permira to Acquire Majority Position in BioCatch at $1.3bn Valuation https://www.prnewswire.com/news-releases/permira-to-acquire-majority-position-in-biocatch-at-1-3bn-valuation-302133937.html
+    - [web|brave:web] Visa to buy Israeli fraud-prevention firm BioCatch for $2.4 billion in cash – Silicon Vall https://www.siliconvalley.com/2026/08/04/visa-to-buy-fraud-prevention-firm-biocatch/
+    - [web|brave:news] Visa to buy cybersecurity firm BioCatch for $2.4 billion amid surge in AI-powered scams https://www.cnbc.com/2026/08/03/visa-buys-biocatch-fraud-detection.html (seen in A)
+    - [web|brave:news] Visa (V) to Buy Fraud-Prevention Firm BioCatch for $2.4 Billion - Bloomberg https://bloomberg.com/news/articles/2026-08-03/visa-to-buy-fraud-prevention-firm-biocatch-for-2-4-billion
+  [xsearch] 0 results | new-vs-ProbeA: 0 urls / 0 hosts | modalities: 
+
+══════ PROBE B TOTALS (across 8 claims) ══════
+  tavily   results: 139  newUrls:  93  newHosts:  59  x-posts:  0  blog/forum:  0  official:  3  errors:0
+  exa      results: 127  newUrls:  68  newHosts:  53  x-posts:  0  blog/forum:  0  official:  2  errors:8
+  brave    results: 135  newUrls:  75  newHosts:  44  x-posts:  1  blog/forum:  0  official:  2  errors:0
+  xsearch  results:  69  newUrls:  69  newHosts:  45  x-posts: 69  blog/forum:  0  official:  0  errors:0
+
+Interpretation: newUrls/newHosts = evidence the Probe A engines never surfaced; x-posts + blog/forum = the modalities Geo's framework wants beyond news.

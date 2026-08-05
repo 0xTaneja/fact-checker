@@ -1,0 +1,250 @@
+{
+ "claim_id": "real-16",
+ "claim": "The attacker bridged the stolen USDC to Ethereum and swapped it into approximately 12,467 ETH at an average price of $1,937.",
+ "story_date": "2026-07-23T00:00:00Z",
+ "expected": "supported",
+ "engine": {
+  "name": "gemini",
+  "model": "gemini-3-flash-preview",
+  "verdict": "supported",
+  "confidence": 0.98,
+  "rationale": "Multiple independent security firms and on-chain analytics platforms confirmed that the AFX Trade exploiter bridged approximately $24.15 million in stolen USDC to Ethereum and converted it into 12,467 ETH. The specific average price of $1,937 was reported by Lookonchain and cited by various reputable news and security outlets.",
+  "sources": [
+   {
+    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGDBJgkEf66m3VuDbMs9Rth-_u-v9Fb17kOvnIupSBjR9RlycL22TKb50TDqjIclYjBrTiPBE85vOkcbsfGGs2v9jCY1LNDlaa0qpBu6TRlpYl3DCMMuBimhfVwW6mLjZ47n-vSXGIzZWqtqd56bH8o_yLTIt9CY0s=",
+    "title": "Newsletter - July 2026 - BlockSec",
+    "type": "official",
+    "stance": "supporting",
+    "note": "Confirms the AFX Trade attacker moved stolen USDC to Ethereum and swapped it for approximately 12,467 ETH."
+   },
+   {
+    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHd3aE9cF2Rja-wQl8z5pIYla-8rkFJZpm8P9UX9mLtiJXdIn0IiuBKGLk6b33-HRnZNyZdVGjg7QiqEv39BtShegdjztqdRLpqHj_KDGSxNp9ZHljPGRk_KAJvttoiDXQdFNHPXHZPX-KHvsF2kw9QkUk2YrqF--GqMzrnAfyI4VBeNYCDUEKAyJtY0JCfXqY=",
+    "title": "AFX Trade Suffers $24M Loss After Bridge Keys Compromised | KuCoin",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Reports the attacker swapped stolen USDC for 12,467 ETH at an average price of $1,937, citing PeckShield and Lookonchain."
+   },
+   {
+    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQERaruzV2Kxewkll0vpJ7rELEXfVU3K1nRnDPJWSpROra8c2LjyjnOcJnRNRZYQDfQW0Mr1F382VUJ5qmvOTk_4dqVGnUQwMborUayR0_rVziw9WAyjYg==",
+    "title": "AFX Trade - Rekt News",
+    "type": "blog",
+    "stance": "supporting",
+    "note": "Confirms the attacker's wallet held 12,467 ETH following the consolidation of stolen funds."
+   },
+   {
+    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE4rW8_YxLivwfVgF_wc9dvnB8xpZ-6scLOs2P-yNRT43rsfo3tPoyYWasjT1gTmx4n1NAh8pYaST8C-nyXHjH_U5TtQRRUxRSjOCRyoVL9HPxtu8uPMFciIIyPGX3nz8DfIXhCUppJvh0anbf-K9qXpLl5lXo=",
+    "title": "Ethereum Drops 3% Amid Macro Risk, Security Incidents | Top Stories | CoinMarketCap",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Mentions the AFX bridge exploit where the attacker bridged USDC to Ethereum and swapped for roughly 12,467 ETH."
+   },
+   {
+    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHcuEWZVRnfwyxOsB2Q7fd-LVqCoTDWey17MMpEkQdwuh2PYTFeP9I5idymx87a1eh65yRrJB4-SLpi_xdfsS0FZDqF2k8uPdFxuGl1QZl5uW7Eu26BkmriIhxHFpVXqgVgbuwbQO-o2KpAzS_k95KvffR3Jmc=",
+    "title": "Ostium Halts Trading After Oracle Exploit Reports by Securit - KuCoin",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Cites The Defiant and Lookonchain reporting the attacker swapped for 12,467 ETH at an average price of $1,937."
+   }
+  ]
+ },
+ "evidence_verdict": "supported",
+ "disagreement": false,
+ "stance_model": "gemini",
+ "supporting": [
+  {
+   "url": "https://www.google.com/goto?url=CAESdwHuR6pNZ1FJziAURYpPGkVrMTZYTfnaPlLvPIwKPojkh2iWsiUTYA4wuUXXL3736D9t-0CWNyQFXTyojQZWoq6_l4SzuRl9sPV-FniqWjLHnBoqPGJVX3xHkOX0qVP4_lyzDu9rZrW0UDV9gWmYGMg25O-Z1-Hs",
+   "title": "AFX Trade drained of $24M, offers hacker 30% bounty to return stolen funds",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Thu, 23 Jul 2026 10:32:54 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The attacker compromised validator signing keys for the platform’s bridge, drained USDC from the protocol, bridged it all to Ethereum, and promptly swapped it for approximately 12,467 ETH at an average price of around $1,937 per token.",
+   "content_note": null
+  },
+  {
+   "url": "https://cryptobriefing.com/afx-trade-24m-exploit-hacker-bounty",
+   "title": "AFX Trade drained of $24M, offers hacker 30% bounty to return stolen funds",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Thu, 23 Jul 2026 10:32:54 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The attacker compromised validator signing keys for the platform’s bridge, drained USDC from the protocol, bridged it all to Ethereum, and promptly swapped it for approximately 12,467 ETH at an average price of around $1,937 per token.",
+   "content_note": null
+  },
+  {
+   "url": "https://finance.biggo.com/news/3c3e073f-a4ba-450b-a4a0-4cadaa247c01",
+   "title": "AFXTrade Bridge Hack Drains $24.15 Million in USDC, Swapped for Ether — BigGo Finance",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Thu, 23 Jul 2026 21:28:44 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "On-chain tracking platform Lookonchain separately reported that the attacker purchased ETH at an average price of roughly $1,937 per coin after moving the funds.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.kucoin.com/news/flash/afx-trade-suffers-24m-loss-after-bridge-keys-compromised",
+   "title": "AFX Trade Suffers $24M Loss After Bridge Keys Compromised",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "After draining the vault, the attacker bridged the USDC from Arbitrum to Ethereum and swapped it for roughly 12,467 ETH at an average of around $1,937 per token.",
+   "content_note": null
+  },
+  {
+   "url": "https://thedefiant.io/news/hacks/attacker-drains-usd24m-in-usdc-from-afx-bridge-on-arbitrum",
+   "title": "Attacker Drains $24M in USDC From AFX Bridge on Arbitrum | The Defiant",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The attacker moved the funds to Ethereum and swapped them for 12,467 ETH at an average price of $1,937, according to onchain analytics account Lookonchain, which linked to the exploiter's address on Arkham.",
+   "content_note": null
+  },
+  {
+   "url": "https://cryptobriefing.com/afx-trade-24m-exploit-hacker-bounty/",
+   "title": "AFX Trade drained of $24M, offers hacker 30% bounty to return stolen ...",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-07-23T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The attacker compromised validator signing keys for the platform’s bridge, drained USDC from the protocol, bridged it all to Ethereum, and promptly swapped it for approximately 12,467 ETH at an average price of around $1,937 per token.",
+   "content_note": null
+  },
+  {
+   "url": "https://coingape.com/afx-trade-bridge-drained-of-24-15m-usdc-on-arbitrum-attacker-swaps-for-12467-eth/",
+   "title": "AFX Trade Bridge Drained of $24.15M USDC on Arbitrum, Attacker Swaps for 12,467 ETH",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-07-23T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "After the drain, the attacker bridged the stolen USDC to Ethereum via Circle’s CCTP and swapped it for 12,467 ETH at an average price of roughly $1,937 per ETH.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.binance.com/en/square/post/347655107425810",
+   "title": "AFX Trade just got hit in a $24.15M exploit. The attacker",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-07-22T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "After stealing $24.15 million, the exploiter bridged all 24.15M USDC to Ethereum and used it to buy 12,467 ETH at an average price of $1,937.",
+   "content_note": null
+  },
+  {
+   "url": "https://blazetrends.com/afx-protocol-loses-24-15m-in-crosschain-bridge-exploit/",
+   "title": "AFX Protocol Loses $24.15M in Crosschain Bridge Exploit",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-07-23T02:30:36.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The attacker used the stolen USDC to purchase 12,467 ETH at an average price of $1,937.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.coindesk.com/tech/2026/07/23/arbitrum-based-afx-trade-drained-of-usd24-million-after-bridge-keys-compromised",
+   "title": "Arbitrum-based AFX Trade drained of $24 million after bridge keys compromised",
+   "via": "brave:web",
+   "modality": "web",
+   "date": "2 weeks ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The attacker moved the stolen USDC to Ethereum and swapped it for roughly 12,467 ETH, nearly emptying AFX’s total value locked amid a broader wave of high-profile crypto hacks on Arbitrum-based protocols.",
+   "content_note": null
+  },
+  {
+   "url": "https://coindesk.com/tech/2026/07/23/arbitrum-based-afx-trade-drained-of-usd24-million-after-bridge-keys-compromised",
+   "title": "Arbitrum-based AFX Trade drained of $24 million after bridge keys compromised",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "2 weeks ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The attacker then bridged the stolen USDC to Ethereum and swapped it for about 12,467 ETH, worth roughly $24 million, which on-chain trackers say now sits in a single wallet.",
+   "content_note": null
+  },
+  {
+   "url": "https://coinpedia.org/crypto-live-news/afx-exploited-for-24-million-as-hacker-converts-stolen-usdc-to-eth",
+   "title": "AFX Exploited for $24 Million as Hacker Converts Stolen USDC to ETH",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "2 weeks ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "The attacker bridged the stolen funds from Arbitrum to Ethereum and swapped them for 12,467.5 ETH, which is currently held in a single wallet.",
+   "content_note": null
+  },
+  {
+   "url": "https://bitcoinworld.co.in/afx-trader-hacker-thorchain-swap",
+   "title": "AFX Trader Hacker Moves 655.4 ETH To Bitcoin Via THORChain After $24M Bridge Exploit",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "1 week ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The attacker quickly converted the stolen USDC into 12,467.4 ETH, a common tactic used to complicate tracking and avoid stablecoin blacklisting.",
+   "content_note": null
+  }
+ ],
+ "opposing": [],
+ "context": [
+  {
+   "url": "https://x.com/CryptoTimes_io/status/2080179555189371280",
+   "title": "@CryptoTimes_io: ALERT: AFX Protocol on Arbitrum was exploited for approximately $24 million in $USDC, according to PeckShield.\n\nThe atta",
+   "via": "twitterapi:x",
+   "modality": "x-post",
+   "date": "Thu Jul 23 06:33:48 +0000 2026",
+   "extracted_via": "x-text",
+   "stance": "context",
+   "confidence": 0.9,
+   "quote": "AFX Protocol on Arbitrum was exploited for approximately $24 million in $USDC, according to PeckShield.",
+   "content_note": null
+  },
+  {
+   "url": "https://x.com/zarvxbt/status/2079106250126856365",
+   "title": "@zarvxbt: another day, another protocol, another exploit\n\nthis time @Allbridge_io core on solana was exploited for approximately $",
+   "via": "twitterapi:x",
+   "modality": "x-post",
+   "date": "Mon Jul 20 07:28:52 +0000 2026",
+   "extracted_via": "x-text",
+   "stance": "context",
+   "confidence": 0.9,
+   "quote": "this time @Allbridge_io core on solana was exploited for approximately $",
+   "content_note": null
+  },
+  {
+   "url": "https://x.com/ICPLEGEND1966/status/2075926547609858522",
+   "title": "@ICPLEGEND1966: 🚨 $5M+ DEFI EXPLOIT REPORTED ON HEDERA \n\nAnother day, another reminder that blockchain security is about far more than ",
+   "via": "twitterapi:x",
+   "modality": "x-post",
+   "date": "Sat Jul 11 12:53:52 +0000 2026",
+   "extracted_via": "x-text",
+   "stance": "context",
+   "confidence": 0.6,
+   "quote": "🚨 $5M+ DEFI EXPLOIT REPORTED ON HEDERA",
+   "content_note": null
+  }
+ ],
+ "pruned_irrelevant": 1,
+ "stance_errors": 0
+}

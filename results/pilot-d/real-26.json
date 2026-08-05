@@ -1,0 +1,251 @@
+{
+ "claim_id": "real-26",
+ "claim": "The deal follows a separate contract awarded to Lockheed Martin worth up to $58.6 billion to produce Patriot interceptor missiles.",
+ "story_date": "2026-08-03T12:00:00Z",
+ "expected": "supported",
+ "engine": {
+  "name": "gemini",
+  "model": "gemini-3-flash-preview",
+  "verdict": "supported",
+  "confidence": 1,
+  "rationale": "Official U.S. Army records and Lockheed Martin press releases from late July 2026 confirm the award of a seven-year contract modification for PAC-3 MSE Patriot interceptors with a total ceiling of $58.62 billion. This massive procurement deal was widely reported by independent international news outlets as a precursor to a subsequent $3 billion framework agreement for missile components announced on August 3, 2026.",
+  "sources": [
+   {
+    "url": "https://www.army.mil/article/278456/u_s_army_awards_replacing_a_1_year_undefinitized_contract_action_with_a_7_year_undefinitized_contract_action",
+    "title": "U.S. Army Awards replacing a 1-Year Undefinitized Contract Action with a 7-Year Undefinitized Contract Action",
+    "type": "official",
+    "stance": "supporting",
+    "note": "Official Army statement confirming the contract modification for PAC-3 MSE interceptors with a ceiling of $58,620,843,289."
+   },
+   {
+    "url": "https://www.prnewswire.com/news-releases/department-of-war-awards-lockheed-martin-58-62b-for-multiyear-pac-3-mse-production-to-strengthen-the-arsenal-of-freedom-302209451.html",
+    "title": "Department of War Awards Lockheed Martin $58.62B for Multiyear PAC-3 MSE Production to Strengthen the Arsenal of Freedom",
+    "type": "official",
+    "stance": "supporting",
+    "note": "Lockheed Martin press release detailing the $58.62 billion multi-year award to triple production capacity by 2030."
+   },
+   {
+    "url": "https://www.jpost.com/business-and-innovation/all-news/article-812584",
+    "title": "US strikes $58.6 billion Patriot missile deal as stockpile falls",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Reports the $58.6 billion deal intended to raise production to 2,000 interceptors per year."
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=bt_sZcwDkM8",
+    "title": "US Strikes $58.6 Billion Patriot Missile Deal | WION News",
+    "type": "news",
+    "stance": "supporting",
+    "note": "News broadcast confirming the finalization of the $58.6 billion Patriot missile agreement."
+   },
+   {
+    "url": "https://militarywatchmagazine.com/article/us-army-investing-record-58-6-billion-patriot-missile-arsenals-iran-depleted",
+    "title": "U.S. Army Investing Record $58.6 Billion to Restock the Patriot Missile Arsenals Iran Depleted",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Independent defense news analysis confirming the $58.6 billion contract value and its seven-year duration."
+   }
+  ]
+ },
+ "evidence_verdict": "supported",
+ "disagreement": false,
+ "stance_model": "gemini",
+ "supporting": [
+  {
+   "url": "https://united24media.com/world/pentagon-signs-deal-with-lockheed-and-northrop-to-scale-interceptor-production-21307",
+   "title": "Pentagon Signs Deal with Lockheed and Northrop to Scale Interceptor Production — UNITED24 Media",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Tue, 04 Aug 2026 08:00:00 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The framework follows a separate award last week in which the US Army granted Lockheed Martin a contract valued at up to $58.6 billion to produce Patriot interceptors.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.straitstimes.com/world/united-states/us-signs-deal-to-boost-patriot-and-thaad-missile-parts-production?ref=latest-headlines",
+   "title": "US signs deal to boost Patriot and THAAD missile parts production | The Straits Times",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Mon, 03 Aug 2026 17:59:10 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The deal, announced by the Pentagon and Northrop on Aug 3, follows last week’s announcement of a contract for Lockheed worth up to US$58.6 billion to produce Patriot interceptor missiles.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.instagram.com/p/DblsKkPAS-d",
+   "title": "Instagram",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The agreement, announced on Monday by the Pentagon and Northrop Grumman, comes just days after Lockheed Martin secured a separate contract worth up to $58.6 billion to manufacture Patriot interceptor missiles.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.reuters.com/business/aerospace-defense/army-awards-lockheed-martin-586-billion-largest-ever-pac-3-patriot-missile-deal-2026-07-29/",
+   "title": "US strikes $58.6 billion Patriot missile deal amid rising stockpile concerns",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-07-30T08:31:49.501Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "https://www.reuters.com/business/aerospace-defense/army-awards-lockheed-martin-586-billion-largest-ever-pac-3-patriot-missile-deal-2026-07-29",
+   "content_note": null
+  },
+  {
+   "url": "https://newsukraine.rbc.ua/news/us-ramps-up-patriot-and-thaad-missile-production-1785775678.html",
+   "title": "Patriot and THAAD production set to surge in US | RBC-Ukraine",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-08-03T17:10:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Under that deal, Lockheed Martin received an order worth up to $58.6 billion to produce Patriot interceptor missiles.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.straitstimes.com/world/united-states/us-strikes-58-6-billion-patriot-missile-deal-amid-rising-stockpile-concerns",
+   "title": "US strikes $75 billion Patriot missile deal amid rising stockpile concerns | The Straits Times",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-07-29T23:26:20.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The US Army awarded Lockheed Martin a contract worth up to US$58.6 billion (S$75.52 billion) to produce Patriot interceptor missiles, the Pentagon said on July 29, as conflicts in Iran and Ukraine strain US weapons stockpiles.",
+   "content_note": null
+  },
+  {
+   "url": "https://aerohaber.com/army-adds-54b-to-lockheed-pac-3-agreement-totaling-59b/",
+   "title": "Army Adds $54B To Lockheed PAC-3 Agreement, Totaling $59B",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-07-29T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "The Army has awarded Lockheed Martin an undefined contract action (UCA) modification worth $53.86 billion for PAC-3 Missile Segment Enhancement interceptors, bringing the total value of the seven-year contract to $58.62 billion, the company and the Army announced today.",
+   "content_note": null
+  },
+  {
+   "url": "https://thehill.com/policy/defense/6000739-lockheed-martin-contract-patriot-interceptor-missiles-stockpile/",
+   "title": "Lockheed Martin wins $58.6B contract to produce Patriot interceptors",
+   "via": "brave:web",
+   "modality": "web",
+   "date": "5 days ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The Army has awarded Lockheed Martin a seven-year contract worth up to $58.6 billion to churn out Patriot interceptor missiles in an effort to replenish quickly diminishing U.S. munitions stockpiles.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.theepochtimes.com/us/us-awards-lockheed-martin-58-6-billion-patriot-missile-contract-6069254",
+   "title": "US Awards Lockheed Martin $58.6 Billion Patriot Missile Contract | The Epoch Times",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "6 days ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The U.S. government has awarded Lockheed Martin a contract worth up to $58.62 billion to produce Patriot interceptor missiles amid increased demand for interceptors driven by U.S. and allied air-defense requirements.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.camdenarknews.com/news/2026/aug/03/lockheed-martin-awarded-53859843289-contract/",
+   "title": "Lockheed Martin awarded $53 billion contract | Camden News",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "2 days ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The award brings the total multiyear contract value to $58.62 billion, following the $4.7 billion UCA awarded in April for year one.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.overtdefense.com/2026/08/03/lockheed-martin-secures-58-6-billion-pac-3-mse-contract/",
+   "title": "Lockheed Martin Secures $58.6 Billion PAC-3 MSE Contract",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "2 days ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The U.S. Army has awarded Lockheed Martin a seven‑year contract worth up to $58.62 billion for PAC-3 MSE interceptors.",
+   "content_note": null
+  }
+ ],
+ "opposing": [
+  {
+   "url": "https://thehill.com/policy/defense/6000739-lockheed-martin-contract-patriot-interceptor-missiles-stockpile",
+   "title": "Lockheed Martin wins $58.6B contract to produce Patriot interceptors",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "opposing",
+   "confidence": 0.9,
+   "quote": "The deal, announced Wednesday, converts a previous one-year contract worth $4.7 ​billion awarded to Lockheed in April. ... the Pentagon hopes to replenish with a separate, potential $35 billion contract awarded to Lockheed in June.",
+   "content_note": null
+  }
+ ],
+ "context": [
+  {
+   "url": "https://x.com/Defense_Talks/status/2084603778334937282",
+   "title": "@Defense_Talks: Lockheed Martin, Northrop Grumman Secure $3 Billion Missile Production Deal\n\nThe U.S. has awarded Lockheed Martin and No",
+   "via": "twitterapi:x",
+   "modality": "x-post",
+   "date": "Tue Aug 04 11:34:05 +0000 2026",
+   "extracted_via": "x-text",
+   "stance": "context",
+   "confidence": 0.8,
+   "quote": "Lockheed Martin, Northrop Grumman Secure $3 Billion Missile Production Deal",
+   "content_note": null
+  },
+  {
+   "url": "https://x.com/nettermike/status/2070173416016253385",
+   "title": "@nettermike: The Pentagon has awarded Lockheed Martin a contract worth up to $35 billion over seven years to dramatically expand prod",
+   "via": "twitterapi:x",
+   "modality": "x-post",
+   "date": "Thu Jun 25 15:52:58 +0000 2026",
+   "extracted_via": "x-text",
+   "stance": "context",
+   "confidence": 0.9,
+   "quote": "The Pentagon has awarded Lockheed Martin a contract worth up to $35 billion over seven years to dramatically expand prod",
+   "content_note": null
+  },
+  {
+   "url": "https://x.com/odeliaenergy/status/2042681346762358912",
+   "title": "@odeliaenergy: THE U.S. JUST AWARDED LOCKHEED MARTIN A $4.7B CONTRACT TO ACCELERATE PAC-3 MSE INTERCEPTOR PRODUCTION\n\n• CONTRACT TYPE: ",
+   "via": "twitterapi:x",
+   "modality": "x-post",
+   "date": "Fri Apr 10 19:09:18 +0000 2026",
+   "extracted_via": "x-text",
+   "stance": "context",
+   "confidence": 0.9,
+   "quote": "THE U.S. JUST AWARDED LOCKHEED MARTIN A $4.7B CONTRACT TO ACCELERATE PAC-3 MSE INTERCEPTOR PRODUCTION",
+   "content_note": null
+  },
+  {
+   "url": "https://table.media/en/security/news/us-plans-to-boost-production-of-patriot-and-thaad-missile-components",
+   "title": "US plans to boost production of Patriot and THAAD missile components • Table.Briefings",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Tue, 04 Aug 2026 03:00:00 GMT",
+   "extracted_via": "tavily",
+   "stance": "context",
+   "confidence": 0.9,
+   "quote": "An agreement with Lockheed Martin and Northrop Grumman is expected to triple production of Patriot missiles – and quadruple the output of THAAD interceptors.",
+   "content_note": null
+  }
+ ],
+ "pruned_irrelevant": 0,
+ "stance_errors": 0
+}

@@ -1,0 +1,237 @@
+{
+ "claim_id": "real-79",
+ "claim": "Visa is purchasing BioCatch from funds advised by Permira and other shareholders.",
+ "story_date": "2026-08-03T16:58:26Z",
+ "expected": "supported",
+ "engine": {
+  "name": "gemini",
+  "model": "gemini-3-flash-preview",
+  "verdict": "supported",
+  "confidence": 1,
+  "rationale": "The acquisition is confirmed by official press releases from both Visa and Permira, as well as reporting from multiple independent news organizations. The deal is valued at $2.4 billion and involves Visa purchasing the company from funds advised by Permira and other shareholders.",
+  "sources": [
+   {
+    "url": "https://investor.visa.com/news-details/2026/Visa-to-Acquire-BioCatch/default.aspx",
+    "title": "Visa to Acquire BioCatch - Visa - Investor Relations",
+    "type": "official",
+    "stance": "supporting",
+    "note": "Official Visa press release announcing the definitive agreement to acquire BioCatch for $2.4 billion from Permira and others."
+   },
+   {
+    "url": "https://www.permira.com/news-and-insights/news/permira-agrees-sale-of-biocatch-to-visa/",
+    "title": "Permira Agrees Sale of BioCatch To Visa",
+    "type": "official",
+    "stance": "supporting",
+    "note": "Official announcement from Permira confirming the sale of its investment in BioCatch to Visa."
+   },
+   {
+    "url": "https://www.paymentsdive.com/news/visa-to-buy-biocatch-2-4b-fraud-prevention-ai/723145/",
+    "title": "Visa to buy BioCatch for $2.4B | Payments Dive",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Independent news report detailing the acquisition and its strategic importance for Visa's fraud prevention."
+   },
+   {
+    "url": "https://www.calcalistech.com/ctechnews/article/sk111v1100c",
+    "title": "Visa acquires Israeli fraud prevention company BioCatch for $2.4 billion | Ctech",
+    "type": "news",
+    "stance": "supporting",
+    "note": "News article providing background on BioCatch and confirming the acquisition terms."
+   },
+   {
+    "url": "https://www.securityweek.com/visa-to-acquire-fraud-intelligence-firm-biocatch-for-2-4-billion/",
+    "title": "Visa to Acquire Fraud Intelligence Firm BioCatch for $2.4 Billion - SecurityWeek",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Cybersecurity news outlet confirming the deal and the role of Permira as the seller."
+   }
+  ]
+ },
+ "evidence_verdict": "supported",
+ "disagreement": false,
+ "stance_model": "gemini",
+ "supporting": [
+  {
+   "url": "https://x.com/inv3stir/status/2084913857835728994",
+   "title": "@inv3stir: Visa a déboursé 2,4 milliards de dollars pour prendre le contrôle de BioCatch, une firme israélienne et un des leaders mondiaux sur le marché de la lutte contre",
+   "via": "twitterapi:x",
+   "modality": "x-post",
+   "date": "Wed Aug 05 08:06:14 +0000 2026",
+   "extracted_via": "x-text",
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "Visa a déboursé 2,4 milliards de dollars pour prendre le contrôle de BioCatch, une firme israélienne et un des leaders mondiaux sur le marché de la lutte contre",
+   "content_note": null
+  },
+  {
+   "url": "https://x.com/bitralix/status/2084912311903330612",
+   "title": "@bitralix: Fraude digital: el comportamiento importa\n\nVisa compra BioCatch y refuerza una idea clave: no basta con validar credenciales; también importa cómo interactúa el",
+   "via": "twitterapi:x",
+   "modality": "x-post",
+   "date": "Wed Aug 05 08:00:05 +0000 2026",
+   "extracted_via": "x-text",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Visa compra BioCatch y refuerza una idea clave: no basta con validar credenciales; también importa cómo interactúa el",
+   "content_note": null
+  },
+  {
+   "url": "https://x.com/Awesome_AI_News/status/2084890362385191049",
+   "title": "@Awesome_AI_News: Payment giant Visa announced a $2.4 billion cash acquisition of Israeli AI fraud prevention company BioCatch, integrating its behavioral analysis and device int",
+   "via": "twitterapi:x",
+   "modality": "x-post",
+   "date": "Wed Aug 05 06:32:52 +0000 2026",
+   "extracted_via": "x-text",
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "Payment giant Visa announced a $2.4 billion cash acquisition of Israeli AI fraud prevention company BioCatch",
+   "content_note": null
+  },
+  {
+   "url": "https://www.mercurynews.com/2026/08/04/visa-to-buy-fraud-prevention-firm-biocatch",
+   "title": "Visa to buy Israeli fraud-prevention firm BioCatch for $2.4 billion in cash",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Tue, 04 Aug 2026 18:09:14 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The company is purchasing BioCatch from funds advised by Permira and other shareholders, and the transaction is expected to close in the fiscal second quarter of 2027, according to a statement Monday.",
+   "content_note": null
+  },
+  {
+   "url": "https://finovate.com/visa-acquires-behavioral-biometrics-innovator-biocatch-for-2-4-billion",
+   "title": "Visa Acquires Behavioral Biometrics Innovator BioCatch for $2.4 Billion - Finovate",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Mon, 03 Aug 2026 18:56:32 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Visa will purchase the company from funds advised by Permira and other shareholders for $2.4 billion in cash.",
+   "content_note": null
+  },
+  {
+   "url": "https://m.uk.investing.com/news/stock-market-news/visa-to-acquire-fraud-detection-firm-biocatch-for-24b-93CH-4805383?ampMode=1",
+   "title": "Visa to acquire fraud detection firm BioCatch for $2.4B By Investing.com",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Tue, 04 Aug 2026 09:00:00 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The acquisition involves purchasing BioCatch from funds advised by Permira and other shareholders.",
+   "content_note": null
+  },
+  {
+   "url": "https://investor.visa.com/news/news-details/2026/Visa-to-Acquire-BioCatch/default.aspx",
+   "title": "Visa to Acquire BioCatch - Visa - Investor Relations",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Visa (NYSE: V) today announced it has signed a definitive agreement to acquire BioCatch, a leading provider of behavioral-first, multi-signal fraud intelligence, from funds advised by Permira and other shareholders for $2.4 billion in cash.",
+   "content_note": null
+  },
+  {
+   "url": "https://markets.ft.com/data/announce/detail?dockey=600-202608030830BIZWIRE_USPRX____20260803_BW308119-1",
+   "title": "Visa to Acquire BioCatch – Company Announcement - FT.com",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Visa (NYSE: V) today announced it has signed a definitive agreement to acquire BioCatch, a leading provider of behavioral-first, multi-signal fraud intelligence, from funds advised by Permira and other shareholders for $2.4 billion in cash.",
+   "content_note": null
+  },
+  {
+   "url": "https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.22626.html",
+   "title": "Visa to Acquire BioCatch | Visa",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-08-03T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Visa (NYSE: V) today announced it has signed a definitive agreement to acquire BioCatch, a leading provider of behavioral-first, multi-signal fraud intelligence, from funds advised by Permira and other shareholders for $2.4 billion in cash.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.wsj.com/finance/banking/visa-to-buy-fraud-defense-platform-biocatch-in-2-4-billion-deal-5e36f6e3",
+   "title": "Visa to Buy BioCatch for $2.4 Billion to Boost AI Fraud ...",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-08-03T09:26:56.464Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Visa is buying the Israeli company from funds advised by Permira, as well as other shareholders, the company said Monday.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.calcalistech.com/ctechnews/article/hyw9uz0smg",
+   "title": "Visa acquires Israeli fraud prevention company BioCatch for $2.4 billion | Ctech",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "2 days ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Visa is acquiring Israeli fraud prevention company BioCatch for $2.4 billion in cash, two years after private equity firm Permira acquired control of the company in a deal that valued BioCatch at approximately",
+   "content_note": null
+  },
+  {
+   "url": "https://qz.com/visa-biocatch-acquisition-fraud-detection-080326",
+   "title": "Qz",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "2 days ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Visa is buying the Israeli firm from funds advised by Permira and other shareholders.",
+   "content_note": null
+  }
+ ],
+ "opposing": [],
+ "context": [
+  {
+   "url": "https://www.biocatch.com/press-release/biocatch-to-join-visa",
+   "title": "Visa to acquire BioCatch",
+   "via": "exa:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "context",
+   "confidence": 0.9,
+   "quote": "BioCatch Connect is a next-generation fraud and financial crime platform that unites real-time telemetry, behavioral analysis, and predictive intelligence to detect and prevent account opening fraud, account takeover, social engineering scams, and mule accounts every day, on every device.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1607653/000160765314000002/primary_doc.xml",
+   "title": "SEC filing: OurCrowd (Investment in Biocatch) L.P.  (CIK 0001607653)",
+   "via": "docs:edgar",
+   "modality": "official",
+   "date": "2014-05-27",
+   "extracted_via": "fetch",
+   "stance": "context",
+   "confidence": 0.9,
+   "quote": "OurCrowd (Investment in Biocatch) L.P.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1607653/000160765323000001/primary_doc.xml",
+   "title": "SEC filing: OurCrowd (Investment in Biocatch) L.P.  (CIK 0001607653)",
+   "via": "docs:edgar",
+   "modality": "official",
+   "date": "2023-03-16",
+   "extracted_via": "fetch",
+   "stance": "context",
+   "confidence": 0.9,
+   "quote": "OurCrowd (Investment in Biocatch) L.P.",
+   "content_note": null
+  }
+ ],
+ "pruned_irrelevant": 2,
+ "stance_errors": 0
+}

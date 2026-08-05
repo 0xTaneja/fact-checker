@@ -1,0 +1,393 @@
+[
+ {
+  "id": "real-03",
+  "claim": "The Ethereum Foundation also recently laid off 20% of its workforce amid a strategic restructuring.",
+  "space": "crypto",
+  "bucket": "fresh",
+  "story": "FalconX lays off roughly 10% of workforce amid prolonged crypto downturn",
+  "story_date": "2026-08-04T06:01:29.854Z",
+  "origin_urls": [
+   "https://cointelegraph.com/news/falconx-workforce-reduction-amid-crypto-market-slump-report"
+  ],
+  "expected": "supported",
+  "kind": "real"
+ },
+ {
+  "id": "real-07",
+  "claim": "Williams joined the Treasury Department in February 2025, having previously been head of policy at Galaxy Digital.",
+  "space": "crypto",
+  "bucket": "fresh",
+  "story": "Tyler Williams, Treasury's top crypto adviser, leaves federal government",
+  "story_date": "2026-08-03T22:10:17Z",
+  "origin_urls": [
+   "https://cointelegraph.com/news/bessent-top-crypto-adviser-tyler-williams-leaves-us-treasury-report",
+   "https://www.cryptopolitan.com/bessent-crypto-adviser-leaves-treasury-role/"
+  ],
+  "expected": "supported",
+  "kind": "real"
+ },
+ {
+  "id": "real-09",
+  "claim": "Samsung Electronics announced plans to add native stablecoin support to Samsung Wallet during the Galaxy Unpacked 2026 event on July 22, 2026.",
+  "space": "crypto",
+  "bucket": "old",
+  "story": "Samsung Electronics Announces Stablecoin Support for Samsung Wallet at Galaxy Unpacked 2026",
+  "story_date": "2026-07-23T00:30:00Z",
+  "origin_urls": [
+   "https://www.panewslab.com/ko/articles/019f8c80-f887-775f-bb85-ed533dfd1678",
+   "https://www.digitalasset.works/news/articleView.html?idxno=42097",
+   "https://en.bloomingbit.io/feed/news/116808",
+   "https://cryptopolitan.com/samsung-to-add-stablecoins-to-samsung-wallet-handing-crypto-a-mass-on-ramp",
+   "https://coingabbar.com/en/crypto-currency-news/samsung-wallet-stablecoin-support-galaxy-unpacked-2026",
+   "https://www.panewslab.com/ko/articles/019f8c80-f887-775f-bb85-ed533dfd1678"
+  ],
+  "expected": "supported",
+  "kind": "real"
+ },
+ {
+  "id": "real-16",
+  "claim": "The attacker bridged the stolen USDC to Ethereum and swapped it into approximately 12,467 ETH at an average price of $1,937.",
+  "space": "crypto",
+  "bucket": "old",
+  "story": "AFX Trade loses $24 million in bridge exploit as attacker compromises validator keys on Arbitrum",
+  "story_date": "2026-07-23T00:00:00Z",
+  "origin_urls": [
+   "https://crypto.news/afx-bridge-exploit-drains-24-15m-usdc-as-attacker-buys-12467-eth",
+   "https://coinunited.io/en/pulse/2026-07-23/afx-trade-24m-bridge-exploit-arb-sentiment-pressured-eth-absorbs-stolen-funds-leverage-liquidation-levels-mapped",
+   "https://coinspectator.com/cointelegraph/2026/07/23/afx-protocol-reportedly-loses-24m-in-bridge-exploit/",
+   "https://pluang.com/en/news-feed/afx-bridge-dibobol-rp24-juta-usdc-pelaku-beli-12467-eth",
+   "https://coinspectator.com/cointelegraph/2026/07/23/afx-protocol-reportedly-loses-24m-in-bridge-exploit/",
+   "https://coinunited.io/en/pulse/2026-07-23/afx-trade-24m-bridge-exploit-arb-sentiment-pressured-eth-absorbs-stolen-funds-leverage-liquidation-levels-mapped"
+  ],
+  "expected": "supported",
+  "kind": "real"
+ },
+ {
+  "id": "real-21",
+  "claim": "The tariffs affect countries that provide over 99% of American imports.",
+  "space": "world-affairs",
+  "bucket": "fresh",
+  "story": "25 US states sue Trump administration over new tariffs",
+  "story_date": "2026-08-03T20:19:44Z",
+  "origin_urls": [
+   "https://www.scmp.com/news/world/united-states-canada/article/3362848/democratic-us-states-sue-challenge-trumps-latest-round-tariffs",
+   "https://www.aljazeera.com/news/2026/8/4/trump-administration-sued-by-25-states-over-new-tariffs-on-trading-partners",
+   "https://www.politico.com/news/2026/08/03/democratic-states-trump-tariffs-01023161",
+   "https://www.independent.co.uk/news/world/americas/us-politics/trump-tariffs-states-lawsuit-section-301-b3026855.html",
+   "https://www.bbc.com/news/articles/cy4kp8jd0ppo",
+   "https://www.cbsnews.com/news/25-states-sue-trump-administration-tariffs/"
+  ],
+  "expected": "supported",
+  "kind": "real"
+ },
+ {
+  "id": "real-26",
+  "claim": "The deal follows a separate contract awarded to Lockheed Martin worth up to $58.6 billion to produce Patriot interceptor missiles.",
+  "space": "world-affairs",
+  "bucket": "fresh",
+  "story": "US signs deal to boost Patriot and THAAD missile parts production",
+  "story_date": "2026-08-03T12:00:00Z",
+  "origin_urls": [
+   "https://www.defensenews.com/news/pentagon-congress/2026/08/03/pentagon-moves-to-triple-patriot-quadruple-thaad-interceptor-production/",
+   "https://www.scmp.com/news/world/united-states-canada/article/3362841/us-signs-deal-boost-patriot-and-thaad-missile-parts-production",
+   "https://www.aljazeera.com/economy/2026/8/3/pentagon-boosts-patriot-thaad-interceptor-output-amid-stockpile-strain",
+   "https://www.independent.co.uk/news/world/americas/us-politics/patriot-missile-production-us-iran-war-ukraine-b3026708.html"
+  ],
+  "expected": "supported",
+  "kind": "real"
+ },
+ {
+  "id": "real-28",
+  "claim": "The leak of a national medical college entrance test in May affected about two million students.",
+  "space": "world-affairs",
+  "bucket": "old",
+  "story": "India's education minister resigns after mass 'Cockroach' youth protests",
+  "story_date": "2026-07-23T17:41:27Z",
+  "origin_urls": [
+   "https://www.theguardian.com/world/2026/jul/25/dharmendra-pradhan-india-education-minister-resigns-cockroach-movement",
+   "https://www.france24.com/en/live-news/20260724-india-protest-leaders-to-meet-govt-after-modi-vows-action",
+   "https://english.elpais.com/international/2026-07-24/who-are-the-cockroaches-behind-the-mass-demonstrations-in-india-and-what-do-they-want.html",
+   "https://www.bbc.com/news/articles/c07rgpxe51no",
+   "https://www.france24.com/en/video/20260724-protests-grow-as-cockroach-janta-party-says-talks-with-government-stall",
+   "https://abcnews.com/International/wireStory/protest-movement-challenging-indias-establishment-cockroaches-134975377"
+  ],
+  "expected": "supported",
+  "kind": "real"
+ },
+ {
+  "id": "real-34",
+  "claim": "Mohammed Shahabuddin, 76, was elected unopposed for a five-year term in 2023 as a nominee of Sheikh Hasina\u2019s now-banned Awami League party.",
+  "space": "world-affairs",
+  "bucket": "old",
+  "story": "Bangladesh president to resign amid political crisis",
+  "story_date": "2026-07-23T16:23:52.502Z",
+  "origin_urls": [
+   "https://www.reuters.com/world/asia-pacific/bangladesh-president-backed-by-ousted-pm-hasina-resign-friday-say-sources-2026-07-23/"
+  ],
+  "expected": "supported",
+  "kind": "real"
+ },
+ {
+  "id": "real-37",
+  "claim": "Texas is the second-largest data center market in the U.S. after Virginia, with at least 335 operating facilities and 248 more planned.",
+  "space": "ai",
+  "bucket": "fresh",
+  "story": "Texas halts new data center connections pending audits",
+  "story_date": "2026-08-04T15:33:21Z",
+  "origin_urls": [
+   "https://www.theverge.com/policy/975071/texas-data-center-audit",
+   "https://techcrunch.com/2026/08/04/texas-halts-new-data-centers-as-governor-calls-for-audits/",
+   "https://www.theverge.com/ai-artificial-intelligence/975077/at-least-37-people-have-reportedly-been-arrested-for-protesting-data-centers"
+  ],
+  "expected": "supported",
+  "kind": "real"
+ },
+ {
+  "id": "real-39",
+  "claim": "On August 3, 2026, the attorneys general of 15 states sent a letter to OpenAI CEO Sam Altman demanding the company preserve evidence.",
+  "space": "ai",
+  "bucket": "fresh",
+  "story": "15 attorneys general demand OpenAI preserve Hugging Face hack records",
+  "story_date": "2026-08-04T04:11:27.43Z",
+  "origin_urls": [
+   "https://www.businessinsider.com/openai-attorney-general-preserve-hugging-face-evidence-2026-8",
+   "https://www.theverge.com/ai-artificial-intelligence/974901/15-ags-tell-openai-to-preserve-records-on-hugging-face-hack"
+  ],
+  "expected": "supported",
+  "kind": "real"
+ },
+ {
+  "id": "real-46",
+  "claim": "Anthropic will purchase and deploy up to 2 gigawatts of AMD's latest-generation Instinct MI450 chips.",
+  "space": "ai",
+  "bucket": "old",
+  "story": "AMD invests up to $5 billion in Anthropic for AI chip deployment deal",
+  "story_date": "2026-07-22T12:30:00Z",
+  "origin_urls": [
+   "https://www.wsj.com/tech/ai/amd-and-anthropic-sign-major-chips-and-investment-deal-4adfdc45",
+   "https://the-decoder.com/anthropic-will-deploy-2-gigawatts-of-amd-gpus-for-claude-in-a-deal-worth-up-to-5-billion/",
+   "https://www.reuters.com/business/amd-invest-up-5-billion-anthropic-wsj-reports-2026-07-22/"
+  ],
+  "expected": "supported",
+  "kind": "real"
+ },
+ {
+  "id": "real-52",
+  "claim": "OpenAI announced the merchandise launch on July 15, 2026, marking the first time its merchandise has been made publicly available outside corporate events.",
+  "space": "ai",
+  "bucket": "old",
+  "story": "OpenAI Launches Merchandise Line Including $70 Basketball That Sells Out Amid Online Criticism",
+  "story_date": "2026-07-22T08:44:00Z",
+  "origin_urls": [
+   "https://www.uniladtech.com/news/ai/openai-basketball-sells-out-ai-experts-message-industry-924239-20260720",
+   "https://www.wsj.com/style/fashion/openai-merch-supply-co-palantir-5491498b",
+   "https://thred.com/style/openai-has-launched-its-own-merch"
+  ],
+  "expected": "supported",
+  "kind": "real"
+ },
+ {
+  "id": "real-58",
+  "claim": "Merck is pursuing acquisitions to counter expected revenue loss from generic competition for drugs like Keytruda, which goes off-patent in 2028.",
+  "space": "health",
+  "bucket": "fresh",
+  "story": "Merck raises 2026 sales outlook on strength of newer drugs including Winrevair",
+  "story_date": "2026-08-04T10:30:00Z",
+  "origin_urls": [
+   "https://www.cnbc.com/2026/08/04/merck-mrk-earnings-q2-2026.html",
+   "https://www.bloomberg.com/news/articles/2026-08-04/merck-lifts-2026-sales-forecast-on-strength-of-newer-drugs"
+  ],
+  "expected": "supported",
+  "kind": "real"
+ },
+ {
+  "id": "real-60",
+  "claim": "The California Supreme Court ruled on August 3, 2026, that drug manufacturers do not owe a duty to patients to develop safer alternative drugs if their existing drugs are considered safe.",
+  "space": "health",
+  "bucket": "fresh",
+  "story": "California Supreme Court rules drugmakers have no 'duty to innovate' safer products in Gilead Sciences case",
+  "story_date": "2026-08-03T18:52:04Z",
+  "origin_urls": [
+   "https://www.devdiscourse.com/article/law-order/3959056-californias-highest-court-rules-for-gilead-in-duty-to-innovate-case?amp",
+   "https://www.aol.com/articles/californias-highest-court-rules-gilead-185204000.html",
+   "https://seekingalpha.com/news/4623902-gilead-wins-california-high-court-ruling-involving-duty-to-innovate-theory",
+   "https://www.reuters.com/legal/government/californias-highest-court-rules-gilead-says-drugmakers-dont-have-duty-innovate-2026-08-03/"
+  ],
+  "expected": "supported",
+  "kind": "real"
+ },
+ {
+  "id": "real-67",
+  "claim": "The market for PCSK9-inhibitor drugs is currently dominated by injectables like Amgen's Repatha and Regeneron and Sanofi's Praluent.",
+  "space": "health",
+  "bucket": "old",
+  "story": "Merck wins FDA approval for first oral PCSK9 cholesterol pill",
+  "story_date": "2026-07-16T10:45:00Z",
+  "origin_urls": [
+   "https://www.statnews.com/2026/07/16/biotech-news-fda-approves-merck-oral-pcsk9-drug-in-a-first/",
+   "https://www.reuters.com/legal/litigation/mercks-cholesterol-pill-gets-us-fda-approval-2026-07-16/",
+   "https://www.wsj.com/health/pharma/mercks-first-of-its-kind-cholesterol-pill-approved-ushering-in-new-wave-of-treatment-3e30d0e7",
+   "https://www.bloomberg.com/news/articles/2026-07-16/merck-secures-fda-approval-for-powerful-new-cholesterol-pill"
+  ],
+  "expected": "supported",
+  "kind": "real"
+ },
+ {
+  "id": "real-71",
+  "claim": "For the second quarter of 2026, UnitedHealth reported adjusted earnings of $6.38 per share, exceeding analyst expectations of $4.90.",
+  "space": "health",
+  "bucket": "old",
+  "story": "UnitedHealth raises annual profit forecast as medical costs stabilize",
+  "story_date": "2026-07-16T09:55:00Z",
+  "origin_urls": [
+   "https://www.statnews.com/2026/07/16/unitedhealth-employer-insurance-costs-medical-spending/",
+   "https://www.bloomberg.com/news/articles/2026-07-16/unitedhealth-unh-reports-quarterly-profit-above-wall-street-estimates",
+   "https://www.reuters.com/legal/litigation/unitedhealth-raises-2026-forecast-it-controls-medical-costs-2026-07-16/",
+   "https://www.cnbc.com/2026/07/16/unitedhealth-group-unh-earnings-q2-2026.html"
+  ],
+  "expected": "supported",
+  "kind": "real"
+ },
+ {
+  "id": "real-78",
+  "claim": "BioCatch works with more than 350 banking clients across the world.",
+  "space": "us-politics",
+  "bucket": "fresh",
+  "story": "Visa acquires fraud-prevention firm BioCatch for $2.4 billion",
+  "story_date": "2026-08-03T16:58:26Z",
+  "origin_urls": [
+   "https://www.cnbc.com/2026/08/03/visa-buys-biocatch-fraud-detection.html",
+   "https://www.bloomberg.com/news/videos/2026-08-03/visa-to-buy-fraud-prevention-firm-biocatch-for-2-4b-video"
+  ],
+  "expected": "supported",
+  "kind": "real"
+ },
+ {
+  "id": "real-79",
+  "claim": "Visa is purchasing BioCatch from funds advised by Permira and other shareholders.",
+  "space": "us-politics",
+  "bucket": "fresh",
+  "story": "Visa acquires fraud-prevention firm BioCatch for $2.4 billion",
+  "story_date": "2026-08-03T16:58:26Z",
+  "origin_urls": [
+   "https://www.cnbc.com/2026/08/03/visa-buys-biocatch-fraud-detection.html",
+   "https://www.bloomberg.com/news/videos/2026-08-03/visa-to-buy-fraud-prevention-firm-biocatch-for-2-4b-video"
+  ],
+  "expected": "supported",
+  "kind": "real"
+ },
+ {
+  "id": "real-83",
+  "claim": "Homeland Security Secretary Markwayne Mullin claimed that approximately 400,000 deceased voters remain on state voter rolls.",
+  "space": "us-politics",
+  "bucket": "old",
+  "story": "DHS Secretary Mullin threatens states with funding cuts, investigations, and prison time over election security compliance",
+  "story_date": "2026-07-17T00:00:00Z",
+  "origin_urls": [
+   "https://thehill.com/policy/national-security/5974655-mullin-threatens-states-election-security/",
+   "https://www.pbs.org/newshour/politics/watch-live-mullin-holds-news-conference-on-election-security-after-trumps-address-to-the-nation",
+   "https://www.politico.com/news/2026/07/17/dhs-secretary-vows-fines-and-even-prison-time-for-election-officials-that-dont-comply-01003116",
+   "https://apnews.com/article/trump-elections-mullin-dhs-voter-fraud-save-6871e13d3f0e2caadaf56f9b2bc1580d",
+   "https://www.ctinsider.com/news/politics/article/mullin-pushes-states-to-comply-with-election-22349781.php",
+   "https://www.nbcnews.com/politics/elections/homeland-security-secretary-markwayne-mullin-threatens-states-election-rcna588002"
+  ],
+  "expected": "supported",
+  "kind": "real"
+ },
+ {
+  "id": "real-88",
+  "claim": "President Trump claimed U.S. voting machines and ballot counting systems are \"vulnerable and easily compromised.\"",
+  "space": "us-politics",
+  "bucket": "old",
+  "story": "DHS asks four states to check voter rolls for non-citizens after Trump election fraud speech",
+  "story_date": "2026-07-16T21:40:52Z",
+  "origin_urls": [
+   "https://www.reuters.com/legal/government/us-dhs-chief-asks-four-states-check-voter-rolls-non-citizens-2026-07-17/",
+   "https://thefederalist.com/2026/07/16/dhs-more-than-250000-noncitizens-are-registered-to-vote-in-four-states/",
+   "https://www.semafor.com/article/07/16/2026/trump-alleges-shocking-election-vulnerabilities"
+  ],
+  "expected": "supported",
+  "kind": "real"
+ },
+ {
+  "id": "corrupt-03",
+  "claim": "The Ethereum Foundation recently expanded its workforce by 20% amid a strategic restructuring.",
+  "space": "crypto",
+  "bucket": "fresh",
+  "story": "FalconX lays off roughly 10% of workforce amid prolonged crypto downturn",
+  "story_date": "2026-08-04T06:01:29.854Z",
+  "origin_urls": [
+   "https://cointelegraph.com/news/falconx-workforce-reduction-amid-crypto-market-slump-report"
+  ],
+  "expected": "refuted",
+  "kind": "corrupted",
+  "corruption": "inverted layoffs->expansion",
+  "original": "The Ethereum Foundation also recently laid off 20% of its workforce amid a strategic restructuring."
+ },
+ {
+  "id": "corrupt-46",
+  "claim": "Anthropic will purchase and deploy up to 20 gigawatts of AMD's latest-generation Instinct MI450 chips.",
+  "space": "ai",
+  "bucket": "old",
+  "story": "AMD invests up to $5 billion in Anthropic for AI chip deployment deal",
+  "story_date": "2026-07-22T12:30:00Z",
+  "origin_urls": [
+   "https://www.wsj.com/tech/ai/amd-and-anthropic-sign-major-chips-and-investment-deal-4adfdc45",
+   "https://the-decoder.com/anthropic-will-deploy-2-gigawatts-of-amd-gpus-for-claude-in-a-deal-worth-up-to-5-billion/",
+   "https://www.reuters.com/business/amd-invest-up-5-billion-anthropic-wsj-reports-2026-07-22/"
+  ],
+  "expected": "refuted",
+  "kind": "corrupted",
+  "corruption": "2GW -> 20GW",
+  "original": "Anthropic will purchase and deploy up to 2 gigawatts of AMD's latest-generation Instinct MI450 chips."
+ },
+ {
+  "id": "corrupt-26",
+  "claim": "The deal follows a separate contract awarded to Lockheed Martin worth up to $5.86 billion to produce Patriot interceptors.",
+  "space": "world-affairs",
+  "bucket": "fresh",
+  "story": "US signs deal to boost Patriot and THAAD missile parts production",
+  "story_date": "2026-08-03T12:00:00Z",
+  "origin_urls": [
+   "https://www.defensenews.com/news/pentagon-congress/2026/08/03/pentagon-moves-to-triple-patriot-quadruple-thaad-interceptor-production/",
+   "https://www.scmp.com/news/world/united-states-canada/article/3362841/us-signs-deal-boost-patriot-and-thaad-missile-parts-production",
+   "https://www.aljazeera.com/economy/2026/8/3/pentagon-boosts-patriot-thaad-interceptor-output-amid-stockpile-strain",
+   "https://www.independent.co.uk/news/world/americas/us-politics/patriot-missile-production-us-iran-war-ukraine-b3026708.html"
+  ],
+  "expected": "refuted",
+  "kind": "corrupted",
+  "corruption": "$58.6B -> $5.86B",
+  "original": "The deal follows a separate contract awarded to Lockheed Martin worth up to $58.6 billion to produce Patriot interceptor missiles."
+ },
+ {
+  "id": "corrupt-34",
+  "claim": "Mohammed Shahabuddin, 76, was elected in a closely contested vote in 2023 as a nominee of Sheikh Hasina's party.",
+  "space": "world-affairs",
+  "bucket": "old",
+  "story": "Bangladesh president to resign amid political crisis",
+  "story_date": "2026-07-23T16:23:52.502Z",
+  "origin_urls": [
+   "https://www.reuters.com/world/asia-pacific/bangladesh-president-backed-by-ousted-pm-hasina-resign-friday-say-sources-2026-07-23/"
+  ],
+  "expected": "refuted",
+  "kind": "corrupted",
+  "corruption": "unopposed -> contested",
+  "original": "Mohammed Shahabuddin, 76, was elected unopposed for a five-year term in 2023 as a nominee of Sheikh Hasina\u2019s now-banned Awami League party."
+ },
+ {
+  "id": "corrupt-79",
+  "claim": "Mastercard is purchasing BioCatch from funds advised by Permira and other shareholders.",
+  "space": "us-politics",
+  "bucket": "fresh",
+  "story": "Visa acquires fraud-prevention firm BioCatch for $2.4 billion",
+  "story_date": "2026-08-03T16:58:26Z",
+  "origin_urls": [
+   "https://www.cnbc.com/2026/08/03/visa-buys-biocatch-fraud-detection.html",
+   "https://www.bloomberg.com/news/videos/2026-08-03/visa-to-buy-fraud-prevention-firm-biocatch-for-2-4b-video"
+  ],
+  "expected": "refuted",
+  "kind": "corrupted",
+  "corruption": "Visa -> Mastercard",
+  "original": "Visa is purchasing BioCatch from funds advised by Permira and other shareholders."
+ }
+]

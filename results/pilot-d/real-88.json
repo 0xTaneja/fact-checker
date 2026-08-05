@@ -1,0 +1,214 @@
+{
+ "claim_id": "real-88",
+ "claim": "President Trump claimed U.S. voting machines and ballot counting systems are \"vulnerable and easily compromised.\"",
+ "story_date": "2026-07-16T21:40:52Z",
+ "expected": "supported",
+ "engine": {
+  "name": "gemini",
+  "model": "gemini-3-flash-preview",
+  "verdict": "supported",
+  "confidence": 1,
+  "rationale": "Multiple independent news organizations and fact-checking groups confirmed that President Trump made these specific remarks during a primetime address on July 16, 2026. The sources provide direct quotes where he describes U.S. voting machines and ballot counting systems as 'vulnerable and easily compromised.'",
+  "sources": [
+   {
+    "url": "https://www.cbsnews.com/news/trump-falsely-alleges-voting-machines-vulnerable-easily-compromised/",
+    "title": "Trump falsely alleges voting machines are \"vulnerable\" and \"easily compromised\"",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Confirms Trump made the claim in a July 16, 2026, speech and provides the direct quote."
+   },
+   {
+    "url": "https://www.cbc.ca/news/world/fact-checking-donald-trump-national-address-election-integrity-1.7266444",
+    "title": "Fact-checking Donald Trump's national address on U.S. election integrity",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Reports that Trump described voting systems as 'vulnerable and easily compromised' during his address."
+   },
+   {
+    "url": "https://www.factcheck.org/2026/07/factchecking-trumps-election-security-speech/",
+    "title": "FactChecking Trump's Election Security Speech",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Confirms Trump used the specific phrases 'vulnerable' and 'easily compromised' regarding election infrastructure."
+   },
+   {
+    "url": "https://www.forbes.com/sites/alisondurkee/2026/07/17/trump-threatens-abc-and-nbc-broadcast-licenses-for-snubbing-his-speech/",
+    "title": "Trump Threatens ABC And NBC Broadcast Licenses For Snubbing His Speech",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Notes that Trump claimed electronic voting machines are 'vulnerable and easily compromised'."
+   },
+   {
+    "url": "https://www.cato.org/blog/trumps-rigged-election-claims-are-short-evidence-again",
+    "title": "Trump's 'Rigged Election' Claims Are Short on Evidence, Again",
+    "type": "blog",
+    "stance": "supporting",
+    "note": "Quotes Trump stating that election infrastructure is 'vulnerable and easily compromised'."
+   }
+  ]
+ },
+ "evidence_verdict": "supported",
+ "disagreement": false,
+ "stance_model": "gemini",
+ "supporting": [
+  {
+   "url": "https://www.cbsnews.com/news/trump-falsely-alleges-voting-machines-are-vulnerable-and-easily-compromised",
+   "title": "Trump falsely alleges voting machines are \"vulnerable\" and \"easily compromised\" - CBS News",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Fri, 17 Jul 2026 03:52:48 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "\"They're vulnerable and they're easily compromised, and people within our government knew that,\" the president said during the speech.",
+   "content_note": "The document states that Trump's allegations are false, citing experts and intelligence reports that indicate U.S. voting machines are secure, not connected to the internet, and backed by paper ballots."
+  },
+  {
+   "url": "https://www.aljazeera.com/news/2026/7/17/key-takeaways-from-donald-trumps-speech-on-election-security",
+   "title": "Key takeaways from Donald Trump’s controversial speech on election security | Donald Trump News | Al Jazeera",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Fri, 17 Jul 2026 04:58:58 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.9,
+   "quote": "United States President Donald Trump has delivered an extraordinary primetime speech, alleging government “cover-ups” and “vulnerability” in the nation’s electoral system.",
+   "content_note": "The document states that experts and critics found Trump's claims to be misleading, baseless, and lacking evidence."
+  },
+  {
+   "url": "https://news.wttw.com/2026/07/20/trump-doubles-down-election-fraud-claims-here-s-what-know-about-us-voting-security",
+   "title": "Trump Doubles Down on Election Fraud Claims. Here’s What to Know About US Voting Security",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "In a recent speech, Trump discussed foreign interference, noncitizen voting and vulnerabilities in the American election system — reiterating some widely disproven charges.",
+   "content_note": "The document confirms Trump made the claim but states that evidence does not corroborate assertions of actual compromise or widespread fraud, though it acknowledges technical vulnerabilities exist."
+  },
+  {
+   "url": "https://www.npr.org/2026/07/16/nx-s1-5896448/trump-election-address",
+   "title": "In primetime speech, Trump doesn't provide evidence for illegal voting",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "President Trump raised claims that the country's voting systems are vulnerable to being \"rigged and stolen,\" without providing new evidence of a single fraudulent vote cast in any election.",
+   "content_note": "The document states that Trump's claims are baseless and lack evidence, though it notes that security experts acknowledge technical vulnerabilities exist in voting systems."
+  },
+  {
+   "url": "https://www.cbsnews.com/news/trump-falsely-alleges-voting-machines-are-vulnerable-and-easily-compromised/",
+   "title": "Trump falsely alleges voting machines are \"vulnerable\" ...",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-07-16T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "\"They're vulnerable and they're easily compromised, and people within our government knew that,\" the president said during the speech.",
+   "content_note": "The document confirms Trump made the claim but asserts that the claim itself is false, citing experts and intelligence reports that state voting machines are difficult to compromise and subject to intense controls."
+  },
+  {
+   "url": "https://www.yahoo.com/news/politics/articles/trump-alleges-shocking-election-vulnerabilities-015820637.html",
+   "title": "Trump alleges 'shocking' election vulnerabilities",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-07-16T00:00:00.000Z",
+   "extracted_via": "fetch",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "He described efforts by China to obtain voter files and influence the 2020 election results, and said that US voting machines and ballot counting systems are \"vulnerable and easily compromised.\"",
+   "content_note": "The document states that Trump provided no evidence for these claims and notes that the intelligence community and his own cybersecurity chief found no evidence of such vulnerabilities impacting the 2020 election outcome."
+  },
+  {
+   "url": "https://www.kqed.org/news/12093847/trump-claimed-our-election-system-is-vulnerable-then-he-dismantled-cyber-defenses",
+   "title": "Trump Claimed Our Election System is Vulnerable. Then He Dismantled ...",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-08-04T22:51:36.446Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "President Donald Trump repeatedly claims that the American election system is vulnerable and easily compromised.",
+   "content_note": "The document confirms Trump made these claims while intending to \"parse out the actual vulnerabilities,\" suggesting a critical examination of the claims' factual basis."
+  },
+  {
+   "url": "https://kqed.org/news/12093847/trump-claimed-our-election-system-is-vulnerable-then-he-dismantled-cyber-defenses",
+   "title": "Trump Claimed Our Election System is Vulnerable. Then He Dismantled Cyber Defenses | KQED",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "17 hours ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "President Donald Trump repeatedly claims that the American election system is vulnerable and easily compromised.",
+   "content_note": "The document confirms Trump made these claims and notes that he has 'gone after electronic voting machines and ballot-counting systems.'"
+  },
+  {
+   "url": "https://www.politico.com/news/2026/07/18/trumps-rhetoric-voting-machine-flaws-01004123",
+   "title": "Trump’s rhetoric is more dangerous than voting machine flaws, experts say - POLITICO",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "3 weeks ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Election officials are warning that President Donald Trump’s assertion that America’s voting machines aren’t safe is far more dangerous than the vulnerabilities he highlighted in his Thursday night address.",
+   "content_note": "The document confirms Trump made these assertions but notes that while flaws exist, they have never been successfully exploited to change an election outcome, and experts consider his rhetoric more dangerous than the actual technical vulnerabilities."
+  },
+  {
+   "url": "https://whitehouse.gov/election-integrity",
+   "title": "Election Integrity – The White House",
+   "via": "brave:news",
+   "modality": "official",
+   "date": "3 weeks ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "We are releasing a series of previously-classified U.S. Intelligence Community Assessments and other reports proving that our government has long known these machines are extremely exposed to attack.",
+   "content_note": "The document asserts that the content of the claim is true, citing intelligence assessments that judge U.S. election infrastructure to be vulnerable to compromise by foreign adversaries."
+  }
+ ],
+ "opposing": [],
+ "context": [
+  {
+   "url": "https://www.factcheck.org/2026/07/factchecking-trumps-election-security-speech",
+   "title": "FactChecking Trump's Election Security Speech - FactCheck.org",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Fri, 17 Jul 2026 21:42:16 GMT",
+   "extracted_via": "tavily",
+   "stance": "context",
+   "confidence": 0.9,
+   "quote": "FactChecking Trump’s Election Security Speech",
+   "content_note": null
+  },
+  {
+   "url": "https://www.factcheck.org/2026/07/factchecking-trumps-election-security-speech/",
+   "title": "FactChecking Trump's Election Security Speech - FactCheck.org",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-07-17T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "context",
+   "confidence": 0.9,
+   "quote": "# FactChecking Trump’s Election Security Speech",
+   "content_note": null
+  },
+  {
+   "url": "https://www.cbsnews.com/news/fact-checking-trump-speech-on-election-security/",
+   "title": "Fact-checking Trump's speech on election security - CBS News",
+   "via": "brave:web",
+   "modality": "web",
+   "date": "3 weeks ago",
+   "extracted_via": "tavily",
+   "stance": "context",
+   "confidence": 0.8,
+   "quote": "Fact-checking Trump's s",
+   "content_note": null
+  }
+ ],
+ "pruned_irrelevant": 1,
+ "stance_errors": 0
+}

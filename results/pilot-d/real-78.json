@@ -1,0 +1,250 @@
+{
+ "claim_id": "real-78",
+ "claim": "BioCatch works with more than 350 banking clients across the world.",
+ "story_date": "2026-08-03T16:58:26Z",
+ "expected": "supported",
+ "engine": {
+  "name": "gemini",
+  "model": "gemini-3-flash-preview",
+  "verdict": "supported",
+  "confidence": 1,
+  "rationale": "The claim is confirmed by official press releases from Visa and Permira regarding Visa's $2.4 billion acquisition of BioCatch on August 3, 2026. Numerous independent news organizations, including The Jerusalem Post, The Times of Israel, and American Banker, also reported this figure as part of their coverage of the deal.",
+  "sources": [
+   {
+    "url": "https://www.visa.com/newsroom/press-releases/visa-to-acquire-biocatch",
+    "title": "Visa to acquire BioCatch",
+    "type": "official",
+    "stance": "supporting",
+    "note": "Official Visa press release stating BioCatch serves more than 350 banking clients in 21 countries."
+   },
+   {
+    "url": "https://www.permira.com/news/permira-agrees-sale-of-biocatch-to-visa",
+    "title": "Permira Agrees Sale of BioCatch To Visa",
+    "type": "official",
+    "stance": "supporting",
+    "note": "Official announcement from Permira confirming BioCatch's customer base of more than 350 financial institutions."
+   },
+   {
+    "url": "https://www.jpost.com/business-and-innovation/tech-and-start-ups/article-813245",
+    "title": "Visa buys Israel's BioCatch for $2.4b | The Jerusalem Post",
+    "type": "news",
+    "stance": "supporting",
+    "note": "News report stating BioCatch serves more than 350 banking clients across 21 countries."
+   },
+   {
+    "url": "https://www.timesofisrael.com/visa-acquires-israeli-fraud-prevention-firm-biocatch-for-2-4-billion/",
+    "title": "Visa acquires Israeli fraud prevention firm BioCatch for $2.4 billion | The Times of Israel",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Independent news coverage confirming BioCatch serves more than 350 banking clients."
+   },
+   {
+    "url": "https://www.americanbanker.com/news/what-visas-2-4b-biocatch-deal-means-for-your-bank",
+    "title": "What Visa's $2.4B BioCatch deal means for your bank | American Banker",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Article reporting that BioCatch serves more than 350 banking clients according to Visa's announcement."
+   }
+  ]
+ },
+ "evidence_verdict": "supported",
+ "disagreement": false,
+ "stance_model": "gemini",
+ "supporting": [
+  {
+   "url": "https://x.com/EastBayTimes/status/2084778785967071336",
+   "title": "@EastBayTimes: BioCatch, which uses artificial intelligence to detect fraud, works with more than 350 banking clients across the world.",
+   "via": "twitterapi:x",
+   "modality": "x-post",
+   "date": "Tue Aug 04 23:09:30 +0000 2026",
+   "extracted_via": "x-text",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "BioCatch, which uses artificial intelligence to detect fraud, works with more than 350 banking clients across the world.",
+   "content_note": null
+  },
+  {
+   "url": "https://x.com/siliconbeat/status/2084712303941812457",
+   "title": "@siliconbeat: BioCatch, which uses artificial intelligence to detect fraud, works with more than 350 banking clients across the world.",
+   "via": "twitterapi:x",
+   "modality": "x-post",
+   "date": "Tue Aug 04 18:45:19 +0000 2026",
+   "extracted_via": "x-text",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "BioCatch, which uses artificial intelligence to detect fraud, works with more than 350 banking clients across the world.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.mercurynews.com/2026/08/04/visa-to-buy-fraud-prevention-firm-biocatch",
+   "title": "Visa to buy Israeli fraud-prevention firm BioCatch for $2.4 billion in cash",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Tue, 04 Aug 2026 18:09:14 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "BioCatch works with more than 350 banking clients across the world.",
+   "content_note": null
+  },
+  {
+   "url": "https://uk.finance.yahoo.com/video/visa-buy-fraud-prevention-firm-170146491.html",
+   "title": "Visa to Buy Fraud-Prevention Firm BioCatch for $2.4 Billion",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Tue, 04 Aug 2026 08:00:00 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "BioCatch works with more than 350 banking clients across the world.",
+   "content_note": null
+  },
+  {
+   "url": "https://securitybrief.asia/story/visa-to-buy-biocatch-in-usd-2-4-billion-cash-deal",
+   "title": "Visa to buy BioCatch in USD $2.4 billion cash deal",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Tue, 04 Aug 2026 16:00:00 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "It serves more than 350 banking clients across 21 countries, including more than 100 of the world's largest banks.",
+   "content_note": null
+  },
+  {
+   "url": "https://investor.visa.com/news/news-details/2026/Visa-to-Acquire-BioCatch/default.aspx",
+   "title": "Visa to Acquire BioCatch - Visa - Investor Relations",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "BioCatch protects 1.8 billion devices and 760 million users around the world, serving more than 350 banking clients in 21 different countries, including more than 100 of the largest banks globally.",
+   "content_note": null
+  },
+  {
+   "url": "https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.22626.html",
+   "title": "Visa to Acquire BioCatch | Visa",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-08-03T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "BioCatch protects 1.8 billion devices and 760 million users around the world, serving more than 350 banking clients in 21 different countries, including more than 100 of the largest banks globally.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.biocatch.com/press-release/biocatch-to-join-visa?hs_amp=true",
+   "title": "Visa to acquire BioCatch",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-08-03T08:47:15.735Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "BioCatch protects 1.8 billion devices and 760 million users around the world, serving more than 350 banking clients in 21 different countries, including more than 100 of the largest banks globally.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.eastbaytimes.com/2026/08/04/visa-to-buy-fraud-prevention-firm-biocatch/",
+   "title": "Visa to buy Israeli fraud-prevention firm BioCatch for $2.4 billion in cash – East Bay Times",
+   "via": "brave:web",
+   "modality": "web",
+   "date": "14 hours ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "BioCatch works with more than 350 banking clients across the world.",
+   "content_note": null
+  },
+  {
+   "url": "https://disruptionbanking.com/2026/08/03/visa-acquires-biocatch-for-2-4-billion-to-fight-ai-powered-fraud",
+   "title": "Visa Acquires BioCatch for $2.4 Billion to Fight AI-Powered Fraud | Disruption Banking",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "2 days ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "It serves more than 350 banking clients across 21 countries, including over 100 of the world’s largest banks.",
+   "content_note": null
+  },
+  {
+   "url": "https://americanbanker.com/payments/news/what-visas-2-4b-biocatch-deal-means-for-your-bank",
+   "title": "What Visa's $2.4B BioCatch deal means for your bank | American Banker",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "2 days ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "BioCatch protects 760 million users and serves more than 350 banking clients, analyzing 19 billion sessions a month, according to Visa's Monday announcement.",
+   "content_note": null
+  }
+ ],
+ "opposing": [],
+ "context": [
+  {
+   "url": "https://x.com/maddmattieb/status/2084824298510811566",
+   "title": "@maddmattieb: WAKE-UP….SNAP OUT OF IT.\n\nEveryone’s arguing about whether the CLARITY Act passes.\n\nMeanwhile @Visa acquired BioCatch fo",
+   "via": "twitterapi:x",
+   "modality": "x-post",
+   "date": "Wed Aug 05 02:10:21 +0000 2026",
+   "extracted_via": "x-text",
+   "stance": "context",
+   "confidence": 0.5,
+   "quote": "Meanwhile @Visa acquired BioCatch fo",
+   "content_note": null
+  },
+  {
+   "url": "https://x.com/prabhakarg_/status/2084743033824936262",
+   "title": "@prabhakarg_: Visa BioCatch \nhttps://t.co/GfAtSpFCN5\nBioCatch’s behavioral device intelligence expertise,multi-signal fraud,account ta",
+   "via": "twitterapi:x",
+   "modality": "x-post",
+   "date": "Tue Aug 04 20:47:26 +0000 2026",
+   "extracted_via": "x-text",
+   "stance": "context",
+   "confidence": 0.5,
+   "quote": "BioCatch’s behavioral device intelligence expertise,multi-signal fraud,account ta",
+   "content_note": null
+  },
+  {
+   "url": "https://www.biocatch.com",
+   "title": "BioCatch - Behavioral Intelligence to Prevent Fraud & Build Trust",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "context",
+   "confidence": 0.9,
+   "quote": "BioCatch Connect is a next-generation fraud and financial crime platform that unites real-time telemetry, behavioral analysis, and predictive intelligence to detect and prevent account opening fraud, account takeover, social engineering scams, and mule accounts every day, on every device.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.biocatch.com/press-release/biocatch-to-join-visa",
+   "title": "Visa to acquire BioCatch",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-08-03T08:47:14.428Z",
+   "extracted_via": "tavily",
+   "stance": "context",
+   "confidence": 0.9,
+   "quote": "BioCatch Connect is a next-generation fraud and financial crime platform that unites real-time telemetry, behavioral analysis, and predictive intelligence to detect and prevent account opening fraud, account takeover, social engineering scams, and mule accounts every day, on every device.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.calcalistech.com/ctechnews/article/hyw9uz0smg",
+   "title": "Visa acquires Israeli fraud prevention company BioCatch for $2.4 billion | Ctech",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "2 days ago",
+   "extracted_via": "tavily",
+   "stance": "context",
+   "confidence": 0.9,
+   "quote": "The company, which is being purchased from private equity firm Permira, develops technology that helps financial institutions detect fraud before transactions take place.",
+   "content_note": null
+  }
+ ],
+ "pruned_irrelevant": 1,
+ "stance_errors": 0
+}

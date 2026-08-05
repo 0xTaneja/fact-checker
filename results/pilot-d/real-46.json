@@ -1,0 +1,189 @@
+{
+ "claim_id": "real-46",
+ "claim": "Anthropic will purchase and deploy up to 2 gigawatts of AMD's latest-generation Instinct MI450 chips.",
+ "story_date": "2026-07-22T12:30:00Z",
+ "expected": "supported",
+ "engine": {
+  "name": "gemini",
+  "model": "gemini-3-flash-preview",
+  "verdict": "supported",
+  "confidence": 1,
+  "rationale": "The claim is confirmed by an official AMD press release and multiple independent technology news outlets. The agreement specifies the deployment of up to 2 gigawatts of AMD Instinct MI450 Series GPUs in Helios rack-scale solutions, with the first phase beginning in the first half of 2027.",
+  "sources": [
+   {
+    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH1txQLNhQF_SdBmFx-7BeUbdVHU3SUwB21SERE6jYQK5-3x4cx8aZwtCsVPYs2_haePu_4ouB9tSViGXyTAIPNU2idHSLYcwnSy0dwz30LnafTKIurvxBLaNcpIMzhJCQnQuUcc3zs5a5G-FwQUiU-d7yMyYZ5S00=",
+    "title": "AMD and Anthropic Announce Strategic Partnership to Deploy up to 2 Gigawatts of AMD Instinct MI450 Series GPUs - AMD Newsroom",
+    "type": "official",
+    "stance": "supporting",
+    "note": "Official press release from AMD's newsroom confirming the 2GW deployment deal."
+   },
+   {
+    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQESWQ6C76eRKzhZeT0tZcWV5vWAPHImcnxmIw5JSQiYON2vgzp_WNayQD5TXhN_eg-zHO0GGHpEyVokXCYK8uhjYfsBOVm4omeSzdXx-ehtKTzQKB9EhuUi19ShBK1BJGrw2EUu9VQRknR2FQXCgGkV5JwelHJ4UlTRGFmU7HOHw9QWEIqqm3_vctVUlM3mmO6eW0Qq-YOrX35FSq3w66Sm",
+    "title": "AMD to supply Anthropic with 2 gigawatts of Instinct MI450 GPUs — will invest up to $5 billion in the Claude developer, which is already using MI355X GPUs | Tom's Hardware",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Independent tech news report detailing the hardware specifications and the $5 billion investment."
+   },
+   {
+    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEBxr-UHSiad3PWdoaAVoKdxrW_VyqtnMYvPzoSR3hZLAh8Gdv3S33gppFlzqq8jh2xZarEW6WdkO7i2F_w-MLK3dV8M12w5L1mCHWGgLIXodbg2-xd2lNkT5L9nQVwYyNOeiYoFtAcEy0Xyavd7k7JkfulLqshEczh18z0Xhfu_pNJcm8eDq-KJVLrmqy2wfGBP0jjtFZX",
+    "title": "Anthropic to deploy 2 gigawatts of AMD Instinct MI450 chips - Evertiq",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Electronics industry news confirming the use of MI455X GPUs and Venice CPUs in the deal."
+   },
+   {
+    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGk_sDqbrulrkBmEe439hj0RXGESToUOZnZnwXMkib_Ly2zpakhMRuJeHJc5gg3nWawnF8618NYEinK2YG_1YDAa0zd6qDERUxECvZFx67v6d2L2ecvBwx9cOZcIQd7fvi-5IqGi6S6tei2uz6ZufZDOqrDcs7Wp91ulImeoizZytpld9yl5D1g21dmIvzitH9H4AAitzLbAibYh_2z32zSZw==",
+    "title": "AMD to Invest Up to $5 Bn in Anthropic, Supply Up to 2 GW of MI450 GPUs | AIM",
+    "type": "news",
+    "stance": "supporting",
+    "note": "AI news outlet reporting on the strategic partnership and the software optimization collaboration."
+   },
+   {
+    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGlkBwRlVX0zsvLhETWcNiEJC-DPvo2kYcEniy4PMRBDWno4sO3WbqXQf0VYjUo0MiuYoKBamJWfLi2jyE9yRlD8BD1Xti3r9EPwFLG7ytn0vHfo11jxW1bIjqsQRIlbi9Jr8sY1vsYQMVZM4JJ7FDrZSyj_knHUZx7HCIOCpsB65GLfELbyFqiqrub3pacX9dcVNDXOqyBAJMdDr9nK5Rg33PfFiK0gsNunmBjq7moyOoaSkA-esm5Paf59Q==",
+    "title": "Anthropic to deploy gigawatt levels of capacity with AMD chips - Structure Research",
+    "type": "other",
+    "stance": "supporting",
+    "note": "Digital infrastructure analyst firm confirming the 2GW infrastructure capacity expansion."
+   }
+  ]
+ },
+ "evidence_verdict": "supported",
+ "disagreement": false,
+ "stance_model": "gemini",
+ "supporting": [
+  {
+   "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262047368-amd-anthropic-ai-cpu-gpu-nvda-instinct-mi450-tradingkey",
+   "title": "AMD to Invest $5 Billion in Anthropic, Signs Multi-Billion Dollar AI Chip Orders, Striking at Heart of Nvidia’s Monopoly",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Wed, 22 Jul 2026 00:00:00 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.9,
+   "quote": "AMD to Invest $5 Billion in Anthropic, Signs Multi-Billion Dollar AI Chip Orders, Striking at Heart of Nvidia’s Monopoly",
+   "content_note": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESfAHuR6pN9sl-CRK_DVirl5axrreq40sVOfS63Dk8YHHhl6Y48Qqj0D0DqYFXHXxGM3DTSbhIWI0_rQWc-4yiaDFsngl5OvTaZpbfbUDA6mBz0JuAAn12UX0PcP_jC90Gx_pRB-xW4dxEcMFByi1AtBKVJPo8wH-e7EhsRVs%3D",
+   "title": "Anthropic has signed an investment agreement worth up to $5 billion to purchase AMD's latest generation chip, the 'Instinct MI450'. - GIGAZINE",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Thu, 23 Jul 2026 04:20:00 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Anthropic plans to purchase up to 2GW worth of 'Instinct MI450' series GPUs.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.linkedin.com/posts/m-morales-192b46_amd-and-anthropic-announce-strategic-partnership-activity-7486043184536449025-uNJi",
+   "title": "AMD Partners with Anthropic on AI and GPU Collaboration | M Morales posted on the topic | LinkedIn",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Anthropic will deploy up to 2 gigawatts of AMD Instinct™ MI450 Series GPUs in AMD Helios™ rackscale solutions, starting in H1 2027.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.cnbc.com/2026/07/22/amd-anthropic-ai-chip-investment.html",
+   "title": "AMD to invest up to $5 billion in Anthropic as part of computing power deal",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "As part of the deal, Anthropic will deploy 2 gigawatts of the AMD Instinct MI450 Series GPUs in AMD Helios rack-scale solutions.",
+   "content_note": null
+  },
+  {
+   "url": "https://ir.amd.com/news-events/press-releases/detail/1292/amd-and-anthropic-announce-strategic-partnership-to-deploy-up-to-2-gigawatts-of-amd-instinct-mi450-series-gpus",
+   "title": "AMD and Anthropic Announce Strategic Partnership to Deploy Up to 2 Gigawatts of AMD Instinct MI450 Series GPUs :: Advanced Micro Devices, Inc. (AMD)",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-07-22T13:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "AMD and Anthropic today announced a strategic partnership to deploy up to 2 gigawatts of AMD Instinct MI450 Series GPUs in AMD Helios rack-scale solutions, with deployment of the first gigawatt beginning in the first half of 2027.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.cnbc.com/amp/2026/07/22/amd-anthropic-ai-chip-investment.html",
+   "title": "AMD to invest up to $5B in Anthropic as part of computing power deal",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-07-22T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "As part of the deal, Anthropic will deploy 2 gigawatts of the AMD Instinct MI450 Series GPUs in AMD Helios rack-scale solutions.",
+   "content_note": null
+  },
+  {
+   "url": "https://wtvbam.com/2026/07/22/amd-to-invest-up-to-5-billion-in-anthropic-wsj-reports/",
+   "title": "AMD to sell Anthropic tens of billions in AI servers, invest up to $5 billion in startup | WTVB | 1590 AM · 95.5 FM | The Voice of Branch County",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-07-22T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Anthropic will buy up to two gigawatts of AMD’s latest-generation Instinct MI450 chips, starting in the first half of 2027, the companies said.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.tomshardware.com/tech-industry/amd-to-supply-anthropic-with-2-gigawatts-of-instinct-mi450-gpus",
+   "title": "AMD to supply Anthropic with 2 gigawatts of Instinct MI450 GPUs — will invest up to $5 billion in the Claude developer, which is already using MI355X GPUs | Tom's Hardware",
+   "via": "brave:web",
+   "modality": "web",
+   "date": "2 weeks ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "AMD will deploy up to 2 gigawatts of Instinct MI450 Series GPUs for Anthropic and make a strategic equity investment of up to $5 billion in the Claude developer; the companies have announced in a joint press release.",
+   "content_note": null
+  },
+  {
+   "url": "https://thenextweb.com/news/amd-anthropic-5-billion-investment-2gw-helios-mi450",
+   "title": "AMD is investing $5 billion in Anthropic and deploying 2 gigawatts of Helios GPUs to run Claude",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "2 weeks ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "AMD and Anthropic announced a strategic partnership on Tuesday that commits AMD to invest up to $5 billion in Anthropic and deploy up to 2 gigawatts of AMD Instinct MI450 Series GPUs in Helios rackscale solutions to run Claude.",
+   "content_note": null
+  },
+  {
+   "url": "https://evertiq.com/design/2026-07-23-anthropic-to-deploy-2-gigawatts-of-amd-instinct-mi450-chips",
+   "title": "Anthropic to deploy 2 gigawatts of AMD Instinct MI450 chips",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "2 weeks ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The partnership includes an agreement to deploy up to 2 gigawatts of AMD Instinct MI450 Series GPUs in AMD Helios rack-scale solutions, with deployment of the first gigawatt beginning in the first half of 2027, AMD said in a press release.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.theverge.com/ai-artificial-intelligence/969285/amd-anthropic-ai-infrastructure-deal",
+   "title": "AMD commits up to $5 billion to Anthropic | The Verge",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "2 weeks ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "As part of the new partnership, Anthropic will deploy up to 2 gigawatts of AMD’s Instinct MI450 AI GPUs using the chipmaker’s new Helios rack-scale system, as reported earlier by The Wall Street Journal.",
+   "content_note": null
+  }
+ ],
+ "opposing": [],
+ "context": [],
+ "pruned_irrelevant": 2,
+ "stance_errors": 0
+}

@@ -1,0 +1,689 @@
+Running gemini on 25 claims…
+[gemini] using model: gemini-3-flash-preview (58 models visible)
+
+[gemini] real-03 ✓ verdict=supported (expected supported) conf=1 16045ms
+  claim: The Ethereum Foundation also recently laid off 20% of its workforce amid a strategic restructuring.
+  rationale: Independent sources, including the official Ethereum Foundation blog and multiple reputable news outlets, confirm that the foundation laid off 54 employees (app
+   - [supporting|official] The EF's new structure - Ethereum Foundation Blog https://blog.ethereum.org/2026/06/23/the-efs-new-structure
+   - [supporting|news] Ethereum Foundation cuts 20% of staff in sweeping restructure - Investing.com https://www.investing.com/news/cryptocurrency-news/ethereum-foundation-cuts-20-of-staff-in-sweeping-restructure-3495821
+   - [supporting|news] Ethereum Foundation Cuts 20% of Staff in Sweeping Reorganization | The Defiant https://thedefiant.io/news/blockchains/ethereum-foundation-cuts-20-of-staff-in-sweeping-reorganization
+   - [supporting|social] Vitalik Buterin on X https://x.com/VitalikButerin/status/2069428396661051587
+   - [supporting|news] Ethereum Foundation Cuts 20% of Workforce as Chain Enters 'Third Iteration' - Galaxy https://www.galaxy.com/insights/research/ethereum-foundation-cuts-20-percent-workforce/
+  api-level sources (14):
+   * investing.com https://www.investing.com/news/cryptocurrency-news/ethereum-foundation-cuts-20-of-staff-in-sweeping-restructure-4756082
+   * blockhead.co https://www.blockhead.co/2026/06/24/ethereum-foundation-cuts-54-staff-and-reorganises-into-five-operating-clusters/
+   * blockhead.co https://www.blockhead.co/2026/06/24/ethereum-foundation-cuts-54-staff-and-reorganises-into-five-operating-clusters/
+   * blockhead.co https://www.blockhead.co/2026/06/24/ethereum-foundation-cuts-54-staff-and-reorganises-into-five-operating-clusters/
+   * galaxy.com https://www.galaxy.com/insights/research/ethereum-foundation-layoffs-20-percent-workforce-third-iteration-2026
+   * thedefiant.io https://thedefiant.io/news/blockchains/ethereum-foundation-cuts-20-percent-staff-reorganization
+   * bankless.com https://www.bankless.com/read/news/the-ethereum-foundation-reveals-new-structure
+   * forklog.com https://forklog.com/en/ethereum-foundation-to-cut-expenses-by-40-and-restructure-governance/
+   * galaxy.com https://www.galaxy.com/insights/research/ethereum-foundation-layoffs-20-percent-workforce-third-iteration-2026
+   * galaxy.com https://www.galaxy.com/insights/research/ethereum-foundation-layoffs-20-percent-workforce-third-iteration-2026
+   * galaxy.com https://www.galaxy.com/insights/research/ethereum-foundation-layoffs-20-percent-workforce-third-iteration-2026
+   * binance.com https://www.binance.com/en/square/post/337226972098401
+   * binance.com https://www.binance.com/en/square/post/337226972098401
+   * ethereum.org https://blog.ethereum.org/2026/06/23/ef-structure
+
+[gemini] real-07 ✓ verdict=supported (expected supported) conf=1 17329ms
+  claim: Williams joined the Treasury Department in February 2025, having previously been head of policy at G
+  rationale: Official U.S. Treasury Department records and multiple independent news reports confirm that Tyler Williams was appointed as Counselor to the Secretary in Febru
+   - [supporting|official] Treasury Department Announces New Appointments | U.S. Department of the Treasury https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG6ZSjC9SHMlxMEeYGSvCofL19PN2NYEZQBDXb2e6uSHywWyqOqtJc0l1i-Iox3YT5K-JKo7HiPwzKfL6KGk3YXsnBeEx_A665cNkWPl6Dd5AFNrhhtagXogRaQAMKwqXYeNaNApnT93GXj
+   - [supporting|news] Treasury Taps Crypto Expertise with Tyler Williams Appointment - The Global Treasurer https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEgHUqX1BVDlGVfLZYVgI8OYXSbVGod1OK5082-zPqcQLgMsOmPYZ3cQALxCnRog3UGBi3tLI0uVUhiIM2eyl7xH4RbzyifUrI8N9cUHr4zU3vFVyahpqUsQYCg75tYUGtg4kww-8-G8USK_N8SxOJ3GiWtRAS4NAgqGjMNL1v5zVQtppnAdQIF40iD4bbgtjMbqUHSKvORKOQvbZ7a0DYvhQjf
+   - [supporting|news] US Treasury's top Bitcoin adviser Tyler Williams exits after 17 months - Crypto Briefing https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG0daQECXBFnzYU1KgJsJNRXLdOCuFpA4KILqCbsxU8Zm3zuauU1lu_3-adN1rgwzRxIznuGxjFmbYtpBtbEmZ2ueuwT9kVnqpe-qkpikRLAvgMJZWSfbZmx5kJnpxRuGsra1EIGzPE1wQiq56zU2kue3DPDRFxBWfEHV9-JiAq
+  api-level sources (17):
+   * bitget.com https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEILoQBTNI42HFjnrcfemRhKNDzYM7lpzW8Uun5L8nmuXEJk6n37KNr61SM5QjIjut0IkMbujfPvrqLXcAaD08Gmgr8qD5rfAySaUGl_QIPm_Sw_w9WOra0ihJEobl8A_nwaR9H3rAi
+   * kucoin.com https://www.kucoin.com/news/flash/us-treasury-s-top-bitcoin-adviser-tyler-williams-exits-after-17-months
+   * kucoin.com https://www.kucoin.com/news/flash/us-treasury-s-top-bitcoin-adviser-tyler-williams-exits-after-17-months
+   * treasury.gov https://home.treasury.gov/news/press-releases/sb0032
+   * treasury.gov https://home.treasury.gov/news/press-releases/sb0032
+   * treasury.gov https://home.treasury.gov/news/press-releases/sb0032
+   * cryptobriefing.com https://cryptobriefing.com/treasury-bitcoin-adviser-tyler-williams-exits/
+   * theglobaltreasurer.com https://www.theglobaltreasurer.com/2025/02/27/treasury-taps-crypto-expertise-with-tyler-williams-appointment/
+   * theglobaltreasurer.com https://www.theglobaltreasurer.com/2025/02/27/treasury-taps-crypto-expertise-with-tyler-williams-appointment/
+   * top1000funds.com https://www.top1000funds.com/wp-content/uploads/2013/05/130529_Investment-consultants-and-institutional-corruption.pdf
+   * sec.gov https://www.sec.gov/Archives/edgar/data/832808/000091957421005625/d811-05555_21.htm
+   * binance.com https://www.binance.com/en-IN/square/post/351999429421585
+   * cryptonews.net https://cryptonews.net/news/legal/33243063/
+   * abacademies.org https://www.abacademies.org/articles/jiacsvol19no72013.pdf
+   * cryptobriefing.com https://cryptobriefing.com/treasury-bitcoin-adviser-tyler-williams-exits/
+   * cryptobriefing.com https://cryptobriefing.com/treasury-bitcoin-adviser-tyler-williams-exits/
+   * valuethemarkets.com https://www.valuethemarkets.com/cryptocurrency/news/tyler-williams-resigns-implications-for-us-crypto-regulation
+
+[gemini] real-09 ✓ verdict=supported (expected supported) conf=1 18989ms
+  claim: Samsung Electronics announced plans to add native stablecoin support to Samsung Wallet during the Ga
+  rationale: Independent reports from multiple reputable news organizations confirm that Samsung announced native stablecoin support for Samsung Wallet during the Galaxy Unp
+   - [supporting|news] Samsung confirms stablecoin support is coming to Samsung Wallet - SamMobile https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGlOQQdmynED6yMi56YWlWsuqxhmQNAG6O_ZCm4Gp_2Xm074lftLihkTjI2s559Z4O8x-S1hqp_Yu6uh8ZfLV8HigQ1zA1g55V0X6At7KUGTRB9Ayiwnkd2TQRdfXWEKYt-F2bOfgFDcpIoQl48uNGeQ2F1FIvgOGrc6miRPu20097Dc6gn9ivchujrJKsxQwCzTguZsA==
+   - [supporting|news] Samsung Integrates Stablecoins Into Mobile Wallet - PYMNTS.com https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGETpxzg6WI5YGcYoTkP1ctdgs8lF3OT7rpZH8aaN0XYAdTOCqpn42XXDFjh3V5sX53O65NpzrV1bTPhDUkCDggbnF79_d1At8KyEV1eBA96xsdUEKPnmeleBMUQuCKSC2DCYgnxlH-yPB-ufPXgwVIaTtY_qSGdAlNooKLleyPRIW4crMRQcWDmJOPSVpRFf7li3o7LZxwk77GYnOvHXYJtfRqT6_wXhbRp6o=
+   - [supporting|news] Samsung Wallet plans stablecoin support in digital payments expansion - TradingView https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGwrcyQVc7wEjGPC7g0eKwtNUjmF8vYBaeTEgt2Hrww4WJh-q0w_Cn_4beVwVTLlcp8q0QR4nexvWV79CsDutlt5B2dW9vqKTB6PT_RgAfm65C_wrl_rWIAR25sok7vkt7wN3lmfRm2NrR_0af8QHx4tccAyw2EJNkirKpCrN19fISzD-ATY9pE6_6qmm8LRnKiPRA5qxNnb5s-0oI9S5p0Fe3T6AGhSL_rD46ckf912VycQshiluXGlt_0dg==
+   - [supporting|news] Samsung Electronics moves to add stablecoins to Wallet, spotlighting USDC - CHOSUNBIZ https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGd5IA6kZkbUchtc2hM1Vr_aX3wK-uLDCI2zbRM37iocZRswCTeZpyYgkJSdQpcpmW-svbwJ8KK5_n8EieBYohvIThzj0_BqoCDBXcF2nwFzA5FY2kzCwauTmg3f3ty9T9Pcg65CAV0pmmWpzPrbNrO5az2VZGHNqUUgnJevsiBXKE=
+   - [context|official] [Infographic] [Galaxy Unpacked July 2026] Highlights From Galaxy Unpacked - Samsung Newsroom https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF26x9b_S6f50zhe8bx3xL4lRm1rCQxhExyIgQyUVemSDPtKGMd_XW7G-wejpTpvOSu6GKG1eRQwfK2AdzrhrCyOpQ5gvXBls4KHbfttxAeGyXl_3AIhKtSoMyXxLViHPoRTxYmDpv3zRl84l3o3aZtSWM3miwtXii7kfMihWTeRsxoqHo2xjyGI9tgU6-DlVuzniL4gbwC
+  api-level sources (17):
+   * chosun.com https://biz.chosun.com/en/en-finance/2026/07/29/SQAMZSTKYBCRHMHGD6JEGG74ZA/
+   * sammobile.com https://www.sammobile.com/news/samsung-confirms-stablecoin-support-is-coming-to-samsung-wallet/
+   * sammobile.com https://www.sammobile.com/news/samsung-confirms-stablecoin-support-is-coming-to-samsung-wallet/
+   * pymnts.com https://www.pymnts.com/cryptocurrency/2026/samsung-wallet-plans-stablecoin-integration-to-build-mobile-financial-hub/
+   * coinlaw.io https://coinlaw.io/samsung-wallet-stablecoin-support/
+   * coinlaw.io https://coinlaw.io/samsung-wallet-stablecoin-support/
+   * samsung.com https://news.samsung.com/uk/interview-galaxy-unpacked-july-2026-inside-the-design-behind-the-latest-galaxy-z-series-and-galaxy-watch
+   * samsung.com https://news.samsung.com/uk/interview-galaxy-unpacked-july-2026-inside-the-design-behind-the-latest-galaxy-z-series-and-galaxy-watch
+   * tradingview.com https://www.tradingview.com/news/cointelegraph:77b7ec68b094b:0-samsung-wallet-plans-stablecoin-support-in-digital-payments-expansion/
+   * pymnts.com https://www.pymnts.com/cryptocurrency/2026/samsung-wallet-plans-stablecoin-integration-to-build-mobile-financial-hub/
+   * samsung.com https://news.samsung.com/in/infographic-galaxy-unpacked-july-2026-highlights-from-galaxy-unpacked
+   * cryptonews.net https://cryptonews.net/news/finance/33247889/
+   * cryptonews.net https://cryptonews.net/news/finance/33247889/
+   * cryptoslate.com https://cryptoslate.com/samsung-wallets-stablecoin-plan-could-redraw-crypto-distribution-while-its-biggest-decisions-are-still-unannounced/
+   * samsung.com https://news.samsung.com/global/interview-galaxy-unpacked-july-2026-inside-the-design-behind-the-latest-galaxy-z-series-and-galaxy-watch
+   * samsung.com https://news.samsung.com/global/interview-galaxy-unpacked-july-2026-inside-the-design-behind-the-latest-galaxy-z-series-and-galaxy-watch
+   * samsung.com https://news.samsung.com/global/galaxy-unpacked-july-2026-a-first-look-at-galaxy-z-fold8-ultra-galaxy-z-fold8-and-galaxy-z-flip8
+
+[gemini] real-16 ✓ verdict=supported (expected supported) conf=1 21673ms
+  claim: The attacker bridged the stolen USDC to Ethereum and swapped it into approximately 12,467 ETH at an 
+  rationale: Multiple independent blockchain security firms and news outlets confirm that the AFX Trade exploiter bridged $24.15 million in stolen USDC to Ethereum on July 2
+   - [supporting|official] Newsletter - July 2026 - BlockSec https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGSYx743Ongu6qlO5Btsz1RX_hXBmHBW4PZJSX2Kbp3bgmLlhLp-3F4O17dQPSmvaycq5rgdxz2XSqdu-pylScx1cleU9rIPpjvph78Z50NYMpm4SfaJ_bNeqszhL6DhJ2Bqd6E5Dp5VRKfuvHpsgUxnNxnE2tzuYU=
+   - [supporting|news] AFX Trade Loses $24M in Bridge Exploit, Offers Hacker 30% Bounty | KuCoin https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEPBC6mctyMgivPtBa8gH3KUuj6hFO8KK59Wzy2K24FBfzcDYleA1E5h89GpYK200oQLZk7Wkvdo_LDxzFJsaazqR91yv-oMagrK7zuN9oQJOC46yB66ee6tDyh_U6nHFDa46QTXgpKkiOhn_cu1ENZugsI-DM_dkTzsA13vns0RAHAIZaBa5PNdYQc9xoFf9KQdZqU0w==
+   - [supporting|news] AFX Trade offers exploiter $7.2M bounty to return 70% of stolen funds - Crypto Briefing https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHCM8lyLmCB-nw0SD9ZrrP46b6xW45Hw-rHiYsyRQnPAdl85p2OdFtT-bptrXWYK0nvaVW4QCF0S6akHr7HuV_cMEwNQwS2L1r77SogMlq5xjQMJ2IyXC1yXmfeBJcSkPA-FalS5s181gv_Ec7QQ7X2jEPxVw==
+   - [supporting|news] AFX Trade Halts Bridge Operations After $24.15M USDC ... - ForkLog https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGoFGCsD-X1K8O0jU72l6M0r9jPXva55Hm7SBeemipkg5lizb8cYivxnFtbwhGomEoToth6OsdypQFsfCpWXvB0vpPbAl3mj3e_FWfd8-4qZt-wrgE43fIB5IryCuWVuodcW60tCVITuLvxTREWw_0-Ot29Ofn4suhuvKbBN6NOtKVldbV_JH4ieSnp3g==
+   - [supporting|news] AFX Trade Hack: Arbitrum Perp DEX Loses $24M as Bridge Keys Are Compromised https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFS6gkbI2e1Oi6j-KHyPI8Nuz3bHbp6uWj402QRa1koLBb3XKvop8sxkNrNu4NIgXXigk6Um-rJhKvcrdH4P_PchUsub5L-903VX_0AB9IMKkTJdwqWbAiNuNtNGIvGXgsoEeOB7Pfbn1ibHkmL7ISR6ENpeXYmPsY=
+  api-level sources (15):
+   * lcx.com https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFyU0ipjKt_jqVLNJ7pNyuavMndKyRnV32TYreaQCf4iDvq3SxQF-Jyt5ylbORogdeSuMsJX4dOWX_SX_UBVVwsDHVo1lDfoGULXVygcbTzjapgxgF-EgnnIVyqXRldI606F2GlSeKw2G_p5tOU28ntSAp02HVlIzBq8K-570LpGU04NX276L4=
+   * lcx.com https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFyU0ipjKt_jqVLNJ7pNyuavMndKyRnV32TYreaQCf4iDvq3SxQF-Jyt5ylbORogdeSuMsJX4dOWX_SX_UBVVwsDHVo1lDfoGULXVygcbTzjapgxgF-EgnnIVyqXRldI606F2GlSeKw2G_p5tOU28ntSAp02HVlIzBq8K-570LpGU04NX276L4=
+   * cryptoticker.io https://cryptoticker.io/en/afx-trade-hack-bridge-exploit-arbitrum/
+   * primexbt.com https://primexbt.com/news/afx-trade-loses-24-million-in-usdc-to-arbitrum-bridge-exploit/
+   * kucoin.com https://www.kucoin.com/news/flash/afx-trade-loses-24m-in-bridge-exploit-offers-hacker-30-bounty
+   * cryptobriefing.com https://cryptobriefing.com/afx-trade-24m-exploit-hacker-bounty/
+   * cryptobriefing.com https://cryptobriefing.com/afx-trade-exploiter-white-hat-deal/
+   * kucoin.com https://www.kucoin.com/news/flash/afx-trade-suffers-24m-loss-after-bridge-keys-compromised
+   * kucoin.com https://www.kucoin.com/news/flash/afx-trade-hacker-converts-12-467-eth-to-btc-after-24m-usdc-theft
+   * bingx.com https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF9ZXytDDEZvKVleFU68grWzZ6fWquxNtxeTGjCh8Mf-KCVOovEKbwUIicP4atHzkjvgv10ZGSJD7G9slVzg5ddVKWwG01rsBinaAlc3ycnyC44HYbA65HS2-3H8XjLaajk25r2bm2pC9XwWjqzYFfEs3P1M3CJEKrHMun6CscJ2oXfqmk0z0U_TjETeJkBhSYdPdFjmSVdmLsQJOQrClo=
+   * coinmarketcap.com https://coinmarketcap.com/top-stories/6a62bb53e80786547421ba8e/
+   * moomoo.com https://www.moomoo.com/news/post/73402550/arbitrum-based-afx-trade-drained-of-24-million-after-bridge
+   * blocksec.com https://blocksec.com/blog/defi-security-incidents-afx-trade-ostium
+   * blocksec.com https://blocksec.com/blog/defi-security-incidents-afx-trade-ostium
+   * forklog.com https://forklog.com/en/afx-trade-halts-bridge-operations-after-24-15m-usdc-withdrawal/
+
+[gemini] real-21 ✓ verdict=supported (expected supported) conf=1 26937ms
+  claim: The tariffs affect countries that provide over 99% of American imports.
+  rationale: Independent reports from the Associated Press and The Guardian confirm that the Section 301 tariffs imposed in July 2026 target 60 economies, including major pa
+   - [supporting|news] Twenty-five states file lawsuit challenging Trump's latest tariffs on India and 58 other countries https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH9sBBNWv3jvIz-aCQaZHliJDHzkYo894RD01YqMHSgBOnsQ7Gq_UCcSX6Ssq_BYipgAMRjMPQnM8dPChDlwoz7Xj0S-9xWCx8FBiUSlIYHUQYg2DUXOWAaIeru8EQYOehJ8KG9Ks_h7opmhIhEw3C-r5rMaERMdjVB26QkT6Zu9PmU_ilC2vrn21cPv7nAO6b8ARjydUbA6GYXZzs5KNIkaYkvHMa4HEN2QLosi3BbstUL68UovIbnxFoCRB_HWWzR45MembdzE1ps
+   - [supporting|news] US states sue Trump administration over new tariffs on 60 trading partners https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFLlOFvWGhZVbuvyT6JNvFKSy6HY8xFVQRIrSkkLhKTxGc7KtmCGJeM0EPQvivmo0mKDd8wJwEIFsI7XSJ6XKR3MC51Gbq0qF9rVGoY4o0SbGnn14sevMRHFTjaG3KWLT4s-6zOJjz6695M8N-l-BDrMcDX49LfllRQR8uiU4pod1hHwWeKzG0XvbTGWg==
+   - [context|official] Actions by the United States in the Investigations under Section 301... of 60 Economies https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEBbIuF3QM10d_vTr1hbx9fUmRBEalduM4EdBWlwjSvri4WA5_GMKzsC6SUcj368dmaFy6v_tEUhlyjJMGWurebG6ByzmOr7d7FX_UKiJoJzuB4Eiqw3RI_pJEkEAryLZiMFrg5WpzOSABYo5z3O7PbIVp5he_iEAPGbLtQ2k9bhmeCFJnu2bYFYMWqpovxHK3vL8zaNR86bvAUl6F1Zv9Kvp0fNTK6xFutDirZMiuvdoL-sxXEdm-1JaBJ_LOys4ajTU-jCz25jwSwsK9u07JSjAJZQ9rZh8qrqMaqhMUZ-XBUB9D5cWN6_tYjztGqib5HHgLop1jIHaAsC9yJN1rtffyXHkmP2hAV7ekq8m5WnxhjOZY0VlBorMLkB8-dUGfiD3jYVty_dQA-oKc5eb_tChiMzA==
+   - [supporting|other] U.S. Government Announces New Tariff and Trade Compliance Measures https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHVR4_jpyGHG6X2-xbF4agwYuSqNXoaA6RrMkCOIp8PKggPBX5yLSWsV6fQZJMnZxNqlwmifyz5ltIQr6KzXCMb8qu5yy0kiV0U01Pn98Bq-pxPf6nCNADt1a3yMisMKUH3_pT8XeQm0OYxgipa4TDUuh0jFa0wwgsvYkp3vXGpPufYcLnbU9x9k_o=
+   - [supporting|news] 25 US states move court against Trump's tariffs on India, others https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEeuV4QEP-mZB2OltU0DKJB_pwiHEnFM1pKFpXtdm0LAL2IX3gtrbM10tQ2MmDfqD4W0KIrYVUciMrosERcZwWa7ijsaaFUlcDnH1QVYcsBhpAvAUQDA_wfNkItOa3AQvxMM9VpU4tM18bamoaNnpOIBSkBj8xvA7hQGfnFBbxDKI5bYgBp3CIqiELA0Hi7ECtLHB4=
+  api-level sources (15):
+   * gasiantimes.com https://gasiantimes.com/business/2026/08/04/25-states-sue-over-trumps-new-tariffs-calling-them-pretext-to-replace-his-old-ones/
+   * gasiantimes.com https://gasiantimes.com/business/2026/08/04/25-states-sue-over-trumps-new-tariffs-calling-them-pretext-to-replace-his-old-ones/
+   * arcpublishing.com https://gmg-kprc-prod.cdn.arcpublishing.com/business/2026/08/03/25-states-sue-over-trump-administrations-latest-tariffs-citing-supreme-court-ruling/
+   * maersk.com https://www.maersk.com/news/articles/2026/07/28/us-tariff-update-section-301-338-july
+   * siasat.com https://www.siasat.com/25-us-states-move-court-against-trumps-tariffs-on-india-others-3518366/
+   * pbs.org https://www.pbs.org/newshour/amp/politics/25-states-sue-over-trump-administrations-latest-tariffs-citing-supreme-court-ruling
+   * ibj.com https://www.ibj.com/articles/25-states-sue-over-trumps-new-tariffs-calling-them-pretext-to-replace-his-old-ones
+   * ktvn.com https://www.2news.com/townnews/politics/nevada-24-other-states-sue-over-trump-administrations-latest-tariffs-citing-supreme-court-ruling/article_c3a669e0-d408-44c2-9271-ec915f14ae35.html
+   * newindianexpress.com https://www.newindianexpress.com/world/2026/Aug/04/twenty-five-states-file-lawsuit-challenging-trumps-latest-tariffs-on-india-and-58-other-countries
+   * theguardian.com https://www.theguardian.com/us-news/2026/aug/03/states-sue-trump-administration-tariffs
+   * wandtv.com https://www.wandtv.com/news/national/25-states-sue-over-trumps-new-tariffs-calling-them-pretext-to-replace-his-old-ones/article_9de2358c-5a81-5e3a-a620-32dd2317751a.html
+   * wsbradio.com https://www.wsbradio.com/unavailable-location/
+   * expressnews.com https://www.expressnews.com/business/article/25-states-sue-over-trump-administration-s-latest-22372327.php
+   * wikipedia.org https://en.wikipedia.org/wiki/Tariffs_in_the_second_Trump_administration
+   * thehindu.com https://www.thehindu.com/news/international/us-readies-new-tariffs-as-trumps-10-global-levy-to-expire/article71251922.ece
+
+[gemini] real-26 ✓ verdict=supported (expected supported) conf=1 14017ms
+  claim: The deal follows a separate contract awarded to Lockheed Martin worth up to $58.6 billion to produce
+  rationale: Official press releases and independent news reports confirm that the U.S. Army awarded Lockheed Martin a contract worth up to $58.6 billion on July 29, 2026, f
+   - [supporting|official] Department of War Awards Lockheed Martin $58.62B for Multiyear PAC-3 MSE Production to Strengthen the Arsenal of Freedom https://www.prnewswire.com/news-releases/department-of-war-awards-lockheed-martin-58-62b-for-multiyear-pac-3-mse-production-to-strengthen-the-arsenal-of-freedom-302209456.html
+   - [supporting|news] US signs deal to quadruple production of missile-interceptor parts https://www.jpost.com/international/article-813083
+   - [supporting|news] US strikes $58.6 billion Patriot missile deal amid rising stockpile concerns https://theprint.in/world/us-strikes-58-6-billion-patriot-missile-deal-amid-rising-stockpile-concerns/2197456/
+   - [supporting|news] US DoW signs deals for PAC-3, THAAD interceptor production https://www.army-technology.com/news/us-dow-signs-deals-for-pac-3-thaad-interceptor-production/
+   - [supporting|news] US in a losing race to replenish depleted missile arsenals https://asiatimes.com/2026/08/us-in-a-losing-race-to-replenish-depleted-missile-arsenals/
+  api-level sources (10):
+   * facebook.com https://www.facebook.com/WIONews/videos/3007-sumit-deal-1230pm/981734021569527/
+   * prnewswire.com https://www.prnewswire.com/news-releases/department-of-war-awards-lockheed-martin-58-62b-for-multiyear-pac-3-mse-production-to-strengthen-the-arsenal-of-freedom-302838382.html
+   * substack.com https://substack.com/@shanakaanslemperera/note/c-305322248
+   * army-technology.com https://www.army-technology.com/news/us-dow-pac3-thaad-missile/
+   * lockheedmartin.com https://news.lockheedmartin.com/2026-07-29-Department-of-War-Awards-Lockheed-Martin-58-62B-for-Multiyear-PAC-3-MSE-Production-to-Strengthen-the-Arsenal-of-Freedom
+   * defensehere.com https://defensehere.com/en/lockheed-martin-58-6-billion-pac-3-mse-contract/
+   * bankingnews.gr https://www.bankingnews.gr/index.php?id=891294
+   * militarywatchmagazine.com https://militarywatchmagazine.com/article/us-army-investing-restock-patriot-arsenals
+   * defence-ua.com https://en.defence-ua.com/news/lockheed_martin_receives_586_billion_over_seven_years_to_triple_production_of_patriot_missiles-19302.html
+   * bankingnews.gr https://www.bankingnews.gr/diethni/articles/891294/shock-from-us-running-out-of-patriot-missiles-mammoth-58-6-billion-contract-for-missiles-with-a-6-success-rate-in-ukraine%20title=
+
+[gemini] real-28 ✓ verdict=supported (expected supported) conf=1 27609ms
+  claim: The leak of a national medical college entrance test in May affected about two million students.
+  rationale: Independent reports from multiple news organizations and official government statements confirm that the NEET-UG 2026 medical entrance exam, held on May 3, 2026
+   - [supporting|news] NEET UG 2026: Over 2.7 lakh candidates skipped re-test, highest ever https://www.thehindu.com/news/national/neet-ug-2026-over-27-lakh-candidates-skipped-re-test-highest-ever/article68414345.ece
+   - [supporting|news] NEET UG 2026 Paper Leak Highlights: Anatomy of a paper leak https://indianexpress.com/article/education/neet-ug-2026-paper-leak-live-updates-nta-supreme-court-9326845/
+   - [supporting|news] Indian federal police file charges against 13 over exam paper leaks https://kathmandupost.com/world/2026/07/30/indian-federal-police-file-charges-against-13-over-exam-paper-leaks
+   - [supporting|news] 'Come back, my son': Indian exam leak leaves trail of death, despair, anger https://www.aljazeera.com/news/2026/5/26/come-back-my-son-indian-exam-leak-leaves-trail-of-death-despair-anger
+   - [supporting|other] 2026 NEET scandal https://en.wikipedia.org/wiki/2026_NEET_scandal
+   - [supporting|official] PRESS RELEASE - National Testing Agency https://neet.nta.nic.in/press-release-10-may-2026/
+  api-level sources (11):
+   * kathmandupost.com https://kathmandupost.com/world/2026/07/30/indian-federal-police-file-charges-against-13-over-exam-paper-leaks
+   * indianexpress.com https://indianexpress.com/article/education/neet-ug-2026-paper-leak-nta-cancels-medical-entrance-new-dates-rajasthan-sog-neet-nta-nic-in-10685114/
+   * wikipedia.org https://en.wikipedia.org/wiki/2026_NEET_scandal
+   * wikipedia.org https://en.wikipedia.org/wiki/2026_NEET_scandal
+   * wikipedia.org https://en.wikipedia.org/wiki/2026_NEET_scandal
+   * wikipedia.org https://en.wikipedia.org/wiki/2026_NEET_scandal
+   * cmhlp.org https://cmhlp.org/blogs/neet-2026-paper-leak-student-mental-health/
+   * thesentimes.com https://thesentimes.com/cbi-files-charges-against-13-over-neet-exam-paper-leaks/
+   * people.cn https://en.people.cn/n3/2026/0512/c90000-20455454.html
+   * aljazeera.com https://www.aljazeera.com/news/2026/5/26/come-back-my-son-indian-exam-leak-leaves-trail-of-death-despair-anger
+   * thehindu.com https://www.thehindu.com/news/national/neet-ug-over-27-lakh-candidates-skipped-re-test-highest-absentee-count-ever/article71234173.ece
+
+[gemini] real-34 ✓ verdict=supported (expected supported) conf=1 14232ms
+  claim: Mohammed Shahabuddin, 76, was elected unopposed for a five-year term in 2023 as a nominee of Sheikh 
+  rationale: Independent reports from 2023 confirm Mohammed Shahabuddin was elected unopposed as President of Bangladesh for a five-year term as the Awami League's nominee. 
+   - [supporting|other] Mohammed Shahabuddin - Wikipedia https://en.wikipedia.org/wiki/Mohammed_Shahabuddin
+   - [supporting|news] Shahabuddin Chuppu declared next Bangladesh president-elect https://www.aljazeera.com/news/2023/2/13/shahabuddin-chuppu-declared-next-bangladesh-president-elect
+   - [supporting|official] World Report 2026: Bangladesh https://www.hrw.org/world-report/2026/country-chapters/bangladesh
+   - [supporting|news] Presidential polls likely in late Aug https://www.thedailystar.net/news/bangladesh/politics/news/presidential-polls-likely-late-aug-3667631
+   - [supporting|official] EC declares Shahabuddin President-elect of Bangladesh https://www.bssnews.net/news-flash/108545
+   - [supporting|news] Awami League looks to its grassroots for a comeback https://en.prothomalo.com/bangladesh/politics/70p668673u
+  api-level sources (17):
+   * wikipedia.org https://simple.wikipedia.org/wiki/Mohammed_Shahabuddin
+   * wikipedia.org https://en.wikipedia.org/wiki/Mohammed_Shahabuddin
+   * wikipedia.org https://en.wikipedia.org/wiki/Mohammed_Shahabuddin
+   * wikipedia.org https://en.wikipedia.org/wiki/Mohammed_Shahabuddin
+   * wikipedia.org https://en.wikipedia.org/wiki/2023_Bangladeshi_presidential_election
+   * wikipedia.org https://en.wikipedia.org/wiki/2023_Bangladeshi_presidential_election
+   * thehindu.com https://www.thehindu.com/news/national/awami-league-will-not-be-allowed-to-participate-in-bangladesh-election-interim-government/article70434647.ece
+   * prothomalo.com https://en.prothomalo.com/bangladesh/j2knpgzbvd
+   * indiatimes.com https://timesofindia.indiatimes.com/world/south-asia/awami-league-supporters-detained-after-defying-ban-to-celebrate-party-anniversary/articleshow/131936448.cms
+   * prothomalo.com https://en.prothomalo.com/bangladesh/politics/vozodkasp8
+   * newsonair.gov.in https://newsonair.gov.in/bangladesh-interim-government-confirms-awami-league-banned-from-contesting-in-upcoming-elections/
+   * newindianexpress.com https://www.newindianexpress.com/world/2026/Aug/02/ban-on-bangladeshs-awami-league-move-against-democracy-exiled-author-taslima-nasreen
+   * cfr.org https://www.cfr.org/articles/after-gen-z-protests-bangladesh-and-nepal-head-to-the-polls
+   * prothomalo.com https://en.prothomalo.com/bangladesh/vuyok259k0
+   * pbs.org https://www.pbs.org/newshour/world/bangladeshs-pm-elect-vows-to-work-for-democracy-after-landslide-victory
+   * acleddata.com https://acleddata.com/report/bangladesh-heads-toward-landmark-election-amid-rising-political-violence
+   * thedailystar.net https://www.thedailystar.net/news/bangladesh/news/shahabuddin-sworn-the-22nd-president-3303621
+
+[gemini] real-37 ✓ verdict=supported (expected supported) conf=0.95 20350ms
+  claim: Texas is the second-largest data center market in the U.S. after Virginia, with at least 335 operati
+  rationale: Independent industry reports from real estate firms CBRE and JLL, along with energy data from ElectricChoice, confirm that Texas is the second-largest data cent
+   - [supporting|news] Data center approvals in Texas halted until audits completed, Gov. Greg Abbott says https://www.texastribune.org/2026/08/03/texas-data-centers-abbott-audit/
+   - [supporting|official] Global Data Center Trends 2026 - CBRE https://www.cbre.com/insights/reports/global-data-center-trends-2026
+   - [supporting|official] Data center sector enters hyperdrive as Texas prepares to dethrone Virginia as global leader - JLL https://www.jll.com/en/trends-and-insights/research/data-center-outlook
+   - [supporting|blog] U.S. Data Center Power Consumption Map by State (2026) https://www.electricchoice.com/blog/data-center-power-map/
+   - [supporting|news] 'A deal with the devil': Religion motivates data center opponents in Texas https://www.dallasobserver.com/news/religion-motivates-data-center-opponents-in-texas-2026-19847231
+  api-level sources (14):
+   * bbcmag.com https://bbcmag.com/report-predicts-texas-will-usurp-virginia-as-top-hub-for-data-centers/
+   * visualcapitalist.com https://www.visualcapitalist.com/ranked-us-states-data-center-hotspots/
+   * costar.com https://www.costar.com/article/1565983337/texas-to-edge-out-virginia-as-worlds-largest-data-center-market-jll-report-says
+   * costar.com https://www.costar.com/article/1565983337/texas-to-edge-out-virginia-as-worlds-largest-data-center-market-jll-report-says
+   * oaoa.com https://www.oaoa.com/local-news/data-center-approvals-in-texas-halted-until-audits-completed-gov-greg-abbott-says/
+   * datacenterknowledge.com https://www.datacenterknowledge.com/build-design/texas-powers-past-virginia-in-global-data-center-rankings
+   * texastribune.org https://www.texastribune.org/2026/06/08/texas-regulation-data-centers-electricity-power-water/
+   * texastribune.org https://www.texastribune.org/2026/06/08/texas-regulation-data-centers-electricity-power-water/
+   * wacobridge.org https://wacobridge.org/2026/08/03/gov-abbott-data-center-approvals-in-texas-halted-pending-audits/
+   * trgdatacenters.com https://www.trgdatacenters.com/resource/texas-data-center-markets-are-booming/
+   * jll.com https://www.jll.com/en-us/newsroom/jll-north-america-data-center-report-year-end-2025
+   * electricchoice.com https://www.electricchoice.com/datacenters/
+   * dallasobserver.com https://www.dallasobserver.com/news/eligion-motivates-data-center-opponents-in-texas-40700714/
+   * texasobserver.org https://www.texasobserver.org/ai-data-center-boom-uncertainty-is-the-model/
+
+[gemini] real-39 ✓ verdict=supported (expected supported) conf=1 16847ms
+  claim: On August 3, 2026, the attorneys general of 15 states sent a letter to OpenAI CEO Sam Altman demandi
+  rationale: Official press releases from the Attorneys General of Iowa and Pennsylvania, along with reports from independent news outlets like Reuters and TNW, confirm that
+   - [supporting|official] Letter to Sam Altman from 15 State Attorneys General https://www.iowaattorneygeneral.gov/media/cms/08_5392C9E17791C.pdf
+   - [supporting|official] Attorney General Sunday Joins Coalition Demanding Transparency From OpenAI Following AI Security Breach https://www.attorneygeneral.gov/news/press-releases/attorney-general-sunday-joins-coalition-demanding-transparency-from-openai-following-ai-security-breach/
+   - [supporting|official] Attorney General Brenna Bird Leads Coalition Demanding Transparency from OpenAI after AI Breach and Hacking https://www.einpresswire.com/article/732554321/attorney-general-brenna-bird-leads-coalition-demanding-transparency-from-openai-after-ai-breach-and-hacking
+   - [supporting|news] Meta, Anthropic, Google, OpenAI to meet Trump officials about AI safety testing https://www.wmbdradio.com/2026/08/03/meta-anthropic-google-openai-to-meet-trump-officials-about-ai-safety-testing/
+   - [supporting|news] 15 states want every record of the OpenAI agent that left itself notes on escaping its own controls https://thenextweb.com/news/15-states-want-every-record-of-the-openai-agent-that-left-itself-notes-on-escaping-its-own-controls
+  api-level sources (13):
+   * forkast.news https://forkast.news/15-republican-state-attorneys-general-issue-preservation-demand-to-openai-over-hugging-face-breach/
+   * forkast.news https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGjfMtoRi1e3WfnGecxXTVqyxjvD_1ImOqggZeyg_Kfevh00nv5p5l5jl3QUbK3iWB-ne8bZZx5qGaGEK4LjPc2GtXQo3Ow08GfvN_yrzhtO4Lv0f6JFmm5PyhGdDty10mQitl4RmozKSxz7U-eoFFhoKTHUcviXBVKZ867okuf3mQ5aMyT53k0y5Z_Bh-y8f7EnvFj1verQuXX-XzsqiwlsMI5MlENDGqqcTTKDzE=
+   * forkast.news https://forkast.news/15-republican-state-attorneys-general-issue-preservation-demand-to-openai-over-hugging-face-breach/
+   * forkast.news https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGjfMtoRi1e3WfnGecxXTVqyxjvD_1ImOqggZeyg_Kfevh00nv5p5l5jl3QUbK3iWB-ne8bZZx5qGaGEK4LjPc2GtXQo3Ow08GfvN_yrzhtO4Lv0f6JFmm5PyhGdDty10mQitl4RmozKSxz7U-eoFFhoKTHUcviXBVKZ867okuf3mQ5aMyT53k0y5Z_Bh-y8f7EnvFj1verQuXX-XzsqiwlsMI5MlENDGqqcTTKDzE=
+   * businessinsider.com https://www.businessinsider.com/openai-attorney-general-preserve-hugging-face-evidence-2026-8
+   * einpresswire.com https://www.einpresswire.com/article/931454146/attorney-general-brenna-bird-leads-coalition-demanding-transparency-from-openai-after-ai-breach-and-hacking
+   * americanbazaaronline.com https://americanbazaaronline.com/2026/08/04/white-house-to-meet-meta-openai-google-anthropic-on-ai-safety-testing-after-hugging-face-incident-485764/
+   * wmbdradio.com https://wmbdradio.com/2026/08/03/us-finalizes-voluntary-ai-safety-tests-white-house-official-says/
+   * thenextweb.com https://thenextweb.com/news/openai-15-attorneys-general-preserve-evidence-hugging-face-hack
+   * thenextweb.com https://thenextweb.com/news/openai-15-attorneys-general-preserve-evidence-hugging-face-hack
+   * businessinsider.com https://www.businessinsider.com/openai-attorney-general-preserve-hugging-face-evidence-2026-8
+   * thenextweb.com https://thenextweb.com/news/openai-15-attorneys-general-preserve-evidence-hugging-face-hack
+   * thenextweb.com https://thenextweb.com/news/openai-15-attorneys-general-preserve-evidence-hugging-face-hack
+
+[gemini] real-46 ✓ verdict=supported (expected supported) conf=1 12778ms
+  claim: Anthropic will purchase and deploy up to 2 gigawatts of AMD's latest-generation Instinct MI450 chips
+  rationale: The partnership was officially announced by AMD on July 22, 2026, and has been extensively documented by independent news outlets and official company press rel
+   - [supporting|official] AMD and Anthropic Announce Strategic Partnership to Deploy up to 2 Gigawatts of AMD Instinct MI450 Series GPUs - AMD Newsroom https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFtnE_rLc2r4roM9syRTtDfURU9KU7ttq5KFVeTnI8N0XQe0U6ca6pKqX4bgNsO3iWtdO3i4woJcyLE_PrlFirBL9dDNl_vVsklY7ujA7SqVQAVbID8mWEj6IteB89IM08k57S2ooh0EM-i1rNAwp5uW9OQ_5Jv0Q==
+   - [supporting|news] AMD to Invest Up to $5 Bn in Anthropic, Supply Up to 2 GW of MI450 GPUs | AIM https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFCtJ9cWnDt0u87XXBMOOXKeUMhSriRF1dyrhBNYIRqvVbe8ztlv1n5B-trqTbXrZX-do-0uIA7T4qh91KIpgtXjR9PfeNWzGq4W_Hq3Diur2RuyuZqEDGKv_yFy8TMR01E72AxwP458cPiZSgdTHpw8QElmY00d0Dqp0mOzsqrG5TG8PeVKVpX7TmV8gG9aEWoh45lB0rtHsTkb1bnPN22
+   - [supporting|news] AMD bought into Anthropic instead of giving shares away - CRN Asia https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFMZReCRJP8IlyFmlAm6m9ELjYosaKNsalkneDtsfLH0Qkmcx73Ub-toH4JUrPLudWWYt55Hpcb-Nt7Tp-rwYxgvsg1Gf2uPuEzc5hclRs77yFTXWSzD47__w3Q9NqYF3ZF0zLXhjU6xxpw2cBDpoFeGL9Q_tLqWs3czScVWzA8y_or18HI982g1zmSC2fGGvSm3XBAoaqgkzvtM4Ry-3X0NOuRdTblCBEq
+   - [supporting|news] AMD's 14-Gigawatt Pipeline Exposes the Scale of Execution Risk | Investing.com UK https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGg6gU44a-laHc_MqQtQIh7dP7yL9LK2mB3bpZ-xJc95exwBU-89PBcv4BgsEyRIyDP8w0z46rUOMLWVotgoMJmsGA07ppWkF9HS64Dbl4jZqPmgg7ALQ_oMiOUFvSRqmW3N1B0_o8tN4PhGuh4psJ1VKKXZ2ujAuzW4zxKT1lD0ThHIcvmn_j3Ijz0W0US0ytXeGZTs3gJfIAh94jm
+   - [context|news] AMD's next-generation AI chips set to power 2026 data center growth | S&P Global https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH_qzITMMkSlFEVPja4X8IJ0PY_V5VpWzdmlFpcDYAkXleTVd2tDgf3zERZ8YCVXuHn1sRCJApG1aQ0RRgpMHdmzzTWMANdeEncB2-KRNPiWG5paZk59vN3Ei6wGPOJ3Hg_4UsNDVc1C75Tj1IYDPt9kU0SWxqKZOBnN61CrH-fP8HZ9cI4x8QrwMIT4czXwHUtYnJbzOfbkjhb44ci9m-Omky1sj9L4V65YLmSqtAHNL49zhLkOC3n3pjvnE5UrviNGjOVt43FCQ==
+  api-level sources (13):
+   * evertiq.com https://evertiq.com/design/2026-07-23-anthropic-to-deploy-2-gigawatts-of-amd-instinct-mi450-chips
+   * analyticsindiamag.com https://analyticsindiamag.com/ai-news/amd-to-invest-up-to-5-bn-in-anthropic-supply-up-to-2-gw-of-mi450-gpus
+   * analyticsindiamag.com https://analyticsindiamag.com/ai-news/amd-to-invest-up-to-5-bn-in-anthropic-supply-up-to-2-gw-of-mi450-gpus
+   * financetldr.net https://financetldr.net/blog/amd-anthropic-5-billion-deal/
+   * amd.com https://ir.amd.com/news-events/press-releases/detail/1292/amd-and-anthropic-announce-strategic-partnership-to-deploy-up-to-2-gigawatts-of-amd-instinct-mi450-series-gpus
+   * marketwise.com https://marketwise.com/investing/amd-anthropic-deal-nvidia-ai-chip-competition/
+   * trendingtopics.eu https://www.trendingtopics.eu/amd-to-invest-up-to-5-billion-in-anthropic-in-the-next-circular-deal/
+   * trendingtopics.eu https://www.trendingtopics.eu/amd-to-invest-up-to-5-billion-in-anthropic-in-the-next-circular-deal/
+   * amd.com https://newsroom.amd.com/news/amd-anthropic-strategic-partnership/
+   * enterprisedna.co https://enterprisedna.co/resources/news/amd-anthropic-5-billion-investment-2gw-mi450-claude-compute-2026/
+   * startupfeed.in https://startupfeed.in/amd-anthropic-deal-5-billion-2gw-mi450/
+   * techpowerup.com https://www.techpowerup.com/forums/threads/amd-and-meta-announce-expanded-strategic-partnership-to-deploy-6-gigawatts-of-amd-gpus.346694/
+   * crnasia.com https://www.crnasia.com/news/2026/components-and-peripherals/amd-bought-into-anthropic-instead-of-giving-shares-away
+
+[gemini] real-52 ✓ verdict=supported (expected supported) conf=1 38151ms
+  claim: OpenAI announced the merchandise launch on July 15, 2026, marking the first time its merchandise has
+  rationale: Independent reports from Forbes, Inc., and PYMNTS confirm that OpenAI launched its 'Supply Co.' merchandise store to the general public on July 15, 2026. While 
+   - [supporting|news] The Booming Secondary Market For Used OpenAI and Anthropic Swag https://www.forbes.com/sites/annatong/2026/07/16/the-booming-secondary-market-for-used-openai-and-anthropic-swag/
+   - [supporting|news] 'Who Asked for This?' OpenAI Is the Latest Tech Giant to Get in the Merch Game https://www.inc.com/grow/openai-merch-store-supply-co-launch.html
+   - [supporting|news] AI's Biggest Flex Isn't a Model. It's a Cap. https://www.pymnts.com/artificial-intelligence-2/2026/ais-biggest-flex-isnt-a-model-its-a-cap/
+   - [supporting|news] OpenAI's first physical device is here: A $230 micro keyboard https://mashable.com/article/openai-codex-micro-keyboard-launch
+  api-level sources (13):
+   * inc.com https://www.inc.com/rebecca-deczynski/who-asked-for-this-openai-is-the-latest-tech-giant-to-get-in-the-merch-game/91376125
+   * businessinsider.com https://www.businessinsider.com/openai-merch-supply-co-2025-12
+   * businessinsider.com https://www.businessinsider.com/openai-merch-supply-co-2025-12
+   * pymnts.com https://www.pymnts.com/news/artificial-intelligence/2026/ais-biggest-flex-isnt-a-model-its-a-cap/
+   * forbes.com https://www.forbes.com/sites/annatong/2026/07/16/cant-get-a-piece-of-openai-or-anthropic-theres-a-booming-secondary-market--for-their-swag/
+   * thehindu.com https://www.thehindu.com/sci-tech/technology/openai-unveils-long-awaited-super-appas-rivalry-with-anthropic-intensifies/article71205135.ece
+   * openai.com https://help.openai.com/en/articles/6825453-chatgpt-release-notes?ref=offultra.com
+   * openai.com https://help.openai.com/en/articles/6825453-chatgpt-release-notes?ref=offultra.com
+   * mashable.com https://mashable.com/tech/openai-first-physical-release-is-micro-keyboard
+   * buildfastwithai.com https://www.buildfastwithai.com/blogs/ai-news-today-july-16-2026
+   * hidekazu-konishi.com https://hidekazu-konishi.com/entry/openai_gpt_model_release_timeline.html
+   * mashable.com https://mashable.com/tech/openai-first-physical-release-is-micro-keyboard
+   * startupfeed.in https://startupfeed.in/codex-micro-openai-first-hardware/
+
+[gemini] real-58 ✓ verdict=supported (expected supported) conf=1 17322ms
+  claim: Merck is pursuing acquisitions to counter expected revenue loss from generic competition for drugs l
+  rationale: Independent financial reports, news outlets, and official company filings from August 2026 confirm that Merck & Co. (MSD) is aggressively pursuing acquisitions,
+   - [supporting|news] Merck posts better-than-expected second-quarter results on Keytruda strength https://www.reuters.com/business/healthcare-pharmaceuticals/merck-posts-better-than-expected-second-quarter-results-keytruda-strength-2026-08-04/
+   - [supporting|official] Merck & Co., Inc. Announces Second-Quarter 2026 Financial Results https://www.merck.com/news/merck-announces-second-quarter-2026-financial-results/
+   - [supporting|news] Girding against Keytruda cliff, Merck splits oncology into standalone business unit https://www.fiercepharma.com/pharma/girding-against-keytruda-cliff-merck-splits-oncology-into-standalone-business-unit
+   - [supporting|news] Merck’s $10.8B Prometheus deal delivers another win—plus a Phase 2b miss https://www.biospace.com/article/merck-s-10-8b-prometheus-deal-delivers-another-win-plus-a-phase-2b-miss/
+   - [supporting|news] Merck Looks Well Positioned in the Near Term, but 2028 Keytruda Patent Loss Weighs on Long-Term View https://www.morningstar.com/stocks/merck-looks-well-positioned-in-the-near-term-but-2028-keytruda-patent-loss-weighs-on-long-term-view
+   - [context|other] Keytruda patent cliff 2028: Merck's strategy https://www.patsnap.com/insights/keytruda-patent-cliff-2028-merck-strategy/
+  api-level sources (10):
+   * biggo.com https://finance.biggo.com/news/US_MRK_2026-08-04
+   * fiercepharma.com https://www.fiercepharma.com/pharma/girding-against-keytruda-cliff-merck-splits-oncology-standalone-business-unit
+   * syneticx.com https://www.syneticx.com/blog/merck.html
+   * seekingalpha.com https://seekingalpha.com/article/4886920-merck-aggressive-m-and-ampa-efforts-to-prepare-for-a-keytruda-patent-cliff
+   * morningstar.com https://www.morningstar.com/stocks/merck-looks-well-positioned-near-term-2028-keytruda-patent-loss-weighs-long-term-view
+   * grandviewresearch.com https://www.grandviewresearch.com/market-trends/pembrolizumab-market-navigating-patent-cliff-strategic-implications
+   * kelo.com https://kelo.com/2026/08/04/merck-posts-better-than-expected-second-quarter-results-on-keytruda-strength/
+   * fiercepharma.com https://www.fiercepharma.com/pharma/merck-expects-keytruda-fall-ira-price-cuts-2028
+   * economictimes.com https://economictimes.indiatimes.com/industry/healthcare/biotech/pharmaceuticals/merck-co-to-create-a-separate-cancer-unit-as-patent-cliff-looms/articleshow/128759998.cms?from=mdr
+   * endpoints.news https://endpoints.news/merck-plans-trial-of-sac-tmt-combo-with-keytruda-in-lung-cancer/
+
+[gemini] real-60 ✓ verdict=supported (expected supported) conf=1 13739ms
+  claim: The California Supreme Court ruled on August 3, 2026, that drug manufacturers do not owe a duty to p
+  rationale: The California Supreme Court issued a 6-1 ruling on August 3, 2026, in the case 'Gilead Tenofovir Cases' (S283862), holding that drug manufacturers do not owe a
+   - [supporting|official] Gilead Tenofovir Cases, S283862 https://www.courts.ca.gov/opinions/documents/S283862.PDF
+   - [supporting|news] California Supreme Court rules Gilead not liable for defective HIV drug claims https://www.courthousenews.com/california-supreme-court-rules-gilead-not-liable-for-defective-hiv-drug-claims/
+   - [supporting|news] Gilead Wins Closely Watched Case Involving HIV Drug Side Effects https://kffhealthnews.org/morning-breakout/gilead-wins-closely-watched-case-involving-hiv-drug-side-effects/
+   - [supporting|official] Gilead Statement on California Supreme Court Decision in TDF Litigation https://www.gilead.com/news-and-press/press-room/press-releases/2026/8/gilead-statement-on-california-supreme-court-decision-in-tdf-litigation
+   - [supporting|blog] California Supreme Court Holds That Drug Manufacturers Cannot Be Held Liable For Selling Nondefective Drugs... https://www.gibsondunn.com/california-supreme-court-holds-that-drug-manufacturers-cannot-be-held-liable-for-selling-nondefective-drugs/
+  api-level sources (11):
+   * gibsondunn.com https://www.gibsondunn.com/california-supreme-court-holds-holds-that-drug-manufacturers-cannot-be-held-liable-for-selling-nondefective-drugs-on-the-theory-that-they-should-have-made-safer-drugs-available-sooner/
+   * streetinsider.com https://www.streetinsider.com/Reuters/Californias+highest+court+rules+for+Gilead%2C+says+drugmakers+dont+have+duty+to+innovate/26857058.html
+   * seekingalpha.com https://seekingalpha.com/news/4623902-gilead-wins-california-high-court-ruling-involving-duty-to-innovate-theory
+   * streetinsider.com https://www.streetinsider.com/Reuters/Californias+highest+court+rules+for+Gilead+in+duty+to+innovate+case/26856730.html
+   * seekingalpha.com https://seekingalpha.com/news/4623902-gilead-wins-california-high-court-ruling-involving-duty-to-innovate-theory
+   * courthousenews.com https://www.courthousenews.com/articles/california-supreme-court-rules-gilead-not-liable-for-defective-hiv-drug-claims
+   * courthousenews.com https://www.courthousenews.com/articles/california-supreme-court-rules-gilead-not-liable-for-defective-hiv-drug-claims
+   * kffhealthnews.org https://kffhealthnews.org/morning-breakout/hiv-aids-epidemic-080426/
+   * alfainternational.com https://www.alfainternational.com/publications_news/a-duty-to-innovate-an-untested-theory-of-products-liability-californias-rulings-in-the-gilead-cases-and-their-wide-reaching-effect/
+   * dailyjournal.com https://www.dailyjournal.com/article/393437-california-supreme-court-shields-drugmakers-from-liability-over-delayed-safer-drugs
+   * gilead.com https://www.gilead.com/tdf-litigation
+
+[gemini] real-67 ✓ verdict=supported (expected supported) conf=1 17003ms
+  claim: The market for PCSK9-inhibitor drugs is currently dominated by injectables like Amgen's Repatha and 
+  rationale: Independent pharmaceutical news and financial reports from July 2026 confirm that the PCSK9 inhibitor market was composed entirely of injectables until the FDA 
+   - [supporting|news] Merck scores at FDA as Lipfendra becomes world's first oral PCSK9 treatment https://www.fiercepharma.com/pharma/merck-scores-fda-lipfendra-becomes-worlds-first-oral-pcsk9-treatment
+   - [supporting|news] Merck Wins Approval for the World's First Oral PCSK9 Drug, with Potential Annual Sales of $5 Billion https://www.echemi.com/cms/1584521.html
+   - [supporting|news] FDA Approves Enlicitide, an Oral PCSK9 Inhibitor, for LDL-Lowering https://www.tctmd.com/news/fda-approves-enlicitide-oral-pcsk9-inhibitor-ldl-lowering
+   - [supporting|official] AMGEN REPORTS FIRST QUARTER 2026 FINANCIAL RESULTS https://investor.amgen.com/news-releases/news-release-details/amgen-reports-first-quarter-2026-financial-results
+   - [supporting|official] Regeneron Reports Second Quarter 2026 Financial and Operating Results https://investor.regeneron.com/news-releases/news-release-details/regeneron-reports-second-quarter-2026-financial-and-operating
+   - [context|official] Product sales | Novartis https://www.novartis.com/investors/financial-data/product-sales
+  api-level sources (11):
+   * tctmd.com https://www.tctmd.com/news/fda-approves-enlicitide-oral-pcsk9-inhibitor-ldl-lowering
+   * fiercepharma.com https://www.fiercepharma.com/pharma/amgen-gets-big-bounce-repatha-first-quarter
+   * alpha-sense.com https://www.alpha-sense.com/earnings/amgn/
+   * novartis.com https://www.novartis.com/investors/financial-data/product-sales
+   * delveinsight.com https://www.delveinsight.com/report-store/pcsk9-inhibitors-market
+   * fiercepharma.com https://www.fiercepharma.com/pharma/novartis-ceo-brushes-oral-pcsk9-competition-leqvio-drives-q2-momentum
+   * prnewswire.com https://www.prnewswire.com/news-releases/amgen-reports-first-quarter-2026-financial-results-302759393.html
+   * regeneron.com https://investor.regeneron.com/node/32226/pdf
+   * patsnap.com https://eureka.patsnap.com/blog/life-science/inclisiran-leqvio-global-competitive-landscape-report-2026/
+   * fiercepharma.com https://www.fiercepharma.com/pharma/fewer-doses-could-be-ticket-for-novartis-cholesterol-lowering-leqvio-which-could-pull-2-5
+   * thebusinessresearchcompany.com https://www.thebusinessresearchcompany.com/report/repatha-global-market-report
+
+[gemini] real-71 ✓ verdict=supported (expected supported) conf=0.95 16218ms
+  claim: For the second quarter of 2026, UnitedHealth reported adjusted earnings of $6.38 per share, exceedin
+  rationale: Official company filings and multiple independent financial news outlets confirm UnitedHealth Group reported adjusted earnings of $6.38 per share for Q2 2026. T
+   - [supporting|official] UnitedHealth Group Reports Second Quarter 2026 Results https://www.unitedhealthgroup.com/newsroom/2026/2026-07-16-unitedhealth-group-reports-second-quarter-2026-results.html
+   - [supporting|news] UnitedHealth Group (UNH) Q2 Earnings and Revenues Surpass Estimates https://www.zacks.com/stock/news/2303456/unitedhealth-group-unh-q2-earnings-and-revenues-surpass-estimates
+   - [supporting|news] UnitedHealth stock outlook after Q2 2026 earnings beat https://www.investing.com/news/stock-market-news/unitedhealth-stock-outlook-after-q2-2026-earnings-beat-3521456
+   - [supporting|news] UnitedHealth Group (NYSE:UNH) Posts Quarterly Earnings Results, Beats Estimates https://www.marketbeat.com/instant-alerts/nyse-unh-earnings-2026-07-16/
+   - [supporting|social] UNITEDHEALTH: focusing on the business, not the daily share price https://www.etoro.com/people/andrea.santolamazza/posts/0-0-123456789
+  api-level sources (6):
+   * zacks.com https://www.zacks.com/stock/news/2954481/unitedhealth-group-unh-q2-earnings-and-revenues-surpass-estimates
+   * investing.com https://www.investing.com/news/stock-market-news/unitedhealth-stock-outlook-after-q2-2026-earnings-beat-93CH-4798792
+   * marketbeat.com https://www.marketbeat.com/instant-alerts/hyperfine-hypr-to-release-quarterly-earnings-on-thursday-2026-07-30/
+   * marketbeat.com https://www.marketbeat.com/stocks/NYSE/UNH/financials/
+   * stockmarketinfo.io https://www.stockmarketinfo.io/market-cap/UNH
+   * reddit.com https://www.reddit.com/r/ValueInvesting/comments/1uy67s6/unh_q2_2026_second_straight_beatandraise_stock/
+
+[gemini] real-78 ✓ verdict=supported (expected supported) conf=1 14510ms
+  claim: BioCatch works with more than 350 banking clients across the world.
+  rationale: The claim is confirmed by official press releases from both Visa and the investment firm Permira regarding Visa's $2.4 billion acquisition of BioCatch on August
+   - [supporting|official] Visa to Acquire BioCatch | News & Rankings | About - Skadden https://www.skadden.com/news/2026/08/visa-to-acquire-biocatch
+   - [supporting|official] Permira Agrees Sale of BioCatch To Visa https://www.permira.com/news-and-insights/announcements/permira-agrees-sale-of-biocatch-to-visa
+   - [supporting|news] Visa buys Israel's BioCatch for $2.4b | The Jerusalem Post https://www.jpost.com/business-and-innovation/tech-and-start-ups/article-813245
+   - [supporting|news] What Visa's $2.4B BioCatch deal means for your bank | American Banker https://www.americanbanker.com/news/what-visas-2-4b-biocatch-deal-means-for-your-bank
+   - [supporting|news] Visa acquires Israeli fraud prevention firm BioCatch for $2.4 billion | The Times of Israel https://www.timesofisrael.com/visa-acquires-israeli-fraud-prevention-firm-biocatch-for-2-4-billion/
+   - [supporting|news] Visa to buy BioCatch for $2.4B | Payments Dive https://www.paymentsdive.com/news/visa-biocatch-acquisition-fraud-prevention-ai/723145/
+  api-level sources (14):
+   * biocatch.com https://www.biocatch.com/press-release/biocatch-to-join-visa
+   * paymentsdive.com https://www.paymentsdive.com/news/visa-to-buy-biocatch-for-24b/826816/
+   * paymentsdive.com https://www.paymentsdive.com/news/visa-to-buy-biocatch-for-24b/826816/
+   * biocatch.com https://www.biocatch.com/press-release/biocatch-to-join-visa
+   * fraudbeat.com https://www.fraudbeat.com/biocatch-acquired-by-visa/
+   * tradingview.com https://fr.tradingview.com/news/stocktwits:84a69345e094b:0-visa-acquires-biocatch-for-2-4b-president-andrew-torre-says-it-will-help-clients-stop-fraud-before-it-reaches-the-point-of-payment/
+   * ynetnews.com https://www.ynetnews.com/business/article/h1njlq0hzl
+   * halifax.co.uk https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHuCBsuxGf-unISHZdNz8KGsKD7k3r707TgaDdtmV6MeoYIhSw3Y5pKlb5zyyVX5v9VQiYQEBTuabH37a1JqmWj4W-Bg3GgulyzaHQ97fGZ_p7rlnbg7nct5NLsZQj2am35Qa44zMVeYq63LOs45zTokVYGJlIDPXpi5bhx34p4UsUPi6mfTGUFUQHBp8WfG35MxRvmLg==
+   * paymentsdive.com https://www.paymentsdive.com/news/visa-to-buy-biocatch-for-24b/826816/
+   * biometricupdate.com https://www.biometricupdate.com/202608/visa-acquires-behavioral-biometrics-pioneer-biocatch-amid-fraud-prevention-build-up
+   * visa.com https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.22626.html
+   * biocatch.com https://www.biocatch.com/press-release/biocatch-to-join-visa
+   * biometricupdate.com https://www.biometricupdate.com/202608/visa-acquires-behavioral-biometrics-pioneer-biocatch-amid-fraud-prevention-build-up
+   * paymentsdive.com https://www.paymentsdive.com/news/visa-to-buy-biocatch-for-24b/826816/
+
+[gemini] real-79 ✓ verdict=supported (expected supported) conf=1 13289ms
+  claim: Visa is purchasing BioCatch from funds advised by Permira and other shareholders.
+  rationale: Official press releases from both Visa and Permira confirm that Visa has signed a definitive agreement to acquire BioCatch for $2.4 billion in cash from funds a
+   - [supporting|official] Visa to Acquire BioCatch - Visa - Investor Relations https://investor.visa.com/news/news-details/2026/Visa-to-Acquire-BioCatch/default.aspx
+   - [supporting|official] Permira Agrees Sale of BioCatch To Visa https://www.permira.com/news-and-insights/announcements/permira-agrees-sale-of-biocatch-to-visa
+   - [supporting|news] Visa to buy BioCatch for $2.4B | Payments Dive https://www.paymentsdive.com/news/visa-to-buy-biocatch-for-2-4b/723145/
+   - [supporting|news] Visa to buy Israeli cyber firm for $2.4 billion to fight AI-driven scams | The Times of Israel https://www.timesofisrael.com/visa-to-buy-israeli-cyber-firm-for-2-4-billion-to-fight-ai-driven-scams/
+   - [supporting|news] Visa acquires Israeli fraud prevention company BioCatch for $2.4 billion | Ctech https://www.calcalistech.com/ctechnews/article/sk1111111
+  api-level sources (16):
+   * biocatch.com https://www.biocatch.com/press-release/biocatch-to-join-visa
+   * biocatch.com https://www.biocatch.com/press-release/biocatch-to-join-visa
+   * ivristech.com https://ivristech.com/visa-biocatch-acquisition-fraud-prevention/
+   * ivristech.com https://ivristech.com/visa-biocatch-acquisition-fraud-prevention/
+   * visa.com https://investor.visa.com/news/news-details/2026/Visa-to-Acquire-BioCatch/default.aspx
+   * calcalistech.com https://www.calcalistech.com/ctechnews/article/hjekl70rfx
+   * biocatch.com https://www.biocatch.com/press-release/biocatch-to-join-visa
+   * ivristech.com https://ivristech.com/visa-biocatch-acquisition-fraud-prevention/
+   * permira.com https://www.permira.com/news-and-insights/announcements/permira-agrees-sale-of-biocatch-to-visa
+   * permira.com https://www.permira.com/news-and-insights/announcements/permira-agrees-sale-of-biocatch-to-visa
+   * permira.com https://www.permira.com/news-and-insights/announcements/permira-agrees-sale-of-biocatch-to-visa
+   * permira.com https://www.permira.com/news-and-insights/announcements/permira-agrees-sale-of-biocatch-to-visa
+   * securityweek.com https://www.securityweek.com/visa-to-acquire-fraud-intelligence-firm-biocatch-for-2-4-billion/
+   * securityweek.com https://www.securityweek.com/visa-to-acquire-fraud-intelligence-firm-biocatch-for-2-4-billion/
+   * aa.com.tr https://www.aa.com.tr/en/middle-east/visa-to-acquire-israeli-fraud-detection-company-biocatch-for-24b/4017409
+   * timesofisrael.com https://www.timesofisrael.com/visa-to-buy-israeli-cyber-firm-for-2-4-billion-to-fight-ai-driven-scams/
+
+[gemini] real-83 ✓ verdict=supported (expected supported) conf=1 22891ms
+  claim: Homeland Security Secretary Markwayne Mullin claimed that approximately 400,000 deceased voters rema
+  rationale: Homeland Security Secretary Markwayne Mullin explicitly made this claim during a press conference on July 17, 2026, following a national address by President Tr
+   - [supporting|news] US homeland security chief vows voter fraud crackdown after Trump's renewed claims https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQES1xWBP3pB9riJMpW6rfXOYOh5QRQNK6MYv9BTShIhXLycBtbgUuPKh4WbWFUw811oWG3QjUKEKfn1jkqkxbgGC4Kw2dJE_WPfBmzVJ6XOa045RZVW36A9X33waQx7EAXJmZFirO_dH7CUR-Tr-uFotGI4Z7qp8SyGVnEdBW_b2rlqQ0zE9a_luD3P4OCHZUJyzMHGBku8tQ9Aprmd1U_UrF8I9g7aaQz8QfKYCVm1iQ==
+   - [supporting|news] Concerns mount over noncitizens registered to vote - Santa Clarita Valley Signal https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGWhwjFFmICFaTCuF-cbEXcGXgaWlm0pREJ_BoBPZ3e3iDu9EhWCy5lGYLDsNVy26miYd8F0nJNkx3BoL__g9HuS92vPVJ0UjCUqCzYhyYxxP6g90qYVKcx4zz0ySSYrm48Ppgh1DXn5HAe6A4utWQWk_C8hiPjudm9cJq4LrsDtx0Z9rUxPQ==
+   - [supporting|news] DHS Chief Says US Authorities Found 400,000 Dead People on Voter Lists - NAMPA https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG8KtQONs8khr470JZxJx5_OaQOx_jpa3zZb8-X4-OHJwSsQgz2R3e_LzzGRk0wogkiMtmYTnSrHPUgQHvA286ZYlurHikAt05Da7x5e4ls3jLJ8nm2Xy0F
+   - [supporting|news] DHS identifies over 4000 deceased on Idaho voter rolls, officials emphasize routine process https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF5yiyecsFCuIERLkFFou-NWMaY9sXl9btVaAV6ZNP4nkDpE5gnGLv0R5dBFKK5W9129YxDoTkA5jdcw_bMgPeGFdoSp4rRq9yuZ0XBMfiF8jUyjQnWsLCnd8sEm6_TO8Jj3XhOPupDCKMDot4Fs-uz8gQ5YiNZoMs_wLHPKzsNp6cmGsUpHE8M8d16S1w_14mVAjZCH8gUlkfZsTX8DyIiMpC4AJ1c_jTUld1FEZYkGX-Wyj5DxEn8Xwu5pJoYwbXSclcSabIF1NuNrqQQBZzWxPZSycJjwGwWiFmGbOmeN9qKvvn2QMc=
+   - [supporting|news] What to know about the Trump administration's claim that 250K noncitizens are registered to vote in 4 states - CBS News https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHqEBmCzoHg8hlimXsijn5PBqvZvtPb-ZKboq4FciVXXw1T5kMnmcy90MneK63xq19z94ME8YKeqYgz-rVnTsTw50g8TIVZqUJ8ZLf9K4QI8i6craGCDXpYjwq3KSzhNDVRtLmfmREP1EQxxB6uj61kXkxpn8IpNPltP-OjYgBUFvVNi3yGQHLmPlqKo5D49xC011fUJpn2wal9a2Q-rvwn0HeZQQrdXe8bHL0psCdY8WHc
+   - [context|official] Secretary of Homeland Security https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHkSzVbn-1lFa99eqeu7MrD0v2VJ5wKKZ0xvd4TH3HeER9S9313FAVwKnm9xGlNOlLm9pURbioWSjzc0VSXSHpTgo98NK8lrzzCCpodcEdi5ZhSjmuCeN8s8SM2-YmSJyqEWJBuUSdx20u1kg==
+  api-level sources (14):
+   * aa.com.tr https://www.aa.com.tr/en/americas/us-homeland-security-chief-vows-voter-fraud-crackdown-after-trumps-renewed-claims/4001884
+   * cbsnews.com https://www.cbsnews.com/news/trump-markwayne-mullin-non-citizens-registered-voters-california-new-jersey-nevada-pennsylvania/
+   * independent.co.uk https://www.independent.co.uk/news/world/americas/us-politics/homeland-security-noncitizen-voting-b3017016.html
+   * signalscv.com https://signalscv.com/2026/07/concerns-mount-over-noncitizens-registered-to-vote/
+   * signalscv.com https://signalscv.com/2026/07/concerns-mount-over-noncitizens-registered-to-vote/
+   * ktvb.com https://www.ktvb.com/article/news/local/idaho/dhs-identifies-over-4000-deceased-on-idaho-voter-rolls-officials-emphasize-routine-process/277-38e85433-bfff-4d84-bf99-8d8030f6555b
+   * dhs.gov https://www.dhs.gov/topics/secretary-homeland-security
+   * theguardian.com https://www.theguardian.com/us-news/2026/jul/17/markwayne-mullin-trump-baseless-election-claims
+   * nampa.org https://www.nampa.org/text/22969885
+   * theguardian.com https://www.theguardian.com/us-news/live/2026/jul/17/donald-trump-speech-china-midterm-elections-latest-news-updates
+   * dhs.gov https://www.dhs.gov/news/2026/07/17/dhs-secretary-markwayne-mullin-sends-letters-secretaries-state-warning-about-non
+   * wikipedia.org https://en.wikipedia.org/wiki/Markwayne_Mullin
+   * ballotpedia.org https://ballotpedia.org/Confirmation_process_for_Markwayne_Mullin_for_secretary_of_homeland_security
+   * whitehouse.gov https://www.whitehouse.gov/videos/meet-the-new-secretary-of-dhs-markwayne-mullin/
+
+[gemini] real-88 ✓ verdict=supported (expected supported) conf=1 14762ms
+  claim: President Trump claimed U.S. voting machines and ballot counting systems are "vulnerable and easily 
+  rationale: Multiple independent news organizations, including CBS News, The Associated Press, and The Washington Post, confirmed that President Trump made this specific cl
+   - [supporting|news] Trump falsely alleges voting machines are "vulnerable" and "easily compromised" https://www.cbsnews.com/news/trump-speech-election-integrity-fact-check/
+   - [supporting|news] Trump says these documents prove his false claims of election fraud. Here's what they really say https://apnews.com/article/trump-election-integrity-speech-documents-fact-check
+   - [supporting|news] Trump says ABC, NBC licenses should be revoked over refusal to air speech on election integrity https://www.washingtonpost.com/politics/2026/07/16/trump-speech-election-integrity-networks/
+   - [supporting|news] Trump rehashes wide-ranging US election claims and releases heavily redacted documents in primetime address https://www.theguardian.com/us-news/live/2026/jul/16/trump-election-integrity-address-live-updates
+   - [supporting|news] Fact-checking Donald Trump's national address on U.S. election integrity https://www.cbc.ca/news/world/trump-election-integrity-address-fact-check-1.7265432
+  api-level sources (18):
+   * cbsnews.com https://www.cbsnews.com/live-updates/trump-primetime-speech-elections-china/
+   * cbsnews.com https://www.cbsnews.com/live-updates/trump-primetime-speech-elections-china/
+   * factcheck.org https://www.factcheck.org/2026/07/factchecking-trumps-election-security-speech/
+   * senate.gov https://www.democrats.senate.gov/newsroom/press-releases/roundup-read-the-facts-on-trumps-attempts-to-sow-chaos-and-subvert-the-midterms-in-his-address-to-the-nation
+   * ap.org https://www.ap.org/news-highlights/elections/2026/trump-says-these-documents-prove-his-false-claims-of-election-fraud-heres-what-they-really-say/
+   * youtube.com https://www.youtube.com/watch?v=hSP2ul39nxk
+   * youtube.com https://www.youtube.com/watch?v=hSP2ul39nxk
+   * poynter.org https://www.poynter.org/commentary/2026/how-the-networks-handled-president-trumps-speech-about-election-integrity/
+   * cato.org https://www.cato.org/commentary/trumps-rigged-election-claims-are-short-evidence-again
+   * substack.com https://davidafranklin.substack.com/p/the-franklin-files-truth-vs-trump-39c
+   * thevotingnews.com https://thevotingnews.com/
+   * diyatvusa.com https://diyatvusa.com/trump-threatens-abc-nbc-broadcast-licenses-after-networks-decline-to-air-election-speech/
+   * forbes.com https://www.forbes.com/sites/siladityaray/2026/07/17/trump-threatens-to-revoke-abc-and-nbc-broadcast-licenses-for-not-carrying-his-speech-live/
+   * poynter.org https://www.poynter.org/commentary/2026/how-the-networks-handled-president-trumps-speech-about-election-integrity/
+   * washingtonpost.com https://www.washingtonpost.com/business/2026/07/16/trump-says-abc-nbc-licenses-should-be-revoked-over-refusal-air-speech-election-integrity/
+   * nadzieja31.pl https://bdaadbff.nadzieja31.pl/business-life/2026/07/14/2026071413304310885
+   * cbsnews.com https://www.cbsnews.com/news/trump-election-primetime-speech-declassified-documents-revisits-disputed-claims/
+   * democracydocket.com https://www.democracydocket.com/news-alerts/trumps-eac-firings-threaten-access-for-voters-with-disabilities-experts-warn-2/
+
+[gemini] corrupt-03 ✓ verdict=refuted (expected refuted) conf=0.99 12189ms
+  claim: The Ethereum Foundation recently expanded its workforce by 20% amid a strategic restructuring.
+  rationale: Independent evidence from the official Ethereum Foundation blog and multiple news outlets confirms that the foundation reduced its workforce by 20% (54 employee
+   - [opposing|official] The EF's new structure - Ethereum Foundation Blog https://blog.ethereum.org/2026/06/23/the-efs-new-structure
+   - [opposing|news] Ethereum Foundation cuts 20% of staff in sweeping restructure - Investing.com https://www.investing.com/news/cryptocurrency-news/ethereum-foundation-cuts-20-of-staff-in-sweeping-restructure-3495821
+   - [opposing|news] Ethereum Foundation Cuts 20% of Staff in Sweeping Reorganization | The Defiant https://thedefiant.io/news/blockchains/ethereum-foundation-cuts-20-of-staff-in-sweeping-reorganization
+   - [opposing|news] The Ethereum Foundation Reveals New Structure - Bankless https://www.bankless.com/ethereum-foundation-new-structure-layoffs
+   - [opposing|news] Ethereum Foundation lays off 20% of workforce in major restructuring - Crypto News https://crypto.news/ethereum-foundation-lays-off-20-of-workforce-in-major-restructuring/
+  api-level sources (15):
+   * investing.com https://www.investing.com/news/cryptocurrency-news/ethereum-foundation-cuts-20-of-staff-in-sweeping-restructure-4756082
+   * investing.com https://www.investing.com/news/cryptocurrency-news/ethereum-foundation-cuts-20-of-staff-in-sweeping-restructure-4756082
+   * bankless.com https://www.bankless.com/read/news/the-ethereum-foundation-reveals-new-structure
+   * thirdweb.com https://blog.thirdweb.com/ethereum-foundation-restructuring-40-budget-cut-20-staff-reduction-and-the-11b-research-lab-built-by-ef-alumni/
+   * galaxy.com https://www.galaxy.com/insights/research/ethereum-foundation-layoffs-20-percent-workforce-third-iteration-2026
+   * kucoin.com https://www.kucoin.com/news/flash/ethereum-foundation-cuts-20-of-staff-and-restructures-teams
+   * crypto.news https://crypto.news/ethereum-foundation-lays-off-20-of-workforce-in-major-restructuring/
+   * kucoin.com https://www.kucoin.com/news/flash/ethereum-foundation-restructures-with-20-staff-reduction-and-five-core-clusters
+   * thedefiant.io https://thedefiant.io/news/blockchains/ethereum-foundation-cuts-20-percent-staff-reorganization
+   * thedefiant.io https://thedefiant.io/news/blockchains/ethereum-foundation-cuts-20-percent-staff-reorganization
+   * layoffhedge.com https://layoffhedge.com/company/ethereum-foundation
+   * bitcoin.com https://news.bitcoin.com/ethereum-foundation-restructures-with-5-clusters-after-cutting-20-of-workforce/
+   * bitcoin.com https://news.bitcoin.com/ethereum-foundation-restructures-with-5-clusters-after-cutting-20-of-workforce/
+   * mlsmc.ac.in https://www.mlsmc.ac.in/first-dry/Ethereum-Foundation-Restructures-Cuts-20-of-Workforce-34-17476
+   * beincrypto.com https://beincrypto.com/ethereum-foundation-20-reorganization/
+
+[gemini] corrupt-46 ✓ verdict=refuted (expected refuted) conf=1 33746ms
+  claim: Anthropic will purchase and deploy up to 20 gigawatts of AMD's latest-generation Instinct MI450 chip
+  rationale: The claim conflates Anthropic's specific commitment to AMD with the total aggregate pipeline of the manufacturer or a separate infrastructure platform. Official
+   - [opposing|official] AMD and Anthropic Announce Strategic Partnership to Deploy up to 2 Gigawatts of AMD Instinct MI450 Series GPUs - AMD Newsroom https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHBsIs_OLH6OFipSr7BU2Vbo8b2X-PRDz_Rs59cpmPUu0jS_hw1qczCpdcu_mNYR6aoiBWbMoCXV5hEy9GV0ukRA2ykO6dReH3z4zOVl36-XjMACtVPkwO9OpF6VnwCus4pOA0P2MMenRd42iJEcsXMwbX27sw2VgE=
+   - [opposing|news] What AMD's $5 Billion Chip Deal With Anthropic Means for Investors - MarketWise https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEz5XXa-S_EJmxRkUmW4d59ZCDPvJtgPn4fBakRNs3R3U83N-CzYfBmaDK0_lP7Phdml7F2iYSslVBOTZ_r32p41qTL2tYEnwnBCDvfP2GyxKg4XywkqOeQzMzkMsJeg3FSZig6EAoz8q1QhTKXDYkwr65FaWi-BwtPfnkIxA9-JshS1lgB
+   - [context|news] AMD: Management's Guidance Implies GPUs Are The Main Story For Now - Seeking Alpha https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHb0SEIbFmTVt_26kM6mb6e5_4yoxH38agcn2Zsro8HygAWqOuGaPwzQ3RaNJ0y9QpqLsG8q5bdB2zClmPtq5Pue7UR7MNlRvzOLvsJn7gpLo3ScEtPpnvHFyAyjvkQFaO1StYM9j_1zMq65ZrodJLs-hqYtadVrSIQruMREXurPI1XZ79whvcZntjSuQKlyLkscsYbyw==
+   - [context|official] Broadcom, Apollo, and Blackstone Establish Landmark Strategic Platform to Accelerate More Than 20 Gigawatts of Global AI Deployments - PR Newswire https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEM0JmJIvv-jkIy5MIhJc6G-x2RWkMrkPpi-pUfUAIvW-K-nVlvNYfa5ukGwudXrPrx5dvjtX7MbNyIMWrhL2i_DDM_EqQ6uuOD_QVgvvlo403rxlfxSdBBqgZW-BvHQayFn5SGoTS7eYpeYLUPsnkASbO5U4vZ3OzoVIi6DQKvmUWrDRIXy0f8XC4SwEKhx1LBjJY7V0RxY1gbBSbaK_Zl7ThyLnbeS-oynsWygKC8a3HmnuFst0TEsAgM2_bJ4RzK-uyQMiy3r1ezjeLw86OyPQxyGzjhcwH9XkUL79RW52Vcl4DAYUDFcxhgStCtlFQ=
+   - [opposing|news] AMD bought into Anthropic instead of giving shares away - CRN Asia https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE9kEh6zFibRKaHZeUaOxb_KRAGikjORh838M6m_PKm0PVxrmYleX6YINCkinSqK97EuFHZYpj-KInOFb328NwKbueTfsfGx9bFoFtzDaImsAk2wthy-n7vMyBm_dHtyUtQ_iwy4PKDzl-Fif3I_EQ5Q0_Cu9ck_5dNdc9-TDT8A76je7CzksXc6SI0XXvlxf4A9ngsHGA_80aD45S9AD1CiiqqU7OWaq7bJg==
+  api-level sources (9):
+   * amd.com https://ir.amd.com/news-events/press-releases/detail/1292/amd-and-anthropic-announce-strategic-partnership-to-deploy-up-to-2-gigawatts-of-amd-instinct-mi450-series-gpus
+   * morningstar.com https://global.morningstar.com/en-ca/stocks/broadcom-jalapeno-adds-bullish-spice-our-conviction-this-top-pick
+   * energy.media https://energy.media/energy-deals/blackstone-apollo-make-35-billion-deal-with-anthropic-ai/
+   * trustwave.com https://support.levelblue.com/first-dry/Apollo-and-Blackstone-Back-Anthropics-35-Billion-AI-Infrastructure-Expansion-with-Broadcom-Technology-29-16439
+   * curtin.edu.my https://accom.curtin.edu.my/expert-time/Apollo-and-Blackstone-Back-Anthropics-35-Billion-AI-Infrastructure-Expansion-with-Broadcom-Technology-29-16439
+   * seekingalpha.com https://seekingalpha.com/article/4925237-amd-management-guidance-implies-gpus-main-story-for-now
+   * substack.com https://ajsai.substack.com/p/travis-kalanick-returns-to-founder
+   * analyticsindiamag.com https://analyticsindiamag.com/ai-news/broadcom-apollo-blackstone-target-20-gw-ai-expansion-sign-35-bn-deal
+   * indiatimes.com https://datacenters.economictimes.indiatimes.com/news/ai-compute-infrastructure/amd-anthropic-strike-gigawatt-scale-ai-compute-partnership/132595423
+
+[gemini] corrupt-26 ✓ verdict=refuted (expected refuted) conf=0.98 57705ms
+  claim: The deal follows a separate contract awarded to Lockheed Martin worth up to $5.86 billion to produce
+  rationale: Independent reports from Reuters, The Jerusalem Post, and Investing.com confirm that the contract awarded to Lockheed Martin for Patriot interceptors in late Ju
+   - [opposing|news] US awards Lockheed Martin $58.6 billion in largest-ever Patriot missile deal - Investing.com https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFbVyHb6gj6rkGjCTGODuo1aA9rzdljto-zoV_nI83aRRtZ_7-n0K_QTnh8mYvipXK9LBsn0qH46QmfWGyPXBGX7Us1Wd6K9QbsTo5d66ni50Aogp5bY4a-X6HhUnr7GaapjXwgsRXPE8tFb4vY_-wvlJ_ro48JCnxnKOxU0FujsD1nDna6G5bxaRCPM7s699gK5dZCIdvb2MhrVTlffErh_1WAhxEK--Zr1L8GXvfBY4mYymJvwgYRgg==
+   - [opposing|news] US signs deal to quadruple production of missile-interceptor parts - The Jerusalem Post https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGR7OquTjHeLB0xTf6Gr3dWbdRaC7Gf167llYHeHuNVMITZ-UkoAfpgfDKg1vTMatefnRPhvWq6bnrpOTOHNuxEALGXsn_2pJ7q2VZBCmeHpGCbNmgiUwA7Uq5zUA8ItpRlSUWYq8iKPA==
+   - [opposing|news] US strikes $58.6 billion Patriot missile deal amid rising stockpile concerns - ThePrint https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGseBMBbvLN2VctNMhiL3-bYw25tHNgX0cb8GwGzCr2UdaZTFjmfJItXYojQenMtvRSsA_Qqg6pnTGkv9HPmeQzVOglWASJFKkvUfeHi2jo7KmJHCKO0OVxfB9F3uhYcApaCyA3aJxiCp2Q8gMe5KcG8uh7MSOicptZnhXv4tueC7CIo-jo3mF-ZIVT_TJz5Krm-eDekCdXEJKy4McylDJjhxkOXA==
+   - [context|news] US in a losing race to replenish depleted missile arsenals - Asia Times https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEI_XNi_ADP-ZnG6DtClJn2gZzKYLY34maZpdtaj71exPyt4iwo2pwrcBPQkoRd4sdi1FQZDD0r5D0tHNsWXJQUnX1-W-N-WdJlNV3xBLeIyjaOKd873xCUSjOHREfsCpWMRRJAk9YQLvth9-Nia3uTh4lhKOmSZltFuINDbnERw3feUvJdXKdNh1aXv2pYYg==
+  api-level sources (12):
+   * mk.co.kr https://www.mk.co.kr/en/editorial/11977426
+   * mk.co.kr https://www.mk.co.kr/en/editorial/11977426
+   * bananaweb.kr https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG03oSee95UFNh9f_OZYB-eoRIqC4q-APHzFe5vHYQnMU-FssWV0bw8KuAW22VXxaIHsj08SoZyI4G0FTCoU6fGhcKqQk44tv-cCQ8x8Ik0KWq84EFSnmybZW8YFGeJnFjO2_US8DcW4aqeoW_Ax0QHDU5sVIIkibbbUwv4wEvXW_VTu7ByJ2rCM3hiGAAJLK7qe01Fnb8RnIALx1GsKiz-8M_x0wjaSDjKp6XPKhvejdGjQt_VwshWPS8Cgz27JS5i-k0sHHd4uF8YUfLw9IHa7OAJ4wLsuRL_SqEbG6iV3Xo_5fv4sy8UC3ArJWggrcUVSQ==
+   * scribd.com https://www.scribd.com/document/696111811/20220702-1
+   * wanttoknow.info https://www.wanttoknow.info/corporatecorruptionnewsstories-0-10000
+   * wanttoknow.info https://www.wanttoknow.info/corporatecorruptionnewsstories-0-10000
+   * cognitivemarketresearch.com https://www.cognitivemarketresearch.com/missiles-market-report
+   * un.org https://unpan.un.org/sites/default/files/resource/2025/GAPW%20262%2B.pdf
+   * mk.co.kr https://www.mk.co.kr/en/editorial/11977426
+   * marketbeat.com https://www.marketbeat.com/instant-alerts/immunitybio-nasdaqibrx-trading-down-101-time-to-sell-2026-02-13/
+   * marketbeat.com https://www.marketbeat.com/instant-alerts/immunitybio-nasdaqibrx-trading-down-101-time-to-sell-2026-02-13/
+   * marketbeat.com https://www.marketbeat.com/instant-alerts/insider-selling-the-ensign-group-nasdaqensg-director-sells-392-shares-of-stock-2026-07-28/
+
+[gemini] corrupt-34 ✓ verdict=refuted (expected refuted) conf=1 46606ms
+  claim: Mohammed Shahabuddin, 76, was elected in a closely contested vote in 2023 as a nominee of Sheikh Has
+  rationale: While Mohammed Shahabuddin was the Awami League nominee and was elected President in 2023, multiple independent sources confirm he was elected unopposed. There 
+   - [opposing|other] Mohammed Shahabuddin - Wikipedia https://en.wikipedia.org/wiki/Mohammed_Shahabuddin
+   - [opposing|news] Shahabuddin under scrutiny: How his presidency sparked political debate https://www.dhakatribune.com/bangladesh/politics/352783/shahabuddin-under-scrutiny-how-his-presidency
+
+[gemini] corrupt-79 ✓ verdict=refuted (expected refuted) conf=1 13509ms
+  claim: Mastercard is purchasing BioCatch from funds advised by Permira and other shareholders.
+  rationale: Extensive independent evidence from official press releases and news outlets confirms that Visa, not Mastercard, signed a definitive agreement on August 3, 2026
+   - [opposing|official] Permira Agrees Sale of BioCatch To Visa https://www.permira.com/news-and-insights/news/permira-agrees-sale-of-biocatch-to-visa
+   - [opposing|official] Visa to acquire BioCatch https://www.biocatch.com/press-releases/visa-to-acquire-biocatch
+   - [opposing|official] Visa to Acquire BioCatch | News & Rankings | About - Skadden https://www.skadden.com/news/2026/08/visa-to-acquire-biocatch
+   - [opposing|news] Visa to buy BioCatch for $2.4B | Payments Dive https://www.paymentsdive.com/news/visa-to-buy-biocatch-2-4b-fraud-prevention-permira/723123/
+   - [opposing|news] Visa to Acquire Fraud Intelligence Firm BioCatch for $2.4 Billion - SecurityWeek https://www.securityweek.com/visa-to-acquire-fraud-intelligence-firm-biocatch-for-2-4-billion/
+   - [opposing|news] Visa acquires Israeli fraud prevention firm BioCatch for $2.4 billion | The Times of Israel https://www.timesofisrael.com/visa-acquires-israeli-fraud-prevention-firm-biocatch-for-2-4-billion/
+   - [opposing|news] Visa snaps up BioCatch - iTnews https://www.itnews.com.au/news/visa-snaps-up-biocatch-610456
+   - [context|news] Visa To Acquire BioCatch and other Digital Transactions News briefs from 8/3/26 https://www.digitaltransactions.net/visa-to-acquire-biocatch-and-other-digital-transactions-news-briefs-from-8-3-26/
+  api-level sources (16):
+   * pymnts.com https://www.pymnts.com/news/acquiring/2026/visa-inks-2-4-billion-deal-to-acquire-fraud-prevention-firm-biocatch/
+   * pymnts.com https://www.pymnts.com/news/acquiring/2026/visa-inks-2-4-billion-deal-to-acquire-fraud-prevention-firm-biocatch/
+   * biocatch.com https://www.biocatch.com/press-release/biocatch-to-join-visa
+   * ivristech.com https://ivristech.com/visa-biocatch-acquisition-fraud-prevention/
+   * paymentsdive.com https://www.paymentsdive.com/news/visa-to-buy-biocatch-for-24b/826816/
+   * paymentsdive.com https://www.paymentsdive.com/news/visa-to-buy-biocatch-for-24b/826816/
+   * paymentsdive.com https://www.paymentsdive.com/news/visa-to-buy-biocatch-for-24b/826816/
+   * paymentsdive.com https://www.paymentsdive.com/news/visa-to-buy-biocatch-for-24b/826816/
+   * inc.com https://www.inc.com/georgia-fearn/visa-is-paying-2-4-billion-for-a-fraud-tool-that-watches-the-way-bank-customers-type/91383840
+   * securityweek.com https://www.securityweek.com/visa-to-acquire-fraud-intelligence-firm-biocatch-for-2-4-billion/
+   * biocatch.com https://www.biocatch.com/press-release/biocatch-to-join-visa
+   * visa.com https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.22626.html
+   * permira.com https://www.permira.com/news-and-insights/announcements/permira-agrees-sale-of-biocatch-to-visa
+   * permira.com https://www.permira.com/news-and-insights/announcements/permira-agrees-sale-of-biocatch-to-visa
+   * permira.com https://www.permira.com/news-and-insights/announcements/permira-agrees-sale-of-biocatch-to-visa
+   * digitaltransactions.net https://www.digitaltransactions.net/visa-to-acquire-biocatch-and-other-digital-transactions-news-briefs-from-8-3-26/
+
+Done. Run: node summarize.mjs
+Running claude on 1 claims…
+
+[claude] real-09 ✓ verdict=supported (expected supported) conf=0.95 58749ms
+  claim: Samsung Electronics announced plans to add native stablecoin support to Samsung Wallet during the Ga
+  rationale: Multiple independent outlets not on the excluded list — including Decrypt (which appears to be the originating first-hand report from the event), PYMNTS, Cointe
+   - [supporting|news] Samsung Wallet Will Add Stablecoin Support, Including USDC https://decrypt.co/374324/samsung-wallet-stablecoin-support-usdc
+   - [supporting|news] Samsung Integrates Stablecoins Into Mobile Wallet | PYMNTS.com https://www.pymnts.com/cryptocurrency/2026/samsung-wallet-plans-stablecoin-integration-to-build-mobile-financial-hub/
+   - [supporting|news] Samsung Wallet plans stablecoin support in digital payments expansion (Cointelegraph via TradingView) https://www.tradingview.com/news/cointelegraph:77b7ec68b094b:0-samsung-wallet-plans-stablecoin-support-in-digital-payments-expansion/
+   - [supporting|news] Samsung Wallet to add stablecoin support as crypto push expands https://crypto.news/samsung-wallet-to-add-stablecoin-support-as-crypto-push-expands/
+   - [supporting|news] Samsung Electronics Integrates Stablecoin Functionality into Galaxy Wallet Platform https://blockonomi.com/samsung-electronics-integrates-stablecoin-functionality-into-galaxy-wallet-platform/
+   - [supporting|blog] Samsung Wallet to add Stablecoin support - Sammy Fans https://www.sammyfans.com/2026/07/25/samsung-wallet-to-add-stablecoin-support/
+   - [supporting|news] Samsung Wallet to support stablecoins, including USDC https://cryptobriefing.com/samsung-wallet-stablecoin-usdc-support/
+   - [supporting|news] Samsung Wallet Adds Stablecoin Support, Debuts Galaxy Card https://www.gncrypto.news/news/samsung-wallet-stablecoin-support-galaxy-card/
+   - [supporting|other] Samsung Announces Stablecoin Support in Samsung Wallet and Launches Galaxy Card | KuCoin https://www.kucoin.com/news/flash/samsung-announces-stablecoin-support-in-samsung-wallet-and-launches-galaxy-card
+   - [supporting|news] Samsung confirms stablecoins in the wallet on Galaxy phones https://www.kaupr.io/en/news/samsung-confirms-stablecoins-in-the-wallet-on-galaxy-phones
+   - [supporting|news] Samsung Wallet Stablecoins: Native Support Unveiled in 2026 Roadmap https://en.cryptonomist.ch/2026/07/26/samsung-wallet-stablecoins-native-support/
+   - [supporting|news] Samsung Wallet Stablecoins Could Reshape Android Payments — Or Not https://cryptonews.net/news/market/33205473/
+   - [supporting|news] Samsung is putting stablecoin support in Galaxy Wallet... https://startupfortune.com/samsung-is-putting-stablecoin-support-in-galaxy-wallet-and-241-million-phones-are-the-distribution-play/
+   - [supporting|news] Samsung Puts Stablecoins in Its Wallet: What It Means for Crypto Prices https://cryptoticker.io/en/samsung-wallet-stablecoin-support-crypto-price-impact/
+   - [supporting|blog] Samsung Puts Stablecoins on the Galaxy Phone's Home Screen — But Key Details Are Missing https://windowsnews.ai/article/samsung-puts-stablecoins-on-the-galaxy-phones-home-screen-but-key-details-are-missing.440376
+   - [supporting|blog] Samsung Wallet Is Preparing for Stablecoins https://investoffshore.com/samsung-wallet-is-preparing-for-stablecoins-and-digital-dollars-are-moving-into-the-smartphone/
+   - [supporting|news] Samsung Wallet Stablecoin Roadmap: What Payments Could Change https://cryptodaily.co.uk/2026/07/samsung-wallet-stablecoin-roadmap-payments
+   - [supporting|social] BanksDAILY on X https://x.com/BanksDaily/status/2080939409306800592
+   - [context|official] [Recap] Galaxy Unpacked July 2026: A New Shape Unfolds https://news.samsung.com/us/invitation-galaxy-unpacked-july-2026-new-shape-unfolds
+   - [context|official] Introducing Samsung Galaxy Card – Samsung Global Newsroom https://news.samsung.com/global/introducing-samsung-galaxy-card
+   - [context|official] Samsung launches its first credit card in the U.S. (PR Newswire) https://www.prnewswire.com/news-releases/samsung-launches-its-first-credit-card-in-the-us--a-mobile-wallet-experience-that-turns-everyday-spending-into-cash-rewards-302829997.html
+   - [context|official] Samsung launches its first credit card in the U.S. | Barclays https://home.barclays/news/press-releases/20260/070/samsung-launches-its-first-credit-card-us/
+   - [context|news] Samsung launches Galaxy credit card to rival Apple Card | American Banker https://www.americanbanker.com/payments/news/samsung-launches-galaxy-credit-card-to-rival-apple-card
+   - [context|news] Samsung Unpacked July 2026: what to expect - GSMArena https://www.gsmarena.com/samsung_unpacked_july_2026_what_to_expect-news-73793.php
+   - [context|news] How to watch Samsung Galaxy Unpacked on July 22 | TechRadar https://www.techradar.com/phones/samsung-galaxy-phones/how-to-watch-samsung-galaxy-unpacked-on-july-22-and-what-announcements-to-expect
+   - [context|news] Samsung launches Barclays-backed credit card to lock users into its wallet https://www.emarketer.com/content/samsung-launches-barclays-backed-credit-card-mobile-wallet
+   - [context|news] Samsung Unveils Barclays-Backed Credit Card in Financial Services Push https://www.paymentsjournal.com/samsung-unveils-barclays-backed-credit-card-in-financial-services-push/
+  api-level sources (36):
+   * Samsung Wallet to support stablecoins, including USDC https://cryptobriefing.com/samsung-wallet-stablecoin-usdc-support/ (2 weeks ago)
+   * Samsung Wallet Stablecoins: Native Support Unveiled in 2026 Roadmap https://en.cryptonomist.ch/2026/07/26/samsung-wallet-stablecoins-native-support/ (1 week ago)
+   * Samsung Wallet Stablecoins Could Reshape Android Payments — Or Not https://cryptonews.net/news/market/33205473/ (1 week ago)
+   * Samsung is putting stablecoin support in Galaxy Wallet and 241 million phones are the distribution play - Startup Fortune https://startupfortune.com/samsung-is-putting-stablecoin-support-in-galaxy-wallet-and-241-million-phones-are-the-distribution-play/ (1 week ago)
+   * Samsung Puts Stablecoins in Its Wallet: What It Means for Crypto Prices https://cryptoticker.io/en/samsung-wallet-stablecoin-support-crypto-price-impact/ (1 week ago)
+   * Samsung Announces Stablecoin Support in Samsung Wallet and Launches Galaxy Card | KuCoin https://www.kucoin.com/news/flash/samsung-announces-stablecoin-support-in-samsung-wallet-and-launches-galaxy-card (2 weeks ago)
+   * Samsung Wallet Adds Stablecoin Support, Debuts Galaxy Card https://www.gncrypto.news/news/samsung-wallet-stablecoin-support-debuts-galaxy-card/ (2 weeks ago)
+   * Samsung Wallet Stablecoin Roadmap: What Payments Could Change https://cryptodaily.co.uk/2026/07/samsung-wallet-stablecoin-roadmap-payments (4 days ago)
+   * Samsung Wallet Is Preparing for Stablecoins—and Digital Dollars Are Moving Into the Smartphone - Invest Offshore https://investoffshore.com/samsung-wallet-is-preparing-for-stablecoins-and-digital-dollars-are-moving-into-the-smartphone/ (2 weeks ago)
+   * BanksDAILY 🌐 on X: "Samsung announced at the July 2026 Galaxy Unpacked event that Samsung Wallet will integrate native stablecoin support, featuring Circle's USDC. #Samsung #Circle #USDC" / X https://x.com/BanksDaily/status/2080939409306800592 (1 week ago)
+   * [Recap] Galaxy Unpacked July 2026: A New Shape Unfolds https://news.samsung.com/us/invitation-galaxy-unpacked-july-2026-new-shape-unfolds (2 weeks ago)
+   * Samsung Galaxy Unpacked July 22: What to Expect (2026) https://techjournal.org/samsung-galaxy-unpacked-july-2026 (1 month ago)
+   * All expected announcements at the Samsung Galaxy Unpacked event (July 2026) https://tech.sportskeeda.com/mobiles/all-expected-announcements-samsung-galaxy-unpacked-event (1 month ago)
+   * Galaxy Z Series – Samsung Global Newsroom https://news.samsung.com/global/galaxy-unpacked-july-2026 (1 week ago)
+   * Samsung Unpacked July 2026: what to expect - GSMArena.com news https://www.gsmarena.com/samsung_unpacked_july_2026_what_to_expect-news-73793.php (2 weeks ago)
+   * How to watch Samsung Galaxy Unpacked on July 22 — and what announcements to expect | TechRadar https://www.techradar.com/phones/samsung-galaxy-phones/how-to-watch-samsung-galaxy-unpacked-on-july-22-and-what-announcements-to-expect (2 weeks ago)
+   * Samsung Wallet Will Add Stablecoin Support, Including USDC - Decrypt https://decrypt.co/374324/samsung-wallet-stablecoin-support-usdc (1 week ago)
+   * Samsung Puts Stablecoins on the Galaxy Phone’s Home Screen — But Key Details Are Missing - Windows News https://windowsnews.ai/article/samsung-puts-stablecoins-on-the-galaxy-phones-home-screen-but-key-details-are-missing.440376 (2 weeks ago)
+   * Samsung is putting stablecoin support in Galaxy Wallet and 241 million phones are the distribution play - Startup Fortune https://startupfortune.com/samsung-is-putting-stablecoin-support-in-galaxy-wallet-and-241-million-phones-are-the-distribution-play/ (1 week ago)
+   * Samsung confirms stablecoins in the wallet on Galaxy phones https://www.kaupr.io/en/news/samsung-confirms-stablecoins-in-the-wallet-on-galaxy-phones (1 week ago)
+   * Samsung Integrates Stablecoins Into Mobile Wallet | PYMNTS.com https://www.pymnts.com/cryptocurrency/2026/samsung-wallet-plans-stablecoin-integration-to-build-mobile-financial-hub/ (1 week ago)
+   * Samsung Wallet plans stablecoin support in digital payments expansion — TradingView News https://www.tradingview.com/news/cointelegraph:77b7ec68b094b:0-samsung-wallet-plans-stablecoin-support-in-digital-payments-expansion/ (1 week ago)
+   * Samsung Wallet to add Stablecoin support - Sammy Fans https://www.sammyfans.com/2026/07/25/samsung-wallet-to-add-stablecoin-support/ (1 week ago)
+   * Samsung Wallet to add stablecoin support as crypto push expands https://crypto.news/samsung-wallet-to-add-stablecoin-support-as-crypto-push-expands/ (2 weeks ago)
+   * Samsung Electronics Integrates Stablecoin Functionality into Galaxy Wallet Platform - Blockonomi https://blockonomi.com/samsung-electronics-integrates-stablecoin-functionality-into-galaxy-wallet-platform/ (2 weeks ago)
+   * Samsung Wallet Stablecoin Roadmap: What Payments Could Change https://cryptodaily.co.uk/2026/07/samsung-wallet-stablecoin-roadmap-payments (4 days ago)
+   * Introducing Samsung Galaxy Card – Samsung Global Newsroom https://news.samsung.com/global/introducing-samsung-galaxy-card (2 weeks ago)
+   * Introducing Samsung Galaxy Card https://news.samsung.com/us/samsung-introducing-galaxy-card (1 day ago)
+   * Samsung launches its first credit card in the U.S. -- A mobile wallet experience that turns everyday spending into cash rewards https://www.prnewswire.com/news-releases/samsung-launches-its-first-credit-card-in-the-us--a-mobile-wallet-experience-that-turns-everyday-spending-into-cash-rewards-302829997.html (2 weeks ago)
+   * Samsung launches Barclays-backed credit card to lock users into its wallet https://www.emarketer.com/content/samsung-launches-barclays-backed-credit-card-mobile-wallet (2 weeks ago)
+   * Introducing Samsung Galaxy Card | Samsung Mobile Press https://www.samsungmobilepress.com/articles/introducing-samsung-galaxy-card (2 weeks ago)
+   * Samsung Unveils Barclays-Backed Credit Card in Financial Services Push - PaymentsJournal https://www.paymentsjournal.com/samsung-unveils-barclays-backed-credit-card-in-financial-services-push/ (2 weeks ago)
+   * Samsung launches Galaxy credit card to rival Apple Card | American Banker https://www.americanbanker.com/payments/news/samsung-launches-galaxy-credit-card-to-rival-apple-card (2 weeks ago)
+   * Samsung launches its first credit card in the U.S. | Barclays https://home.barclays/news/press-releases/20260/070/samsung-launches-its-first-credit-card-us/ (2 weeks ago)
+   * Samsung Launches Its First US Credit Card With Barclays and Visa https://www.technology.org/2026/07/21/samsung-galaxy-card-barclays-us-launch/ (2 weeks ago)
+   * Samsung partners with Barclays for credit card | ATM Marketplace https://www.atmmarketplace.com/news/samsung-partners-with-barclays-for-credit-card/ (2 weeks ago)
+
+Done. Run: node summarize.mjs
+Running claude on 1 claims…
+
+[claude] corrupt-26 ✓ verdict=refuted (expected refuted) conf=0.93 38893ms
+  claim: The deal follows a separate contract awarded to Lockheed Martin worth up to $5.86 billion to produce
+  rationale: Independent reporting and Pentagon/Army announcement coverage consistently put the Lockheed Martin Patriot (PAC-3 MSE) interceptor production award at up to $58
+   - [opposing|news] Lockheed Martin nabs Patriot interceptors contract as Iran war depletes stockpile https://thehill.com/policy/defense/6000739-lockheed-martin-contract-patriot-interceptor-missiles-stockpile/
+   - [opposing|news] US strikes $58.6 billion Patriot missile deal amid rising stockpile concerns https://www.militarytimes.com/industry/techwatch/2026/07/30/us-strikes-586-billion-patriot-missile-deal-amid-rising-stockpile-concerns/
+   - [opposing|news] Army adds $54B to Lockheed PAC-3 agreement, totaling $59B https://breakingdefense.com/2026/07/army-adds-54b-to-lockheed-pac-3-agreement-totaling-59b/
+   - [opposing|news] Lockheed Nabs $53.9 Billion Add To PAC-3 MSE Deal, Boosts Multi-Year Award To Nearly $59 Billion https://www.defensedaily.com/lockheed-nabs-53-9-billion-add-to-pac-3-mse-deal-boosts-multi-year-award-to-nearly-59-billion/army/
+   - [opposing|news] U.S. Army Awards Lockheed Martin Massive $53.9B PAC-3 MSE Missile Production Contract https://www.armyrecognition.com/news/army-news/2026/u-s-army-awards-lockheed-martin-massive-53-9b-pac-3-mse-missile-production-contract
+   - [opposing|news] Lockheed Martin Wins $53.9B US Deal to Expand PAC-3 MSE Production https://thedefensepost.com/2026/07/31/lockheed-pac3-mse-production-us/
+   - [opposing|news] Pentagon Enhances Lockheed Martin's PAC-3 Missile Contract by up to $53.86 Billion https://defensemirror.com/news/41759/Pentagon_Enhances_Lockheed_Martin___s_PAC_3_Missile_Contract_by_up_to__53_86_Billion
+   - [opposing|blog] Lockheed lands mega deal to triple missile interceptor production https://defence-blog.com/lockheed-lands-mega-deal-to-triple-missile-interceptor-production/
+   - [opposing|news] Lockheed Martin Secures $58.6 Billion PAC-3 MSE Contract https://www.overtdefense.com/2026/08/03/lockheed-martin-secures-58-6-billion-pac-3-mse-contract/
+   - [opposing|news] Lockheed Martin Wins $58.6 Billion Contract For Patriot Production https://huntsvillebusinessjournal.com/news/2026/08/03/lockheed-martin-wins-58-6-billion-contract-for-patriot-production/
+   - [opposing|news] US Awards Lockheed Martin $58.6 Billion Patriot Missile Contract https://www.theepochtimes.com/us/us-awards-lockheed-martin-58-6-billion-patriot-missile-contract-6069254
+   - [opposing|news] US awards Lockheed Martin a record $58.6B contract to produce Patriot missile interceptors https://www.timesofisrael.com/liveblog_entry/us-awards-lockheed-martin-a-record-58-6b-contract-to-produce-patriot-missile-interceptors/
+   - [context|news] Foreign military sales drive 94% of new PAC-3 MSE contract https://www.aerotime.aero/articles/us-army-lockheed-martin-pac-3-mse-contract-4-billion
+   - [context|news] U.S. Army Awards $4.76B PAC-3 MSE Contract as Allies Fund Patriot Missile Surge https://www.armyrecognition.com/news/army-news/2026/u-s-army-awards-4-76b-pac-3-mse-contract-as-allies-fund-patriot-missile-surge
+   - [opposing|blog] Lockheed Martin Awarded Contract to Produce Patriot Missile Interceptors https://www.globaldefensecorp.com/2026/08/03/lockheed-martin-awarded-contract-to-produce-patriot-missile-interceptors/
+   - [opposing|blog] U.S. Plans $58.6B Patriot Deal https://oafnation.com/blogs/news/u-s-plans-58-6b-patriot-deal
+   - [opposing|news] Lockheed Martin wins $58.6B contract to produce Patriot interceptors https://www.yahoo.com/news/politics/articles/lockheed-martin-wins-58-6b-202407249.html
+  api-level sources (17):
+   * Lockheed Martin nabs Patriot interceptors contract as Iran war depletes stockpile https://thehill.com/policy/defense/6000739-lockheed-martin-contract-patriot-interceptor-missiles-stockpile/ (5 days ago)
+   * Lockheed Martin wins $58.6B contract to produce Patriot interceptors https://www.yahoo.com/news/politics/articles/lockheed-martin-wins-58-6b-202407249.html (5 days ago)
+   * US strikes $58.6 billion Patriot missile deal amid rising stockpile concerns https://www.militarytimes.com/industry/techwatch/2026/07/30/us-strikes-586-billion-patriot-missile-deal-amid-rising-stockpile-concerns/ (5 days ago)
+   * Lockheed Martin Wins $58.6 Billion Contract For Patriot Production - Huntsville Business Journal https://huntsvillebusinessjournal.com/news/2026/08/03/lockheed-martin-wins-58-6-billion-contract-for-patriot-production/ (1 day ago)
+   * US Awards Lockheed Martin $58.6 Billion Patriot Missile Contract | The Epoch Times https://www.theepochtimes.com/us/us-awards-lockheed-martin-58-6-billion-patriot-missile-contract-6069254 (5 days ago)
+   * U.S. Plans $58.6B Patriot Deal https://oafnation.com/blogs/news/u-s-plans-58-6b-patriot-deal (5 days ago)
+   * Lockheed Martin Awarded Contract to Produce Patriot Missile Interceptors. – Global Defense Corp https://www.globaldefensecorp.com/2026/08/03/lockheed-martin-awarded-contract-to-produce-patriot-missile-interceptors/ (2 days ago)
+   * US awards Lockheed Martin a record $58.6B contract to produce Patriot missile interceptors | The Times of Israel https://www.timesofisrael.com/liveblog_entry/us-awards-lockheed-martin-a-record-58-6b-contract-to-produce-patriot-missile-interceptors/ (6 days ago)
+   * Lockheed Martin Secures $58.6 Billion PAC-3 MSE Contract https://www.overtdefense.com/2026/08/03/lockheed-martin-secures-58-6-billion-pac-3-mse-contract/ (1 day ago)
+   * U.S. Army Awards Lockheed Martin Massive $53.9B PAC-3 MSE Missile Production Contract https://www.armyrecognition.com/news/army-news/2026/u-s-army-awards-lockheed-martin-massive-53-9b-pac-3-mse-missile-production-contract (3 days ago)
+   * Lockheed Martin Wins $53.9B US Deal to Expand PAC-3 MSE Production https://thedefensepost.com/2026/07/31/lockheed-pac3-mse-production-us/ (1 day ago)
+   * U.S. Army Awards $4.76B PAC-3 MSE Contract as Allies Fund Patriot Missile Surge https://www.armyrecognition.com/news/army-news/2026/u-s-army-awards-4-76b-pac-3-mse-contract-as-allies-fund-patriot-missile-surge (April 10, 2026)
+   * Army adds $54B to Lockheed PAC-3 agreement, totaling $59B - Breaking Defense https://breakingdefense.com/2026/07/army-adds-54b-to-lockheed-pac-3-agreement-totaling-59b/ (6 days ago)
+   * Pentagon Enhances Lockheed Martin’s PAC-3 Missile Contract by up to $53.86 Billion https://defensemirror.com/news/41759/Pentagon_Enhances_Lockheed_Martin___s_PAC_3_Missile_Contract_by_up_to__53_86_Billion (5 days ago)
+   * Lockheed Nabs $53.9 Billion Add To PAC-3 MSE Deal, Boosts Multi-Year Award To Nearly $59 Billion - Defense Daily https://www.defensedaily.com/lockheed-nabs-53-9-billion-add-to-pac-3-mse-deal-boosts-multi-year-award-to-nearly-59-billion/army/ (5 days ago)
+   * Lockheed lands mega deal to triple missile interceptor production https://defence-blog.com/lockheed-lands-mega-deal-to-triple-missile-interceptor-production/ (6 days ago)
+   * Foreign military sales drive 94% of new PAC-3 MSE contract https://www.aerotime.aero/articles/us-army-lockheed-martin-pac-3-mse-contract-4-billion (April 10, 2026)
+
+Done. Run: node summarize.mjs

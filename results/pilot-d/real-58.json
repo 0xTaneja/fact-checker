@@ -1,0 +1,201 @@
+{
+ "claim_id": "real-58",
+ "claim": "Merck is pursuing acquisitions to counter expected revenue loss from generic competition for drugs like Keytruda, which goes off-patent in 2028.",
+ "story_date": "2026-08-04T10:30:00Z",
+ "expected": "supported",
+ "engine": {
+  "name": "gemini",
+  "model": "gemini-3-flash-preview",
+  "verdict": "supported",
+  "confidence": 1,
+  "rationale": "Multiple independent news outlets, industry analysts, and official company documents confirm that Merck is actively pursuing a multi-billion dollar acquisition strategy (including recent deals for Terns Pharmaceuticals, Verona Pharma, and EyeBio) specifically to mitigate the projected revenue loss from the 'patent cliff' of its blockbuster drug Keytruda, which is widely documented to lose core patent protection in 2028.",
+  "sources": [
+   {
+    "url": "https://kfgo.com/2026/08/04/merck-posts-better-than-expected-second-quarter-results-on-keytruda-strength/",
+    "title": "Merck posts better-than-expected second-quarter results on Keytruda strength",
+    "type": "news",
+    "stance": "supporting",
+    "note": "A Reuters report confirming Merck's 2Q26 loss was due to a $5.7B charge for the Terns Pharmaceuticals acquisition, explicitly mentioning the 2028 patent expiration."
+   },
+   {
+    "url": "https://www.merck.com/investor-relations/financial-information/earnings-releases/",
+    "title": "2Q26 Merck Earnings Presentation",
+    "type": "official",
+    "stance": "supporting",
+    "note": "Official Merck financial document detailing the acquisition of Terns and the company's commitment to a balanced capital allocation strategy to drive growth."
+   },
+   {
+    "url": "https://www.pharmexec.com/view/jp-morgan-2026-preview-merck-prepares-for-the-patent-cliff",
+    "title": "JP Morgan 2026 Preview: Merck Prepares for the Patent Cliff",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Industry analysis describing Merck's aggressive pipeline-building through acquisitions like Harpoon Therapeutics to prepare for the 2028 cliff."
+   },
+   {
+    "url": "https://www.fiercepharma.com/pharma/top-10-biopharma-ma-deals-2025",
+    "title": "The top 10 biopharma M&A deals of 2025",
+    "type": "news",
+    "stance": "supporting",
+    "note": "Lists Merck's multi-billion dollar acquisition of Verona Pharma as a key strategic move to counter looming patent expirations."
+   },
+   {
+    "url": "https://www.icij.org/investigations/cancer-calculus/how-merck-uses-patents-to-help-maintain-keytrudas-exorbitant-price/",
+    "title": "How Merck uses patents to help maintain Keytruda's exorbitant price",
+    "type": "news",
+    "stance": "context",
+    "note": "Provides investigative context on Merck's patent strategy, confirming the core 2028 expiration date for Keytruda."
+   }
+  ]
+ },
+ "evidence_verdict": "supported",
+ "disagreement": false,
+ "stance_model": "gemini",
+ "supporting": [
+  {
+   "url": "https://www.theglobeandmail.com/investing/markets/stocks/JNJ/pressreleases/1853264/merck-stock-down-7-in-a-month-should-investors-hold-or-exit",
+   "title": "Merck Stock Down 7% in a Month: Should Investors Hold or Exit? - The Globe and Mail",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Mon, 11 May 2026 00:00:00 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Its phase III pipeline has almost tripled since 2021, supported by in-house pipeline progress as well as the addition of candidates through M&A deals.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.tradingview.com/news/zacks:56bfbc540094b:0-merck-rises-11-ytd-should-investors-buy-sell-or-hold-the-stock",
+   "title": "Merck Rises 11% YTD: Should Investors Buy, Sell or Hold the Stock? — TradingView News",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Tue, 21 Apr 2026 12:53:00 GMT",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The company has been on an acquisition spree in the past year, as it faces the looming patent expiration of Keytruda in 2028.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.edgen.tech/news/post/merck-to-acquire-terns-for-67-billion-to-boost-cancer-pipeline",
+   "title": "Merck to acquire Terns for $6.7 billion to boost cancer pipeline",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "To counter the anticipated revenue decline, Merck has been actively pursuing acquisitions, including Verona Pharma in 2025 and Cidara Therapeutics in January 2026, to strengthen its pipeline in oncology, respiratory, and infectious diseases.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.biopharmadive.com/news/merck-dealmaking-15-billion-keytruda-cliff-davis/706309",
+   "title": "Merck keeps deal focus with Keytruda patent cliff on horizon | BioPharma Dive",
+   "via": "tavily:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Merck & Co. plans to continue seeking out multibillion-dollar biotechnology deals to supplement its own drug research as it prepares for its dominant cancer immunotherapy Keytruda to lose patent protection later this decade.",
+   "content_note": null
+  },
+  {
+   "url": "https://www.biopharmadive.com/news/merck-dealmaking-15-billion-keytruda-cliff-davis/706309/",
+   "title": "Merck keeps deal focus with Keytruda patent cliff on horizon",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2024-02-01T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Merck & Co. plans to continue seeking out multibillion-dollar biotechnology deals to supplement its own drug research as it prepares for its dominant cancer immunotherapy Keytruda to lose patent protection later this decade.",
+   "content_note": null
+  },
+  {
+   "url": "https://au.marketscreener.com/news/merck-boosts-cancer-portfolio-with-6-7-billion-buyout-of-terns-pharma-ce7e5ed3d881f620",
+   "title": "Merck braces for Keytruda patent loss with $6.7 billion Terns bet | MarketScreener Australia",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-03-25T00:00:00.000Z",
+   "extracted_via": "fetch",
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "Merck braces for Keytruda patent loss with $6.7 billion Terns bet",
+   "content_note": null
+  },
+  {
+   "url": "https://www.businessstory.org/2026/04/30/merck-surpasses-quarterly-projections-due-to-the-success-of-keytruda-and-new-offerings-revises-forecast/",
+   "title": "Merck surpasses quarterly projections due to the success of Keytruda and new offerings, revises forecast.",
+   "via": "brave:web",
+   "modality": "web",
+   "date": "April 30, 2026",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Merck has engaged in a series of acquisitions to counter the generic competition expected for several medications, including Type 2 diabetes medications Januvia and Janumet later this year, and Keytruda in 2028.",
+   "content_note": null
+  },
+  {
+   "url": "https://merck.com/news/merck-highlights-key-regulatory-and-clinical-milestones-across-broad-diverse-pipeline",
+   "title": "Merck & Co., Inc., Rahway, N.J., USA Announces Second-Quarter 2026 Financial Results; Highlights Key Regulatory and Clinical Milestones Across Broad, Diverse Pipeline - Merck.com",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "1 day ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.9,
+   "quote": "Both the GAAP and non-GAAP loss per share were due to a charge for the acquisition of Terns Pharmaceuticals, Inc. (Terns) of $2.31 per share.",
+   "content_note": null
+  },
+  {
+   "url": "https://ca.finance.yahoo.com/news/merck-posts-better-expected-second-151141001.html",
+   "title": "Merck posts better-than-expected second-quarter results on Keytruda strength",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "18 hours ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "Keytruda is set to lose key patent protections starting in 2028, exposing the company to competition from potentially less expensive biosimilar versions of the drug",
+   "content_note": null
+  },
+  {
+   "url": "https://ad-hoc-news.de/boerse/news/corporate-news/merck-stock-trades-steady-as-keytruda-growth-offsets-patent-cliff-concerns/69905671",
+   "title": "Merck stock trades steady as Keytruda growth offsets patent cliff concerns",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "5 days ago",
+   "extracted_via": "tavily",
+   "stance": "supporting",
+   "confidence": 0.9,
+   "quote": "Free cash flow generation was strong over the year, giving Merck continued flexibility to fund dividends, share repurchases, bolt on acquisitions and large scale research programs.",
+   "content_note": null
+  }
+ ],
+ "opposing": [],
+ "context": [
+  {
+   "url": "https://www.reuters.com/business/healthcare-pharmaceuticals/merck-boosts-cancer-portfolio-with-67-billion-buyout-terns-pharma-2026-03-25/",
+   "title": "Merck braces for Keytruda patent loss with $6.7 billion Terns bet | Reuters",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-03-25T00:00:00.000Z",
+   "extracted_via": "tavily",
+   "stance": "context",
+   "confidence": 0.8,
+   "quote": null,
+   "content_note": null
+  },
+  {
+   "url": "https://www.merck.com/wp-content/uploads/sites/124/2026/08/Merck-News-Release-08-04-26-Merck-Co.-Inc.-Rahway-N.J.-USA-Announces-Second-Quarter-2026-Financial-Results.pdf",
+   "title": "News Release",
+   "via": "exa:web",
+   "modality": "web",
+   "extracted_via": "tavily",
+   "stance": "context",
+   "confidence": 0.9,
+   "quote": "Both the GAAP and non-GAAP loss per share were due to a charge for the acquisition of Terns Pharmaceuticals, Inc. (Terns) of $2.31 per share.",
+   "content_note": null
+  }
+ ],
+ "pruned_irrelevant": 1,
+ "stance_errors": 0
+}
