@@ -1,0 +1,28 @@
+{
+  "name": "geo-fact-checker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Geo claim fact-checker — CLI probes plus a web UI for checking a claim against independent sources",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "check": "node pilot-d.mjs"
+  },
+  "dependencies": {
+    "next": "^16.3.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "undici": "^7.16.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

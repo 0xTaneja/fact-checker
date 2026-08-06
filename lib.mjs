@@ -7,11 +7,14 @@ dns.setDefaultResultOrder("ipv4first");
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 
-// Minimal .env loader (no deps). Lines: KEY=value, # comments ignored.
+// Minimal .env loader. Lines: KEY=value, # comments ignored.
+//
+// Starts from process.env so a deployment that has no .env on disk (Vercel,
+// Docker, CI) works unchanged — the file, when present, wins for local runs.
 export function loadEnv() {
+  const env = { ...process.env };
   const file = path.join(DIR, ".env");
-  if (!fs.existsSync(file)) return {};
-  const env = {};
+  if (!fs.existsSync(file)) return env;
   for (const line of fs.readFileSync(file, "utf8").split("\n")) {
     const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/);
     if (m && !line.trim().startsWith("#")) {
@@ -22,6 +25,9 @@ export function loadEnv() {
   return env;
 }
 
+// CLI only. The web route imports claims.json directly instead, so the
+// benchmark ships inside the bundle rather than depending on a runtime read
+// from a path that does not survive bundling.
 export function loadClaims() {
   return JSON.parse(fs.readFileSync(path.join(DIR, "claims.json"), "utf8"));
 }

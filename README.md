@@ -1,7 +1,36 @@
 # Fact-check probes
 
 Empirical tests of fact-checking APIs on real Geo claims, before deciding the
-pipeline flow. No integration with any repo — throwaway scripts.
+pipeline flow. No integration with any repo.
+
+The composed checker (Pilot D) is the thing to actually use — as a web app or
+from the CLI. **`ARMANDO-HANDOFF.md` is the guide for non-engineers.**
+
+## Web app
+
+`pipeline.mjs` holds the checker; `pilot-d.mjs` and `app/api/check/route.ts`
+are both thin wrappers over it, so the CLI and the UI always behave the same.
+
+```
+npm install
+cp .env.example .env    # fill in keys
+npm run dev             # http://localhost:3000
+```
+
+Paste a claim, watch the run stream, read the report. The route streams
+progress over SSE because a check takes 2-3 minutes — far past the point where
+a plain request looks hung.
+
+### Deploying to Vercel
+
+1. Import the repo. Framework preset **Next.js**, root directory **`/`**.
+2. Add every key from `.env.example` as an environment variable.
+3. Add **`ACCESS_PASSWORD`** — without it the deployment is an open tab on
+   whoever owns the API keys, since each check costs real credits. The UI asks
+   for it once and remembers it.
+4. Vercel caps a function at 300s; the route already asks for that ceiling. A
+   check that outruns it still streamed its progress, so nothing is silently
+   lost — re-run it.
 
 ## Probe A — verdict engines head-to-head (this folder, ready)
 

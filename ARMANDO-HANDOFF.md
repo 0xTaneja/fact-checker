@@ -6,14 +6,25 @@ opposing / context with a verbatim quote, and gives two verdicts — the
 research engine's and one derived purely from the evidence. When the two
 disagree, it flags the claim for human review instead of pretending.
 
-## Setup (once)
+## The easy way: the web app
+
+Open the link Rushab sends you, enter the access password once, paste a claim,
+press **Check claim**. You'll watch it work (searching → reading sources →
+judging each one) and then get the report described below. Nothing to install.
+
+There's also a dropdown to load any of the 25 benchmark claims, including the
+deliberately corrupted ones — good for seeing it catch a false claim.
+
+## Setup for running it yourself (optional)
 
 1. Install Node.js 20 or newer (node --version to check).
 2. Get the folder (`fact-check-probes/`) and put the provided `.env` file
    inside it (it carries the API keys — don't commit or share it).
-3. No npm install needed — the scripts have zero dependencies.
+3. Run `npm install` once.
 
-## Check any claim (the main thing)
+To run the web app locally: `npm run dev`, then open http://localhost:3000.
+
+## Check any claim from the command line
 
 ```
 node pilot-d.mjs --claim "Visa is purchasing BioCatch for $2.4 billion." --date 2026-08-03
