@@ -1,6 +1,8 @@
 // Probe B retrievers — one function per search API, normalized result shape:
 // { url, title, snippet?, date?, via } . Each returns [] when its key is absent.
 
+import { unblockerFetch } from "./lib.mjs";
+
 const STOP = new Set("the a an and or of in on at to for with by from as is are was were has have had be been this that its their his her they it he she we you not no also over under about after before during between more most than up down out into amid".split(" "));
 
 // Deterministic keyword query: proper nouns, numbers, quoted phrases survive.
@@ -128,11 +130,26 @@ export async function xsearch(claim, env) {
     if (!res.ok) { out.push({ error: `xsearch ${res.status}: ${(await res.text()).slice(0, 150)}` }); continue; }
     const body = await res.json();
     for (const t of (body.tweets ?? []).slice(0, 12)) {
+      const a = t.author ?? {};
       out.push({
-        url: `https://x.com/${t.author?.userName ?? "i"}/status/${t.id}`,
-        title: `@${t.author?.userName ?? "?"}: ${String(t.text ?? "").slice(0, 160)}`,
+        url: `https://x.com/${a.userName ?? "i"}/status/${t.id}`,
+        title: `@${a.userName ?? "?"}: ${String(t.text ?? "").slice(0, 160)}`,
         date: t.createdAt,
         via: "twitterapi:x",
+        // Carried through so the authority gate can judge who is speaking. All
+        // of it arrives on the same response we already pay for.
+        account: {
+          kind: "x",
+          handle: a.userName ?? null,
+          name: a.name ?? null,
+          followers: Number(a.followers ?? 0),
+          location: a.location || null,
+          bio: a.description || a.profile_bio?.description || null,
+          isVerified: a.isVerified === true,
+          isBlueVerified: a.isBlueVerified === true,
+          isAutomated: a.isAutomated === true,
+          createdAt: a.createdAt ?? null,
+        },
       });
     }
   }
@@ -161,31 +178,83 @@ async function brightSerp(query, env, via) {
   }));
 }
 
-// Reddit arm: reddit's public search endpoint (worker UA convention) with a
-// Bright Data site:reddit.com SERP as blocked-IP fallback.
+/** Reddit's search JSON → our result shape, keeping the signals that let the
+ *  authority gate tell a 10M-subscriber discussion from a 41-subscriber one. */
+function fromRedditJson(text, via) {
+  let posts;
+  try {
+    posts = (JSON.parse(text).data?.children ?? []).map((c) => c.data).filter(Boolean);
+  } catch { return []; }
+  return posts.slice(0, 10).map((p) => ({
+    url: `https://www.reddit.com${p.permalink}`,
+    title: `r/${p.subreddit}: ${String(p.title ?? "").slice(0, 130)}`,
+    snippet: String(p.selftext ?? "").slice(0, 200),
+    date: p.created_utc ? new Date(p.created_utc * 1000).toISOString() : undefined,
+    via,
+    // Reddit has no follower count, so standing comes from the community: how
+    // far the post was voted up, and how large the subreddit voting is.
+    account: {
+      kind: "reddit",
+      subreddit: p.subreddit ?? null,
+      title: p.title ?? null,
+      score: typeof p.score === "number" ? p.score : null,
+      comments: typeof p.num_comments === "number" ? p.num_comments : null,
+      ratio: typeof p.upvote_ratio === "number" ? p.upvote_ratio : null,
+      subscribers: typeof p.subreddit_subscribers === "number" ? p.subreddit_subscribers : null,
+      handle: p.author ?? null,
+    },
+  }));
+}
+
+/**
+ * Reddit arm, three tiers deep.
+ *
+ * The search JSON is what we actually want — it is the only path that carries
+ * upvotes and subreddit size, and without those a reddit post cannot be ranked
+ * at all. Reddit blocks datacentre IPs, so when the direct call fails we go
+ * back for the same JSON through the unblocker rather than settling for a SERP.
+ * The Bright Data site: search is the last resort: it finds the posts but knows
+ * nothing about them.
+ */
 export async function reddit(claim, env) {
   const q = keywordQuery(claim.claim, 6);
+  const searchUrl = `https://www.reddit.com/search.json?q=${encodeURIComponent(q)}&limit=10&sort=relevance&t=all`;
+
   try {
-    const res = await fetch(`https://www.reddit.com/search.json?q=${encodeURIComponent(q)}&limit=10&sort=relevance&t=all`, {
+    const res = await fetch(searchUrl, {
       headers: { "User-Agent": "geo-news-worker/1.0 (+https://news.geobrowser.io)", Accept: "application/json" },
       signal: AbortSignal.timeout(25_000),
     });
     if (res.ok) {
-      const body = await res.json();
-      const posts = (body.data?.children ?? []).map((c) => c.data).filter(Boolean);
-      if (posts.length) {
-        return posts.slice(0, 10).map((p) => ({
-          url: `https://www.reddit.com${p.permalink}`,
-          title: `r/${p.subreddit}: ${String(p.title ?? "").slice(0, 130)}`,
-          snippet: String(p.selftext ?? "").slice(0, 200),
-          date: p.created_utc ? new Date(p.created_utc * 1000).toISOString() : undefined,
-          via: "reddit:search",
-        }));
-      }
+      const posts = fromRedditJson(await res.text(), "reddit:search");
+      if (posts.length) return posts;
     }
   } catch {}
-  // Cloud-IP blocked or empty → Google site: search via Bright Data.
-  return brightSerp(`site:reddit.com ${q}`, env, "brightdata:reddit");
+
+  const unblocked = await unblockerFetch(searchUrl, env, { timeoutMs: 45_000 });
+  if (!unblocked.error) {
+    const posts = fromRedditJson(unblocked.body, "reddit:unblocked");
+    if (posts.length) return posts;
+  }
+
+  // Nothing left but the SERP. These carry no score or subscriber count, so the
+  // gate can only judge them on relevance — never drop them for thin support.
+  const serp = (await brightSerp(`site:reddit.com ${q}`, env, "brightdata:reddit")) ?? [];
+  return serp.map((r) => (r.url
+    ? {
+      ...r,
+      account: {
+        kind: "reddit",
+        subreddit: r.url.match(/reddit\.com\/r\/([^/]+)/i)?.[1] ?? null,
+        title: r.title ?? null,
+        score: null,
+        comments: null,
+        ratio: null,
+        subscribers: null,
+        handle: null,
+      },
+    }
+    : r));
 }
 
 // Blog arm patch: newsletter/blog platforms Exa's personal-site misses.

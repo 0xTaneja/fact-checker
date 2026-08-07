@@ -2,6 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { ProgressEvent, Report, SourceStance, Verdict } from "../pipeline.mjs";
+// Value imports come from presentation.mjs, never pipeline.mjs — the latter
+// imports undici and would follow this component into the browser bundle.
+import {
+  authorityLabel, finalVerdict, formatReach, quoteLink, sortSources, sourceType,
+} from "../presentation.mjs";
 import styles from "./page.module.css";
 
 interface BenchmarkClaim {
@@ -12,6 +17,17 @@ interface BenchmarkClaim {
 }
 
 const PASSWORD_KEY = "geo-fact-checker-password";
+
+type SourceKind = "Supporting" | "Opposing" | "Context";
+
+const RELIABILITY_CLASS: Record<string, string> = {
+  High: styles.trustHigh, Medium: styles.trustMedium, Low: styles.trustLow,
+};
+
+const BIAS_LABEL: Record<string, string> = {
+  left: "Left", "lean-left": "Leans left", center: "Center",
+  "lean-right": "Leans right", right: "Right", fringe: "Fringe", satire: "Satire",
+};
 
 const VERDICT_CLASS: Record<Verdict, string> = {
   supported: styles.supported,
@@ -131,20 +147,17 @@ export default function Page() {
 
   return (
     <main className={styles.shell}>
-      <h1 className={styles.title}>Geo claim fact-checker</h1>
+      <div className={styles.masthead}>
+        <h1 className={styles.title}>Geo claim fact-checker</h1>
+        <span className={styles.badge}>beta</span>
+      </div>
       <p className={styles.tagline}>
         Searches the web independently of where the claim came from — news, official documents,
-        blogs, forums, and X — then judges every source it finds and gives two verdicts: one from
-        the evidence, one from the research engine. When they disagree, it says so rather than
-        picking a side.
+        blogs, forums and X — then reads every source and judges whether each one actually
+        supports or refutes the claim.
       </p>
 
-      <hr className={styles.rule} />
-
       <div className={styles.panel}>
-        <label className={styles.label} htmlFor="claim">
-          Claim to check
-        </label>
         <textarea
           id="claim"
           className={styles.textarea}
@@ -154,86 +167,72 @@ export default function Page() {
           disabled={running}
         />
 
-        <div className={styles.row}>
-          <div className={styles.rowItem}>
-            <label className={styles.label} htmlFor="date">
-              Story date (optional)
-            </label>
-            <input
-              id="date"
-              type="date"
-              className={styles.input}
-              value={date}
-              onChange={(e) => setDate(e.target.value)}
-              disabled={running || Boolean(benchmarkId)}
-            />
-          </div>
-
-          <div className={styles.rowItem}>
-            <label className={styles.label} htmlFor="benchmark">
-              Or load a benchmark claim
-            </label>
-            <select
-              id="benchmark"
-              className={styles.select}
-              value={benchmarkId}
-              onChange={(e) => pickBenchmark(e.target.value)}
-              disabled={running || benchmark.length === 0}
-            >
-              <option value="">—</option>
-              {benchmark.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.id}
-                  {c.expected ? ` · expect ${c.expected}` : ""} — {c.claim.slice(0, 60)}
-                </option>
-              ))}
-            </select>
-          </div>
-
+        <div className={styles.controls}>
+          <input
+            aria-label="Story date (optional)"
+            type="date"
+            className={styles.input}
+            value={date}
+            onChange={(e) => setDate(e.target.value)}
+            disabled={running || Boolean(benchmarkId)}
+          />
+          <select
+            aria-label="Or load a benchmark claim"
+            className={styles.select}
+            value={benchmarkId}
+            onChange={(e) => pickBenchmark(e.target.value)}
+            disabled={running || benchmark.length === 0}
+          >
+            <option value="">Benchmark claim…</option>
+            {benchmark.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.id}{c.expected ? ` · expect ${c.expected}` : ""} — {c.claim.slice(0, 60)}
+              </option>
+            ))}
+          </select>
           {authRequired && (
-            <div className={styles.rowItem}>
-              <label className={styles.label} htmlFor="password">
-                Access password
-              </label>
-              <input
-                id="password"
-                type="password"
-                className={styles.input}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                disabled={running}
-              />
-            </div>
+            <input
+              aria-label="Access password"
+              type="password"
+              placeholder="Password"
+              className={styles.input}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              disabled={running}
+            />
           )}
-
+          <span className={styles.spacer} />
           <button className={styles.button} onClick={run} disabled={running || !canRun}>
             {running ? "Checking…" : "Check claim"}
           </button>
         </div>
-
-        <p className={styles.hint}>
-          Works best on one self-contained fact per claim, with names spelled out. A check takes
-          two to three minutes and costs roughly $0.05–0.08 in API credits.
-        </p>
-
-        {error && <div className={styles.error}>{error}</div>}
       </div>
 
+      <p className={styles.hint}>
+        Works best on one self-contained fact, with names spelled out. A check takes two to three
+        minutes.
+      </p>
+
+      {error && <div className={styles.error}>{error}</div>}
+
       {(running || log.length > 0) && (
-        <div className={styles.progress}>
-          <div className={styles.progressHead}>
+        <details className={styles.progress} open={running}>
+          <summary className={styles.progressHead}>
             {running && <span className={styles.spinner} />}
-            {running ? "Working…" : "Run log"}
-          </div>
+            {running ? "Working…" : `Run log · ${log.length} steps`}
+          </summary>
+          {/* Two columns rather than padded text: "retrieval" is exactly as
+              long as the old pad width, so it ran straight into its message,
+              and a wrapped line used to snap back under the phase name. */}
           <pre className={styles.log} ref={logRef}>
             {log.map((e, i) => (
-              <div key={i}>
-                <span className={styles.logPhase}>{e.phase.padEnd(9)}</span>
-                {e.message}
+              <div key={i} className={styles.logRow}>
+                <span className={styles.logPhase}>{e.phase}</span>
+                <span>{e.message}</span>
               </div>
             ))}
           </pre>
-        </div>
+        </details>
       )}
 
       {report && <ReportView report={report} />}
@@ -242,181 +241,77 @@ export default function Page() {
 }
 
 function ReportView({ report }: { report: Report }) {
-  const engineVerdict = report.engine.verdict;
+  const { verdict, engineVerdict, disagreement } = finalVerdict(report);
+
+  // A refuted claim leads with what contradicts it; anything else leads with
+  // what backs it up. The reader should meet the decisive evidence first.
+  const supporting = <SourceGroup key="s" name="Supporting" kind="Supporting" sources={report.supporting} />;
+  const opposing = <SourceGroup key="o" name="Opposing" kind="Opposing" sources={report.opposing} />;
+
+  const sup = report.supporting.filter((x) => x.independent !== false).length;
+  const opp = report.opposing.filter((x) => x.independent !== false).length;
+  const total = Math.max(1, sup + opp);
 
   return (
-    <section>
-      <div className={styles.verdicts}>
-        <div className={styles.verdictCard}>
-          <div className={styles.verdictWho}>Evidence verdict</div>
-          <div className={`${styles.verdictValue} ${VERDICT_CLASS[report.evidence_verdict]}`}>
-            {report.evidence_verdict}
-          </div>
-          <div className={styles.verdictMeta}>{VERDICT_MEANING[report.evidence_verdict]}</div>
-          <div className={styles.verdictMeta}>
-            {report.supporting.length} supporting · {report.opposing.length} opposing ·{" "}
-            {report.context.length} context
-          </div>
+    <section className={styles.result}>
+      <div className={`${styles.verdictCard} ${VERDICT_CLASS[verdict]}`}>
+        <div className={styles.verdictValue}>{verdict}</div>
+        <div className={styles.verdictMeaning}>{VERDICT_MEANING[verdict]}</div>
+
+        {/* The split as a shape. A reader takes in 15-vs-1 from the bar before
+            they have finished reading the word above it. */}
+        <div className={styles.balance}>
+          <div className={styles.balanceSupporting} style={{ width: `${(sup / total) * 100}%` }} />
+          <div className={styles.balanceOpposing} style={{ width: `${(opp / total) * 100}%` }} />
         </div>
-
-        <div className={styles.verdictCard}>
-          <div className={styles.verdictWho}>Research engine</div>
-          <div className={`${styles.verdictValue} ${engineVerdict ? VERDICT_CLASS[engineVerdict] : ""}`}>
-            {engineVerdict ?? "error"}
-          </div>
-          <div className={styles.verdictMeta}>
-            {report.engine.error
-              ? report.engine.error
-              : `${report.engine.name}${report.engine.confidence != null ? ` · confidence ${report.engine.confidence}` : ""}`}
-          </div>
-        </div>
-      </div>
-
-      {report.disagreement && (
-        <div className={styles.disagreement}>
-          <strong>Disagreement → human review.</strong> The evidence arm and the research engine
-          reached different verdicts. In testing this fired only on genuinely ambiguous claims —
-          imprecise wording, attributed statements, exact financial figures. Read the sources below
-          and decide.
-        </div>
-      )}
-
-      {report.engine.rationale && (
-        <div className={styles.rationale}>
-          <strong>Engine rationale</strong>
-          {report.engine.rationale}
-        </div>
-      )}
-
-      <SourceGroup name="Supporting" kind="Supporting" sources={report.supporting} />
-      <SourceGroup name="Opposing" kind="Opposing" sources={report.opposing} />
-      <SourceGroup name="Context" kind="Context" sources={report.context} />
-
-      {/* Everything below is what the check saw but did not use. It is folded
-          away rather than omitted: the counts alone give no way to tell a
-          correct prune from a lost source. */}
-
-      {(report.engine.sources?.length ?? 0) > 0 && (
-        <details className={styles.details}>
-          <summary className={styles.summary}>
-            Sources the research engine cited
-            <span className={styles.groupCount}>{report.engine.sources!.length}</span>
-          </summary>
-          <p className={styles.detailsNote}>
-            Found and cited by the engine itself. These are separate from the sources above,
-            which this pipeline retrieved and judged independently.
-          </p>
-          {report.engine.sources!.map((s, i) => (
-            <div key={`${s.url}-${i}`} className={`${styles.source} ${styles.sourceContext}`}>
-              {s.url ? (
-                <a className={styles.sourceTitle} href={s.url} target="_blank" rel="noreferrer">
-                  {s.title || s.url}
-                </a>
-              ) : (
-                <span className={styles.sourceTitle}>{s.title || "(no link given)"}</span>
-              )}
-              <div className={styles.chips}>
-                {s.url && <span className={`${styles.chip} ${styles.chipHost}`}>{hostOf(s.url)}</span>}
-                {s.type && <span className={styles.chip}>{s.type}</span>}
-                {s.stance && <span className={styles.chip}>{s.stance}</span>}
-              </div>
-              {s.note && <p className={styles.note}>{s.note}</p>}
-            </div>
-          ))}
-        </details>
-      )}
-
-      {report.irrelevant.length > 0 && (
-        <details className={styles.details}>
-          <summary className={styles.summary}>
-            Judged not about this claim
-            <span className={styles.groupCount}>{report.irrelevant.length}</span>
-          </summary>
-          <p className={styles.detailsNote}>
-            Read in full, then dropped as not actually about the claim. Worth a glance — a wrong
-            call here is a source silently missing from the verdict.
-          </p>
-          {report.irrelevant.map((s) => (
-            <div key={s.url} className={`${styles.source} ${styles.sourceContext}`}>
-              <a className={styles.sourceTitle} href={s.url} target="_blank" rel="noreferrer">
-                {s.title || s.url}
-              </a>
-              <div className={styles.chips}>
-                <span className={`${styles.chip} ${styles.chipHost}`}>{hostOf(s.url)}</span>
-                <span className={styles.chip}>{s.modality}</span>
-                <span className={styles.chip}>via {s.via}</span>
-              </div>
-              {s.quote && s.quote !== "null" && <p className={styles.quote}>“{s.quote}”</p>}
-            </div>
-          ))}
-        </details>
-      )}
-
-      {report.unread.length > 0 && (
-        <details className={styles.details}>
-          <summary className={styles.summary}>
-            Found but could not be read
-            <span className={styles.groupCount}>{report.unread.length}</span>
-          </summary>
-          <p className={styles.detailsNote}>
-            Every extraction tier failed on these, so they never reached the verdict. Repeated
-            infrastructure reasons here (quota, credentials) mean the check is running blind, not
-            that the coverage is thin.
-          </p>
-          {report.unread.map((s) => (
-            <div key={s.url} className={`${styles.source} ${styles.sourceUnread}`}>
-              <a className={styles.sourceTitle} href={s.url} target="_blank" rel="noreferrer">
-                {s.title || s.url}
-              </a>
-              <div className={styles.chips}>
-                <span className={`${styles.chip} ${styles.chipHost}`}>{hostOf(s.url)}</span>
-                <span className={styles.chip}>via {s.via}</span>
-              </div>
-              <p className={styles.note}>{s.reason}</p>
-            </div>
-          ))}
-        </details>
-      )}
-
-      <details className={styles.details}>
-        <summary className={styles.summary}>
-          How the search narrowed down
-          <span className={styles.groupCount}>
-            {report.retrieval.found} → {report.retrieval.kept}
+        <div className={styles.balanceLegend}>
+          <span>
+            <i className={styles.legendDot} style={{ background: "var(--good)" }} />
+            {sup} independent supporting
           </span>
-        </summary>
-        <p className={styles.detailsNote}>
-          Each search arm is capped so one loud arm cannot dominate the evidence — and so a single
-          check cannot run up an unbounded bill. Raise the caps in <code>pipeline.mjs</code> to
-          read more per arm.
-        </p>
-        <table className={styles.funnel}>
-          <tbody>
-            <tr><th>Results found</th><td>{report.retrieval.found}</td></tr>
-            <tr><th>Same URL twice</th><td>−{report.retrieval.duplicates}</td></tr>
-            <tr><th>From the claim&rsquo;s own outlets</th><td>−{report.retrieval.originFiltered}</td></tr>
-            <tr><th>Over the per-arm cap</th><td>−{report.retrieval.cappedOut}</td></tr>
-            {report.retrieval.searchErrors > 0 && (
-              <tr><th>Search arms that errored</th><td>{report.retrieval.searchErrors}</td></tr>
-            )}
-            <tr><th>Sent to be read</th><td>{report.retrieval.kept}</td></tr>
-          </tbody>
-        </table>
-        <div className={styles.chips}>
-          {report.retrieval.perArm.map((a) => (
-            <span key={a.via} className={styles.chip}>
-              {a.via} {a.kept}/{a.seen}
-            </span>
-          ))}
+          <span>
+            <i className={styles.legendDot} style={{ background: "var(--bad)" }} />
+            {opp} independent opposing
+          </span>
         </div>
-      </details>
-
-      <div className={styles.footerStats}>
-        <span>stance model: {report.stance_model}</span>
-        {report.stance_failed.length > 0 && (
-          <span>{report.stance_failed.length} sources the stance model failed on</span>
-        )}
       </div>
+
+      {/* The rationale below comes from the research engine, so when the engine
+          read the claim differently the rationale argues a different verdict
+          than the headline. This line is what makes that legible. */}
+      {disagreement && engineVerdict && (
+        <p className={styles.disagreement}>
+          Our research engine read this as <strong>{engineVerdict}</strong> — the sources below
+          disagree. Worth reading them before relying on this.
+        </p>
+      )}
+
+      {report.one_sided && (
+        <p className={styles.disagreement}>
+          Every rated source supporting this leans <strong>{report.one_sided.supporting}</strong> and
+          every rated source opposing it leans <strong>{report.one_sided.opposing}</strong> — this is
+          politically contested rather than factually settled.
+        </p>
+      )}
+
+      {report.engine.rationale && <div className={styles.rationale}>{report.engine.rationale}</div>}
+
+      {verdict === "refuted" ? [opposing, supporting] : [supporting, opposing]}
+
+      {report.context.length > 0 && (
+        <details className={styles.details}>
+          <summary className={styles.summary}>
+            Context
+            <span className={styles.groupCount}>{report.context.length}</span>
+          </summary>
+          <p className={styles.detailsNote}>
+            Relevant background that neither confirms nor contradicts the claim.
+          </p>
+          {sortSources(report.context).map((s) => (
+            <SourceCard key={s.url} source={s} kind="Context" />
+          ))}
+        </details>
+      )}
     </section>
   );
 }
@@ -427,43 +322,118 @@ function SourceGroup({
   sources,
 }: {
   name: string;
-  kind: "Supporting" | "Opposing" | "Context";
+  kind: SourceKind;
   sources: SourceStance[];
 }) {
+  // An empty group says nothing a reader needs — the counts are on the verdict.
+  if (sources.length === 0) return null;
+
   const tone = { Supporting: styles.supported, Opposing: styles.refuted, Context: "" }[kind];
+  // The verdict counts independent sources; the header has to say the same
+  // number or the page contradicts itself.
+  const independentCount = sources.filter((s) => s.independent !== false).length;
 
   return (
     <div className={styles.group}>
       <div className={styles.groupHead}>
         <span className={`${styles.groupName} ${tone}`}>{name}</span>
-        <span className={styles.groupCount}>{sources.length}</span>
+        <span className={styles.groupCount}>
+          {independentCount < sources.length
+            ? `${independentCount} of ${sources.length} independent`
+            : sources.length}
+        </span>
+        <span className={styles.groupRule} />
+      </div>
+      {sortSources(sources).map((s) => (
+        <SourceCard key={s.url} source={s} kind={kind} />
+      ))}
+    </div>
+  );
+}
+
+function SourceCard({ source, kind }: { source: SourceStance; kind: SourceKind }) {
+  const quote = source.quote && source.quote !== "null" ? source.quote : null;
+  const standing = authorityLabel(source);
+  const reach = formatReach(source.account);
+  const o = source.outlet;
+
+  return (
+    <div
+      className={`${styles.source} ${
+        { Supporting: styles.sourceSupporting, Opposing: styles.sourceOpposing, Context: styles.sourceContext }[kind]
+      }`}
+    >
+      {/* Who published it, set above and smaller than the headline so the
+          headline still leads the card. */}
+      <div className={styles.identity}>
+        <span className={styles.identityHost}>{hostOf(source.url)}</span>
+        <span className={styles.dot}>·</span>
+        <span>{sourceType(source.url).label}</span>
+        {reach && (<><span className={styles.dot}>·</span><span>{reach}</span></>)}
+        {source.account?.location && (<><span className={styles.dot}>·</span><span>{source.account.location}</span></>)}
+        {source.date && (<><span className={styles.dot}>·</span><span>{String(source.date).slice(0, 10)}</span></>)}
       </div>
 
-      {sources.length === 0 ? (
-        <p className={styles.empty}>None found.</p>
-      ) : (
-        sources.map((s) => (
-          <div
-            key={s.url}
-            className={`${styles.source} ${
-              { Supporting: styles.sourceSupporting, Opposing: styles.sourceOpposing, Context: styles.sourceContext }[kind]
-            }`}
-          >
-            <a className={styles.sourceTitle} href={s.url} target="_blank" rel="noreferrer">
-              {s.title || s.url}
-            </a>
-            <div className={styles.chips}>
-              <span className={`${styles.chip} ${styles.chipHost}`}>{hostOf(s.url)}</span>
-              <span className={styles.chip}>{s.modality}</span>
-              <span className={styles.chip}>via {s.via}</span>
-              {s.date && <span className={styles.chip}>{String(s.date).slice(0, 10)}</span>}
-            </div>
-            {s.quote && s.quote !== "null" && <p className={styles.quote}>“{s.quote}”</p>}
-            {s.content_note && s.content_note !== "null" && (
-              <p className={styles.note}>Note: {s.content_note}</p>
-            )}
-          </div>
-        ))
+      <a className={styles.sourceTitle} href={source.url} target="_blank" rel="noreferrer">
+        {source.title || source.url}
+      </a>
+
+      {/* The quote is the evidence, so it is the loudest element here. It opens
+          the article scrolled to this sentence where the browser supports text
+          fragments, and to the top where it doesn't. */}
+      {quote && (
+        <a className={styles.quote} href={quoteLink(source.url, quote)} target="_blank" rel="noreferrer">
+          &ldquo;{quote}&rdquo;
+        </a>
+      )}
+
+      {source.content_note && source.content_note !== "null" && (
+        <p className={styles.sourceNote}>Note: {source.content_note}</p>
+      )}
+
+      {source.independent === false && (
+        <p className={styles.sourceNote}>
+          {source.notIndependent
+            ? `${source.notIndependent} — not counted toward the verdict.`
+            : source.sameOutlet
+              ? "Another copy of the same story from this outlet — counted once."
+              : `Same text as ${source.duplicateOf} — counted once toward the verdict.`}
+        </p>
+      )}
+
+      {/* Quietest line on the card: what we know about the outlet, for a reader
+          who wants it. "est" marks anything we worked out rather than looked up. */}
+      {(o || standing) && (
+        <div className={styles.trust}>
+          {o?.reliability.label && (
+            <span
+              className={`${styles.pill} ${RELIABILITY_CLASS[o.reliability.label]}`}
+              title={o.reliability.basis === "rated"
+                ? `Factual-reporting rating from ${o.reliability.from ?? "a media rater"}`
+                : o.reliability.why.join(" · ") || "Worked out from the outlet's own site"}
+            >
+              {o.reliability.label} reliability
+              {o.reliability.basis === "computed" && <span className={styles.est}>est</span>}
+            </span>
+          )}
+          {o?.bias.label && (
+            <>
+              <span
+                className={`${styles.pill} ${styles.pillBias}`}
+                title={o.bias.basis === "rated"
+                  ? `Bias rating from ${o.bias.from ?? "a media rater"}`
+                  : `Estimated from the outlet's own pages — not a published rating. ${o.bias.why?.join(" ") ?? ""}`}
+              >
+                {BIAS_LABEL[o.bias.label] ?? o.bias.label}
+                {o.bias.basis === "estimated" && <span className={styles.est}>est</span>}
+              </span>
+            </>
+          )}
+          {o?.owner && <span className={styles.owner}>{o.owner}</span>}
+          {standing && <span className={styles.pill}>{standing}</span>}
+          {o?.ifcnVerified && <span className={styles.flagGood}>IFCN fact-checker</span>}
+          {o?.blocklisted && <span className={styles.flagBad}>flagged unreliable</span>}
+        </div>
       )}
     </div>
   );

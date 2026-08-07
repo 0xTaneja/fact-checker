@@ -12,9 +12,18 @@ const nextConfig = {
   serverExternalPackages: ["undici"],
 
   outputFileTracingIncludes: {
-    // claims.json is read at runtime by loadClaims(), so the tracer has to be
-    // told about it — nothing imports it statically.
-    "/api/check": ["./claims.json"],
+    // Files read from disk at runtime rather than imported. Nothing references
+    // them statically, so the tracer cannot find them on its own and the
+    // deployed function would throw ENOENT on the first check — a failure that
+    // never appears locally, because locally the files are simply there.
+    "/api/check": [
+      "./claims.json",
+      // Outlet ratings + the rank-ordered authority list, both read by
+      // ratings.mjs. ~9 MB together, well inside the function size limit.
+      "./data/ratings.json",
+      "./data/authority.txt.gz",
+      "./data/tiers.json",
+    ],
   },
 };
 

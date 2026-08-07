@@ -1,439 +1,509 @@
+/* Layout ─────────────────────────────────────────────────────────────────── */
+
 .shell {
-  max-width: 920px;
+  max-width: 780px;
   margin: 0 auto;
-  padding: 48px 24px 96px;
+  padding: 56px 24px 120px;
 }
 
-/* ── header ─────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .shell { padding: 32px 18px 80px; }
+}
+
+/* Header ─────────────────────────────────────────────────────────────────── */
+
+.masthead {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+}
 
 .title {
   margin: 0;
-  font-size: 26px;
-  font-weight: 620;
-  letter-spacing: -0.02em;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.badge {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 7px;
+  border-radius: 20px;
 }
 
 .tagline {
-  margin: 8px 0 0;
+  margin: 0 0 30px;
   color: var(--muted);
-  max-width: 62ch;
+  font-size: 14.5px;
+  line-height: 1.55;
+  max-width: 60ch;
 }
 
-.rule {
-  height: 1px;
-  background: var(--border);
-  margin: 28px 0;
-  border: 0;
-}
-
-/* ── panels ─────────────────────────────────────────────────────────── */
+/* Input ──────────────────────────────────────────────────────────────────── */
 
 .panel {
   background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 20px;
+  border-radius: 14px;
+  padding: 6px 6px 14px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 4%);
 }
 
-.label {
-  display: block;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--faint);
-  margin-bottom: 8px;
+.textarea {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 16px 16px 8px;
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 76px;
+  resize: vertical;
+  color: var(--text);
+  font-family: inherit;
 }
 
-.textarea,
+.textarea:focus { outline: none; }
+.textarea::placeholder { color: var(--faint); }
+
+.controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 0 10px;
+  flex-wrap: wrap;
+}
+
+.spacer { flex: 1; }
+
 .input,
 .select {
-  width: 100%;
   background: var(--bg);
-  border: 1px solid var(--border-strong);
-  border-radius: 7px;
-  padding: 11px 13px;
-  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+  font-family: inherit;
+  max-width: 210px;
 }
 
-.textarea:focus,
 .input:focus,
 .select:focus {
   outline: 2px solid var(--accent);
   outline-offset: -1px;
 }
 
-.textarea {
-  min-height: 92px;
-  line-height: 1.5;
-}
-
-.row {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  margin-top: 16px;
-}
-
-.rowItem {
-  flex: 1 1 200px;
-  min-width: 0;
-}
-
 .button {
   background: var(--accent);
   color: #fff;
   border: 0;
-  border-radius: 7px;
-  padding: 11px 22px;
-  font-weight: 570;
+  border-radius: 8px;
+  padding: 9px 20px;
+  font-size: 14px;
+  font-weight: 560;
   cursor: pointer;
   white-space: nowrap;
+  transition: filter 0.15s, transform 0.06s;
 }
 
 @media (prefers-color-scheme: dark) {
-  .button {
-    color: #10201b;
-  }
+  .button { color: #10201b; }
 }
 
-.button:hover:not(:disabled) {
-  filter: brightness(1.08);
-}
-
-.button:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
+.button:hover:not(:disabled) { filter: brightness(1.1); }
+.button:active:not(:disabled) { transform: translateY(1px); }
+.button:disabled { opacity: 0.45; cursor: not-allowed; }
 
 .hint {
-  margin: 14px 0 0;
-  font-size: 13px;
+  margin: 14px 4px 0;
+  font-size: 12.5px;
   color: var(--faint);
 }
 
 .error {
-  margin-top: 16px;
+  margin-top: 14px;
   padding: 11px 14px;
-  border-radius: 7px;
+  border-radius: 9px;
   background: var(--bad-soft);
   color: var(--bad);
   font-size: 14px;
 }
 
-/* ── progress ───────────────────────────────────────────────────────── */
+/* Progress ───────────────────────────────────────────────────────────────── */
 
 .progress {
-  margin-top: 24px;
-  background: var(--panel);
+  margin-top: 16px;
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--panel);
+  overflow: hidden;
 }
 
 .progressHead {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-weight: 570;
-  margin-bottom: 12px;
+  gap: 9px;
+  padding: 13px 16px;
+  font-size: 13px;
+  font-weight: 560;
+  cursor: pointer;
+  list-style: none;
+  color: var(--muted);
 }
 
+.progressHead::-webkit-details-marker { display: none; }
+
 .spinner {
-  width: 13px;
-  height: 13px;
+  width: 12px;
+  height: 12px;
   border: 2px solid var(--border-strong);
   border-top-color: var(--accent);
   border-radius: 50%;
-  animation: spin 0.8s linear infinite;
+  animation: spin 0.75s linear infinite;
   flex: none;
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
+@keyframes spin { to { transform: rotate(360deg); } }
 
 .log {
   font-family: var(--mono);
-  font-size: 12.5px;
-  line-height: 1.75;
+  font-size: 12px;
+  line-height: 1.7;
   color: var(--muted);
   max-height: 260px;
   overflow-y: auto;
   margin: 0;
+  padding: 0 16px 14px;
   white-space: pre-wrap;
   word-break: break-word;
 }
 
-.logPhase {
-  color: var(--faint);
+/* A real column for the phase name — padded text could not do it, because
+   "retrieval" is exactly as wide as the pad and collided with its message. */
+.logRow {
+  display: grid;
+  grid-template-columns: 68px 1fr;
+  gap: 10px;
+  align-items: start;
 }
 
-/* ── verdicts ───────────────────────────────────────────────────────── */
+.logPhase { color: var(--faint); }
 
-.verdicts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 14px;
-  margin-top: 26px;
+/* Verdict ────────────────────────────────────────────────────────────────── */
+
+.result { animation: rise 0.35s cubic-bezier(0.2, 0.7, 0.3, 1); }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
 }
 
 .verdictCard {
-  background: var(--panel);
+  margin-top: 32px;
+  padding: 26px 26px 24px;
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--panel);
+  position: relative;
+  overflow: hidden;
 }
 
-.verdictWho {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--faint);
+/* A colour rail keyed to the verdict — readable at a glance from across a
+   room, which is what a demo actually needs. */
+.verdictCard::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: currentcolor;
 }
 
 .verdictValue {
-  font-size: 23px;
-  font-weight: 640;
-  letter-spacing: -0.02em;
-  margin-top: 6px;
+  font-size: 40px;
+  line-height: 1.05;
+  font-weight: 660;
+  letter-spacing: -0.03em;
   text-transform: capitalize;
 }
 
-.verdictMeta {
-  font-size: 13px;
-  color: var(--muted);
-  margin-top: 4px;
-}
-
-.supported {
-  color: var(--good);
-}
-
-.refuted {
-  color: var(--bad);
-}
-
-.mixed {
-  color: var(--warn);
-}
-
-.unverifiable {
+.verdictMeaning {
+  margin-top: 6px;
+  font-size: 15px;
   color: var(--muted);
 }
 
+/* Evidence balance — the counts as a shape, so the split reads instantly. */
+.balance {
+  display: flex;
+  height: 5px;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 20px;
+  background: var(--neutral-soft);
+}
+
+.balanceSupporting { background: var(--good); }
+.balanceOpposing { background: var(--bad); }
+
+.balanceLegend {
+  display: flex;
+  gap: 16px;
+  margin-top: 9px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.legendDot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.note,
 .disagreement {
-  margin-top: 14px;
-  padding: 13px 16px;
-  border-radius: 9px;
-  background: var(--warn-soft);
-  color: var(--warn);
-  font-size: 14px;
-  border: 1px solid color-mix(in srgb, var(--warn) 26%, transparent);
+  margin: 12px 2px 0;
+  font-size: 13px;
+  color: var(--faint);
+  line-height: 1.55;
 }
+
+.disagreement strong { color: var(--muted); font-weight: 600; }
 
 .rationale {
   margin-top: 14px;
-  padding: 16px 20px;
+  padding: 18px 20px;
   background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 12px;
   color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.6;
 }
 
-.rationale strong {
-  color: var(--text);
-  display: block;
-  margin-bottom: 5px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--faint);
-}
+.supported { color: var(--good); }
+.refuted { color: var(--bad); }
+.mixed { color: var(--warn); }
+.unverifiable { color: var(--muted); }
 
-/* ── source groups ──────────────────────────────────────────────────── */
+/* Sources ────────────────────────────────────────────────────────────────── */
 
-.group {
-  margin-top: 30px;
-}
+.group { margin-top: 34px; }
 
 .groupHead {
   display: flex;
-  align-items: baseline;
-  gap: 9px;
-  margin-bottom: 12px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 
 .groupName {
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 640;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .groupCount {
-  font-size: 13px;
+  font-family: var(--mono);
+  font-size: 11px;
   color: var(--faint);
+  background: var(--neutral-soft);
+  border-radius: 20px;
+  padding: 1px 8px;
+}
+
+.groupRule {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
 }
 
 .source {
   border: 1px solid var(--border);
-  border-left-width: 3px;
-  border-radius: 8px;
+  border-left: 3px solid var(--border-strong);
+  border-radius: 10px;
   background: var(--panel);
-  padding: 14px 16px;
-  margin-bottom: 9px;
+  padding: 15px 17px;
+  margin-bottom: 10px;
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
 
-.sourceSupporting {
-  border-left-color: var(--good);
+.source:hover {
+  box-shadow: 0 2px 10px rgb(0 0 0 / 5%);
 }
 
-.sourceOpposing {
-  border-left-color: var(--bad);
+.sourceSupporting { border-left-color: var(--good); }
+.sourceOpposing { border-left-color: var(--bad); }
+.sourceContext { border-left-color: var(--border-strong); }
+
+/* Who published it, above the headline — small, so the headline leads. */
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--faint);
+  margin-bottom: 5px;
 }
 
-.sourceContext {
-  border-left-color: var(--border-strong);
+.identityHost {
+  font-family: var(--mono);
+  color: var(--accent);
 }
+
+.dot { opacity: 0.45; }
 
 .sourceTitle {
+  display: block;
+  font-size: 15px;
   font-weight: 560;
   line-height: 1.4;
+  color: var(--text);
+  text-decoration: none;
 }
 
-.chips {
+.sourceTitle:hover { color: var(--accent); }
+
+/* The quote is the evidence, so it is the loudest thing in the card. */
+.quote {
+  display: block;
+  margin: 12px 0 0;
+  padding: 11px 14px;
+  background: var(--bg);
+  border-radius: 8px;
+  border-left: 2px solid var(--border-strong);
+  color: var(--text);
+  font-size: 14.5px;
+  line-height: 1.55;
+  text-decoration: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.quote:hover {
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* What we know about the outlet. Armando asked for every source to be flagged
+   by reliability and bias, so these are proper pills rather than a footnote —
+   legible from a demo screen without leaning in. */
+.trust {
   display: flex;
-  gap: 6px;
+  align-items: center;
+  gap: 7px;
   flex-wrap: wrap;
-  margin-top: 8px;
+  margin-top: 13px;
+  font-size: 12.5px;
+  color: var(--faint);
 }
 
-.chip {
-  font-family: var(--mono);
-  font-size: 11px;
-  padding: 2px 7px;
-  border-radius: 4px;
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 560;
+  padding: 3px 10px;
+  border-radius: 20px;
   background: var(--neutral-soft);
   color: var(--muted);
+  white-space: nowrap;
 }
 
-.chipHost {
+.pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentcolor;
+  flex: none;
+}
+
+.trustHigh { color: var(--good); background: var(--good-soft); }
+.trustMedium { color: var(--warn); background: var(--warn-soft); }
+.trustLow { color: var(--bad); background: var(--bad-soft); }
+
+/* Bias is a position, not a quality — so it never takes a good/bad colour. */
+.pillBias {
   background: var(--accent-soft);
   color: var(--accent);
 }
 
-.quote {
-  margin: 10px 0 0;
-  padding-left: 12px;
-  border-left: 2px solid var(--border-strong);
-  color: var(--muted);
-  font-size: 14px;
+.owner { color: var(--faint); }
+
+.flagGood {
+  color: var(--good);
+  background: var(--good-soft);
+  border-radius: 20px;
+  padding: 1px 8px;
 }
 
-.note {
+.flagBad {
+  color: var(--bad);
+  background: var(--bad-soft);
+  border-radius: 20px;
+  padding: 1px 8px;
+}
+
+/* Marks a value we worked out rather than looked up. A reader has to be able
+   to tell an estimate from a published rating at a glance. */
+.est {
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  border: 1px solid currentcolor;
+  border-radius: 3px;
+  padding: 0 3px;
+  margin-left: 3px;
+}
+
+.sourceNote {
   margin: 9px 0 0;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--faint);
-}
-
-.empty {
-  color: var(--faint);
-  font-size: 14px;
   font-style: italic;
 }
 
-/* ── folded-away detail ─────────────────────────────────────────────── */
+/* Folded detail ──────────────────────────────────────────────────────────── */
 
 .details {
-  margin-top: 14px;
+  margin-top: 16px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--panel);
   padding: 0 18px;
 }
 
-.details[open] {
-  padding-bottom: 18px;
-}
+.details[open] { padding-bottom: 16px; }
 
 .summary {
   display: flex;
-  align-items: baseline;
-  gap: 9px;
+  align-items: center;
+  gap: 10px;
   padding: 15px 0;
   cursor: pointer;
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 640;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
-  list-style-position: outside;
 }
 
-.summary:hover {
-  color: var(--text);
-}
+.summary:hover { color: var(--text); }
 
 .detailsNote {
   margin: 0 0 14px;
-  font-size: 13.5px;
-  color: var(--faint);
-  max-width: 68ch;
-}
-
-.detailsNote code {
-  font-family: var(--mono);
-  font-size: 12.5px;
-  background: var(--neutral-soft);
-  padding: 1px 5px;
-  border-radius: 4px;
-}
-
-.sourceUnread {
-  border-left-color: var(--warn);
-  opacity: 0.85;
-}
-
-.funnel {
-  border-collapse: collapse;
-  margin-bottom: 14px;
-  font-size: 14px;
-}
-
-.funnel th {
-  text-align: left;
-  font-weight: 400;
-  color: var(--muted);
-  padding: 4px 22px 4px 0;
-}
-
-.funnel td {
-  font-family: var(--mono);
-  font-size: 13px;
-  text-align: right;
-}
-
-.funnel tr:last-child th,
-.funnel tr:last-child td {
-  border-top: 1px solid var(--border);
-  padding-top: 8px;
-  font-weight: 600;
-  color: var(--text);
-}
-
-.footerStats {
-  margin-top: 30px;
-  padding-top: 18px;
-  border-top: 1px solid var(--border);
   font-size: 13px;
   color: var(--faint);
-  display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
+  max-width: 66ch;
 }

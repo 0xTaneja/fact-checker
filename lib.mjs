@@ -96,6 +96,71 @@ export function parseJson(text) {
   return { verdict, confidence: num ? Number(num) : null, rationale: field("rationale"), sources, truncated: true };
 }
 
+/**
+ * Fetch a URL through the Oxylabs Web Unblocker.
+ *
+ * Routed through undici's ProxyAgent rather than shelling out to curl, so it
+ * survives in serverless runtimes where no curl binary exists. Returns the raw
+ * body — callers decide whether they want HTML stripped or JSON parsed — and
+ * returns the failure reason rather than null, because a dead unblocker looks
+ * exactly like an empty page and the difference is a billing problem.
+ */
+export async function unblockerFetch(url, env, { timeoutMs = 45_000 } = {}) {
+  const user = env.OXYLABS_WU_USERNAME, pass = env.OXYLABS_WU_PASSWORD;
+  if (!user || !pass) return { error: "no unblocker credentials configured" };
+  const { ProxyAgent, fetch: undiciFetch } = await import("undici");
+  let agent;
+  try {
+    agent = new ProxyAgent({
+      uri: "http://unblock.oxylabs.io:60000",
+      token: `Basic ${Buffer.from(`${user}:${pass}`).toString("base64")}`,
+      requestTls: { rejectUnauthorized: false },
+    });
+    const res = await undiciFetch(url, {
+      dispatcher: agent,
+      headers: { "User-Agent": "Mozilla/5.0" },
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    const body = await res.text();
+    if (!res.ok) return { status: res.status, body, error: `unblocker HTTP ${res.status}` };
+    return { status: res.status, body };
+  } catch (e) {
+    return { error: `unblocker failed (${String(e?.message ?? e).slice(0, 60)})` };
+  } finally {
+    await agent?.close().catch(() => {});
+  }
+}
+
+/**
+ * One JSON-returning Gemini Flash call. Shared by every classifier in the
+ * pipeline (stance, authority) so the model, temperature and parsing behaviour
+ * stay in one place instead of drifting apart per call site.
+ *
+ * Returns the parsed object, or { error } — never throws.
+ */
+export async function geminiJson(prompt, env, { maxOutputTokens = 4096, timeoutMs = 90_000 } = {}) {
+  if (!env.GEMINI_API_KEY) return { error: "no GEMINI_API_KEY" };
+  try {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${env.GEMINI_API_KEY}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ role: "user", parts: [{ text: prompt }] }],
+          generationConfig: { temperature: 0, maxOutputTokens },
+        }),
+        signal: AbortSignal.timeout(timeoutMs),
+      },
+    );
+    if (!res.ok) return { error: `${res.status}` };
+    const body = await res.json();
+    return parseJson((body.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? "").join("")) ?? { error: "parse" };
+  } catch (e) {
+    return { error: String(e?.message ?? e).slice(0, 80) };
+  }
+}
+
 // Resolve redirect-style URLs (Gemini grounding) to the final publisher URL.
 export async function resolveRedirect(url, timeoutMs = 8000) {
   try {

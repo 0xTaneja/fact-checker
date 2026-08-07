@@ -5,3 +5,11 @@ node_modules/
 next-env.d.ts
 tsconfig.tsbuildinfo
 .vercel
+
+# Raw rater downloads — caches for scripts/build-ratings.mjs, not artefacts.
+# The built tables (data/ratings.json, data/authority.txt.gz) are committed.
+data/majestic.csv
+data/idiap-mbfc.csv
+data/iffy.json
+data/ifcn.txt
+data/wikidata-outlets.json
