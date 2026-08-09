@@ -12,8 +12,17 @@ Open the link Rushab sends you, enter the access password once, paste a claim,
 press **Check claim**. You'll watch it work (searching → reading sources →
 judging each one) and then get the report described below. Nothing to install.
 
-There's also a dropdown to load any of the 25 benchmark claims, including the
-deliberately corrupted ones — good for seeing it catch a false claim.
+**Search claims on Geo** loads real claims without copying anything from the
+browser. Click it for the newest claims across Geo and keep scrolling to load
+more, or type to search all 273,000 of them. Each result shows the story it
+came from underneath it.
+
+A claim loaded this way also brings its story's date and the outlets it was
+reported from, so the check knows to exclude those outlets from its own
+evidence. A pasted claim can't tell it that.
+
+To see it catch a deliberately false claim, use the CLI — `node pilot-d.mjs
+--id corrupt-79` — or paste one in by hand.
 
 ## Setup for running it yourself (optional)
 
@@ -35,7 +44,8 @@ node pilot-d.mjs --claim "Visa is purchasing BioCatch for $2.4 billion." --date 
 - `--date YYYY-MM-DD` — optional but recommended: roughly when the claimed
   event happened. Helps the search find the right period.
 
-Takes ~2–3 minutes. You'll see progress lines (retrieval → extract → stance),
+Takes about a minute. You'll see progress lines with a running clock — the
+stages overlap, so reading and judging appear interleaved rather than in order —
 then the report: both verdicts, the ⚠ DISAGREEMENT flag when they differ,
 and every source grouped SUPPORTING / OPPOSING / CONTEXT with its link and
 the exact quote it was judged on. The same report is saved as JSON under
@@ -47,13 +57,13 @@ the exact quote it was judged on. The same report is saved as JSON under
 corrupted ones like "Mastercard is purchasing BioCatch"). Run one by id:
 
 ```
-node pilot-d.mjs --id corrupt-79     # the fake Mastercard claim → refuted
+node pilot-d.mjs --id corrupt-79     # the fake Mastercard claim → opposed
 node pilot-d.mjs --id real-60        # Gilead court ruling → supported, cites the actual opinion PDF
 ```
 
 ## Reading the verdicts
 
-- `supported` / `refuted` — independent sources confirm / contradict it
+- `supported` / `opposed` — independent sources confirm / contradict it
 - `mixed` — credible sources genuinely conflict
 - `unverifiable` — no independent evidence either way (NOT the same as false;
   common for very fresh or niche claims)

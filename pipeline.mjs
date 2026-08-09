@@ -15,7 +15,10 @@ import { host, modality } from "./presentation.mjs";
 import { assessAccounts } from "./authority.mjs";
 import { rateOutlet, needsBiasEstimate } from "./ratings.mjs";
 import { readTrustSignals, estimateBias } from "./trust-signals.mjs";
-import { tavily, exa, brave, xsearch, reddit, blogs, gserp, docs as docsArm } from "./retrievers.mjs";
+import {
+  tavily, exa, brave, xsearch, reddit, blogs, gserp, wikirefs,
+  factchecks, speakerRecord, docs as docsArm,
+} from "./retrievers.mjs";
 // Statically imported, not `await import(expr)` — a bundler cannot resolve a
 // dynamic specifier, and the web route is bundled.
 import { checkClaim as checkWithGemini } from "./engines/gemini.mjs";
@@ -28,14 +31,12 @@ import { checkClaim as checkWithClaude } from "./engines/claude.mjs";
 // here so the pipeline's public surface is unchanged for existing callers.
 export * from "./presentation.mjs";
 
-// Per-arm caps bound the cost of a single check. Raising these raises the API
-// bill roughly linearly — each extra candidate is an extraction + a stance call.
-const CAPS = {
-  "tavily:news": 3, "tavily:web": 2, "brave:news": 2, "brave:web": 1,
-  "exa:web": 2, "exa:personal site": 2, "twitterapi:x": 4,
-  "reddit:search": 3, "brightdata:reddit": 3, "brightdata:blogs": 2,
-  "brightdata:google": 2, "docs:edgar": 2, "docs:fedreg": 2, "docs:courtlistener": 2,
-};
+// There are no per-arm caps. There used to be — 3 from Tavily news, 1 from
+// Brave web — and they were the wrong kind of limit: invisible in the output,
+// so a reader seeing "4 supporting sources" could not tell whether that
+// reflected the world or a number in this file. Everything the search arms
+// return is kept, ranked and shown; what a source is worth is expressed by its
+// position and its rating, not by whether it survived a cut.
 
 const strip = (html) =>
   html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, "")
@@ -71,9 +72,10 @@ async function rawFetch(url) {
   }
 }
 
-// Oxylabs Web Unblocker — same product and credentials news-worker uses. The
-// transport lives in lib.mjs because the reddit arm needs it too; here it is
-// only wrapped to strip the returned HTML down to text.
+// Oxylabs Web Unblocker — the same product news-worker uses, on a separate
+// account, so reading heavily here cannot exhaust the news pipeline's quota.
+// The transport lives in lib.mjs because the reddit arm needs it too; here it
+// is only wrapped to strip the returned HTML down to text.
 async function oxylabsFetch(url, env) {
   const res = await unblockerFetch(url, env);
   if (res.error) {
@@ -85,6 +87,36 @@ async function oxylabsFetch(url, env) {
 }
 
 const MIN_DOC_CHARS = 300;
+
+/**
+ * A published correction on this specific article.
+ *
+ * Deliberately narrow. "This story has been updated" is routine — outlets add
+ * developments all day and it says nothing about accuracy. What these patterns
+ * catch is a publisher stating that something they printed was wrong, which is
+ * an integrity signal about the article in hand rather than about the outlet's
+ * policy page.
+ *
+ * Correcting the record is a mark in an outlet's favour, not against it, so
+ * this is surfaced as information and never scored.
+ */
+const CORRECTION = new RegExp([
+  "\\b(correction|retraction)s?\\s*[:—–-]",
+  "\\bwe regret the error\\b",
+  "\\ban earlier version of this (article|story|post|report|piece)\\b",
+  "\\bthis (article|story|post) (has been|was) (corrected|amended)\\b",
+  // An editor's note is only sometimes a correction. FactCheck.org opens every
+  // page with one explaining that it does not accept advertising — so the note
+  // has to be followed by an admission of error to count.
+  "\\beditor['’]?s?['’]?\\s*note\\s*[:—–-][\\s\\S]{0,200}?\\b(correct|error|amend|withdraw|retract|misstat|inaccura|misidentif|misspell)",
+].join("|"), "i");
+
+export function findCorrection(doc) {
+  const at = doc.search(CORRECTION);
+  if (at < 0) return null;
+  // Enough of the surrounding sentence to be worth reading on its own.
+  return doc.slice(at, at + 220).replace(/\s+/g, " ").trim();
+}
 
 /**
  * Read one candidate through the three extraction tiers, reporting which one
@@ -114,17 +146,70 @@ async function extractDoc(candidate, tavilyText, env) {
   return { error: direct.error ?? "no readable text found" };
 }
 
+/**
+ * Read one candidate into the text its stance will be judged on.
+ *
+ * An X result carries its whole text in the title, so it needs no network at
+ * all; everything else waits for the batched Tavily read and then goes through
+ * the tiers. The wait happens outside the concurrency slot deliberately — a
+ * source holding a read slot while it waits on a call it shares with twenty
+ * others is a slot nobody can use.
+ */
+async function readSource(c, extractedReady, slot, env, clock) {
+  if (c.via === "twitterapi:x") {
+    const text = c.title.replace(/^@[^:]+: /, "");
+    // A very short post has nothing to judge. Previously dropped in silence,
+    // which made the read count fall by more than the reported failures.
+    return text.length < 25 ? { error: "post too short to judge" } : { doc: text, via: "x-text" };
+  }
+  const extracted = await extractedReady;
+  const result = await slot(() => clock.time("extract", () => extractDoc(c, extracted[c.url], env)));
+  if (result.error) return result;
+  // Looked for in the full text, before the 6,000-character cut — a correction
+  // notice usually sits at the foot of an article, past where we truncate.
+  return { doc: result.doc.slice(0, 6000), via: result.via, correction: findCorrection(result.doc) };
+}
+
+/** Everything known about the outlet behind one candidate. Depends on the URL
+ *  and nothing else, which is why it can run while the source is being read. */
+async function rateSource(c, env, clock) {
+  return clock.time("rating", async () => {
+    // The site's own pages, read once per domain and reused. Skipped for posts:
+    // an X account has no corrections policy, and its standing was already
+    // settled by the authority gate.
+    const signals = c.account ? null : await readTrustSignals(c.url, env).catch(() => null);
+    // A court docket or agency database has no editorial voice to read, and a
+    // guess at one ("sec.gov leans right") is both wrong and embarrassing.
+    const estimated = !c.account && modality(c.url) !== "official" && needsBiasEstimate(c.url)
+      ? await estimateBias(c.url, { signals }, env).catch(() => null)
+      : null;
+    return rateOutlet(c.url, { signals, estimated });
+  });
+}
+
 // ── Stance classification ───────────────────────────────────────────────────
 
-function stancePrompt(claimText, pair) {
+function stancePrompt(claim, pair) {
+  const when = claim.story_date ? String(claim.story_date).slice(0, 10) : null;
   return `You are a stance classifier for a fact-checking system.
 
-CLAIM: "${claimText}"
-
-DOCUMENT (from ${pair.url}):
+CLAIM: "${claim.claim}"
+${when ? `The claim concerns events around ${when}.\n` : ""}
+DOCUMENT (from ${pair.url}${pair.date ? `, dated ${String(pair.date).slice(0, 16)}` : ""}):
 """
 ${pair.doc}
 """
+
+DATE RULE: judge the document against the specific event in the claim, not the
+subject in general. A document reporting a *different* decision, filing,
+announcement or stage of the same matter — earlier or later — is not evidence
+about this one however similar it reads, and belongs in "context".
+
+This is the commonest way a document looks like opposition and is not: an
+earlier ruling that this one reversed, or a preliminary step that this one
+settled, will state the opposite outcome in the same words about the same
+parties. Check what the document is describing and when before deciding it
+contradicts the claim.
 
 Classify the document's relationship to the claim:
 - "supporting": provides evidence the claim is true
@@ -137,39 +222,34 @@ whether X actually made the statement — a document confirming X said Y is
 "supporting" even if it also debunks Y itself; put what the document says about
 Y's truth in content_note.
 
-QUOTE RULE: the quote must be the sentence that CARRIES THE EVIDENCE — the one a
-reader could read on its own and see the claim confirmed or contradicted. It is
-not the sentence that is merely most on-topic. Copy it verbatim from the
-document above, changing nothing.
+QUOTE RULE: "quote" must be the sentence that CARRIES THE EVIDENCE — the one a
+reader could read on its own and see the claim confirmed or contradicted. Copy
+it verbatim from the document above, changing nothing.
 
 If no single sentence does that — the document supports the claim only through
-several sentences together, or only by implication — return null. A null quote
-is the correct answer far more often than a loosely related sentence, which
-tells a reader nothing and makes the check look careless.
+several sentences together, or only by implication — return null. Do not
+stretch to fill this field. A merely on-topic sentence is a wrong answer here,
+and it has somewhere else to go.
+
+RELATED RULE: "related" is that somewhere else. Give the sentence closest to
+what the claim is about, copied verbatim, even though it settles nothing on its
+own. The reader sees it under a "Related" label, explicitly not as evidence, so
+being merely on topic is the right answer in this field. Return null only when
+the document has nothing to do with the claim's subject at all.
 
 Respond with ONLY this JSON:
-{"stance":"supporting|opposing|context|irrelevant","confidence":0.0,"quote":"the verbatim evidence-carrying sentence, or null","content_note":"attributed claims only: what the doc says about the content's truth, else null"}`;
+{"stance":"supporting|opposing|context|irrelevant","confidence":0.0,"quote":"the verbatim evidence-carrying sentence, or null","related":"the verbatim closest-on-topic sentence, or null","content_note":"attributed claims only: what the doc says about the content's truth, else null"}`;
 }
 
-async function stanceGemini(claimText, pair, env) {
-  const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${env.GEMINI_API_KEY}`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [{ role: "user", parts: [{ text: stancePrompt(claimText, pair) }] }],
-        generationConfig: { temperature: 0, maxOutputTokens: 4096 },
-      }),
-      signal: AbortSignal.timeout(90_000),
-    },
-  );
-  if (!res.ok) return { stance: "error", error: `${res.status}` };
-  const body = await res.json();
-  return parseJson((body.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? "").join("")) ?? { stance: "error", error: "parse" };
+async function stanceGemini(claim, pair, env) {
+  // Same model, temperature and parsing as every other classifier here, so it
+  // goes through the shared call rather than keeping a second copy of it — and
+  // inherits the retry that makes running many of these at once safe.
+  const reply = await geminiJson(stancePrompt(claim, pair), env);
+  return reply?.error ? { stance: "error", error: reply.error } : reply;
 }
 
-async function stanceHaiku(claimText, pair, env) {
+async function stanceHaiku(claim, pair, env) {
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: {
@@ -180,7 +260,7 @@ async function stanceHaiku(claimText, pair, env) {
     body: JSON.stringify({
       model: "claude-haiku-4-5-20251001",
       max_tokens: 1024,
-      messages: [{ role: "user", content: stancePrompt(claimText, pair) }],
+      messages: [{ role: "user", content: stancePrompt(claim, pair) }],
     }),
     signal: AbortSignal.timeout(90_000),
   });
@@ -227,12 +307,44 @@ export function quoteIsVerbatim(doc, quote) {
 export async function verifyQuotes(claimText, sources, env) {
   const candidates = sources
     .map((s, i) => ({ i, s }))
-    .filter(({ s }) => s.quote && s.quote !== "null" && (s.stance === "supporting" || s.stance === "opposing"));
+    .filter(({ s }) => needsQuoteCheck(s));
   if (!candidates.length) return sources;
 
-  const verdicts = await Promise.all(candidates.map(async ({ s }) => {
-    const reply = await geminiJson(
-      `CLAIM: "${claimText}"
+  const verdicts = await Promise.all(candidates.map(({ s }) => quoteCarriesEvidence(claimText, s, env)));
+
+  const dropped = new Map();
+  candidates.forEach(({ i }, k) => { if (!verdicts[k]) dropped.set(i, true); });
+
+  return sources.map((s, i) => (dropped.has(i) ? demoteToRelated(s) : s));
+}
+
+/** A quote is only worth checking when it is being shown as the evidence. */
+export const needsQuoteCheck = (s) =>
+  Boolean(s.quote) && s.quote !== "null" && (s.stance === "supporting" || s.stance === "opposing");
+
+/**
+ * A quote that turned out not to be evidence becomes the related passage.
+ *
+ * It is not deleted, because it is still the sentence in that document closest
+ * to the claim — and a source we read, judged and then showed as a bare
+ * headline tells the reader less than we actually know. It moves to a field the
+ * page labels "Related" and states plainly is not evidence, which is the
+ * distinction that matters: showing an on-topic sentence *as* proof is the
+ * defect; showing it as context is not.
+ */
+export const demoteToRelated = (s) =>
+  ({
+    ...s,
+    quote: null,
+    related: s.quote,
+    quote_dropped: "does not support or refute the claim on its own",
+  });
+
+/** The check itself, for one quote. Also called per-source by the pipeline, so
+ *  a quote can be verified the moment its source is classified. */
+export async function quoteCarriesEvidence(claimText, s, env) {
+  const reply = await geminiJson(
+    `CLAIM: "${claimText}"
 
 QUOTE: "${s.quote}"
 
@@ -246,20 +358,12 @@ mentions the topic without addressing the specific assertion, or would leave a
 reader asking "and?". Being on-topic is not the same as being evidence.
 
 Respond with ONLY: {"carries_evidence":true|false,"why":"under 10 words"}`,
-      env,
-      { maxOutputTokens: 2048 },
-    );
-    // A failed check leaves the quote alone: this pass exists to remove weak
-    // evidence, not to delete good evidence when the model errors.
-    return reply?.error ? true : reply?.carries_evidence !== false;
-  }));
-
-  const dropped = new Map();
-  candidates.forEach(({ i }, k) => { if (!verdicts[k]) dropped.set(i, true); });
-
-  return sources.map((s, i) => (dropped.has(i)
-    ? { ...s, quote: null, quote_dropped: "does not support or refute the claim on its own" }
-    : s));
+    env,
+    { maxOutputTokens: 2048 },
+  );
+  // A failed check leaves the quote alone: this pass exists to remove weak
+  // evidence, not to delete good evidence when the model errors.
+  return reply?.error ? true : reply?.carries_evidence !== false;
 }
 
 // ── Independence ────────────────────────────────────────────────────────────
@@ -282,6 +386,88 @@ function isSelfInterested(url, claimText) {
   const name = h.split(".").slice(-2, -1)[0];
   if (!name || name.length < 4) return false;
   return new RegExp(`\\b${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(claimText);
+}
+
+// ── Identity ────────────────────────────────────────────────────────────────
+
+/** Query parameters that identify a referrer or a campaign, never an article. */
+const TRACKING_PARAM = /^(utm_|fbclid$|gclid$|mc_cid$|mc_eid$|igshid$|ref$|ref_src$|source$|cmpid$|smid$|s_cid$|at_medium$|at_campaign$)/i;
+
+/**
+ * The key two results have in common when they are the same page.
+ *
+ * Exact-string matching let one Inquirer article arrive four times in a single
+ * run — `https://www.inquirer.com/x`, `https://inquirer.com/x`,
+ * `http://www.inquirer.com/x` and a syndicated `philly.com` copy. The reprint
+ * check caught them by headline afterwards, but three of the four should never
+ * have reached it: differing only by scheme, by `www.` or by a tracking
+ * parameter does not make a different article.
+ *
+ * Returned as a comparison key only — the original URL is what gets stored,
+ * fetched and linked.
+ */
+export function canonicalUrl(url) {
+  try {
+    const u = new URL(url);
+    u.protocol = "https:";
+    u.hostname = u.hostname.replace(/^www\./, "").toLowerCase();
+    u.hash = "";
+    for (const key of [...u.searchParams.keys()]) {
+      if (TRACKING_PARAM.test(key)) u.searchParams.delete(key);
+    }
+    u.pathname = u.pathname.replace(/\/+$/, "") || "/";
+    return u.toString();
+  } catch {
+    return String(url ?? "");
+  }
+}
+
+// ── Ranking ─────────────────────────────────────────────────────────────────
+
+/** Evidentiary weight of a source's kind, before anything about it is known. */
+const KIND_WEIGHT = { official: 30, web: 20, blog: 8, forum: 4, "x-post": 2 };
+
+/**
+ * What a candidate is worth, judged before it is read.
+ *
+ * Every input is a local lookup — the ratings tables are already in memory — so
+ * scoring the whole pool costs nothing and adds no latency. This decides the
+ * order sources are read in and the order they appear in the report. It never
+ * decides whether a source is included: with the caps gone, nothing is dropped
+ * for being ranked low, it just appears further down.
+ */
+export function scoreCandidate(candidate, claimText, storyDate) {
+  const outlet = rateOutlet(candidate.url) ?? {};
+  let score = KIND_WEIGHT[modality(candidate.url)] ?? 10;
+
+  if (outlet.tier === 1) score += 25;
+  else if (outlet.tier === 2) score += 12;
+
+  // Only a published factual-reporting score counts here. The computed one is
+  // built partly from tier and authority rank, which are already above.
+  if (outlet.reliability?.basis === "rated") score += (outlet.reliability.score - 50) / 5;
+  if (outlet.ifcnVerified) score += 8;
+  if (outlet.blocklisted) score -= 40;
+
+  // How much of the web links to the outlet, log-scaled: ~+18 at the very top,
+  // 0 out at the tail of the million.
+  if (outlet.authorityRank) score += Math.max(0, (6 - Math.log10(outlet.authorityRank)) * 3.5);
+
+  // Neither of these is evidence about the claim, whatever it says.
+  if (PR_WIRE.test(host(candidate.url))) score -= 20;
+  if (isSelfInterested(candidate.url, claimText)) score -= 15;
+
+  // Reporting from around the event beats reporting from a year later.
+  const days = daysApart(candidate.date, storyDate);
+  if (days != null) score += days <= 7 ? 10 : days <= 30 ? 5 : days > 365 ? -5 : 0;
+
+  return Math.round(score * 10) / 10;
+}
+
+function daysApart(a, b) {
+  const x = Date.parse(a ?? ""), y = Date.parse(b ?? "");
+  if (Number.isNaN(x) || Number.isNaN(y)) return null;
+  return Math.abs(x - y) / 86_400_000;
 }
 
 /** Overlapping 4-word runs — enough to catch a reprint through minor edits,
@@ -337,6 +523,43 @@ export function markSyndication(sources, threshold = 0.5, claimText = "") {
   });
 }
 
+/**
+ * Reprints, spotted from the headline alone — before anything is read.
+ *
+ * The same check runs again after reading, where it has the quotes to compare
+ * and can be far more confident. This earlier pass exists only to stop us
+ * paying to extract and classify a story we already have: across the benchmark,
+ * 47 sources were fetched, read and judged and only then marked "same text as
+ * X, doesn't count".
+ *
+ * Nothing is discarded. A candidate marked here still appears in the report,
+ * with its outlet and rating, in the collapsed group beneath the source it
+ * repeats — it simply inherits that source's stance instead of being read
+ * separately, which is what "carrying the same report" means.
+ *
+ * The threshold is higher than the post-read one: titles are short, so a
+ * coincidental overlap costs less evidence to be wrong about here.
+ */
+export function markReprints(candidates, threshold = 0.7) {
+  const titles = candidates.map((c) => shingles(c.title));
+  const leadOf = new Array(candidates.length).fill(-1);
+
+  for (let i = 0; i < candidates.length; i++) {
+    if (leadOf[i] !== -1) continue;
+    leadOf[i] = i;
+    for (let j = i + 1; j < candidates.length; j++) {
+      // A post is never a reprint of an article — they share a headline only by
+      // quoting it, and the post is its own evidence about who is saying it.
+      if (leadOf[j] !== -1 || candidates[j].account || candidates[i].account) continue;
+      if (jaccard(titles[i], titles[j]) >= threshold) leadOf[j] = i;
+    }
+  }
+
+  return candidates.map((c, i) => (leadOf[i] === i
+    ? c
+    : { ...c, reprintOf: candidates[leadOf[i]] }));
+}
+
 function markSyndicationInOrder(sources, threshold) {
   // Two texts are only comparable on the same basis. Matching one source's long
   // quote against another's short headline scores near zero however identical
@@ -344,6 +567,10 @@ function markSyndicationInOrder(sources, threshold) {
   const quotes = sources.map((s) => (s.quote && s.quote !== "null" ? shingles(s.quote) : null));
   const titles = sources.map((s) => shingles(s.title));
   const leadOf = new Array(sources.length).fill(-1);
+  // Already settled by the pre-read pass: a reprint keeps that verdict, and
+  // never leads a group of its own — a copy cannot be the source others copied.
+  const SETTLED = -2;
+  sources.forEach((s, i) => { if (s.independent === false) leadOf[i] = SETTLED; });
 
   for (let i = 0; i < sources.length; i++) {
     if (leadOf[i] !== -1) continue;
@@ -357,29 +584,221 @@ function markSyndicationInOrder(sources, threshold) {
     }
   }
 
-  return sources.map((s, i) => (leadOf[i] === i
-    ? { ...s, independent: true }
-    : {
-      ...s,
-      independent: false,
-      duplicateOf: host(sources[leadOf[i]].url),
-      sameOutlet: host(s.url) === host(sources[leadOf[i]].url),
-    }));
+  return sources.map((s, i) => (leadOf[i] === SETTLED
+    ? s
+    : leadOf[i] === i
+      ? { ...s, independent: true }
+      : {
+        ...s,
+        independent: false,
+        duplicateOf: host(sources[leadOf[i]].url),
+        sameOutlet: host(s.url) === host(sources[leadOf[i]].url),
+      }));
+}
+
+// ── What is allowed to move a verdict ───────────────────────────────────────
+
+/**
+ * Encyclopaedias summarise other people's reporting. Wikipedia's own policy
+ * calls itself a tertiary source and warns against citing it, and a fact-check
+ * that leans on it is quoting a summary of the evidence rather than the
+ * evidence. Kept and shown — it is often the clearest account of a background —
+ * but held to context, never counted as confirming or contradicting.
+ *
+ * We do use Wikipedia heavily, in the one way that is sound: its editors'
+ * reference lists are a search arm. See `wikirefs` in retrievers.mjs.
+ */
+const TERTIARY = /(^|\.)(wikipedia|wikiwand|dbpedia|britannica)\.[a-z.]+$/;
+
+/** Below this a source is not solid enough to decide anything, whatever it
+ *  says. Deliberately the Medium threshold, so only "Low" is affected. */
+const MIN_COUNTING_RELIABILITY = 45;
+
+/**
+ * Why a source cannot move the verdict, or null when it can.
+ *
+ * Deliberately asymmetric: unreliable sources are discounted, reliable ones are
+ * never amplified. Discounting protects a verdict from junk; amplifying would
+ * mean a claim is truer for being reported by a bigger outlet, which is how a
+ * tool ends up encoding "mainstream therefore correct". Reuters and a regional
+ * paper each count exactly once.
+ *
+ * Without this, five spam domains opposing twenty real ones cross the 20%
+ * dissent line and turn a settled claim into "credible sources conflict".
+ */
+function whyNotCounted(source) {
+  if (source.outlet?.blocklisted) return "listed as an unreliable source";
+  if ((source.outlet?.reliability?.score ?? 50) < MIN_COUNTING_RELIABILITY) {
+    return "low reliability";
+  }
+  return null;
 }
 
 // ── Verdict from evidence ───────────────────────────────────────────────────
 
 /**
- * A lone opposing outlier among many supporters is more likely a stance error
- * than genuine conflict — require 2+ opposing before calling it mixed/refuted.
+ * Above this share of sources, a minority is a real disagreement rather than
+ * noise, and the verdict says so.
+ */
+const MAX_DISSENT = 0.2;
+
+/**
+ * The verdict, from the counts of independent sources on each side.
+ *
+ * Proportional, not absolute. The rule here used to tolerate exactly one
+ * dissenting source however many agreed with the claim — fine while a check
+ * read a dozen sources, wrong the moment it read a hundred. Twenty-two
+ * supporting against two opposing came out as "credible sources genuinely
+ * conflict", when 8% dissent is what near-unanimity looks like at that volume.
+ *
+ * The reasoning was always that a lone outlier among many is more likely a
+ * stance error than a real conflict. That only holds as a *share* — the same
+ * two dissenters mean something entirely different against five sources than
+ * against fifty.
+ *
+ * "opposed" rather than "refuted": the claim ontology names the two sides
+ * supporting and opposing, and a verdict that uses a third word for one of them
+ * reads as a different judgement than the section beneath it.
  */
 export function evidenceVerdict(sup, opp) {
-  if (opp >= 2 && opp > sup) return "refuted";
-  if (sup >= 2 && opp <= (sup >= 6 ? 1 : 0)) return "supported";
-  if (sup && opp >= 2) return "mixed";
-  if (sup === 1 && !opp) return "unverifiable";
-  if (sup && opp) return "mixed";
-  return "unverifiable";
+  const total = sup + opp;
+  // One source, or none, is not a finding in either direction.
+  if (total < 2) return "unverifiable";
+  if (Math.min(sup, opp) / total > MAX_DISSENT) return "mixed";
+  return sup > opp ? "supported" : "opposed";
+}
+
+// ── Concurrency ─────────────────────────────────────────────────────────────
+
+/**
+ * At most `n` of the wrapped calls in flight at a time; the rest queue.
+ *
+ * Bounded rather than unbounded on purpose. Twenty simultaneous unblocker calls
+ * trip its rate limit, and twenty simultaneous model calls earn 429s — which
+ * would turn "faster" into "some sources silently went unjudged".
+ */
+function limiter(n) {
+  let active = 0;
+  const queue = [];
+  const release = () => { active--; queue.shift()?.(); };
+  return (fn) => new Promise((resolve, reject) => {
+    const start = () => {
+      active++;
+      fn().then(resolve, reject).finally(release);
+    };
+    if (active < n) start(); else queue.push(start);
+  });
+}
+
+// With the caps gone a check reads roughly five times as many sources, so these
+// rise with it or the run outlasts the platform's request ceiling. The retry on
+// 429/5xx in geminiJson is what makes the model figure safe to raise.
+
+/** Sources being read at once. Reading is mostly waiting on someone else's
+ *  server, so this can run wider than the model calls. */
+const READ_CONCURRENCY = 16;
+
+/** Model calls at once — stance and quote verification share the budget. */
+const MODEL_CONCURRENCY = 20;
+
+/** Outlet lookups at once. Each can mean a homepage fetch and a model call, and
+ *  unbounded meant a hundred of both at once the moment the caps came off. */
+const RATING_CONCURRENCY = 12;
+
+// ── Who is making the claim ─────────────────────────────────────────────────
+
+/**
+ * The person or body a claim is attributed to, if any.
+ *
+ * "Trump said the ballroom is privately funded" is a claim about what Trump
+ * said; "the ballroom is privately funded" is a claim about the world. Only the
+ * first has a speaker, and only the first can carry a track record — which is
+ * the whole point of extracting this: it is the key everything about discourse
+ * integrity eventually hangs off.
+ *
+ * One small call, made while the search arms are still running, so it costs no
+ * wall clock. It returns null far more often than not, and should.
+ */
+export async function extractSpeaker(claimText, env) {
+  const reply = await geminiJson(
+    `CLAIM: "${claimText}"
+
+Is this claim ATTRIBUTED to someone — does it report what a specific person or
+organisation said, claimed, announced or alleged?
+
+Answer with the speaker only when the claim is about their statement. A claim
+that merely mentions someone, or describes what they did rather than what they
+said, has no speaker: "The court ruled against Trump" is an event, not an
+attribution, and its speaker is null.
+
+Respond with ONLY:
+{"speaker":"their name, or null","kind":"person|organization|official|null"}`,
+    env,
+    { maxOutputTokens: 1024 },
+  );
+  const name = reply?.speaker;
+  if (!name || reply.error || name === "null" || String(name).length < 3) return null;
+  return { name: String(name).slice(0, 80), kind: reply.kind ?? null };
+}
+
+/**
+ * Ratings grouped into something a reader can take in at a glance.
+ *
+ * Every publisher words its verdicts differently and none of it is a taxonomy:
+ * PolitiFact runs True → Pants on Fire, FactCheck.org writes prose
+ * ("Distorts the facts", "Not the Whole Story"), and the Washington Post awards
+ * *Pinocchios* — which a naive reading files under "other", as 12 of one
+ * speaker's 45 rulings did before this handled them.
+ *
+ * Ordered, and the order matters: "Mostly False" must be read as false before
+ * anything notices the word "true" is absent, and "Half True" as mixed before
+ * "true" catches it.
+ */
+const RATING_PATTERNS = [
+  // Snopes uses this for "they really did say it", which is a fact about the
+  // quotation and not about the claim. It must not read as a true rating.
+  ["other", /correct attribution|outdated|research in progress|unrated/],
+  ["false", /pants on fire|\bfalse\b|fake|incorrect|no evidence|unfounded|fabricat|four pinocchio|three pinocchio|scam|hoax/],
+  ["mixed", /half|mixture|mixed|partly|misleading|exaggerat|lacks context|unproven|not the whole story|distorts|disputed|spins the facts|one pinocchio|two pinocchio|needs context|overstat/],
+  ["true", /\btrue\b|correct|accurate|confirmed|geppetto|verified/],
+];
+
+export function summariseRatings(reviews) {
+  const buckets = { false: 0, mixed: 0, true: 0, other: 0 };
+  for (const r of reviews) {
+    const text = String(r.rating ?? "").toLowerCase();
+    const hit = RATING_PATTERNS.find(([, pattern]) => pattern.test(text));
+    buckets[hit ? hit[0] : "other"]++;
+  }
+  return buckets;
+}
+
+// ── Timing ──────────────────────────────────────────────────────────────────
+
+/**
+ * Wall-clock per stage, so a slow check can be read off the run log rather than
+ * guessed at from the control flow.
+ *
+ * Stages that run concurrently are each timed in full, so the parts can add up
+ * to more than the total. That is the whole point of running them together, not
+ * an accounting error — the gap between the sum and the total is how much
+ * overlap we are actually getting.
+ */
+function stopwatch() {
+  const t0 = Date.now();
+  const stages = {};
+  return {
+    elapsed: () => Date.now() - t0,
+    async time(name, fn) {
+      const start = Date.now();
+      try {
+        return await fn();
+      } finally {
+        stages[name] = (stages[name] ?? 0) + (Date.now() - start);
+      }
+    },
+    report: () => ({ total_ms: Date.now() - t0, stages: { ...stages } }),
+  };
 }
 
 // ── The pipeline ────────────────────────────────────────────────────────────
@@ -394,24 +813,62 @@ export function evidenceVerdict(sup, opp) {
  * @returns the report object (also what results/pilot-d/<id>.json holds)
  */
 export async function runFactCheck({ claim, env, engineName = "gemini", stanceName = "gemini", onProgress = () => {} }) {
-  const say = (phase, message, detail = {}) => onProgress({ phase, message, ...detail });
+  const clock = stopwatch();
+  // Every event carries how long the check has been running. The run log renders
+  // it, so where the minutes go is visible while it happens rather than only in
+  // hindsight.
+  const say = (phase, message, detail = {}) => onProgress({ phase, message, ms: clock.elapsed(), ...detail });
 
   // ── 1+2. verdict engine ∥ retrieval fan-out ───────────────────────────────
   say("start", `Checking claim with ${engineName} (stance: ${stanceName})`);
   const checkClaim = engineName === "claude" ? checkWithClaude : checkWithGemini;
 
   say("retrieval", "Searching news, web, blogs, forums, X, and official documents…");
-  const [verdict, tavR, exaR, braveR, xR, redditR, blogR, gserpR, docsR] = await Promise.all([
-    checkClaim(claim, env).catch((e) => ({ error: String(e).slice(0, 200) })),
-    tavily(claim, env).catch(() => []),
-    exa(claim, env).catch(() => []),
-    brave(claim, env).catch(() => []),
-    xsearch(claim, env).catch(() => []),
-    reddit(claim, env).catch(() => []),
-    blogs(claim, env).catch(() => []),
-    gserp(claim, env).catch(() => []),
-    docsArm(claim, env).catch(() => []),
-  ]);
+  const arm = (name, fn) => clock.time(`arm:${name}`, () => fn(claim, env)).catch(() => []);
+  // Who said it, and what fact-checkers have made of them before. Started here
+  // and awaited only when the report is assembled: it is two model-and-API
+  // round trips that nothing else depends on, and inside the retrieval barrier
+  // it was the slowest arm — pushing that stage from ~20s to 51s on its own.
+  const speakerReady = (async () => {
+    const who = await extractSpeaker(claim.claim, env).catch(() => null);
+    if (!who?.name) return null;
+    const found = await clock.time("factcheck", () => speakerRecord(who.name, env)).catch(() => null);
+    // The API matches claim text, so a search for a name returns everything
+    // written *about* them too. Only rulings that name them as the claimant are
+    // their record.
+    const surname = who.name.toLowerCase().split(" ").pop();
+    const mine = (found?.reviews ?? []).filter((r) => r.claimant?.toLowerCase().includes(surname));
+    say(
+      "factcheck",
+      mine.length
+        ? `Claim attributed to ${who.name} — fact-checkers have ruled on ${mine.length} of their claims before`
+        : `Claim attributed to ${who.name} — no prior rulings on their claims found`,
+      { speaker: who.name },
+    );
+    return { ...who, reviews: mine, ratings: summariseRatings(mine), error: found?.error ?? null };
+  })();
+
+  // Started, not awaited. Measured at 45s on one claim and 20s on another, and
+  // for that whole time the candidate list is already in hand — every arm
+  // finishes inside 7s. Nothing before the report needs the engine's opinion,
+  // so waiting for it here left the pipeline idle for half a minute.
+  const engineReady = clock.time("engine", () => checkClaim(claim, env))
+    .catch((e) => ({ error: String(e).slice(0, 200) }));
+
+  const [tavR, exaR, braveR, xR, redditR, blogR, gserpR, wikiR, docsR, priorChecks] = await clock.time(
+    "retrieval",
+    () => Promise.all([
+      // Timed individually. The arms run together, so the stage only ever shows
+      // the slowest one — and which arm that is varies by claim, which is not
+      // something to find out by guessing.
+      arm("tavily", tavily), arm("exa", exa), arm("brave", brave),
+      arm("x", xsearch), arm("reddit", reddit), arm("blogs", blogs),
+      arm("google", gserp), arm("wikipedia", wikirefs), arm("docs", docsArm),
+      // Not candidates to be read — a professional's published ruling on this
+      // claim is shown as itself, alongside our own working.
+      factchecks(claim, env).catch((e) => ({ error: String(e).slice(0, 120) })),
+    ]),
+  );
 
   // Union, drop origin hosts (independence rule), cap per arm to bound cost.
   // Every drop is counted, because "23 candidates" alone hides how much was
@@ -433,12 +890,12 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
     return parts.length >= 3 && /^(dev|staging|stage|test|preview|uat|qa)$/.test(parts[0].split("-").pop());
   };
   const perVia = {};
-  const candidates = [];
   const pool = [...(tavR ?? []), ...(exaR ?? []), ...(braveR ?? []), ...(xR ?? []),
-    ...(redditR ?? []), ...(blogR ?? []), ...(gserpR ?? []), ...(docsR ?? [])];
-  const funnel = { found: 0, searchErrors: 0, originFiltered: 0, duplicates: 0, cappedOut: 0 };
-  const cappedByArm = {};
+    ...(redditR ?? []), ...(blogR ?? []), ...(gserpR ?? []), ...(wikiR ?? []), ...(docsR ?? [])];
+  const funnel = { found: 0, searchErrors: 0, originFiltered: 0, duplicates: 0, reprints: 0 };
 
+  const seen = new Set();
+  let candidates = [];
   for (const r of pool) {
     if (!r?.url) { if (r?.error) funnel.searchErrors++; continue; }
     if (r.error) { funnel.searchErrors++; continue; }
@@ -448,63 +905,98 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
       funnel.originFiltered++;
       continue;
     }
-    if (candidates.some((c) => c.url === r.url)) { funnel.duplicates++; continue; }
+    const key = canonicalUrl(r.url);
+    if (seen.has(key)) { funnel.duplicates++; continue; }
+    seen.add(key);
     perVia[r.via] = (perVia[r.via] ?? 0) + 1;
-    if (perVia[r.via] > (CAPS[r.via] ?? 2)) {
-      funnel.cappedOut++;
-      cappedByArm[r.via] = (cappedByArm[r.via] ?? 0) + 1;
-      continue;
-    }
     candidates.push(r);
   }
+
+  // Ranked before anything is read, from local tables only. Reading then runs
+  // best-first, and the report comes out in this order rather than in whichever
+  // order the search arms happened to answer.
+  candidates = candidates
+    .map((c) => ({ ...c, score: scoreCandidate(c, claim.claim, claim.story_date) }))
+    .sort((a, b) => b.score - a.score);
+
+  // Reprints are found after ranking so the strongest carrier of a story is the
+  // one we read, and the rest hang off it.
+  candidates = markReprints(candidates);
+  funnel.reprints = candidates.filter((c) => c.reprintOf).length;
 
   const retrieval = {
     ...funnel,
     kept: candidates.length,
     perArm: Object.entries(perVia)
-      .map(([via, seen]) => ({ via, kept: Math.min(seen, CAPS[via] ?? 2), seen }))
+      .map(([via, seen]) => ({ via, kept: seen, seen }))
       .sort((a, b) => b.kept - a.kept),
   };
-  const capNote = funnel.cappedOut > 0
-    ? `, ${funnel.cappedOut} over per-arm caps (${Object.entries(cappedByArm).map(([v, n]) => `${v} +${n}`).join(", ")})`
+  const reprintNote = funnel.reprints
+    ? `, ${funnel.reprints} reprinting another source's headline`
     : "";
   say(
     "retrieval",
-    `${funnel.found} results found → ${candidates.length} to read (${funnel.duplicates} duplicate, ${funnel.originFiltered} from the claim's own outlets${capNote})`,
+    `${funnel.found} results found → ${candidates.length - funnel.reprints} to read (${funnel.duplicates} duplicate, ${funnel.originFiltered} from the claim's own outlets or unusable${reprintNote})`,
     { retrieval },
   );
 
-  // ── 2.5 authority gate on posts ───────────────────────────────────────────
-  // Runs before extraction so a dropped post costs no extraction and no stance
-  // call. Posts that survive carry a tier: only "authoritative" ones are
-  // allowed to count toward the verdict.
+  // ── Prior rulings and the speaker's record ────────────────────────────────
+  // Reported whether they found anything or not: an empty fact-check section
+  // has to mean "nobody has ruled on this", and a misconfigured key returning
+  // nothing would say the same thing while meaning something very different.
+  if (priorChecks?.error) {
+    say("factcheck", `Could not look for existing fact-checks — ${priorChecks.error}`);
+  } else if (priorChecks?.reviews?.length) {
+    say("factcheck", `${priorChecks.reviews.length} professional fact-check${priorChecks.reviews.length === 1 ? "" : "s"} already published on this claim`);
+  } else {
+    say("factcheck", "No professional fact-checker has published on this claim");
+  }
+
+
+  // ── 2.5–4.5 read, judge, verify, rate — all at once ───────────────────────
+  //
+  // These were five phases with a barrier between each: nothing was classified
+  // until every source had been read, and one slow site stalled twenty. Now
+  // every source runs its own chain and the stages overlap. Same calls, same
+  // inputs, same report — what is gone is the waiting.
+
+  const readSlot = limiter(READ_CONCURRENCY);
+  const modelSlot = limiter(MODEL_CONCURRENCY);
+  const classify = stanceName === "haiku" ? stanceHaiku : stanceGemini;
+
+  // Started, not awaited. The gate is a single model call and only the posts
+  // depend on it, so the web sources read and get judged while it runs. Posts
+  // queue behind it, which is what keeps a refused post from costing anything.
   const postCandidates = candidates.filter((c) => c.account);
   const dropped = [];
   if (postCandidates.length) {
     say("authority", `Weighing ${postCandidates.length} post${postCandidates.length === 1 ? "" : "s"} — who is speaking, and do they have standing here…`);
-    const assessed = await assessAccounts(claim.claim, postCandidates.map((c) => c.account), env)
+  }
+  const authorityReady = (async () => {
+    if (!postCandidates.length) return;
+    const assessed = await clock
+      // The post's own date travels with the account: standing is partly when
+      // it was said, and an account object has no idea when it posted.
+      .time("authority", () => assessAccounts(
+        claim, postCandidates.map((c) => ({ ...c.account, date: c.date })), env,
+      ))
       .catch(() => []);
-
     assessed.forEach((a, i) => { postCandidates[i].authority = a.authority; });
 
-    for (let i = candidates.length - 1; i >= 0; i--) {
-      const auth = candidates[i].authority;
-      if (auth?.tier !== "drop") continue;
-      dropped.push({
-        url: candidates[i].url,
-        title: candidates[i].title ?? null,
-        via: candidates[i].via,
-        handle: candidates[i].account?.handle ?? null,
-        followers: candidates[i].account?.followers ?? null,
-        reasons: auth.reasons,
-      });
-      candidates.splice(i, 1);
-    }
-
-    // Named one by one, the same way unreadable sources are. A filter this
-    // aggressive has to be legible while it runs, or a wrongly refused source
-    // is indistinguishable from one that was never found.
-    for (const d of dropped) {
+    for (const c of postCandidates) {
+      if (c.authority?.tier !== "drop") continue;
+      const d = {
+        url: c.url,
+        title: c.title ?? null,
+        via: c.via,
+        handle: c.account?.handle ?? null,
+        followers: c.account?.followers ?? null,
+        reasons: c.authority.reasons,
+      };
+      dropped.push(d);
+      // Named one by one, the same way unreadable sources are. A filter this
+      // aggressive has to be legible while it runs, or a wrongly refused source
+      // is indistinguishable from one that was never found.
       say("authority", `Dropped ${d.handle ? `@${d.handle}` : host(d.url)} — ${d.reasons[0]}`, { dropped: d.url });
     }
 
@@ -515,94 +1007,154 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
       `${kept} post${kept === 1 ? "" : "s"} kept (${authoritative} authoritative), ${dropped.length} dropped`,
       { droppedPosts: dropped },
     );
-  }
+  })();
 
-  // ── 3. extraction: tavily extract → raw fetch → oxylabs ───────────────────
-  say("extract", `Reading ${candidates.length} sources…`);
-  const xDocs = candidates.filter((c) => c.via === "twitterapi:x");
-  const webDocs = candidates.filter((c) => c.via !== "twitterapi:x");
-  const extracted = await tavilyExtract(webDocs.map((c) => c.url), env);
+  // Also started, not awaited: what we know about an outlet follows from its
+  // URL alone, so it has no reason to queue behind a verdict on the source's
+  // stance. A source that turns out to be unreadable costs one wasted homepage
+  // fetch, which is cheaper than the phase it replaces.
+  say("rating", `Looking up who published these ${candidates.length} sources…`);
+  const ratingSlot = limiter(RATING_CONCURRENCY);
+  const outlets = new Map(candidates.map((c) => [c.url, ratingSlot(() => rateSource(c, env, clock))]));
 
-  const docs = [];
+  // Read first-hand, i.e. everything that is not a reprint of something else on
+  // the list. One batched Tavily call covers every web URL among them; the
+  // per-source tiers pick up whatever it comes up short on.
+  const firstHand = candidates.filter((c) => !c.reprintOf);
+  const extractedReady = clock.time("extract", () => tavilyExtract(
+    firstHand.filter((c) => c.via !== "twitterapi:x").map((c) => c.url), env,
+  ));
+
+  say("extract", `Reading ${firstHand.length} sources…`);
   const unread = [];
+  let settled = 0;
+  let readOk = 0;
+  let rescues = 0;
+  let judged = 0;
+  let quotesChecked = 0;
+
   const note = (c, reason) => {
     unread.push({ url: c.url, title: c.title ?? null, via: c.via, modality: modality(c.url), reason });
     say("extract", `Could not read ${host(c.url)} — ${reason}`, { failed: c.url, reason });
   };
 
-  for (const c of xDocs) {
-    const text = c.title.replace(/^@[^:]+: /, "");
-    // An X result carries its whole text in the title, so a very short one has
-    // nothing to judge. Previously dropped in silence, which made the read
-    // count fall by more than the number of reported failures.
-    if (text.length < 25) { note(c, "post too short to judge"); continue; }
-    docs.push({ ...c, doc: text, extracted_via: "x-text" });
+  // Emitted when the last source finishes reading rather than at the end of the
+  // run, so the log still records when reading finished even though judging
+  // started long before it did.
+  const settle = () => {
+    if (++settled < firstHand.length) return;
+    const attempted = firstHand.length - dropped.length;
+    say("extract", `Read ${readOk} of ${attempted} sources${rescues ? ` (${rescues} via unblocker)` : ""}`, {
+      read: readOk, total: attempted, rescues, unread: unread.length,
+    });
+  };
+
+  /**
+   * How each first-hand source turned out, promised up front.
+   *
+   * Created before any of the work starts, so a reprint can await its lead
+   * whichever order the two happen to run in — and every path below has to
+   * settle its own entry, or a reprint waits on it forever.
+   */
+  const leadOutcome = new Map();
+  const settleLead = new Map();
+  for (const c of firstHand) {
+    leadOutcome.set(c.url, new Promise((resolve) => settleLead.set(c.url, resolve)));
   }
 
-  for (const c of webDocs) {
-    const result = await extractDoc(c, extracted[c.url], env);
-    if (result.error) { note(c, result.error); continue; }
-    docs.push({ ...c, doc: result.doc.slice(0, 6000), extracted_via: result.via });
-  }
+  const processed = await Promise.all(candidates.map(async (c) => {
+    // A reprint is never read. It waits for the source it repeats, takes that
+    // source's stance — which is what "carrying the same report" means — and is
+    // marked non-independent so it cannot move the verdict. It still appears in
+    // the report, with its own outlet and rating.
+    if (c.reprintOf) {
+      const lead = await leadOutcome.get(c.reprintOf.url);
+      if (!lead) return null;
+      return {
+        url: c.url, title: c.title, via: c.via, modality: modality(c.url),
+        date: c.date, score: c.score, extracted_via: "not read",
+        account: c.account ?? null, authority: null,
+        stance: lead.stance, quote: null, content_note: null,
+        independent: false,
+        duplicateOf: host(c.reprintOf.url),
+        sameOutlet: host(c.url) === host(c.reprintOf.url),
+        reprint: true,
+      };
+    }
 
-  const rescues = docs.filter((d) => d.extracted_via === "oxylabs").length;
-  say("extract", `Read ${docs.length} of ${candidates.length} sources${rescues ? ` (${rescues} via unblocker)` : ""}`, {
-    read: docs.length, total: candidates.length, rescues, unread: unread.length,
-  });
+    // Settles this source's entry on the way out, whatever happened to it.
+    const done = (record) => { settleLead.get(c.url)?.(record); return record; };
 
-  // ── 4. stance per source ──────────────────────────────────────────────────
-  const classify = stanceName === "haiku" ? stanceHaiku : stanceGemini;
-  let stanced = [];
-  for (let i = 0; i < docs.length; i += 4) {
-    const batch = docs.slice(i, i + 4);
-    const results = await Promise.all(batch.map((d) => classify(claim.claim, d, env)));
-    batch.forEach((d, j) => {
-      const r = results[j];
-      // A quote the model could not have copied from this document is either a
-      // paraphrase wearing quotation marks or an invention. Neither belongs on
-      // screen, and the deep-link would fail on both.
-      const verbatim = quoteIsVerbatim(d.doc, r?.quote);
-      stanced.push({
-        url: d.url, title: d.title, via: d.via, modality: modality(d.url),
-        date: d.date, extracted_via: d.extracted_via,
-        account: d.account ?? null, authority: d.authority ?? null,
-        ...r,
-        quote: verbatim ? r.quote : null,
-        ...(r?.quote && r.quote !== "null" && !verbatim
-          ? { quote_dropped: "not found verbatim in the source" }
+    // A post that fails the gate is never read and never judged — the whole
+    // reason the gate goes first.
+    if (c.account) {
+      await authorityReady;
+      if (c.authority?.tier === "drop") { settle(); return done(null); }
+    }
+
+    const read = await readSource(c, extractedReady, readSlot, env, clock);
+    if (read.error) { note(c, read.error); settle(); return done(null); }
+    readOk++;
+    if (read.via === "oxylabs") rescues++;
+    settle();
+
+    const r = await modelSlot(() => clock.time("stance", () => classify(claim, { ...c, doc: read.doc }, env)));
+    judged++;
+    if (judged % 4 === 0) {
+      say("stance", `Judging sources against the claim… ${judged}/${readOk}`, { done: judged, total: readOk });
+    }
+
+    // A sentence the model could not have copied from this document is either a
+    // paraphrase wearing quotation marks or an invention. Neither belongs on
+    // screen, and the deep-link would fail on both. Both fields face the same
+    // test — a fabricated "related" passage is no more acceptable than a
+    // fabricated quote just because it claims less.
+    const verbatim = quoteIsVerbatim(read.doc, r?.quote);
+    const relatedVerbatim = quoteIsVerbatim(read.doc, r?.related);
+    let record = {
+      url: c.url, title: c.title, via: c.via, modality: modality(c.url),
+      date: c.date, score: c.score, extracted_via: read.via,
+      account: c.account ?? null, authority: c.authority ?? null,
+      correction: read.correction ?? null,
+      ...r,
+      quote: verbatim ? r.quote : null,
+      related: relatedVerbatim ? r.related : null,
+      ...(r?.quote && r.quote !== "null" && !verbatim
+        ? { quote_dropped: "not found verbatim in the source" }
+        : {}),
+      // A second post from an account already quoted, and a verified subject
+      // account talking about itself, are both shown and neither counts: one is
+      // the same voice twice, the other is the announcement being checked.
+      ...(c.authority?.repeatOf
+        ? { independent: false, duplicateOf: `@${c.authority.repeatOf}`, sameAccount: true }
+        : c.authority?.primary
+          ? { independent: false, notIndependent: "the subject's own account" }
           : {}),
-      });
-    });
-    say("stance", `Judging sources against the claim… ${Math.min(i + 4, docs.length)}/${docs.length}`, {
-      done: Math.min(i + 4, docs.length), total: docs.length,
-    });
-  }
+    };
 
-  // ── 4.4 quote verification ────────────────────────────────────────────────
-  const quoted = stanced.filter((s) => s.quote && s.quote !== "null").length;
-  if (quoted) {
-    say("verify", `Checking that ${quoted} quote${quoted === 1 ? "" : "s"} actually support or refute the claim…`);
-    const before = quoted;
-    stanced = await verifyQuotes(claim.claim, stanced, env).catch(() => stanced);
-    const after = stanced.filter((s) => s.quote && s.quote !== "null").length;
-    const notVerbatim = stanced.filter((s) => s.quote_dropped?.startsWith("not found")).length;
-    say("verify", `${after} of ${before} quotes carry the evidence${notVerbatim ? `, ${notVerbatim} were not verbatim` : ""}`);
-  }
+    // Verified here rather than in a pass of its own: the check needs nothing
+    // but this one source, so making it wait for the other twenty bought
+    // nothing at all.
+    if (needsQuoteCheck(record)) {
+      quotesChecked++;
+      const carries = await modelSlot(() => clock.time("verify", () => quoteCarriesEvidence(claim.claim, record, env)))
+        .catch(() => true);
+      if (!carries) record = demoteToRelated(record);
+    }
 
-  // ── 4.5 outlet ratings + independence ─────────────────────────────────────
-  say("rating", `Looking up who published these ${stanced.length} sources…`);
-  const withRatings = await Promise.all(stanced.map(async (s) => {
-    // The site's own pages, read once per domain and reused. Skipped for posts:
-    // an X account has no corrections policy, and its standing was already
-    // settled by the authority gate.
-    const signals = s.account ? null : await readTrustSignals(s.url, env).catch(() => null);
-    // A court docket or agency database has no editorial voice to read, and a
-    // guess at one ("sec.gov leans right") is both wrong and embarrassing.
-    const estimated = !s.account && modality(s.url) !== "official" && needsBiasEstimate(s.url)
-      ? await estimateBias(s.url, { signals }, env).catch(() => null)
-      : null;
-    return { ...s, outlet: rateOutlet(s.url, { signals, estimated }) };
+    return done(record);
   }));
+
+  const stanced = processed.filter(Boolean);
+  say("stance", `Judged ${judged} source${judged === 1 ? "" : "s"} against the claim`, { done: judged, total: judged });
+
+  if (quotesChecked) {
+    const kept = stanced.filter((s) => s.quote && s.quote !== "null").length;
+    const notVerbatim = stanced.filter((s) => s.quote_dropped?.startsWith("not found")).length;
+    say("verify", `${kept} of ${quotesChecked} quotes carry the evidence${notVerbatim ? `, ${notVerbatim} were not verbatim` : ""}`);
+  }
+
+  const withRatings = await Promise.all(stanced.map(async (s) => ({ ...s, outlet: await outlets.get(s.url) })));
 
   const rated = withRatings.filter((s) => s.outlet?.bias?.basis === "rated").length;
   const estimatedCount = withRatings.filter((s) => s.outlet?.bias?.basis === "estimated").length;
@@ -610,22 +1162,35 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
 
   // ── 5. merge + report ─────────────────────────────────────────────────────
   const groups = { supporting: [], opposing: [], context: [], irrelevant: [], error: [] };
-  for (const s of markSyndication(withRatings, 0.5, claim.claim)) {
+  for (const marked of markSyndication(withRatings, 0.5, claim.claim)) {
+    const why = whyNotCounted(marked);
+    const s = why ? { ...marked, notCounted: why } : marked;
+    const took = s.stance === "supporting" || s.stance === "opposing";
     // A post that survived the gate without being authoritative can still be
     // read and quoted, but it does not get to move the verdict: a mid-sized
     // account agreeing with a claim is not evidence that the claim is true. It
-    // lands in context whichever way it leans.
-    const demoted = s.authority && s.authority.tier !== "authoritative"
-      && (s.stance === "supporting" || s.stance === "opposing");
-    if (demoted) groups.context.push({ ...s, demoted_from: s.stance });
-    else (groups[s.stance] ?? groups.error).push(s);
+    // lands in context whichever way it leans — as does an encyclopaedia, for
+    // the different reason that it is summarising the sources rather than being
+    // one.
+    if (took && s.authority && s.authority.tier !== "authoritative") {
+      groups.context.push({ ...s, demoted_from: s.stance });
+    } else if (took && TERTIARY.test(host(s.url))) {
+      groups.context.push({ ...s, demoted_from: s.stance, notCounted: "tertiary source" });
+    } else {
+      (groups[s.stance] ?? groups.error).push(s);
+    }
   }
 
-  // Only independent sources count. A wire story republished five times is one
-  // piece of evidence, and the verdict has to say so or "independent sources
-  // confirm it" becomes a claim we cannot stand behind.
-  const independent = (g) => g.filter((s) => s.independent !== false).length;
-  const evVerdict = evidenceVerdict(independent(groups.supporting), independent(groups.opposing));
+  // What is allowed to count: an independent source, solid enough to decide
+  // something. A wire story republished five times is one piece of evidence,
+  // and a fabrication site is none — the verdict has to say so, or "independent
+  // sources confirm it" becomes a claim we cannot stand behind.
+  const counting = (g) => g.filter((s) => s.independent !== false && !s.notCounted).length;
+  const evVerdict = evidenceVerdict(counting(groups.supporting), counting(groups.opposing));
+
+  // The engine's own read, awaited here at the end rather than at the start —
+  // by now it has almost always finished alongside the reading and judging.
+  const verdict = await engineReady;
   const disagreement = Boolean(verdict.verdict && evVerdict !== verdict.verdict);
 
   // Gemini's self-reported sources can contain grounding redirect URLs —
@@ -655,9 +1220,11 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
     ? { supporting: supSide, opposing: oppSide }
     : null;
 
-  say("done", "Report ready");
+  const timings = clock.report();
+  say("done", `Report ready in ${(timings.total_ms / 1000).toFixed(1)}s`, { timings });
 
   return {
+    timings,
     claim_id: claim.id,
     claim: claim.claim,
     story_date: claim.story_date,
@@ -669,6 +1236,15 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
     },
     evidence_verdict: evVerdict,
     disagreement,
+    /** Rulings other fact-checkers have already published on this claim. Shown
+     *  beside our own working, never folded into it — deferring to them would
+     *  make this a search engine for other people's verdicts. */
+    fact_checks: priorChecks?.reviews ?? [],
+    fact_checks_error: priorChecks?.error ?? null,
+    /** Who the claim is attributed to, and what fact-checkers have made of
+     *  their claims before. Null for claims about the world rather than about
+     *  what somebody said. */
+    speaker: await speakerReady,
     one_sided: oneSided,
     stance_model: stanceName,
     supporting: groups.supporting,

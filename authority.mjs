@@ -34,6 +34,38 @@ export const MIN_SUBREDDIT_SUBSCRIBERS = 1_000;
 /** Account kinds whose institutional standing does not depend on follower count. */
 const INSTITUTIONAL = new Set(["official", "organization", "media"]);
 
+/**
+ * How far from the claim's own date a post can be and still be about it.
+ *
+ * Matches the window the X search already applies, so in practice this only
+ * ever catches forum posts, which are searched over all time: a ballroom check
+ * kept an r/politics megathread from 2018 because upvotes were the only thing
+ * being measured.
+ */
+const DAYS_BEFORE = 60;
+const DAYS_AFTER = 120;
+
+/** Is the account itself what the claim is about? A company's own verified
+ *  account announcing its own news is the primary source for it. */
+function isSubjectOf(account, claimText) {
+  const names = [account.name, account.handle].filter(Boolean);
+  for (const raw of names) {
+    // Handles run words together (@WhiteHouse), so compare on letters alone.
+    const name = String(raw).replace(/[^a-z0-9]/gi, "");
+    if (name.length < 4) continue;
+    if (String(claimText).replace(/[^a-z0-9]/gi, "").toLowerCase().includes(name.toLowerCase())) return true;
+  }
+  return false;
+}
+
+/** Days between a post and the event, or null when either date is unknown. */
+function daysFromEvent(account, storyDate) {
+  const post = Date.parse(account.date ?? "");
+  const event = Date.parse(storyDate ?? "");
+  if (Number.isNaN(post) || Number.isNaN(event)) return null;
+  return (post - event) / 86_400_000;
+}
+
 /** Account kinds that are never evidence, however large. */
 const NEVER = new Set(["anonymous", "bot"]);
 
@@ -101,15 +133,44 @@ function identityScore(account) {
  *                 toward the verdict
  * "authoritative" counted as evidence alongside news and official documents
  */
-export function rankAccount(account) {
+export function rankAccount(account, claimText = "", storyDate = null) {
   const reach = account.kind === "reddit" ? redditReach(account) : reachScore(account.followers);
   const identity = identityScore(account);
   const relevance = RELEVANCE_WEIGHT[account.relevance] ?? 0;
-  const score = Number((0.45 * reach + 0.25 * identity + 0.3 * relevance).toFixed(4));
+  const age = daysFromEvent(account, storyDate);
+  // Posted around the event, decaying over a year. Unknown dates score neutral
+  // rather than badly — not knowing when something was posted is not evidence
+  // against it.
+  const recency = age == null ? 0.5 : Math.max(0, 1 - Math.abs(age) / 365);
+  const score = Number((0.35 * reach + 0.2 * identity + 0.25 * relevance + 0.2 * recency).toFixed(4));
+
+  // Two different bars, because the two badges mean different things.
+  //
+  // Blue is a subscription. It proves someone paid, which is why a 279-follower
+  // account describing itself as a news outlet arrived holding one — it is not
+  // evidence of being an institution, and cannot be what excuses an account
+  // from the follower floor.
+  //
+  // For the promotion routes below it is enough, because it is never the only
+  // test: those also require the claim to name the account, or the model to
+  // place its expertise on this subject.
+  const established = account.isVerified === true;
+  const verified = established || account.isBlueVerified === true;
 
   const reasons = [];
   const known = RELEVANCES.has(account.relevance);
   const decide = () => {
+    // Nothing posted years from the event is about the event, whatever its
+    // standing. The X search is already windowed, so this is really about forum
+    // posts, which are searched over all time.
+    if (age != null && (age < -DAYS_BEFORE || age > DAYS_AFTER)) {
+      const when = Math.abs(Math.round(age));
+      reasons.push(`posted ${when} days ${age < 0 ? "before" : "after"} the event`);
+      return "drop";
+    }
+    return null;
+  };
+  const decideStanding = () => {
     // Reddit is judged on the strength of the community behind a post, never on
     // topical fit. Fit is the stance classifier's job and it does it better,
     // having read the post rather than its title — judging it twice here only
@@ -146,7 +207,10 @@ export function rankAccount(account) {
       return "drop";
     }
     // An ordinary individual with a small following is one person's opinion.
-    if (account.followers < ORDINARY_FOLLOWERS && !INSTITUTIONAL.has(account.type)) {
+    // The institutional exemption requires proof, not a self-description: a
+    // 279-follower account calling itself a news outlet in its own bio used to
+    // walk straight through this, and anyone can write that.
+    if (account.followers < ORDINARY_FOLLOWERS && !(INSTITUTIONAL.has(account.type) && established)) {
       reasons.push(`ordinary account (${account.followers ?? 0} followers)`);
       return "drop";
     }
@@ -154,12 +218,29 @@ export function rankAccount(account) {
       reasons.push(`${formatFollowers(account.followers)}, relevant to this claim`);
       return "authoritative";
     }
-    // Official bodies are primary sources: a ministry with a small following is
-    // still the ministry, and its own statement is the best evidence there is.
-    // The exception stops there. "media" and "organization" are read off a
-    // self-written bio, and any account can describe itself as a journalist, so
-    // those still have to clear the follower bar like everyone else.
-    if (account.type === "official" && (account.isVerified || account.isBlueVerified)) {
+    // ── Standing that a follower count cannot see ────────────────────────────
+    // The reach bar above measures an audience. These three measure what the
+    // account actually is, so they admit accounts the bar was always wrong
+    // about — each requires verification, because every one of them reads a
+    // type label the account wrote about itself.
+    if (verified && (account.type === "organization" || account.type === "official")
+      && isSubjectOf(account, claimText)) {
+      // The claim is about this account. Its own announcement is the primary
+      // source for it — and, for the same reason, not independent confirmation
+      // of it, exactly as we treat the subject's own website.
+      reasons.push("the subject's own verified account");
+      return "authoritative";
+    }
+    if (verified && account.type === "expert" && (account.relevance === "domain" || account.relevance === "both")) {
+      // A protocol's lead developer with 30K followers is the best source on
+      // that protocol's internals that exists. Standing here is the expertise,
+      // not the audience.
+      reasons.push("verified expert on this subject");
+      return "authoritative";
+    }
+    // A ministry with a small following is still the ministry, and its own
+    // statement is the best evidence there is.
+    if (account.type === "official" && verified) {
       reasons.push("official account, relevant to this claim");
       return "authoritative";
     }
@@ -167,8 +248,12 @@ export function rankAccount(account) {
     return "notable";
   };
 
-  const tier = decide();
-  return { tier, score, reasons, relevance: account.relevance, type: account.type };
+  const tier = decide() ?? decideStanding();
+  // A verified subject account is primary, and for the same reason not
+  // independent — its announcement is the thing being checked, not a second
+  // party confirming it.
+  const primary = tier === "authoritative" && reasons[0] === "the subject's own verified account";
+  return { tier, score, reasons, primary, relevance: account.relevance, type: account.type };
 }
 
 function accountLine(a, n) {
@@ -234,8 +319,10 @@ Respond with ONLY this JSON:
  * a classifier failure must never silently delete evidence, and the reason it
  * failed travels with the account so the run log can say so.
  */
-export async function assessAccounts(claimText, accounts, env) {
+export async function assessAccounts(claim, accounts, env) {
   if (!accounts.length) return [];
+  const claimText = claim.claim ?? claim;
+  const storyDate = claim.story_date ?? null;
 
   const batches = [];
   for (let i = 0; i < accounts.length; i += BATCH) batches.push(accounts.slice(i, i + BATCH));
@@ -243,6 +330,11 @@ export async function assessAccounts(claimText, accounts, env) {
   const replies = await Promise.all(
     batches.map((batch) => geminiJson(prompt(claimText, batch), env, { maxOutputTokens: 8192 })),
   );
+
+  // Posts already seen from the same account. A second post is the same voice
+  // saying more, not a second voice agreeing — it stays, folded under the first
+  // rather than counted again.
+  const spoken = new Set();
 
   return batches.flatMap((batch, b) => {
     const reply = replies[b];
@@ -253,24 +345,31 @@ export async function assessAccounts(claimText, accounts, env) {
 
     return batch.map((account, i) => {
       const judged = byIndex.get(i + 1);
-      if (!judged) {
-        return {
+      // An account the model did not return is kept but never promoted: a
+      // classifier that drifted is not grounds for deleting a source or for
+      // certifying one.
+      const ranked = judged
+        ? rankAccount({
           ...account,
-          authority: {
-            tier: "notable",
-            score: 0,
-            reasons: [reply?.error ? `not assessed (${reply.error})` : "not assessed"],
-            relevance: "unknown",
-            type: "unknown",
-          },
+          type: TYPES.has(judged.type) ? judged.type : "unknown",
+          relevance: judged.relevance,
+        }, claimText, storyDate)
+        : {
+          tier: "notable",
+          score: 0,
+          reasons: [reply?.error ? `not assessed (${reply.error})` : "not assessed"],
+          relevance: "unknown",
+          type: "unknown",
         };
+      if (judged?.why) ranked.reasons.push(String(judged.why));
+
+      // Applied on every path, including the one above: a model failure must
+      // not turn one account's three posts back into three voices.
+      const who = account.handle ? String(account.handle).toLowerCase() : null;
+      if (who && ranked.tier !== "drop") {
+        if (spoken.has(who)) ranked.repeatOf = account.handle;
+        else spoken.add(who);
       }
-      const ranked = rankAccount({
-        ...account,
-        type: TYPES.has(judged.type) ? judged.type : "unknown",
-        relevance: judged.relevance,
-      });
-      if (judged.why) ranked.reasons.push(String(judged.why));
       return { ...account, authority: ranked };
     });
   });

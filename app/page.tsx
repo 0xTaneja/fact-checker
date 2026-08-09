@@ -1,20 +1,36 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { ProgressEvent, Report, SourceStance, Verdict } from "../pipeline.mjs";
 // Value imports come from presentation.mjs, never pipeline.mjs — the latter
 // imports undici and would follow this component into the browser bundle.
 import {
   authorityLabel, finalVerdict, formatReach, quoteLink, sortSources, sourceType,
 } from "../presentation.mjs";
+// Type only: the module itself carries GraphQL query strings that have no
+// business in a browser bundle, and the server sends the display label with
+// each claim rather than making the client own a second copy of the map.
+import type { GeoClaim } from "../geo-claims.mjs";
 import styles from "./page.module.css";
 
-interface BenchmarkClaim {
-  id: string;
+/**
+ * A claim loaded from Geo, in the form the check needs.
+ *
+ * It brings its story's publish date and the outlets the story was reported
+ * from — a claim typed by hand has neither, and the origin-outlet filter has
+ * nothing to work with.
+ */
+interface Preset {
   claim: string;
-  expected: string | null;
-  kind: string | null;
+  date: string;
+  originUrls: string[];
 }
+
+const geoPreset = (c: GeoClaim): Preset => ({
+  claim: c.claim,
+  date: c.story_date ? c.story_date.slice(0, 10) : "",
+  originUrls: c.origin_urls ?? [],
+});
 
 const PASSWORD_KEY = "geo-fact-checker-password";
 
@@ -31,17 +47,25 @@ const BIAS_LABEL: Record<string, string> = {
 
 const VERDICT_CLASS: Record<Verdict, string> = {
   supported: styles.supported,
-  refuted: styles.refuted,
+  opposed: styles.opposed,
   mixed: styles.mixed,
   unverifiable: styles.unverifiable,
 };
 
 const VERDICT_MEANING: Record<Verdict, string> = {
   supported: "Independent sources confirm it",
-  refuted: "Independent sources contradict it",
+  opposed: "Independent sources contradict it",
   mixed: "Credible sources genuinely conflict",
   unverifiable: "No independent evidence either way — not the same as false",
 };
+
+/** Elapsed seconds, as a fixed-width run-log column: 0.4s · 12s · 1:47. */
+function secs(ms: number | undefined): string {
+  if (typeof ms !== "number") return "";
+  if (ms < 10_000) return `${(ms / 1000).toFixed(1)}s`;
+  if (ms < 60_000) return `${Math.round(ms / 1000)}s`;
+  return `${Math.floor(ms / 60_000)}:${String(Math.round((ms % 60_000) / 1000)).padStart(2, "0")}`;
+}
 
 function hostOf(url: string): string {
   try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return url; }
@@ -50,8 +74,10 @@ function hostOf(url: string): string {
 export default function Page() {
   const [claim, setClaim] = useState("");
   const [date, setDate] = useState("");
-  const [benchmarkId, setBenchmarkId] = useState("");
-  const [benchmark, setBenchmark] = useState<BenchmarkClaim[]>([]);
+  /** The claim the box was loaded from, cleared as soon as the text is edited —
+   *  an edited claim is a new claim and must not inherit the date or the source
+   *  outlets of the one it started as. */
+  const [picked, setPicked] = useState<Preset | null>(null);
 
   const [authRequired, setAuthRequired] = useState(false);
   const [password, setPassword] = useState("");
@@ -67,21 +93,18 @@ export default function Page() {
     setPassword(localStorage.getItem(PASSWORD_KEY) ?? "");
     fetch("/api/check")
       .then((r) => r.json())
-      .then((d) => {
-        setAuthRequired(Boolean(d.authRequired));
-        setBenchmark(d.benchmarkClaims ?? []);
-      })
-      .catch(() => { /* the form still works; the picker just stays empty */ });
+      .then((d) => setAuthRequired(Boolean(d.authRequired)))
+      .catch(() => { /* the form still works without knowing about the gate */ });
   }, []);
 
   useEffect(() => {
     if (logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight;
   }, [log]);
 
-  function pickBenchmark(id: string) {
-    setBenchmarkId(id);
-    const found = benchmark.find((c) => c.id === id);
-    if (found) setClaim(found.claim);
+  function pick(preset: Preset) {
+    setPicked(preset);
+    setClaim(preset.claim);
+    setDate(preset.date);
   }
 
   async function run() {
@@ -100,13 +123,10 @@ export default function Page() {
           "Content-Type": "application/json",
           ...(password ? { "x-access-password": password } : {}),
         },
-        body: JSON.stringify({
-          // A picked benchmark claim keeps its id so the run carries the
-          // expected verdict; edit the text and it becomes an ad-hoc claim.
-          ...(benchmarkId && benchmark.find((c) => c.id === benchmarkId)?.claim === claim
-            ? { id: benchmarkId }
-            : { claim, date }),
-        }),
+        // For a claim loaded from Geo, the outlets its story was reported from
+        // travel with it — that is what lets the check rule them out as
+        // evidence for the claim they published.
+        body: JSON.stringify({ claim, date, originUrls: picked?.originUrls ?? [] }),
       });
 
       if (!res.ok || !res.body) {
@@ -144,6 +164,9 @@ export default function Page() {
   }
 
   const canRun = claim.trim().length >= 15 && (!authRequired || password.length > 0);
+  // How long the finished run took, read off the last event rather than timed
+  // in the browser — the server's clock is the one that matters here.
+  const elapsed = secs(log[log.length - 1]?.ms);
 
   return (
     <main className={styles.shell}>
@@ -152,9 +175,9 @@ export default function Page() {
         <span className={styles.badge}>beta</span>
       </div>
       <p className={styles.tagline}>
-        Searches the web independently of where the claim came from — news, official documents,
-        blogs, forums and X — then reads every source and judges whether each one actually
-        supports or refutes the claim.
+        Searches the web independently of where the claim came from, across news, official
+        documents, blogs, forums and X, then reads every source and judges whether each one
+        actually supports or opposes the claim.
       </p>
 
       <div className={styles.panel}>
@@ -162,7 +185,7 @@ export default function Page() {
           id="claim"
           className={styles.textarea}
           value={claim}
-          onChange={(e) => { setClaim(e.target.value); setBenchmarkId(""); }}
+          onChange={(e) => { setClaim(e.target.value); setPicked(null); }}
           placeholder="Visa is purchasing BioCatch for $2.4 billion."
           disabled={running}
         />
@@ -174,22 +197,9 @@ export default function Page() {
             className={styles.input}
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            disabled={running || Boolean(benchmarkId)}
+            disabled={running || Boolean(picked)}
           />
-          <select
-            aria-label="Or load a benchmark claim"
-            className={styles.select}
-            value={benchmarkId}
-            onChange={(e) => pickBenchmark(e.target.value)}
-            disabled={running || benchmark.length === 0}
-          >
-            <option value="">Benchmark claim…</option>
-            {benchmark.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.id}{c.expected ? ` · expect ${c.expected}` : ""} — {c.claim.slice(0, 60)}
-              </option>
-            ))}
-          </select>
+          <ClaimPicker onPick={pick} disabled={running} />
           {authRequired && (
             <input
               aria-label="Access password"
@@ -209,8 +219,7 @@ export default function Page() {
       </div>
 
       <p className={styles.hint}>
-        Works best on one self-contained fact, with names spelled out. A check takes two to three
-        minutes.
+        Works best on one self-contained fact, with names spelled out. A check takes about a minute.
       </p>
 
       {error && <div className={styles.error}>{error}</div>}
@@ -219,7 +228,9 @@ export default function Page() {
         <details className={styles.progress} open={running}>
           <summary className={styles.progressHead}>
             {running && <span className={styles.spinner} />}
-            {running ? "Working…" : `Run log · ${log.length} steps`}
+            {running
+              ? "Working…"
+              : `Run log · ${log.length} steps${elapsed ? ` · ${elapsed}` : ""}`}
           </summary>
           {/* Two columns rather than padded text: "retrieval" is exactly as
               long as the old pad width, so it ran straight into its message,
@@ -227,6 +238,7 @@ export default function Page() {
           <pre className={styles.log} ref={logRef}>
             {log.map((e, i) => (
               <div key={i} className={styles.logRow}>
+                <span className={styles.logTime}>{secs(e.ms)}</span>
                 <span className={styles.logPhase}>{e.phase}</span>
                 <span>{e.message}</span>
               </div>
@@ -240,10 +252,142 @@ export default function Page() {
   );
 }
 
+/**
+ * Load a claim without leaving the tool.
+ *
+ * The search runs on Geo's side. There are 273,000 claims, so a picker that
+ * filtered only what it had already fetched would report "no match" for a claim
+ * that plainly exists — the failure a user has no way to tell from a real
+ * absence. Benchmark claims are matched here in the browser instead: there are
+ * 25 of them and they never change.
+ */
+function ClaimPicker({ onPick, disabled }: {
+  onPick: (preset: Preset) => void;
+  disabled: boolean;
+}) {
+  const [query, setQuery] = useState("");
+  const [open, setOpen] = useState(false);
+  const [claims, setClaims] = useState<GeoClaim[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [more, setMore] = useState(true);
+  /** True when the list stopped because Geo will not page any deeper, rather
+   *  than because it ran out of claims — a distinction the reader needs, since
+   *  one means "that's everything" and the other means "search from here". */
+  const [depthLimited, setDepthLimited] = useState(false);
+  const seq = useRef(0);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  /**
+   * Load one page. `offset` of 0 replaces the list — a new search — and
+   * anything else appends.
+   *
+   * The sequence guard drops a response whose search is no longer the current
+   * one, so a slow early request cannot overwrite a later one and leave the
+   * list showing results for a prefix of what was typed.
+   */
+  const load = useCallback((text: string, offset: number) => {
+    const mine = ++seq.current;
+    setLoading(true);
+    fetch(`/api/check?q=${encodeURIComponent(text)}&offset=${offset}`)
+      .then((r) => r.json())
+      .then((d) => {
+        if (mine !== seq.current) return;
+        const page: GeoClaim[] = d.claims ?? [];
+        setMore(Boolean(d.more));
+        setDepthLimited(Boolean(d.depthLimited));
+        setClaims((prev) => {
+          if (offset === 0) return page;
+          // Offset paging can repeat a row when something is published between
+          // pages, and a repeated React key is a real bug rather than a
+          // cosmetic one.
+          const seen = new Set(prev.map((c) => c.id));
+          return [...prev, ...page.filter((c) => !seen.has(c.id))];
+        });
+      })
+      .catch(() => { if (mine === seq.current) setMore(false); })
+      .finally(() => { if (mine === seq.current) setLoading(false); });
+  }, []);
+
+  // Debounced, so a typed word costs one query rather than one per keystroke.
+  useEffect(() => {
+    const text = query.trim();
+    const timer = setTimeout(() => load(text, 0), text ? 300 : 0);
+    return () => clearTimeout(timer);
+  }, [query, load]);
+
+  /** Next page once the list is near its end, so scrolling never stops at a
+   *  boundary the reader can feel. */
+  function onScroll() {
+    const el = panelRef.current;
+    if (!el || loading || !more) return;
+    if (el.scrollHeight - el.scrollTop - el.clientHeight < 120) load(query.trim(), claims.length);
+  }
+
+  const searching = loading && claims.length === 0;
+
+  return (
+    <div
+      className={styles.picker}
+      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}
+    >
+      <input
+        aria-label="Search claims on Geo"
+        className={styles.input}
+        placeholder="Search claims on Geo…"
+        value={query}
+        onChange={(e) => { setQuery(e.target.value); setOpen(true); }}
+        onFocus={() => setOpen(true)}
+        onKeyDown={(e) => { if (e.key === "Escape") setOpen(false); }}
+        disabled={disabled}
+      />
+
+      {open && (
+        <div className={styles.pickerPanel} ref={panelRef} onScroll={onScroll}>
+          <div className={styles.pickerHead}>
+            {searching ? "Searching Geo…"
+              : query.trim() ? `Matches in Geo · ${claims.length}${more ? "+" : ""}`
+                : "Latest claims on Geo"}
+          </div>
+
+          {claims.map((c) => {
+            const preset = geoPreset(c);
+            return (
+              <button
+                key={c.id}
+                type="button"
+                className={styles.pickerRow}
+                // Keeps focus in the input, so the click lands before the blur
+                // that would otherwise close the panel out from under it.
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => { onPick(preset); setOpen(false); }}
+              >
+                <span className={styles.pickerClaim}>{c.claim}</span>
+                {c.story && <span className={styles.pickerContext}>{c.story}</span>}
+              </button>
+            );
+          })}
+
+          {loading && claims.length > 0 && <div className={styles.pickerEnd}>Loading more…</div>}
+          {!loading && !claims.length && (
+            <div className={styles.pickerEmpty}>Nothing on Geo matches that.</div>
+          )}
+          {!more && !loading && claims.length > 0 && (
+            <div className={styles.pickerEnd}>
+              {depthLimited
+                ? `${claims.length} loaded · search to reach older claims`
+                : `${claims.length} claim${claims.length === 1 ? "" : "s"} · that’s all of them`}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function ReportView({ report }: { report: Report }) {
   const { verdict, engineVerdict, disagreement } = finalVerdict(report);
 
-  // A refuted claim leads with what contradicts it; anything else leads with
+  // An opposed claim leads with what contradicts it; anything else leads with
   // what backs it up. The reader should meet the decisive evidence first.
   const supporting = <SourceGroup key="s" name="Supporting" kind="Supporting" sources={report.supporting} />;
   const opposing = <SourceGroup key="o" name="Opposing" kind="Opposing" sources={report.opposing} />;
@@ -296,12 +440,58 @@ function ReportView({ report }: { report: Report }) {
 
       {report.engine.rationale && <div className={styles.rationale}>{report.engine.rationale}</div>}
 
-      {verdict === "refuted" ? [opposing, supporting] : [supporting, opposing]}
+      {/* What the professionals concluded, shown beside our working rather than
+          folded into it. Deferring to their verdict would make this a search
+          engine for other people's conclusions; hiding it would be worse. */}
+      {report.fact_checks.length > 0 && (
+        <div className={styles.priorChecks}>
+          <div className={styles.priorHead}>Already fact-checked</div>
+          {report.fact_checks.slice(0, 6).map((f, i) => (
+            <a key={f.url ?? i} className={styles.priorRow} href={f.url ?? "#"} target="_blank" rel="noreferrer">
+              <span className={styles.priorRating}>{f.rating ?? "reviewed"}</span>
+              <span>
+                <strong>{f.publisher}</strong>
+                {f.claimant && <span className={styles.priorClaimant}> · claim by {f.claimant}</span>}
+                {f.claim && <span className={styles.priorClaim}>{f.claim}</span>}
+              </span>
+            </a>
+          ))}
+        </div>
+      )}
+
+      {/* Armando's discourse integrity, as far as it goes without a store of our
+          own: what other fact-checkers have made of this speaker before. */}
+      {report.speaker && (
+        <div className={styles.speaker}>
+          <div className={styles.priorHead}>Attributed to {report.speaker.name}</div>
+          {report.speaker.reviews.length > 0 ? (
+            <>
+              <p className={styles.speakerLine}>
+                Fact-checkers have ruled on <strong>{report.speaker.reviews.length}</strong> of their
+                claims before
+                {report.speaker.ratings.false > 0 && <> — <strong>{report.speaker.ratings.false}</strong> rated false</>}
+                {report.speaker.ratings.mixed > 0 && <>, {report.speaker.ratings.mixed} mixed</>}
+                {report.speaker.ratings.true > 0 && <>, {report.speaker.ratings.true} true</>}.
+              </p>
+              <p className={styles.speakerNote}>
+                A record of what others published, not of this claim. It says nothing about whether
+                this one is true.
+              </p>
+            </>
+          ) : (
+            <p className={styles.speakerNote}>
+              No prior rulings on their claims found in the fact-checkers&rsquo; index.
+            </p>
+          )}
+        </div>
+      )}
+
+      {verdict === "opposed" ? [opposing, supporting] : [supporting, opposing]}
 
       {report.context.length > 0 && (
         <details className={styles.details}>
           <summary className={styles.summary}>
-            Context
+            Extra context
             <span className={styles.groupCount}>{report.context.length}</span>
           </summary>
           <p className={styles.detailsNote}>
@@ -328,31 +518,50 @@ function SourceGroup({
   // An empty group says nothing a reader needs — the counts are on the verdict.
   if (sources.length === 0) return null;
 
-  const tone = { Supporting: styles.supported, Opposing: styles.refuted, Context: "" }[kind];
-  // The verdict counts independent sources; the header has to say the same
-  // number or the page contradicts itself.
-  const independentCount = sources.filter((s) => s.independent !== false).length;
+  const tone = { Supporting: styles.supported, Opposing: styles.opposed, Context: "" }[kind];
+
+  // Sources that carry someone else's report are folded away. They are exactly
+  // the ones that make a long list long and exactly the ones that do not count
+  // toward the verdict, so collapsing them leaves every piece of evidence on
+  // screen rather than cutting the list at an arbitrary number.
+  const ranked = sortSources(sources);
+  const independent = ranked.filter((s) => s.independent !== false);
+  const repeats = ranked.filter((s) => s.independent === false);
+  // The same test the verdict applies, so the header cannot say a number the
+  // headline disagrees with.
+  const counted = independent.filter((s) => !s.notCounted).length;
 
   return (
     <div className={styles.group}>
       <div className={styles.groupHead}>
         <span className={`${styles.groupName} ${tone}`}>{name}</span>
+        {/* The verdict counts independent sources, so the header says the same
+            number — otherwise the page contradicts its own headline. */}
         <span className={styles.groupCount}>
-          {independentCount < sources.length
-            ? `${independentCount} of ${sources.length} independent`
+          {counted < sources.length
+            ? `${counted} of ${sources.length} counted`
             : sources.length}
         </span>
         <span className={styles.groupRule} />
       </div>
-      {sortSources(sources).map((s) => (
-        <SourceCard key={s.url} source={s} kind={kind} />
-      ))}
+
+      {independent.map((s) => <SourceCard key={s.url} source={s} kind={kind} />)}
+
+      {repeats.length > 0 && (
+        <details className={styles.repeats}>
+          <summary className={styles.repeatsHead}>
+            {repeats.length} more carrying the same report{repeats.length === 1 ? "" : "s"}
+          </summary>
+          {repeats.map((s) => <SourceCard key={s.url} source={s} kind={kind} />)}
+        </details>
+      )}
     </div>
   );
 }
 
 function SourceCard({ source, kind }: { source: SourceStance; kind: SourceKind }) {
   const quote = source.quote && source.quote !== "null" ? source.quote : null;
+  const related = source.related && source.related !== "null" ? source.related : null;
   const standing = authorityLabel(source);
   const reach = formatReach(source.account);
   const o = source.outlet;
@@ -387,17 +596,53 @@ function SourceCard({ source, kind }: { source: SourceStance; kind: SourceKind }
         </a>
       )}
 
+      {/* No sentence in this source settles the claim by itself, so the closest
+          one is shown as context instead of leaving a card that says nothing.
+          Deliberately unlike the quote above — labelled, unfilled, quieter —
+          because a related passage that reads as evidence is the exact defect
+          the quote check exists to prevent. */}
+      {!quote && related && (
+        <a className={styles.related} href={quoteLink(source.url, related)} target="_blank" rel="noreferrer">
+          <span className={styles.relatedTag}>Related</span>
+          <span className={styles.relatedText}>{related}</span>
+        </a>
+      )}
+
       {source.content_note && source.content_note !== "null" && (
         <p className={styles.sourceNote}>Note: {source.content_note}</p>
+      )}
+
+      {/* A published correction on this article. Shown as information, never
+          scored — an outlet correcting the record is a mark in its favour. */}
+      {source.correction && (
+        <p className={styles.correction}>
+          <span className={styles.correctionTag}>Correction on this article</span>
+          {source.correction}
+        </p>
+      )}
+
+      {/* Independent, but not solid enough to decide anything. Said plainly so
+          a reader is not left wondering why the counts do not add up. */}
+      {source.independent !== false && source.notCounted && (
+        <p className={styles.sourceNote}>
+          {source.notCounted === "tertiary source"
+            ? "Summarises other sources rather than reporting — shown, not counted."
+            : `${source.notCounted[0].toUpperCase()}${source.notCounted.slice(1)} — shown, but not counted toward the verdict.`}
+        </p>
       )}
 
       {source.independent === false && (
         <p className={styles.sourceNote}>
           {source.notIndependent
             ? `${source.notIndependent} — not counted toward the verdict.`
-            : source.sameOutlet
-              ? "Another copy of the same story from this outlet — counted once."
-              : `Same text as ${source.duplicateOf} — counted once toward the verdict.`}
+            : source.sameAccount
+              ? `Another post from ${source.duplicateOf} — the same voice, counted once.`
+              : source.sameOutlet
+                ? "Another copy of the same story from this outlet — counted once."
+                  : source.reprint
+                    // Said plainly: the headline matches, we did not open it.
+                    ? `Carries ${source.duplicateOf}'s report — not read separately, not counted.`
+                    : `Same text as ${source.duplicateOf} — counted once toward the verdict.`}
         </p>
       )}
 

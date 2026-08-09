@@ -56,7 +56,7 @@ TASK:
    evidence. Do not base your verdict on them: ${hosts.join(", ") || "(none listed)"}
 3. Classify the claim:
    - "supported": independent sources confirm it
-   - "refuted": independent sources contradict it
+   - "opposed": independent sources contradict it
    - "mixed": credible sources genuinely conflict
    - "unverifiable": no independent evidence found either way (a claim being
      recent or niche is NOT evidence it is false)
@@ -65,7 +65,7 @@ TASK:
 
 Respond with ONLY this JSON (no markdown fences):
 {
-  "verdict": "supported|refuted|mixed|unverifiable",
+  "verdict": "supported|opposed|mixed|unverifiable",
   "confidence": 0.0,
   "rationale": "2-3 sentences",
   "sources": [
@@ -138,26 +138,37 @@ export async function unblockerFetch(url, env, { timeoutMs = 45_000 } = {}) {
  *
  * Returns the parsed object, or { error } — never throws.
  */
-export async function geminiJson(prompt, env, { maxOutputTokens = 4096, timeoutMs = 90_000 } = {}) {
+export async function geminiJson(prompt, env, { maxOutputTokens = 4096, timeoutMs = 90_000, retries = 1 } = {}) {
   if (!env.GEMINI_API_KEY) return { error: "no GEMINI_API_KEY" };
-  try {
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${env.GEMINI_API_KEY}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ role: "user", parts: [{ text: prompt }] }],
-          generationConfig: { temperature: 0, maxOutputTokens },
-        }),
-        signal: AbortSignal.timeout(timeoutMs),
-      },
-    );
-    if (!res.ok) return { error: `${res.status}` };
-    const body = await res.json();
-    return parseJson((body.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? "").join("")) ?? { error: "parse" };
-  } catch (e) {
-    return { error: String(e?.message ?? e).slice(0, 80) };
+  for (let attempt = 0; ; attempt++) {
+    // A rate limit or a bad gateway is the API asking us to come back, not an
+    // answer. Retrying makes it safe to run many of these at once, which is the
+    // only way a check finishes in under a minute — without it, extra
+    // concurrency turns into sources that silently fail to be judged.
+    const retriable = (status) => attempt < retries && (status === 429 || status >= 500);
+    try {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${env.GEMINI_API_KEY}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ role: "user", parts: [{ text: prompt }] }],
+            generationConfig: { temperature: 0, maxOutputTokens },
+          }),
+          signal: AbortSignal.timeout(timeoutMs),
+        },
+      );
+      if (!res.ok) {
+        if (retriable(res.status)) { await new Promise((r) => setTimeout(r, 1500 * (attempt + 1))); continue; }
+        return { error: `${res.status}` };
+      }
+      const body = await res.json();
+      return parseJson((body.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? "").join("")) ?? { error: "parse" };
+    } catch (e) {
+      if (attempt < retries) { await new Promise((r) => setTimeout(r, 1500 * (attempt + 1))); continue; }
+      return { error: String(e?.message ?? e).slice(0, 80) };
+    }
   }
 }
 

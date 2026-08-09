@@ -1,4 +1,16 @@
 {
+ "timings": {
+  "total_ms": 74531,
+  "stages": {
+   "engine": 24045,
+   "retrieval": 24045,
+   "rating": 385567,
+   "extract": 167756,
+   "stance": 610588,
+   "verify": 120424,
+   "authority": 34923
+  }
+ },
  "claim_id": "real-60",
  "claim": "The California Supreme Court ruled on August 3, 2026, that drug manufacturers do not owe a duty to patients to develop safer alternative drugs if their existing drugs are considered safe.",
  "story_date": "2026-08-03T18:52:04Z",
@@ -8,170 +20,3663 @@
   "model": "gemini-3-flash-preview",
   "verdict": "supported",
   "confidence": 1,
-  "rationale": "On August 3, 2026, the California Supreme Court issued a 6-1 ruling in the 'Gilead Tenofovir Cases' (S283862), authored by Justice Joshua Groban. The court held that drug manufacturers do not owe a duty of care to users of a non-defective drug to develop or commercialize a safer alternative more quickly, rejecting the 'duty to innovate' theory.",
+  "rationale": "On August 3, 2026, the California Supreme Court issued a 6-1 decision in the *Gilead Tenofovir Cases* (S283862), ruling that drug manufacturers do not owe a duty of care to develop or commercialize a safer alternative drug if the existing drug is not defective. The court rejected the 'duty to innovate' theory, concluding that such liability would create extraordinary burdens on pharmaceutical research and potentially harm public health.",
   "sources": [
    {
-    "url": "https://www.courts.ca.gov/opinions-drupal-list.htm",
-    "title": "Supreme Court opinion for case Gilead Tenofovir Cases 8/3/26 SC",
+    "url": "https://www.gibsondunn.com/california-supreme-court-holds-that-drug-manufacturers-cannot-be-held-liable-for-selling-nondefective-drugs-on-the-theory-that-they-should-have-made-safer-drugs-available-sooner/",
+    "title": "California Supreme Court Holds That Drug Manufacturers Cannot Be Held Liable For Selling Nondefective Drugs On The Theory That They Should Have Made Safer Drugs Available Sooner",
     "type": "official",
     "stance": "supporting",
-    "note": "Official court record showing the opinion in S283862 was filed on August 3, 2026."
+    "note": "Legal analysis confirming the August 3, 2026, ruling in Gilead Tenofovir Cases (S283862) regarding the lack of duty to commercialize safer alternatives."
    },
    {
-    "url": "https://www.gibsondunn.com/california-supreme-court-holds-that-drug-manufacturers-cannot-be-held-liable-for-selling-nondefective-drugs/",
-    "title": "California Supreme Court Holds That Drug Manufacturers Cannot Be Held Liable For Selling Nondefective Drugs...",
-    "type": "official",
+    "url": "https://www.fiercepharma.com/pharma/drugmakers-dont-have-duty-innovate-california-court-rules-backing-gilead-hiv-drug-litigation",
+    "title": "Drugmakers don't have 'duty to innovate', California court rules, backing Gilead in HIV drug litigation",
+    "type": "news",
     "stance": "supporting",
-    "note": "Legal alert detailing the ruling that manufacturers do not owe a duty to commercialize safer alternatives to non-defective drugs."
+    "note": "News report detailing the court's 6-1 decision to dismiss negligence claims based on a 'duty to innovate' theory."
    },
    {
-    "url": "https://www.orrick.com/en/Insights/2026/08/Gilead-Sciences-Secures-Landmark-California-Supreme-Court-Victory",
-    "title": "Gilead Sciences Secures Landmark California Supreme Court Victory...",
-    "type": "official",
+    "url": "https://www.courthousenews.com/california-supreme-court-rules-gilead-not-liable-for-defective-hiv-drug-claims/",
+    "title": "California Supreme Court rules Gilead not liable for defective HIV drug claims",
+    "type": "news",
     "stance": "supporting",
-    "note": "Press release from the law firm representing Gilead, confirming the August 3, 2026 ruling and its implications."
+    "note": "Reports the court's reversal of a lower court decision, confirming the ruling date and the majority opinion written by Justice Joshua Groban."
    },
    {
     "url": "https://www.wlf.org/2026/08/03/in-victory-for-common-sense-california-supreme-court-rejects-novel-liability-theory-for-prescription-drugs/",
     "title": "In Victory for Common Sense, California Supreme Court Rejects Novel Liability Theory For Prescription Drugs",
     "type": "official",
     "stance": "supporting",
-    "note": "Press release from the Washington Legal Foundation confirming the 6-1 decision on August 3, 2026."
+    "note": "Press release from a legal foundation confirming the rejection of the duty to develop safer alternatives for non-defective drugs."
    },
    {
-    "url": "https://www.courts.ca.gov/newsroom",
-    "title": "News Links - California Courts Newsroom",
-    "type": "official",
+    "url": "https://www.statnews.com/2026/08/03/california-supreme-court-sides-with-gilead-in-duty-to-innovate-case/",
+    "title": "California Supreme Court sides with Gilead in 'duty' to innovate case",
+    "type": "news",
     "stance": "supporting",
-    "note": "Official judicial branch newsroom linking to a San Francisco Chronicle report on the Gilead ruling from August 3, 2026."
+    "note": "Confirms the ruling in favor of Gilead on August 3, 2026, regarding the pharmaceutical industry's duty to innovate."
    }
   ]
  },
  "evidence_verdict": "supported",
  "disagreement": false,
+ "one_sided": null,
  "stance_model": "gemini",
  "supporting": [
-  {
-   "url": "https://molawyersmedia.com/2026/08/04/california-supreme-court-no-duty-to-innovate-gilead",
-   "title": "California Supreme Court affirms no duty to innovate for drugmakers in Gilead case",
-   "via": "tavily:news",
-   "modality": "web",
-   "date": "Tue, 04 Aug 2026 17:41:03 GMT",
-   "extracted_via": "tavily",
-   "stance": "supporting",
-   "confidence": 0.9,
-   "quote": null,
-   "content_note": null
-  },
-  {
-   "url": "https://www.orrick.com/en/News/2026/08/Gilead-Sciences-Secures-Landmark-California-Supreme-Court",
-   "title": "Gilead Sciences Secures Landmark California Supreme Court Victory, Eliminating Nearly 23,000 \"Duty to Innovate\" Cases",
-   "via": "tavily:news",
-   "modality": "web",
-   "date": "Tue, 04 Aug 2026 20:00:00 GMT",
-   "extracted_via": "tavily",
-   "stance": "supporting",
-   "confidence": 1,
-   "quote": "On August 3rd, the California Supreme Court ruled in favor of Gilead Sciences, Inc. in a historic product liability decision that held that a drug manufacturer does not owe a duty of care to users of a nondefective drug when making decisions about whether and when to develop and commercialize an alternative drug.",
-   "content_note": null
-  },
   {
    "url": "https://www.statnews.com/pharmalot/2026/08/03/california-supreme-court-sides-with-gilead-in-duty-to-innovate-case",
    "title": "California Supreme Court sides with Gilead in ‘duty’ to innovate case | STAT",
    "via": "tavily:news",
    "modality": "web",
    "date": "Mon, 03 Aug 2026 20:56:25 GMT",
-   "extracted_via": "tavily",
+   "score": 58.4,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
    "stance": "supporting",
    "confidence": 1,
-   "quote": "The California Supreme Court sided with Gilead Sciences in a closely watched case brought by thousands of patients who argued the company was negligent for slow-walking development of an HIV medicine that was safer than another drug it was already selling.",
-   "content_note": null
-  },
-  {
-   "url": "https://www.gibsondunn.com/california-supreme-court-holds-holds-that-drug-manufacturers-cannot-be-held-liable-for-selling-nondefective-drugs-on-the-theory-that-they-should-have-made-safer-drugs-available-sooner",
-   "title": "California Supreme Court Holds That Drug Manufacturers Cannot Be Held Liable For Selling Nondefective Drugs On The Theory That They Should Have Made Safer Drugs Available Sooner - Gibson Dunn",
-   "via": "tavily:web",
-   "modality": "web",
-   "extracted_via": "tavily",
-   "stance": "supporting",
-   "confidence": 1,
-   "quote": "[W]e conclude that drug manufacturers do not owe a duty of care to users of a nondefective drug when making decisions about whether and when to commercialize an allegedly safer alternative drug.",
-   "content_note": null
-  },
-  {
-   "url": "https://trial.medpath.com/news/california-supreme-court-rules-drugmakers-have-no-duty-to-innovate-in-landmark-gilead-hiv-drug-case",
-   "title": "California Supreme Court Rules Drugmakers Have No 'Duty to Innovate' in Landmark Gilead HIV Drug Case - MedPath Trial",
-   "via": "tavily:web",
-   "modality": "web",
-   "extracted_via": "tavily",
-   "stance": "supporting",
-   "confidence": 1,
-   "quote": "The California Supreme Court ruled 6-1 that drug manufacturers do not owe a duty of care to patients using a nondefective drug to develop or commercialize an allegedly safer alternative sooner.",
-   "content_note": null
-  },
-  {
-   "url": "https://www.courthousenews.com/wp-content/uploads/2026/08/ca-supreme-court-ruling-gilead-tenofovir-cases.pdf",
-   "title": "IN THE SUPREME COURT OF CALIFORNIA",
-   "via": "exa:web",
-   "modality": "web",
-   "extracted_via": "tavily",
-   "stance": "supporting",
-   "confidence": 1,
-   "quote": "That precedent lends support for Gilead’s view that a manufacturer’s duty of reasonable care under section 1714 is limited to designing, manufacturing, and marketing products that are free from defects, such that a manufacturer cannot be held liable for injuries caused by a nondefective product.",
-   "content_note": null
-  },
-  {
-   "url": "https://www.courthousenews.com/california-supreme-court-rules-gilead-not-liable-for-defective-hiv-drug-claims/",
-   "title": "California Supreme Court rules Gilead not liable for defective HIV drug claims | Courthouse News Service",
-   "via": "exa:web",
-   "modality": "web",
-   "date": "2026-08-03T22:34:38.000Z",
-   "extracted_via": "tavily",
-   "stance": "supporting",
-   "confidence": 1,
-   "quote": "For these reasons, we conclude that drug manufacturers do not owe a duty of care to users of a nondefective drug when making decisions about whether and when to commercialize an allegedly safer alternative drug.",
-   "content_note": null
-  },
-  {
-   "url": "https://gvwire.com/2026/08/03/californias-highest-court-rules-for-gilead-in-duty-to-innovate-case",
-   "title": "California's Highest Court Rules for Gilead in 'Duty to Innovate' Case - GV Wire",
-   "via": "brave:news",
-   "modality": "web",
-   "date": "2 days ago",
-   "extracted_via": "tavily",
-   "stance": "supporting",
-   "confidence": 0.95,
    "quote": null,
-   "content_note": null
+   "related": "The California Supreme Court sided with Gilead Sciences in a closely watched case brought by thousands of patients who argued the company was negligent for slow-walking development of an HIV medicine that was safer than another drug it was already selling.",
+   "content_note": null,
+   "quote_dropped": "does not support or refute the claim on its own",
+   "outlet": {
+    "domain": "statnews.com",
+    "reliability": {
+     "score": 85,
+     "basis": "rated",
+     "from": "mbfc",
+     "why": [],
+     "label": "High"
+    },
+    "bias": {
+     "label": "lean-left",
+     "basis": "rated",
+     "from": "mbfc"
+    },
+    "tier": 2,
+    "authorityRank": 2000,
+    "country": "usa (44/180 press freedom)",
+    "owner": null,
+    "mediaType": "website",
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.fiercepharma.com/pharma/drugmakers-dont-have-duty-innovate-california-supreme-court-rules-backing-gilead-after-years",
+   "title": "Drugmakers don’t have ‘duty to innovate’, California court rules, backing Gilead in HIV drug litigation",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Tue, 04 Aug 2026 19:00:00 GMT",
+   "score": 49.2,
+   "extracted_via": "oxylabs",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": null,
+   "related": "Ultimately, the court concluded that drug makers “do not owe a duty of care to users of a non-defective drug when making decisions about whether and when to commercialize an allegedly safer alternative drug,” Groban wrote.",
+   "content_note": null,
+   "outlet": {
+    "domain": "fiercepharma.com",
+    "reliability": {
+     "score": 67,
+     "why": [
+      "tier 2 outlet",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 2,
+    "authorityRank": 8758,
+    "country": "United States",
+    "owner": "Questex",
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
   },
   {
    "url": "https://www.statnews.com/pharmalot/2026/08/03/california-supreme-court-sides-with-gilead-in-duty-to-innovate-case/",
    "title": "California Supreme Court sides with Gilead in ‘duty’ to innovate case | STAT",
    "via": "brave:news",
    "modality": "web",
-   "date": "1 day ago",
-   "extracted_via": "tavily",
+   "date": "1 week ago",
+   "score": 48.4,
+   "extracted_via": "not read",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "quote": null,
+   "content_note": null,
+   "independent": false,
+   "duplicateOf": "statnews.com",
+   "sameOutlet": true,
+   "reprint": true,
+   "outlet": {
+    "domain": "statnews.com",
+    "reliability": {
+     "score": 85,
+     "basis": "rated",
+     "from": "mbfc",
+     "why": [],
+     "label": "High"
+    },
+    "bias": {
+     "label": "lean-left",
+     "basis": "rated",
+     "from": "mbfc"
+    },
+    "tier": 2,
+    "authorityRank": 2000,
+    "country": "usa (44/180 press freedom)",
+    "owner": null,
+    "mediaType": "website",
+    "blocklisted": false,
+    "ifcnVerified": false
+   }
+  },
+  {
+   "url": "https://www.sfchronicle.com/politics/article/gilead-wins-key-ruling-suit-aids-medication-side-22371943.php",
+   "title": "Gilead wins key ruling in suit over AIDS medication side effects",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-08-03T00:00:00.000Z",
+   "score": 46.5,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
    "stance": "supporting",
    "confidence": 1,
-   "quote": "The California Supreme Court sided with Gilead Sciences in a closely watched case brought by thousands of patients who argued the company was negligent for slow-walking development of an HIV medicine that was safer than another drug it was already selling.",
-   "content_note": null
-  }
- ],
- "opposing": [
+   "quote": "“A manufacturer’s duty of reasonable care” under California law “is limited to designing, manufacturing, and marketing products that are free from defects,” he wrote.",
+   "related": "Rejecting claims by 24,000 AIDS patients, the California Supreme Court ruled Monday that pharmaceutical giant Gilead Sciences acted legally by marketing a drug for years that was effective but had potentially harmful side effects, while withholding another product that was equally effective but less harmful.",
+   "content_note": null,
+   "outlet": {
+    "domain": "sfchronicle.com",
+    "reliability": {
+     "score": 85,
+     "basis": "rated",
+     "from": "mbfc",
+     "why": [],
+     "label": "High"
+    },
+    "bias": {
+     "label": "lean-left",
+     "basis": "rated",
+     "from": "mbfc"
+    },
+    "tier": 3,
+    "authorityRank": 1877,
+    "country": "usa (44/180 press freedom)",
+    "owner": "Hearst Communications",
+    "mediaType": "newspaper",
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.law.com/therecorder/2026/08/03/california-supreme-court-sides-with-gilead-in-duty-to-produce-case",
+   "title": "California Supreme Court Sides With Gilead in Duty-to-Produce Case | Law.com",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Mon, 03 Aug 2026 18:09:48 GMT",
+   "score": 46.1,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Pharmaceutical companies cannot be sued for injuries caused by a non-defective drug, even if those manufacturers have developed equally effective, less toxic products, California’s Supreme Court held on Monday.",
+   "related": "California Supreme Court Sides With Gilead in Duty-to-Produce Case",
+   "content_note": null,
+   "outlet": {
+    "domain": "law.com",
+    "reliability": {
+     "score": 85,
+     "basis": "rated",
+     "from": "mbfc",
+     "why": [],
+     "label": "High"
+    },
+    "bias": {
+     "label": "center",
+     "basis": "rated",
+     "from": "mbfc"
+    },
+    "tier": 3,
+    "authorityRank": 2561,
+    "country": "usa (44/180 press freedom)",
+    "owner": "ALM",
+    "mediaType": "website",
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.law.com/therecorder/2026/08/03/california-supreme-court-sides-with-gilead-in-duty-to-produce-case/",
+   "title": "California Supreme Court Sides With Gilead in Duty-to-Produce Case | Law.com",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-08-03T00:00:00.000Z",
+   "score": 46.1,
+   "extracted_via": "not read",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "quote": null,
+   "content_note": null,
+   "independent": false,
+   "duplicateOf": "law.com",
+   "sameOutlet": true,
+   "reprint": true,
+   "outlet": {
+    "domain": "law.com",
+    "reliability": {
+     "score": 85,
+     "basis": "rated",
+     "from": "mbfc",
+     "why": [],
+     "label": "High"
+    },
+    "bias": {
+     "label": "center",
+     "basis": "rated",
+     "from": "mbfc"
+    },
+    "tier": 3,
+    "authorityRank": 2561,
+    "country": "usa (44/180 press freedom)",
+    "owner": "ALM",
+    "mediaType": "website",
+    "blocklisted": false,
+    "ifcnVerified": false
+   }
+  },
+  {
+   "url": "https://www.law360.com/articles/2509061/calif-justices-back-gilead-over-nondefective-drug-liability",
+   "title": "Calif. Justices Back Gilead Over Nondefective Drug Liability - Law360",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Tue, 04 Aug 2026 20:00:00 GMT",
+   "score": 45.3,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "confidence": 0.8,
+   "quote": null,
+   "related": "Calif. Justices Back Gilead Over Nondefective Drug Liability - Law360",
+   "content_note": null,
+   "quote_dropped": "does not support or refute the claim on its own",
+   "outlet": {
+    "domain": "law360.com",
+    "reliability": {
+     "score": 85,
+     "basis": "rated",
+     "from": "mbfc",
+     "why": [],
+     "label": "High"
+    },
+    "bias": {
+     "label": "center",
+     "basis": "rated",
+     "from": "mbfc"
+    },
+    "tier": 3,
+    "authorityRank": 4355,
+    "country": "usa",
+    "owner": "LexisNexis",
+    "mediaType": "website",
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.investing.com/news/stock-market-news/californias-highest-court-rules-for-gilead-says-drugmakers-dont-have-duty-to-innovate-4832104",
+   "title": "California’s highest court rules for Gilead, says drugmakers don’t have ’duty to innovate’",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Mon, 03 Aug 2026 18:52:04 GMT",
+   "score": 40.6,
+   "extracted_via": "oxylabs",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "California’s highest court ruled on Monday that manufacturers of drugs that are considered safe do not owe a duty to patients to try developing drugs that could be even safer, ruling in favor of Gilead Sciences in the cl",
+   "related": "California’s highest court ruled on Monday that manufacturers of drugs that are considered safe do not owe a duty to patients to try developing drugs that could be even safer, ruling in favor of Gilead Sciences in the cl",
+   "content_note": null,
+   "outlet": {
+    "domain": "investing.com",
+    "reliability": {
+     "score": 50,
+     "basis": "rated",
+     "from": "mbfc",
+     "why": [],
+     "label": "Medium"
+    },
+    "bias": {
+     "label": "center",
+     "basis": "rated",
+     "from": "mbfc"
+    },
+    "tier": 3,
+    "authorityRank": 922,
+    "country": "cyprus",
+    "owner": null,
+    "mediaType": "website",
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://news.bloomberglaw.com/litigation/california-high-courts-gilead-ruling-marks-tort-law-sea-change",
+   "title": "California High Court’s Gilead Ruling Marks Tort Law Sea Change",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Wed, 05 Aug 2026 09:00:00 GMT",
+   "score": 39.3,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": null,
+   "related": "It can’t be held liable for decisions relating to when and how to develop and commercialize drugs, even if a potentially safer alternative exists in its pipeline.",
+   "content_note": null,
+   "quote_dropped": "does not support or refute the claim on its own",
+   "outlet": {
+    "domain": "news.bloomberglaw.com",
+    "reliability": {
+     "score": 60,
+     "why": [
+      "widely cited (authority rank 2,274)",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 2274,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://hk.marketscreener.com/news/california-s-highest-court-rules-for-gilead-says-drugmakers-don-t-have-duty-to-innovate--ce7f50d9dc89fe2c",
+   "title": "California's highest court rules for Gilead, says drugmakers don't have 'duty to innovate'",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-08-03T18:52:25.000Z",
+   "score": 38.5,
+   "extracted_via": "not read",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "quote": null,
+   "content_note": null,
+   "independent": false,
+   "duplicateOf": "investing.com",
+   "sameOutlet": false,
+   "reprint": true,
+   "outlet": {
+    "domain": "hk.marketscreener.com",
+    "reliability": {
+     "score": 59,
+     "why": [
+      "widely cited (authority rank 3,671)",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 3671,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   }
+  },
+  {
+   "url": "https://www.linkedin.com/posts/orrick_on-august-3-2026-the-california-supreme-activity-7490458047597764608-43Z-",
+   "title": "California Supreme Court Rejects Duty to Innovate Theory | Orrick, Herrington & Sutcliffe LLP posted on the topic | LinkedIn",
+   "via": "tavily:web",
+   "modality": "web",
+   "score": 38.3,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": null,
+   "related": "On August 3, 2026, the California Supreme Court ruled in favor of Gilead Sciences in a landmark decision rejecting a first-of-its-kind \"duty to innovate\" theory of product liability, dismissing nearly 23,000 cases before a single trial.",
+   "content_note": null,
+   "outlet": {
+    "domain": "linkedin.com",
+    "reliability": {
+     "score": 76,
+     "why": [
+      "widely cited (authority rank 6)"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "High"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 6,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.insurancejournal.com/news/west/2026/08/04/880084.htm",
+   "title": "California Supreme Court Rules for Gilead, Says Drugmakers Don’t Have ‘Duty to Innovate’",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-08-04T00:00:00.000Z",
+   "score": 38,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "California&#8217;s highest court ruled on Monday that manufacturers of drugs that are considered safe do not owe a duty to patients to try developing drugs that could be even safer, ruling in favor of Gilead Sciences in the closely watched case.",
+   "related": "California&#8217;s highest court ruled on Monday that manufacturers of drugs that are considered safe do not owe a duty to patients to try developing drugs that could be even safer, ruling in favor of Gilead Sciences in the closely watched case.",
+   "content_note": null,
+   "outlet": {
+    "domain": "insurancejournal.com",
+    "reliability": {
+     "score": 58,
+     "why": [
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 5128,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": false,
+   "duplicateOf": "investing.com",
+   "sameOutlet": false
+  },
+  {
+   "url": "https://sfchronicle.com/politics/article/gilead-wins-key-ruling-suit-aids-medication-side-22371943.php",
+   "title": "Gilead wins key ruling in suit over AIDS medication side effects",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "1 week ago",
+   "score": 36.5,
+   "extracted_via": "not read",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "quote": null,
+   "content_note": null,
+   "independent": false,
+   "duplicateOf": "sfchronicle.com",
+   "sameOutlet": true,
+   "reprint": true,
+   "outlet": {
+    "domain": "sfchronicle.com",
+    "reliability": {
+     "score": 85,
+     "basis": "rated",
+     "from": "mbfc",
+     "why": [],
+     "label": "High"
+    },
+    "bias": {
+     "label": "lean-left",
+     "basis": "rated",
+     "from": "mbfc"
+    },
+    "tier": 3,
+    "authorityRank": 1877,
+    "country": "usa (44/180 press freedom)",
+    "owner": "Hearst Communications",
+    "mediaType": "newspaper",
+    "blocklisted": false,
+    "ifcnVerified": false
+   }
+  },
+  {
+   "url": "https://courthousenews.com/california-supreme-court-rules-gilead-not-liable-for-defective-hiv-drug-claims",
+   "title": "California Supreme Court rules Gilead not liable for defective HIV drug claims | Courthouse News Service",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "1 week ago",
+   "score": 35.7,
+   "extracted_via": "oxylabs",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": null,
+   "related": "For these reasons, we conclude that drug manufacturers do not owe a duty of care to users of a nondefective drug when making decisions about whether and when to commercialize an allegedly safer alternative drug.",
+   "content_note": null,
+   "outlet": {
+    "domain": "courthousenews.com",
+    "reliability": {
+     "score": 85,
+     "basis": "rated",
+     "from": "mbfc",
+     "why": [],
+     "label": "High"
+    },
+    "bias": {
+     "label": "center",
+     "basis": "rated",
+     "from": "mbfc"
+    },
+    "tier": 3,
+    "authorityRank": 3288,
+    "country": "usa",
+    "owner": null,
+    "mediaType": "website",
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.gibsondunn.com/california-supreme-court-holds-holds-that-drug-manufacturers-cannot-be-held-liable-for-selling-nondefective-drugs-on-the-theory-that-they-should-have-made-safer-drugs-available-sooner/",
+   "title": "California Supreme Court Holds That Drug Manufacturers ...",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-08-03T20:14:29.426Z",
+   "score": 35.6,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "“[W]e conclude that drug manufacturers do not owe a duty of care to users of a nondefective drug when making decisions about whether and when to commercialize an allegedly safer alternative drug.”",
+   "related": "Gilead Tenofovir Cases , S283862 – Decided August 3, 2026",
+   "content_note": null,
+   "outlet": {
+    "domain": "gibsondunn.com",
+    "reliability": {
+     "score": 55,
+     "why": [
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 25722,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.faegredrinker.com/en/insights/publications/2026/8/california-supreme-court-rejects-duty-to-innovate",
+   "title": "California Supreme Court Rejects Duty to Innovate",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Fri, 07 Aug 2026 20:00:00 GMT",
+   "score": 33.9,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": null,
+   "related": "The court held, in a 6-1 decision, that &ldquo;a drug manufacturer has no duty of care when deciding whether and when to develop and commercialize an allegedly safer alternative drug&rdquo; to replace an admittedly nondefective drug.",
+   "content_note": null,
+   "outlet": {
+    "domain": "faegredrinker.com",
+    "reliability": {
+     "score": 53,
+     "why": [
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 77781,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.cdr-news.com/categories/uncategorized/california-supreme-court-makes-landmark-product-liability-ruling",
+   "title": "California Supreme Court makes landmark product liability ...",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Thu, 06 Aug 2026 15:20:16 GMT",
+   "score": 31.6,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "confidence": 0.95,
+   "quote": "The top court has thrown out a novel ‘duty to innovate’ theory of liability, ruling that a drug maker does not owe a duty of care to users of a non-defective drug when deciding whether and when to bring an allegedly safer alternative to market.",
+   "related": "The top court has thrown out a novel ‘duty to innovate’ theory of liability, ruling that a drug maker does not owe a duty of care to users of a non-defective drug when deciding whether and when to bring an allegedly safer alternative to market.",
+   "content_note": null,
+   "outlet": {
+    "domain": "cdr-news.com",
+    "reliability": {
+     "score": 51,
+     "why": [
+      "little of the web links to it (rank 359,307)",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 359307,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.cdr-news.com/categories/uncategorized/california-supreme-court-makes-landmark-product-liability-ruling/",
+   "title": "California Supreme Court makes landmark product liability ruling",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-08-06T20:14:30.549Z",
+   "score": 31.6,
+   "extracted_via": "not read",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "quote": null,
+   "content_note": null,
+   "independent": false,
+   "duplicateOf": "cdr-news.com",
+   "sameOutlet": true,
+   "reprint": true,
+   "outlet": {
+    "domain": "cdr-news.com",
+    "reliability": {
+     "score": 51,
+     "why": [
+      "little of the web links to it (rank 359,307)",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 359307,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   }
+  },
+  {
+   "url": "https://investing.com/news/stock-market-news/californias-highest-court-rules-for-gilead-says-drugmakers-dont-have-duty-to-innovate-4832104",
+   "title": "California’s highest court rules for Gilead, says drugmakers don’t have ’duty to innovate’ By Reuters",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "1 week ago",
+   "score": 30.6,
+   "extracted_via": "not read",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "quote": null,
+   "content_note": null,
+   "independent": false,
+   "duplicateOf": "investing.com",
+   "sameOutlet": true,
+   "reprint": true,
+   "outlet": {
+    "domain": "investing.com",
+    "reliability": {
+     "score": 50,
+     "basis": "rated",
+     "from": "mbfc",
+     "why": [],
+     "label": "Medium"
+    },
+    "bias": {
+     "label": "center",
+     "basis": "rated",
+     "from": "mbfc"
+    },
+    "tier": 3,
+    "authorityRank": 922,
+    "country": "cyprus",
+    "owner": null,
+    "mediaType": "website",
+    "blocklisted": false,
+    "ifcnVerified": false
+   }
+  },
+  {
+   "url": "https://www.faegredrinkeronproducts.com/2026/08/california-supreme-court-rejects-duty-to-innovate/",
+   "title": "California Supreme Court Rejects Duty to Innovate",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-08-02T20:14:30.549Z",
+   "score": 30,
+   "extracted_via": "not read",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "quote": null,
+   "content_note": null,
+   "independent": false,
+   "duplicateOf": "faegredrinker.com",
+   "sameOutlet": false,
+   "reprint": true,
+   "outlet": {
+    "domain": "faegredrinkeronproducts.com",
+    "reliability": {
+     "score": 47,
+     "why": [
+      "outside the top million domains"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": null,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   }
+  },
+  {
+   "url": "https://srnnews.com/californias-highest-court-rules-for-gilead-says-drugmakers-dont-have-duty-to-innovate/",
+   "title": "California's highest court rules for Gilead, says drugmakers don't have 'duty to innovate' - SRN News",
+   "via": "brave:web",
+   "modality": "web",
+   "date": "6 days ago",
+   "score": 29.6,
+   "extracted_via": "not read",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "quote": null,
+   "content_note": null,
+   "independent": false,
+   "duplicateOf": "investing.com",
+   "sameOutlet": false,
+   "reprint": true,
+   "outlet": {
+    "domain": "srnnews.com",
+    "reliability": {
+     "score": 85,
+     "basis": "rated",
+     "from": "mbfc",
+     "why": [],
+     "label": "High"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 177064,
+    "country": "usa",
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   }
+  },
+  {
+   "url": "https://insurancejournal.com/news/west/2026/08/04/880084.htm",
+   "title": "California Supreme Court Rules for Gilead, Says Drugmakers Don't Have 'Duty to Innovate'",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "6 days ago",
+   "score": 28,
+   "extracted_via": "not read",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "quote": null,
+   "content_note": null,
+   "independent": false,
+   "duplicateOf": "insurancejournal.com",
+   "sameOutlet": true,
+   "reprint": true,
+   "outlet": {
+    "domain": "insurancejournal.com",
+    "reliability": {
+     "score": 58,
+     "why": [
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 5128,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   }
+  },
+  {
+   "url": "https://www.gibsondunn.com/california-supreme-court-holds-holds-that-drug-manufacturers-cannot-be-held-liable-for-selling-nondefective-drugs-on-the-theory-that-they-should-have-made-safer-drugs-available-sooner",
+   "title": "California Supreme Court Holds That Drug Manufacturers Cannot Be Held Liable For Selling Nondefective Drugs On The Theory That They Should Have Made Safer Drugs Available Sooner - Gibson Dunn",
+   "via": "tavily:web",
+   "modality": "web",
+   "score": 25.6,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": null,
+   "related": "“[W]e conclude that drug manufacturers do not owe a duty of care to users of a nondefective drug when making decisions about whether and when to commercialize an allegedly safer alternative drug.”",
+   "content_note": null,
+   "outlet": {
+    "domain": "gibsondunn.com",
+    "reliability": {
+     "score": 55,
+     "why": [
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 25722,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://gibsondunn.com/california-supreme-court-holds-holds-that-drug-manufacturers-cannot-be-held-liable-for-selling-nondefective-drugs-on-the-theory-that-they-should-have-made-safer-drugs-available-sooner",
+   "title": "California Supreme Court Holds That Drug Manufacturers Cannot Be Held Liable For Selling Nondefective Drugs On The Theory That They Should Have Made Safer Drugs Available Sooner - Gibson Dunn",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "6 days ago",
+   "score": 25.6,
+   "extracted_via": "not read",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "quote": null,
+   "content_note": null,
+   "independent": false,
+   "duplicateOf": "gibsondunn.com",
+   "sameOutlet": true,
+   "reprint": true,
+   "outlet": {
+    "domain": "gibsondunn.com",
+    "reliability": {
+     "score": 55,
+     "why": [
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 25722,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   }
+  },
+  {
+   "url": "https://www.orrick.com/en/News/2026/08/Gilead-Sciences-Secures-Landmark-California-Supreme-Court",
+   "title": "Gilead Sciences Secures Landmark California Supreme Court Victory, Eliminating Nearly 23,000 \"Duty to Innovate\" Cases",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "5 days ago",
+   "score": 25.3,
+   "extracted_via": "oxylabs",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "quote_dropped": "not found verbatim in the source",
+   "outlet": {
+    "domain": "orrick.com",
+    "reliability": {
+     "score": 55,
+     "why": [
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 30663,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://gvwire.com/2026/08/03/californias-highest-court-rules-for-gilead-in-duty-to-innovate-case/",
+   "title": "California's Highest Court Rules for Gilead in 'Duty to Innovate' Case - GV Wire",
+   "via": "brave:web",
+   "modality": "web",
+   "date": "1 week ago",
+   "score": 24.8,
+   "extracted_via": "oxylabs",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "outlet": {
+    "domain": "gvwire.com",
+    "reliability": {
+     "score": 55,
+     "why": [
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 42093,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.pacificresearch.org/california-supreme-court-decision-protects-future-medical-innovation/",
+   "title": "California Supreme Court Decision Protects Future Medical ...",
+   "via": "brightdata:google",
+   "modality": "web",
+   "score": 23.7,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "In its decision, the Court concluded that imposing liability on drug manufacturers for delaying development of a future medicine—even where the medicine currently on the market is not defective—would create extraordinary burdens on pharmaceutical innovation, invite courts and juries to second-guess complex scientific and business decisions, and ultimately risk slowing the development of new treatments.",
+   "related": "The ruling in the Gilead Tenofir Cases overturns a lower court decision that threatened to expose pharmaceutical innovators to sweeping new liability for decisions about the timing of the development of future medicines.",
+   "content_note": null,
+   "outlet": {
+    "domain": "pacificresearch.org",
+    "reliability": {
+     "score": 50,
+     "basis": "rated",
+     "from": "mbfc",
+     "why": [],
+     "label": "Medium"
+    },
+    "bias": {
+     "label": "right",
+     "basis": "estimated",
+     "from": "grounded-llm",
+     "why": [
+      "Advocates for free markets, school choice, and opposes government-run healthcare."
+     ]
+    },
+    "tier": 3,
+    "authorityRank": 89045,
+    "country": "usa",
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://trial.medpath.com/news/california-supreme-court-rules-drugmakers-have-no-duty-to-innovate-in-landmark-gilead-hiv-drug-case",
+   "title": "California Supreme Court Rules Drugmakers Have No 'Duty to Innovate' in Landmark Gilead HIV Drug Case - MedPath Trial",
+   "via": "tavily:web",
+   "modality": "web",
+   "score": 22.3,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": null,
+   "related": "The California Supreme Court ruled 6-1 that drug manufacturers do not owe a duty of care to patients using a nondefective drug to develop or commercialize an allegedly safer alternative sooner.",
+   "content_note": null,
+   "outlet": {
+    "domain": "trial.medpath.com",
+    "reliability": {
+     "score": 52,
+     "why": [
+      "little of the web links to it (rank 220,214)",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 220214,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.wlf.org/2026/08/03/communicating/in-victory-for-common-sense-california-supreme-court-rejects-novel-liability-theory-for-prescription-drugs",
+   "title": "In Victory for Common Sense, California Supreme Court Rejects Novel Liability Theory For Prescription Drugs - Washington Legal Foundation",
+   "via": "tavily:web",
+   "modality": "web",
+   "score": 22.2,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": null,
+   "related": "The California Supreme Court rejected a radical new theory of liability for manufacturers of non-defective prescription drugs.",
+   "content_note": null,
+   "outlet": {
+    "domain": "wlf.org",
+    "reliability": {
+     "score": 52,
+     "why": [
+      "little of the web links to it (rank 230,678)",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": "right",
+     "basis": "estimated",
+     "from": "grounded-llm",
+     "why": [
+      "Advocates for free enterprise, limited government, and opposing overregulation."
+     ]
+    },
+    "tier": 3,
+    "authorityRank": 230678,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.wlf.org/2026/08/03/communicating/in-victory-for-common-sense-california-supreme-court-rejects-novel-liability-theory-for-prescription-drugs/",
+   "title": "In Victory for Common Sense, California Supreme Court ...",
+   "via": "brightdata:google",
+   "modality": "web",
+   "score": 22.2,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": null,
+   "related": "The California Supreme Court rejected a radical new theory of liability for manufacturers of non-defective prescription drugs.",
+   "content_note": null,
+   "quote_dropped": "does not support or refute the claim on its own",
+   "outlet": {
+    "domain": "wlf.org",
+    "reliability": {
+     "score": 52,
+     "why": [
+      "little of the web links to it (rank 230,678)",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": "right",
+     "basis": "estimated",
+     "from": "grounded-llm",
+     "why": [
+      "Advocates for free enterprise, limited government, and opposing overregulation."
+     ]
+    },
+    "tier": 3,
+    "authorityRank": 230678,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://judicialhellholes.org/2026/08/04/california-supreme-court-rejects-novel-product-liability-theory-a-win-in-the-nations-1-judicial-hellhole",
+   "title": "California Supreme Court Rejects Novel Product Liability Theory — A Win in the Nation's #1 Judicial Hellhole® - Judicial Hellholes",
+   "via": "tavily:web",
+   "modality": "web",
+   "score": 20.8,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "&#8220;What today&#8217;s decision declines to do is recognize, for the first time anywhere, sweeping liability for injuries caused by a concededly nondefective drug because the manufacturer allegedly failed to make a different drug available sooner,&#8221; the Court wrote.",
+   "related": "The California Supreme Court delivered a significant victory for pharmaceutical innovation and patient safety this week, rejecting a sweeping theory of liability that would have allowed plaintiffs to sue drug manufacturers simply for not rushing an alternative drug to market faster.",
+   "content_note": null,
+   "outlet": {
+    "domain": "judicialhellholes.org",
+    "reliability": {
+     "score": 50,
+     "why": [
+      "little of the web links to it (rank 590,234)",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": "right",
+     "basis": "estimated",
+     "from": "grounded-llm",
+     "why": [
+      "Advocates for tort reform and criticizes the 'plaintiffs' bar'."
+     ]
+    },
+    "tier": 3,
+    "authorityRank": 590234,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://judicialhellholes.org/2026/08/04/california-supreme-court-rejects-novel-product-liability-theory-a-win-in-the-nations-1-judicial-hellhole/",
+   "title": "California Supreme Court Rejects Novel Product Liability Theory — A Win in the Nation's #1 Judicial Hellhole® - Judicial Hellholes",
+   "via": "brave:news",
+   "modality": "web",
+   "date": "5 days ago",
+   "score": 20.8,
+   "extracted_via": "not read",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "quote": null,
+   "content_note": null,
+   "independent": false,
+   "duplicateOf": "judicialhellholes.org",
+   "sameOutlet": true,
+   "reprint": true,
+   "outlet": {
+    "domain": "judicialhellholes.org",
+    "reliability": {
+     "score": 50,
+     "why": [
+      "little of the web links to it (rank 590,234)",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": "right",
+     "basis": "estimated",
+     "from": "grounded-llm",
+     "why": [
+      "Advocates for tort reform and criticizes the 'plaintiffs' bar'."
+     ]
+    },
+    "tier": 3,
+    "authorityRank": 590234,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   }
+  },
+  {
+   "url": "https://www.faegredrinkeronproducts.com/2026/08/california-supreme-court-rejects-duty-to-innovate",
+   "title": "California Supreme Court Rejects Duty to Innovate - Faegre Drinker on Products",
+   "via": "tavily:web",
+   "modality": "web",
+   "score": 20,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "outlet": {
+    "domain": "faegredrinkeronproducts.com",
+    "reliability": {
+     "score": 47,
+     "why": [
+      "outside the top million domains"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": null,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": false,
+   "duplicateOf": "faegredrinker.com",
+   "sameOutlet": false
+  },
+  {
+   "url": "https://www.druganddevicelawblog.com/2026/08/no-duty-to-innovate-california-supreme-court-rejects-new-negligence-theory.html",
+   "title": "No Duty to Innovate: California Supreme Court Rejects New Negligence Theory | Drug & Device Law",
+   "via": "tavily:web",
+   "modality": "web",
+   "score": 20,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "The California Supreme Court handed down its long-awaited decision in Gilead Tenofovir Cases yesterday, and as we hoped, the Court held that a drug manufacturer owes no duty of care when deciding whether and when to develop an allegedly safer alternative drug to replace an admittedly non-defective product.",
+   "related": "Gilead Tenofovir Cases , No. S283862, 2026 WL 2223748 (Cal. Aug. 3, 2026) ( slip op. ) (to be published).",
+   "content_note": null,
+   "outlet": {
+    "domain": "druganddevicelawblog.com",
+    "reliability": {
+     "score": 41,
+     "why": [
+      "outside the top million domains",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Low"
+    },
+    "bias": {
+     "label": "lean-right",
+     "basis": "estimated",
+     "from": "grounded-llm",
+     "why": [
+      "Focuses on corporate defense and limiting liability for medical manufacturers."
+     ]
+    },
+    "tier": 3,
+    "authorityRank": null,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
   {
    "url": "https://www.regionalmedianews.com/news/national/health/californias-highest-court-rules-for-gilead-says-drugmakers-dont-have-duty-to-innovate/",
    "title": "California’s highest court rules for Gilead, says drugmakers don’t have ‘duty to innovate’ - Regional Media News",
    "via": "brave:web",
    "modality": "web",
-   "date": "2 days ago",
-   "extracted_via": "tavily",
-   "stance": "opposing",
-   "confidence": 0.95,
-   "quote": "The decision reversed a February 2024 ruling by a mid-level state appeals court finding a duty to innovate.",
-   "content_note": null
+   "date": "1 week ago",
+   "score": 20,
+   "extracted_via": "not read",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "quote": null,
+   "content_note": null,
+   "independent": false,
+   "duplicateOf": "investing.com",
+   "sameOutlet": false,
+   "reprint": true,
+   "outlet": {
+    "domain": "regionalmedianews.com",
+    "reliability": {
+     "score": 41,
+     "why": [
+      "outside the top million domains",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Low"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": null,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   }
+  },
+  {
+   "url": "https://www.regionalmedianews.com/news/national/health/californias-highest-court-rules-for-gilead-in-duty-to-innovate-case/",
+   "title": "California’s highest court rules for Gilead in ‘duty to innovate’ case - Regional Media News",
+   "via": "brave:web",
+   "modality": "web",
+   "date": "1 week ago",
+   "score": 20,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "quote_dropped": "not found verbatim in the source",
+   "outlet": {
+    "domain": "regionalmedianews.com",
+    "reliability": {
+     "score": 41,
+     "why": [
+      "outside the top million domains",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Low"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": null,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": false,
+   "duplicateOf": "gvwire.com",
+   "sameOutlet": false
+  },
+  {
+   "url": "https://www.legalnewsline.com/northern-california-record/manufacturers-can-t-be-sued-for-not-rushing-better-products-to-market-ca-supreme-court/article_bbc8c077-058a-44bc-b5e8-b112c1e9ec80.html",
+   "title": "Manufacturers can't be sued for not rushing 'better' products to market",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-08-03T20:14:30.549Z",
+   "score": -5.6,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": "Pharmaceutical companies and other manufacturers can't be sued in California for allegedly taking too long to replace safe, nondefective medications or other products with supposedly better alternatives, the California Supreme Court has ruled.",
+   "related": "In the Aug. 3 ruling , the state high court specifically rejected an attempt by trial lawyers to open broad new avenues for massive lawsuits against drug makers and potentially many other manufacturers, under assertions that manufacturers may have violated a so-called \"duty to innovate.\"",
+   "content_note": null,
+   "outlet": {
+    "domain": "legalnewsline.com",
+    "reliability": {
+     "score": 15,
+     "why": [
+      "listed as an unreliable source"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Low"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 54226,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": true,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.medicaldaily.com/california-supreme-court-gilead-tenofovir-duty-innovate-ruling-476864",
+   "title": "California Supreme Court Rules Gilead Had No Legal Duty to Bring a Newer HIV Drug to Market Sooner",
+   "via": "brave:web",
+   "modality": "web",
+   "date": "4 days ago",
+   "score": -12.1,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "supporting",
+   "confidence": 1,
+   "quote": null,
+   "related": "The California Supreme Court ruled on August 3 that Gilead Sciences owed no legal duty to patients to develop and commercialize a newer HIV medication faster than it did, ending years of litigation brought by roughly 24,000 people who took the company's older tenofovir-based drugs.",
+   "content_note": null,
+   "quote_dropped": "does not support or refute the claim on its own",
+   "outlet": {
+    "domain": "medicaldaily.com",
+    "reliability": {
+     "score": 50,
+     "basis": "rated",
+     "from": "mbfc",
+     "why": [],
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 5582,
+    "country": "usa (44/180 press freedom)",
+    "owner": null,
+    "mediaType": "website",
+    "blocklisted": true,
+    "ifcnVerified": false
+   },
+   "independent": true
   }
  ],
- "context": [],
- "pruned_irrelevant": 2,
- "stance_errors": 0
+ "opposing": [],
+ "context": [
+  {
+   "url": "https://x.com/CaSupremeCourt/status/2084323411732689153",
+   "title": "@CaSupremeCourt: Opinions filed today, Monday, August 3, 2026, in Gilead Tenofovir Cases and Los Angeles County Employees Retirement Assn. v. County of Los Angeles are now poste",
+   "via": "twitterapi:x",
+   "modality": "x-post",
+   "date": "Mon Aug 03 17:00:00 +0000 2026",
+   "score": 28.7,
+   "extracted_via": "x-text",
+   "account": {
+    "kind": "x",
+    "handle": "CaSupremeCourt",
+    "name": "California Supreme Court",
+    "followers": 2749,
+    "location": "San Francisco",
+    "bio": "News and actions of CA's highest court. Likes, RTs, and follows are not endorsements.",
+    "isVerified": false,
+    "isBlueVerified": false,
+    "isAutomated": false,
+    "createdAt": "Wed May 27 21:47:36 +0000 2020"
+   },
+   "authority": {
+    "tier": "notable",
+    "score": 0.6961,
+    "reasons": [
+     "below 100K followers — kept as context",
+     "Official account of the court mentioned in claim."
+    ],
+    "relevance": "both",
+    "type": "official"
+   },
+   "stance": "context",
+   "confidence": 0.9,
+   "quote": null,
+   "related": "Opinions filed today, Monday, August 3, 2026, in Gilead Tenofovir Cases and Los Angeles County Employees Retirement Assn. v. County of Los Angeles are now poste",
+   "content_note": null,
+   "outlet": {
+    "domain": "x.com",
+    "reliability": {
+     "score": 50,
+     "why": [
+      "reliability depends on the individual post, not the platform"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 17,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  }
+ ],
+ "irrelevant": [
+  {
+   "url": "https://www.statnews.com/wp-content/uploads/2026/08/2026.08.03-TDF-TAF-California-SC-decision.pdf",
+   "title": "IN THE SUPREME COURT OF CALIFORNIA GILEAD TENOFOVIR CASES. S283862",
+   "via": "brave:web",
+   "modality": "web",
+   "date": "1 week ago",
+   "score": 48.4,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "outlet": {
+    "domain": "statnews.com",
+    "reliability": {
+     "score": 85,
+     "basis": "rated",
+     "from": "mbfc",
+     "why": [],
+     "label": "High"
+    },
+    "bias": {
+     "label": "lean-left",
+     "basis": "rated",
+     "from": "mbfc"
+    },
+    "tier": 2,
+    "authorityRank": 2000,
+    "country": "usa (44/180 press freedom)",
+    "owner": null,
+    "mediaType": "website",
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.federalregister.gov/documents/2026/06/01/2026-10861/scotts-valley-band-of-pomo-indians-of-california-liquor-control-ordinance",
+   "title": "FedReg Notice: Scotts Valley Band of Pomo Indians of California; Liquor Control Ordinance",
+   "via": "docs:fedreg",
+   "modality": "official",
+   "date": "2026-06-01",
+   "score": 40.6,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "outlet": {
+    "domain": "federalregister.gov",
+    "reliability": {
+     "score": 90,
+     "why": [
+      "official government or court source"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "High"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 929,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.federalregister.gov/documents/2025/09/05/2025-17045/approval-of-air-quality-implementation-plans-california-regional-haze-state-implementation-plan-for",
+   "title": "FedReg Rule: Approval of Air Quality Implementation Plans; California; Regional Haze State Implementation Plan fo",
+   "via": "docs:fedreg",
+   "modality": "official",
+   "date": "2025-09-05",
+   "score": 40.6,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "outlet": {
+    "domain": "federalregister.gov",
+    "reliability": {
+     "score": 90,
+     "why": [
+      "official government or court source"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "High"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 929,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.federalregister.gov/documents/2026/02/06/2026-02350/air-plan-revisions-california-heavy-duty-vehicle-inspection-and-maintenance-program",
+   "title": "FedReg Rule: Air Plan Revisions; California; Heavy-Duty Vehicle Inspection and Maintenance Program",
+   "via": "docs:fedreg",
+   "modality": "official",
+   "date": "2026-02-06",
+   "score": 40.6,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "outlet": {
+    "domain": "federalregister.gov",
+    "reliability": {
+     "score": 90,
+     "why": [
+      "official government or court source"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "High"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 929,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.federalregister.gov/documents/2025/11/20/2025-20402/updated-definition-of-waters-of-the-united-states",
+   "title": "FedReg Proposed Rule: Updated Definition of “Waters of the United States”",
+   "via": "docs:fedreg",
+   "modality": "official",
+   "date": "2025-11-20",
+   "score": 40.6,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "outlet": {
+    "domain": "federalregister.gov",
+    "reliability": {
+     "score": 90,
+     "why": [
+      "official government or court source"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "High"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 929,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/92103/000082705203000119/sceaug8k03.htm",
+   "title": "SEC filing: SOUTHERN CALIFORNIA EDISON CO  (SCE-PG, SCE-PH, SCE-PJ, SCE-PK, SCE-PL, SCE-PM, SCE-PN)  (",
+   "via": "docs:edgar",
+   "modality": "official",
+   "date": "2003-08-22",
+   "score": 36.5,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": "On August 21, 2003, Southern California Edison Company (SCE) issued a press release announcing that the California Supreme Court had issued a decision answering certain questions certified to it by a federal court of appeals regarding SCE's settlement agreement with the California Public Utilities Commission (CPUC).",
+   "content_note": null,
+   "outlet": {
+    "domain": "sec.gov",
+    "reliability": {
+     "score": 90,
+     "why": [
+      "official government or court source"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "High"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 531,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/827052/000082705203000118/eixaug8k03.htm",
+   "title": "SEC filing: EDISON INTERNATIONAL  (EIX)  (CIK 0000827052)",
+   "via": "docs:edgar",
+   "modality": "official",
+   "date": "2003-08-22",
+   "score": 36.5,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": "On August 21, 2003, Southern California Edison Company (SCE), the largest subsidiary of Edison International, issued a press release announcing that the California Supreme Court had issued a decision answering certain questions certified to it by a federal court of appeals regarding SCE's settlement agreement with the California Public Utilities Commission (CPUC).",
+   "content_note": null,
+   "outlet": {
+    "domain": "sec.gov",
+    "reliability": {
+     "score": 90,
+     "why": [
+      "official government or court source"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "High"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 531,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/827052/000082705203000118/praug038k.htm",
+   "title": "SEC filing: EDISON INTERNATIONAL  (EIX)  (CIK 0000827052)",
+   "via": "docs:edgar",
+   "modality": "official",
+   "date": "2003-08-22",
+   "score": 36.5,
+   "extracted_via": "not read",
+   "account": null,
+   "authority": null,
+   "stance": "irrelevant",
+   "quote": null,
+   "content_note": null,
+   "independent": false,
+   "duplicateOf": "sec.gov",
+   "sameOutlet": true,
+   "reprint": true,
+   "outlet": {
+    "domain": "sec.gov",
+    "reliability": {
+     "score": 90,
+     "why": [
+      "official government or court source"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "High"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 531,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   }
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1595386/000119312520053749/d889113dex99d5b.htm",
+   "title": "SEC filing: Invesco Actively Managed Exchange-Traded Commodity Fund Trust  (CIK 0001595386)",
+   "via": "docs:edgar",
+   "modality": "official",
+   "date": "2020-02-28",
+   "score": 36.5,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "outlet": {
+    "domain": "sec.gov",
+    "reliability": {
+     "score": 90,
+     "why": [
+      "official government or court source"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "High"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 531,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/844150/000165495421009249/a2379j.htm",
+   "title": "SEC filing: NatWest Group plc  (NWG, RBSPF)  (CIK 0000844150)",
+   "via": "docs:edgar",
+   "modality": "official",
+   "date": "2021-08-19",
+   "score": 36.5,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "outlet": {
+    "domain": "sec.gov",
+    "reliability": {
+     "score": 90,
+     "why": [
+      "official government or court source"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "High"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 531,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/844150/000165495421008426/a3203h.htm",
+   "title": "SEC filing: NatWest Group plc  (NWG, RBSPF)  (CIK 0000844150)",
+   "via": "docs:edgar",
+   "modality": "official",
+   "date": "2021-08-03",
+   "score": 36.5,
+   "extracted_via": "not read",
+   "account": null,
+   "authority": null,
+   "stance": "irrelevant",
+   "quote": null,
+   "content_note": null,
+   "independent": false,
+   "duplicateOf": "sec.gov",
+   "sameOutlet": true,
+   "reprint": true,
+   "outlet": {
+    "domain": "sec.gov",
+    "reliability": {
+     "score": 90,
+     "why": [
+      "official government or court source"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "High"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 531,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   }
+  },
+  {
+   "url": "https://www.courthousenews.com/wp-content/uploads/2026/08/ca-supreme-court-ruling-gilead-tenofovir-cases.pdf",
+   "title": "IN THE SUPREME COURT OF CALIFORNIA",
+   "via": "exa:web",
+   "modality": "web",
+   "score": 35.7,
+   "extracted_via": "oxylabs",
+   "account": null,
+   "authority": null,
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "outlet": {
+    "domain": "courthousenews.com",
+    "reliability": {
+     "score": 85,
+     "basis": "rated",
+     "from": "mbfc",
+     "why": [],
+     "label": "High"
+    },
+    "bias": {
+     "label": "center",
+     "basis": "rated",
+     "from": "mbfc"
+    },
+    "tier": 3,
+    "authorityRank": 3288,
+    "country": "usa",
+    "owner": null,
+    "mediaType": "website",
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.federalregister.gov/documents/2025/07/03/2025-12433/national-environmental-policy-act-implementing-regulations",
+   "title": "FedReg Rule: National Environmental Policy Act Implementing Regulations",
+   "via": "docs:fedreg",
+   "modality": "official",
+   "date": "2025-07-03",
+   "score": 35.6,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "outlet": {
+    "domain": "federalregister.gov",
+    "reliability": {
+     "score": 90,
+     "why": [
+      "official government or court source"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "High"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 929,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.reddit.com/r/Keep_Track/comments/1vg4btp/every_terrible_thing_the_trump_administration_did/",
+   "title": "r/Keep_Track: Every terrible thing the Trump administration did in July 2026",
+   "via": "reddit:unblocked",
+   "modality": "forum",
+   "date": "2026-08-05T11:09:11.000Z",
+   "score": 29.2,
+   "extracted_via": "oxylabs",
+   "account": {
+    "kind": "reddit",
+    "subreddit": "Keep_Track",
+    "title": "Every terrible thing the Trump administration did in July 2026",
+    "score": 998,
+    "comments": 26,
+    "ratio": 1,
+    "subscribers": 189270,
+    "handle": "rusticgorilla"
+   },
+   "authority": {
+    "tier": "notable",
+    "score": 0.6817,
+    "reasons": [
+     "forum post — context, not evidence",
+     "Large community tracking US legal actions."
+    ],
+    "relevance": "both",
+    "type": "organization"
+   },
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": "Trump attorney general plots crackdown on ‘birth tourism’ after supreme court ruling",
+   "content_note": null,
+   "outlet": {
+    "domain": "reddit.com",
+    "reliability": {
+     "score": 50,
+     "why": [
+      "reliability depends on the individual post, not the platform"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 46,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://x.com/Unite4Freedom/status/2085763744353718347",
+   "title": "@Unite4Freedom: CRITICAL SCOTUS WATCH: The clock is ticking on Emergency Application 26A124 (Trump v. California).\n \nHere is what you need to know about where things stand and ",
+   "via": "twitterapi:x",
+   "modality": "x-post",
+   "date": "Fri Aug 07 16:23:22 +0000 2026",
+   "score": 28.7,
+   "extracted_via": "x-text",
+   "account": {
+    "kind": "x",
+    "handle": "Unite4Freedom",
+    "name": "Unite4Freedom",
+    "followers": 13233,
+    "location": "Chesterfield, MO ",
+    "bio": "Unite4Freedom is a nonpartisan, volunteer civic organization focused on election accuracy and administration, with reports covering 35 states.",
+    "isVerified": false,
+    "isBlueVerified": true,
+    "isAutomated": false,
+    "createdAt": "Fri Sep 22 15:36:58 +0000 2023"
+   },
+   "authority": {
+    "tier": "notable",
+    "score": 0.5875,
+    "reasons": [
+     "below 100K followers — kept as context",
+     "US-based organization focused on election administration."
+    ],
+    "relevance": "location",
+    "type": "organization"
+   },
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "outlet": {
+    "domain": "x.com",
+    "reliability": {
+     "score": 50,
+     "why": [
+      "reliability depends on the individual post, not the platform"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 17,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://x.com/thenate36/status/2086541956377976946",
+   "title": "@thenate36: @Susan_Shelley The California supreme court is majority democrat.",
+   "via": "twitterapi:x",
+   "modality": "x-post",
+   "date": "Sun Aug 09 19:55:43 +0000 2026",
+   "score": 28.7,
+   "extracted_via": "x-text",
+   "account": {
+    "kind": "x",
+    "handle": "thenate36",
+    "name": "Nate k 🇺🇸",
+    "followers": 15184,
+    "location": "California, USA",
+    "bio": "USA 🇺🇸 USN Chief, retired. Jesus Christ is King. Romans 8:18. Questioning megalithic history. Mercy to the guilty is cruelty to the innocent. -Adam Smith",
+    "isVerified": false,
+    "isBlueVerified": true,
+    "isAutomated": false,
+    "createdAt": "Fri May 08 14:25:25 +0000 2009"
+   },
+   "authority": {
+    "tier": "notable",
+    "score": 0.5488,
+    "reasons": [
+     "below 100K followers — kept as context",
+     "Individual located in California."
+    ],
+    "relevance": "location",
+    "type": "person"
+   },
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": "@Susan_Shelley The California supreme court is majority democrat.",
+   "content_note": null,
+   "outlet": {
+    "domain": "x.com",
+    "reliability": {
+     "score": 50,
+     "why": [
+      "reliability depends on the individual post, not the platform"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 17,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://x.com/BlackPressUSA/status/2086519139418439813",
+   "title": "@BlackPressUSA: @USSupremeCourt @SenAlexPadilla @AdamSchiff @TheDemocrats Does this reform go far enough to fix the judiciary? Tap the link for the full breakdown. https://t.co",
+   "via": "twitterapi:x",
+   "modality": "x-post",
+   "date": "Sun Aug 09 18:25:03 +0000 2026",
+   "score": 28.7,
+   "extracted_via": "x-text",
+   "account": {
+    "kind": "x",
+    "handle": "BlackPressUSA",
+    "name": "Black Press USA",
+    "followers": 11845,
+    "location": "Washington, DC",
+    "bio": "https://t.co/ITGqHsDXAY is the news site of the National Newspaper Publishers Association (NNPA), the trade association for America's Black Press & media.",
+    "isVerified": false,
+    "isBlueVerified": true,
+    "isAutomated": false,
+    "createdAt": "Tue Jul 07 15:18:47 +0000 2009"
+   },
+   "authority": {
+    "tier": "notable",
+    "score": 0.6044,
+    "reasons": [
+     "below 100K followers — kept as context",
+     "National news organization covering US legal developments"
+    ],
+    "relevance": "location",
+    "type": "media"
+   },
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": "@USSupremeCourt @SenAlexPadilla @AdamSchiff @TheDemocrats Does this reform go far enough to fix the judiciary?",
+   "content_note": null,
+   "outlet": {
+    "domain": "x.com",
+    "reliability": {
+     "score": 50,
+     "why": [
+      "reliability depends on the individual post, not the platform"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 17,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://michaelpopok.substack.com/api/v1/file/027cd936-5b79-480a-a6a1-f4e959d9358e.pdf",
+   "title": "25A312 Trump v. Cook (06/29/2026)",
+   "via": "brightdata:blogs",
+   "modality": "blog",
+   "score": 21.3,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "outlet": {
+    "domain": "michaelpopok.substack.com",
+    "reliability": {
+     "score": 64,
+     "why": [
+      "widely cited (authority rank 158)",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 158,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://natlawinstitute.substack.com/api/v1/file/9788da7c-4226-4ae4-9a7f-4a67fe08ddf9.pdf",
+   "title": "Petition",
+   "via": "brightdata:blogs",
+   "modality": "blog",
+   "score": 21.3,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "outlet": {
+    "domain": "natlawinstitute.substack.com",
+    "reliability": {
+     "score": 64,
+     "why": [
+      "widely cited (authority rank 158)",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 158,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://heathercoxrichardson.substack.com/p/august-6-2026",
+   "title": "August 6, 2026 - by Heather Cox Richardson - Substack",
+   "via": "brightdata:blogs",
+   "modality": "blog",
+   "score": 21.3,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "outlet": {
+    "domain": "heathercoxrichardson.substack.com",
+    "reliability": {
+     "score": 64,
+     "why": [
+      "widely cited (authority rank 158)",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 158,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://davidlat.substack.com/p/supreme-court-clerk-hiring-october-term-ot-2026-scotus-clerkships",
+   "title": "Supreme Court Clerk Hiring Watch: Meet The October Term ...",
+   "via": "brightdata:blogs",
+   "modality": "blog",
+   "score": 21.3,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "outlet": {
+    "domain": "davidlat.substack.com",
+    "reliability": {
+     "score": 64,
+     "why": [
+      "widely cited (authority rank 158)",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 158,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://open.substack.com/pub/stevevladeck/p/230-florida-v-california?r=tfyje&utm_medium=ios",
+   "title": "230. Florida v. California - by Steve Vladeck - One First",
+   "via": "brightdata:blogs",
+   "modality": "blog",
+   "score": 21.3,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "outlet": {
+    "domain": "open.substack.com",
+    "reliability": {
+     "score": 64,
+     "why": [
+      "widely cited (authority rank 158)",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 158,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://open.substack.com/pub/stevevladeck/p/bonus-241-the-mail-in-voting-applications?utm_source=share&utm_medium=android&r=25wc3",
+   "title": "Bonus 241: The Mail-In Voting Applications",
+   "via": "brightdata:blogs",
+   "modality": "blog",
+   "score": 21.3,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "outlet": {
+    "domain": "open.substack.com",
+    "reliability": {
+     "score": 64,
+     "why": [
+      "widely cited (authority rank 158)",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 158,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://sustainabilitysimplified482.substack.com/p/california-climate-rule-finalized",
+   "title": "California Climate Rule Finalized - by Tim Mohin",
+   "via": "brightdata:blogs",
+   "modality": "blog",
+   "score": 21.3,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "outlet": {
+    "domain": "sustainabilitysimplified482.substack.com",
+    "reliability": {
+     "score": 64,
+     "why": [
+      "widely cited (authority rank 158)",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 158,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://joycevance.substack.com/p/the-supreme-courts-decision-in-louisiana",
+   "title": "The Supreme Court's Decision in Louisiana v. Callais",
+   "via": "brightdata:blogs",
+   "modality": "blog",
+   "score": 21.3,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "outlet": {
+    "domain": "joycevance.substack.com",
+    "reliability": {
+     "score": 64,
+     "why": [
+      "widely cited (authority rank 158)",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 158,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://davidlat.substack.com/p/california-attorney-general-ag-rob-bonta-lawsuits-against-trump-administration",
+   "title": "From Litigation To Legislation And Back Again: Rob Bonta",
+   "via": "brightdata:blogs",
+   "modality": "blog",
+   "score": 21.3,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": "Continuing the conversation on this interesting evolution, last week I interviewed Rob Bonta, the 34th attorney general of our nation’s largest state, California.",
+   "content_note": null,
+   "outlet": {
+    "domain": "davidlat.substack.com",
+    "reliability": {
+     "score": 64,
+     "why": [
+      "widely cited (authority rank 158)",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 158,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://legalytics.substack.com/p/the-supreme-courts-long-shadow-docket",
+   "title": "The Supreme Court's Long Shadow Docket, Part II - Legalytics",
+   "via": "brightdata:blogs",
+   "modality": "blog",
+   "score": 21.3,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "outlet": {
+    "domain": "legalytics.substack.com",
+    "reliability": {
+     "score": 64,
+     "why": [
+      "widely cited (authority rank 158)",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 158,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.reddit.com/r/VoteDEM/comments/1sxwxb4/votedems_6th_anniversary_and_daily_discussion/",
+   "title": "r/VoteDEM: VoteDEM's 6th Anniversary! (and Daily Discussion April 28, 2026 )",
+   "via": "reddit:unblocked",
+   "modality": "forum",
+   "date": "2026-04-28T10:00:03.000Z",
+   "score": 19.2,
+   "extracted_via": "oxylabs",
+   "account": {
+    "kind": "reddit",
+    "subreddit": "VoteDEM",
+    "title": "VoteDEM's 6th Anniversary! (and Daily Discussion April 28, 2026 )",
+    "score": 76,
+    "comments": 361,
+    "ratio": 0.98,
+    "subscribers": 69094,
+    "handle": "BM2018Bot"
+   },
+   "authority": {
+    "tier": "notable",
+    "score": 0.5764,
+    "reasons": [
+     "forum post — context, not evidence",
+     "Political community discussing US legal and policy issues."
+    ],
+    "relevance": "domain",
+    "type": "organization"
+   },
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "outlet": {
+    "domain": "reddit.com",
+    "reliability": {
+     "score": 50,
+     "why": [
+      "reliability depends on the individual post, not the platform"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 46,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.reddit.com/r/ftm/comments/1pntpgc/federal_health_care_warning/",
+   "title": "r/ftm: Federal Health Care Warning",
+   "via": "reddit:unblocked",
+   "modality": "forum",
+   "date": "2025-12-16T05:13:53.000Z",
+   "score": 19.2,
+   "extracted_via": "oxylabs",
+   "account": {
+    "kind": "reddit",
+    "subreddit": "ftm",
+    "title": "Federal Health Care Warning",
+    "score": 867,
+    "comments": 79,
+    "ratio": 0.99,
+    "subscribers": 318590,
+    "handle": "Ritch01"
+   },
+   "authority": {
+    "tier": "notable",
+    "score": 0.3207,
+    "reasons": [
+     "forum post — context, not evidence",
+     "Identity-based community, not focused on product liability law."
+    ],
+    "relevance": "none",
+    "type": "person"
+   },
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": "But even California can’t protect me, there’s nothing we can do anymore as the Supreme Court has already declared we don’t have equal protections under the law.",
+   "content_note": null,
+   "outlet": {
+    "domain": "reddit.com",
+    "reliability": {
+     "score": 50,
+     "why": [
+      "reliability depends on the individual post, not the platform"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 46,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.reddit.com/r/AskReddit/comments/1ujr8do/us_supreme_court_in_63_ruling_upholds_birthright/",
+   "title": "r/AskReddit: US Supreme Court, In 6-3 Ruling, Upholds Birthright Citizenship And Strikes Down Trump's Executive Order Trying To Ban It — What D",
+   "via": "reddit:unblocked",
+   "modality": "forum",
+   "date": "2026-06-30T14:45:17.000Z",
+   "score": 19.2,
+   "extracted_via": "oxylabs",
+   "account": {
+    "kind": "reddit",
+    "subreddit": "AskReddit",
+    "title": "US Supreme Court, In 6-3 Ruling, Upholds Birthright Citizenship And Strikes Down Trump's Executive Order Trying To Ban It — What Do You Think About This Result? Why Your Opinion?",
+    "score": 24710,
+    "comments": 4615,
+    "ratio": 0.88,
+    "subscribers": 59363171,
+    "handle": "Zipper222222"
+   },
+   "authority": {
+    "tier": "notable",
+    "score": 0.7095,
+    "reasons": [
+     "forum post — context, not evidence",
+     "Large general community discussing major US legal news."
+    ],
+    "relevance": "domain",
+    "type": "person"
+   },
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "outlet": {
+    "domain": "reddit.com",
+    "reliability": {
+     "score": 50,
+     "why": [
+      "reliability depends on the individual post, not the platform"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 46,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.reddit.com/r/law/comments/1ujr4wo/supreme_court_63_children_born_in_the_us_to/",
+   "title": "r/law: Supreme Court, 6-3: Children born in the U.S. to undocumented or temporary-visa parents are citizens — the Court strikes down Trum",
+   "via": "reddit:unblocked",
+   "modality": "forum",
+   "date": "2026-06-30T14:41:37.000Z",
+   "score": 19.2,
+   "extracted_via": "oxylabs",
+   "account": {
+    "kind": "reddit",
+    "subreddit": "law",
+    "title": "Supreme Court, 6-3: Children born in the U.S. to undocumented or temporary-visa parents are citizens — the Court strikes down Trump's order ending birthright citizenship — though only 5 Justices hold the Constitution itself guarantees it — Birthright Citizenship Case — Opinion megathread",
+    "score": 19829,
+    "comments": 1489,
+    "ratio": 0.97,
+    "subscribers": 2220538,
+    "handle": "BiglawInvestor"
+   },
+   "authority": {
+    "tier": "notable",
+    "score": 0.7517,
+    "reasons": [
+     "forum post — context, not evidence",
+     "Subreddit dedicated to legal news and analysis."
+    ],
+    "relevance": "domain",
+    "type": "organization"
+   },
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "outlet": {
+    "domain": "reddit.com",
+    "reliability": {
+     "score": 50,
+     "why": [
+      "reliability depends on the individual post, not the platform"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 46,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.reddit.com/r/scotus/comments/1ujr51a/supreme_court_63_children_born_in_the_us_to/",
+   "title": "r/scotus: Supreme Court, 6-3: Children born in the U.S. to undocumented or temporary-visa parents are citizens — the Court strikes down Trum",
+   "via": "reddit:unblocked",
+   "modality": "forum",
+   "date": "2026-06-30T14:41:45.000Z",
+   "score": 19.2,
+   "extracted_via": "oxylabs",
+   "account": {
+    "kind": "reddit",
+    "subreddit": "scotus",
+    "title": "Supreme Court, 6-3: Children born in the U.S. to undocumented or temporary-visa parents are citizens — the Court strikes down Trump's order ending birthright citizenship — though only 5 Justices hold the Constitution itself guarantees it — Birthright Citizenship Case — Opinion megathread",
+    "score": 13479,
+    "comments": 1752,
+    "ratio": 0.96,
+    "subscribers": 200220,
+    "handle": "BiglawInvestor"
+   },
+   "authority": {
+    "tier": "notable",
+    "score": 0.7484,
+    "reasons": [
+     "forum post — context, not evidence",
+     "Topic-authoritative subreddit for US legal and court matters."
+    ],
+    "relevance": "both",
+    "type": "organization"
+   },
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "outlet": {
+    "domain": "reddit.com",
+    "reliability": {
+     "score": 50,
+     "why": [
+      "reliability depends on the individual post, not the platform"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 46,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": false,
+   "duplicateOf": "reddit.com",
+   "sameOutlet": true
+  },
+  {
+   "url": "https://www.reddit.com/r/imaginaryelections/comments/1tmgp6f/what_if_billionaires_paid_democrats_to_move_to/",
+   "title": "r/imaginaryelections: What if billionaires paid Democrats to move to Kansas in order to flip the election?",
+   "via": "reddit:unblocked",
+   "modality": "forum",
+   "date": "2026-05-24T16:22:16.000Z",
+   "score": 19.2,
+   "extracted_via": "oxylabs",
+   "account": {
+    "kind": "reddit",
+    "subreddit": "imaginaryelections",
+    "title": "What if billionaires paid Democrats to move to Kansas in order to flip the election?",
+    "score": 272,
+    "comments": 25,
+    "ratio": 0.99,
+    "subscribers": 25213,
+    "handle": "After-Professional-8"
+   },
+   "authority": {
+    "tier": "notable",
+    "score": 0.2665,
+    "reasons": [
+     "forum post — context, not evidence",
+     "Subreddit for fictional political and election scenarios."
+    ],
+    "relevance": "none",
+    "type": "person"
+   },
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "outlet": {
+    "domain": "reddit.com",
+    "reliability": {
+     "score": 50,
+     "why": [
+      "reliability depends on the individual post, not the platform"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 46,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.reddit.com/r/InterstellarKinetics/comments/1uj0ql3/breaking_the_supreme_court_just_overturned_a/",
+   "title": "r/InterstellarKinetics: BREAKING: The Supreme Court Just Overturned A 91-Year-Old Precedent In A 6-3 Ruling That Gives President Trump The Power To Fire T",
+   "via": "reddit:unblocked",
+   "modality": "forum",
+   "date": "2026-06-29T18:31:00.000Z",
+   "score": 19.2,
+   "extracted_via": "oxylabs",
+   "account": {
+    "kind": "reddit",
+    "subreddit": "InterstellarKinetics",
+    "title": "BREAKING: The Supreme Court Just Overturned A 91-Year-Old Precedent In A 6-3 Ruling That Gives President Trump The Power To Fire The Leaders Of The FTC, SEC, NLRB, CFPB, And Roughly Two Dozen Other Independent Federal Agencies At Will 🏛️💥",
+    "score": 12107,
+    "comments": 885,
+    "ratio": 0.96,
+    "subscribers": 40055,
+    "handle": "InterstellarKinetics"
+   },
+   "authority": {
+    "tier": "notable",
+    "score": 0.3674,
+    "reasons": [
+     "forum post — context, not evidence",
+     "Niche subreddit unrelated to legal or medical topics."
+    ],
+    "relevance": "none",
+    "type": "person"
+   },
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "outlet": {
+    "domain": "reddit.com",
+    "reliability": {
+     "score": 50,
+     "why": [
+      "reliability depends on the individual post, not the platform"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 46,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.reddit.com/r/scotus/comments/1r9xpte/the_supreme_court_strikes_down_trumps_emergency/",
+   "title": "r/scotus: The Supreme Court STRIKES DOWN Trump's \"emergency\" tariffs. The vote is 6–3.",
+   "via": "reddit:unblocked",
+   "modality": "forum",
+   "date": "2026-02-20T15:04:27.000Z",
+   "score": 19.2,
+   "extracted_via": "oxylabs",
+   "account": {
+    "kind": "reddit",
+    "subreddit": "scotus",
+    "title": "The Supreme Court STRIKES DOWN Trump's \"emergency\" tariffs. The vote is 6–3.",
+    "score": 42862,
+    "comments": 1896,
+    "ratio": 0.97,
+    "subscribers": 200220,
+    "handle": "BharatiyaNagarik"
+   },
+   "authority": {
+    "tier": "notable",
+    "score": 0.7778,
+    "reasons": [
+     "forum post — context, not evidence",
+     "Topic-authoritative subreddit for US legal and court matters."
+    ],
+    "relevance": "both",
+    "type": "organization"
+   },
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "outlet": {
+    "domain": "reddit.com",
+    "reliability": {
+     "score": 50,
+     "why": [
+      "reliability depends on the individual post, not the platform"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 46,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false
+   },
+   "independent": true
+  }
+ ],
+ "stance_failed": [],
+ "unread": [
+  {
+   "url": "https://www.dailyjournal.com/article/393437-california-supreme-court-shields-drugmakers-from-liability-over-delayed-safer-drugs",
+   "title": "California Supreme Court shields drugmakers from liability over delayed safer drugs",
+   "via": "tavily:web",
+   "modality": "web",
+   "reason": "unblocker HTTP 307"
+  }
+ ],
+ "dropped_posts": [
+  {
+   "url": "https://www.reddit.com/r/TrumpGlobalWar/comments/1v8wefv/us_political_briefing_28072026_0_752_am_et_last/",
+   "title": "r/TrumpGlobalWar: | U.S POLITICAL BRIEFING  | 28.07.2026 | 0 7:52  AM ET | Last 24 Hours |  Trump pushes Supreme Court on mail-in voting, Senate on ",
+   "via": "reddit:unblocked",
+   "handle": "Fantastic_Purple404",
+   "followers": null,
+   "reasons": [
+    "r/TrumpGlobalWar has only 87 members",
+    "US-focused political subreddit."
+   ]
+  },
+  {
+   "url": "https://x.com/SarangMahatwo/status/2086034885072875866",
+   "title": "@SarangMahatwo: Daily AI Briefing — Friday, August 8, 2026\n\nExecutive Summary\n\nThis week's signal: capability is no longer the bottleneck — governance, cost structure, and dist",
+   "via": "twitterapi:x",
+   "handle": "SarangMahatwo",
+   "followers": 1156,
+   "reasons": [
+    "ordinary account (1156 followers)",
+    "US-based individual with no relevant expertise."
+   ]
+  },
+  {
+   "url": "https://x.com/HeardWilda/status/2085953227141570813",
+   "title": "@HeardWilda: https://t.co/KaKwPTVxuH \nFamily Watch International\n\nRead Online\nhttps://t.co/WUQIaZGj4B\nFri, Aug 7 at 9:01 PM\n\nAugust 7, 2026\n\nFamily Watch Newswire\n\nThe Famil",
+   "via": "twitterapi:x",
+   "handle": "HeardWilda",
+   "followers": 369,
+   "reasons": [
+    "ordinary account (369 followers)",
+    "Yale Law degree provides legal domain expertise."
+   ]
+  },
+  {
+   "url": "https://x.com/SubxNews/status/2085636856197066838",
+   "title": "@SubxNews: $100 Billion Mistake and Counting … Corporations Get the Biggest Tax Refund in American History as Treasury Forced to Return Illegal Taxes\n\nhttps://t.co/MPWurl8",
+   "via": "twitterapi:x",
+   "handle": "SubxNews",
+   "followers": 59362,
+   "reasons": [
+    "no connection to this claim's subject or place",
+    "Chicago news aggregator lacks legal or California focus."
+   ]
+  },
+  {
+   "url": "https://x.com/HeardWilda/status/2085488153910219172",
+   "title": "@HeardWilda: https://t.co/rUZ0m2mHye \nAugust 6, 2026 | Read online\nhttps://t.co/QhYHJu4IL3\nConfidential pact: Nearly two dozen Democratic attorneys general signed a confiden",
+   "via": "twitterapi:x",
+   "handle": "HeardWilda",
+   "followers": 369,
+   "reasons": [
+    "ordinary account (369 followers)",
+    "Legal expert with J.D. from Yale Law School."
+   ]
+  },
+  {
+   "url": "https://x.com/HeardWilda/status/2085487985911562708",
+   "title": "@HeardWilda: https://t.co/rUZ0m2mHye \nAugust 6, 2026 | Read online\nhttps://t.co/QhYHJu4IL3\nConfidential pact: Nearly two dozen Democratic attorneys general signed a confiden",
+   "via": "twitterapi:x",
+   "handle": "HeardWilda",
+   "followers": 369,
+   "reasons": [
+    "ordinary account (369 followers)",
+    "Legal expert with J.D. from Yale Law School."
+   ]
+  },
+  {
+   "url": "https://x.com/Tyrantwatcher87/status/2085352713483669740",
+   "title": "@Tyrantwatcher87: The source key will be posted next and will be added in the comments https://t.co/JQEJdxe0n2",
+   "via": "twitterapi:x",
+   "handle": "Tyrantwatcher87",
+   "followers": 134,
+   "reasons": [
+    "no connection to this claim's subject or place",
+    "Individual commentator without legal or California expertise."
+   ]
+  },
+  {
+   "url": "https://x.com/JustaGirl_Jedi/status/2085114557387657547",
+   "title": "@JustaGirl_Jedi: The Supreme Court is currently considering Trump v. California (26A124).\n\nIn March, Trump issued an executive order directing the USPS to only deliver mail-in b",
+   "via": "twitterapi:x",
+   "handle": "JustaGirl_Jedi",
+   "followers": 6662,
+   "reasons": [
+    "no connection to this claim's subject or place",
+    "Political account without legal or California expertise."
+   ]
+  },
+  {
+   "url": "https://x.com/marcopapa99/status/2084924276663329000",
+   "title": "@marcopapa99: 🤖 AI Briefing — August 5, 2026\n\n1. 🧪 𝗖𝗹𝗮𝘂𝗱𝗲 𝗮𝗻𝗱 𝗢𝗽𝗲𝗻𝗔𝗜 𝗠𝗼𝗱𝗲𝗹𝘀 𝗛𝗶𝘁 𝗨𝗞 𝗖𝘆𝗯𝗲𝗿 𝗘𝘃𝗮𝗹 𝗥𝗲𝗱 𝗙𝗹𝗮𝗴𝘀\nThe interesting part is n",
+   "via": "twitterapi:x",
+   "handle": "marcopapa99",
+   "followers": 131,
+   "reasons": [
+    "ordinary account (131 followers)",
+    "Individual located in California."
+   ]
+  },
+  {
+   "url": "https://x.com/maggiej464748/status/2084690247309537424",
+   "title": "@maggiej464748: Here’s a concise list of major ongoing issues with broader real-world impact (human lives, infrastructure, energy markets, food security, and geopolitics) as of",
+   "via": "twitterapi:x",
+   "handle": "maggiej464748",
+   "followers": 3543,
+   "reasons": [
+    "no connection to this claim's subject or place",
+    "No relevant expertise and located outside California."
+   ]
+  },
+  {
+   "url": "https://x.com/drewcrawford_/status/2084305184381890856",
+   "title": "@drewcrawford_: https://t.co/ZFELOPzU9t",
+   "via": "twitterapi:x",
+   "handle": "drewcrawford_",
+   "followers": 18428,
+   "reasons": [
+    "no connection to this claim's subject or place",
+    "Located in Brazil with no relevant expertise."
+   ]
+  },
+  {
+   "url": "https://x.com/BBtwas1/status/2086533640196890806",
+   "title": "@BBtwas1: Will Todd Blanche get disbarred or face other consequences as did almost all of trunt’s other lawyers?  The “Be Best” group!\n\nDisbarred\n\nRudy Giuliani — Trump's",
+   "via": "twitterapi:x",
+   "handle": "BBtwas1",
+   "followers": 5039,
+   "reasons": [
+    "no connection to this claim's subject or place",
+    "NY resident with no legal or pharma expertise"
+   ]
+  },
+  {
+   "url": "https://x.com/BBtwas1/status/2086533516225917412",
+   "title": "@BBtwas1: @Plato777777 @usa_nca_rr Will Todd Blanche get disbarred or face other consequences as did almost all of trunt’s other lawyers?  The “Be Best” group!\n\nDisbarred",
+   "via": "twitterapi:x",
+   "handle": "BBtwas1",
+   "followers": 5039,
+   "reasons": [
+    "no connection to this claim's subject or place",
+    "NY resident with no legal or pharma expertise"
+   ]
+  },
+  {
+   "url": "https://x.com/bahradx/status/2086533110536237351",
+   "title": "@bahradx: Can AI companies like OpenAI be liable when agents hack? There are strong arguments against a CFAA/CDAFA case. But after writing this up, I think it's still wor",
+   "via": "twitterapi:x",
+   "handle": "bahradx",
+   "followers": 169,
+   "reasons": [
+    "ordinary account (169 followers)",
+    "Legal scholar specializing in biosecurity law"
+   ]
+  },
+  {
+   "url": "https://x.com/bowie_sane/status/2086524876882625012",
+   "title": "@bowie_sane: ILLEGAL AND HE KNOWS IT...California Sen. Padilla Joins Colleagues to Introduce Bill Imposing Term Limits on Supreme Court Justices #Supremecourt #Senate\nhttps:",
+   "via": "twitterapi:x",
+   "handle": "bowie_sane",
+   "followers": 662,
+   "reasons": [
+    "no connection to this claim's subject or place",
+    "Individual with no stated expertise or location relevance"
+   ]
+  },
+  {
+   "url": "https://x.com/zhong30958/status/2086514169998876971",
+   "title": "@zhong30958: Everything Elon Musk has done for all Americans is almost $0.00 in cash. This sentence is not an exaggeration, but the most accurate and sharp summary of realit",
+   "via": "twitterapi:x",
+   "handle": "zhong30958",
+   "followers": 478,
+   "reasons": [
+    "no connection to this claim's subject or place",
+    "Political account with no legal or pharmaceutical expertise."
+   ]
+  },
+  {
+   "url": "https://x.com/BrightlyAgain/status/2086509602745503755",
+   "title": "@BrightlyAgain: #vpr #loveisland Ariana Madix to Rachel Leviss\nOur Revenge Porn Fight Isn't Over!!!\nAriana Madix May Take Rachel Leviss Revenge Porn Lawsuit To California Supre",
+   "via": "twitterapi:x",
+   "handle": "BrightlyAgain",
+   "followers": 8815,
+   "reasons": [
+    "no connection to this claim's subject or place",
+    "Anonymous aggregator with no specific domain or location."
+   ]
+  },
+  {
+   "url": "https://x.com/907Honest/status/2086509301871546554",
+   "title": "@907Honest: @EricLDaugh @AnnieInAlaska @EricLDaugh I have been beating up Soros & Co. on RCV way before it was popular. Beat them in Superior and Supreme Court, made them p",
+   "via": "twitterapi:x",
+   "handle": "907Honest",
+   "followers": 10222,
+   "reasons": [
+    "no connection to this claim's subject or place",
+    "Alaska-based individual with no California legal expertise."
+   ]
+  },
+  {
+   "url": "https://x.com/WorldwideNNX/status/2086482623283523607",
+   "title": "@WorldwideNNX: 12 PM Top-of-the-Hour News\n\nThe strait of Hormuz ... where do things stand? Iran says it is close to a deal with Oman on creating new shipping lanes ... but add",
+   "via": "twitterapi:x",
+   "handle": "WorldwideNNX",
+   "followers": 222,
+   "reasons": [
+    "no connection to this claim's subject or place",
+    "General news outlet with no California or legal focus."
+   ]
+  },
+  {
+   "url": "https://x.com/DuneStarlight/status/2086470594674004190",
+   "title": "@DuneStarlight: America is running out of time.\n\nThe President must invoke the Insurrection Act, declare martial law, and suspend writ of habeas corpus immediately and deport a",
+   "via": "twitterapi:x",
+   "handle": "DuneStarlight",
+   "followers": 2540,
+   "reasons": [
+    "no connection to this claim's subject or place",
+    "Pseudonymous account with no legal or pharmaceutical expertise."
+   ]
+  },
+  {
+   "url": "https://x.com/DuneStarlight/status/2086469361494098417",
+   "title": "@DuneStarlight: @HouseGOP America is running out of time.\n\nThe President must invoke the Insurrection Act, declare martial law, and suspend writ of habeas corpus immediately an",
+   "via": "twitterapi:x",
+   "handle": "DuneStarlight",
+   "followers": 2540,
+   "reasons": [
+    "ordinary account (2540 followers)",
+    "US resident, no legal or medical expertise."
+   ]
+  }
+ ],
+ "retrieval": {
+  "found": 123,
+  "searchErrors": 0,
+  "originFiltered": 6,
+  "duplicates": 21,
+  "reprints": 14,
+  "kept": 96,
+  "perArm": [
+   {
+    "via": "twitterapi:x",
+    "kept": 24,
+    "seen": 24
+   },
+   {
+    "via": "reddit:unblocked",
+    "kept": 10,
+    "seen": 10
+   },
+   {
+    "via": "brightdata:blogs",
+    "kept": 10,
+    "seen": 10
+   },
+   {
+    "via": "tavily:news",
+    "kept": 8,
+    "seen": 8
+   },
+   {
+    "via": "tavily:web",
+    "kept": 8,
+    "seen": 8
+   },
+   {
+    "via": "brave:news",
+    "kept": 8,
+    "seen": 8
+   },
+   {
+    "via": "brave:web",
+    "kept": 6,
+    "seen": 6
+   },
+   {
+    "via": "docs:edgar",
+    "kept": 6,
+    "seen": 6
+   },
+   {
+    "via": "exa:web",
+    "kept": 5,
+    "seen": 5
+   },
+   {
+    "via": "docs:fedreg",
+    "kept": 5,
+    "seen": 5
+   },
+   {
+    "via": "exa:personal site",
+    "kept": 4,
+    "seen": 4
+   },
+   {
+    "via": "brightdata:google",
+    "kept": 2,
+    "seen": 2
+   }
+  ]
+ }
 }

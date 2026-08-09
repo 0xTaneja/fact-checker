@@ -319,7 +319,7 @@
   "origin_urls": [
    "https://cointelegraph.com/news/falconx-workforce-reduction-amid-crypto-market-slump-report"
   ],
-  "expected": "refuted",
+  "expected": "opposed",
   "kind": "corrupted",
   "corruption": "inverted layoffs->expansion",
   "original": "The Ethereum Foundation also recently laid off 20% of its workforce amid a strategic restructuring."
@@ -336,7 +336,7 @@
    "https://the-decoder.com/anthropic-will-deploy-2-gigawatts-of-amd-gpus-for-claude-in-a-deal-worth-up-to-5-billion/",
    "https://www.reuters.com/business/amd-invest-up-5-billion-anthropic-wsj-reports-2026-07-22/"
   ],
-  "expected": "refuted",
+  "expected": "opposed",
   "kind": "corrupted",
   "corruption": "2GW -> 20GW",
   "original": "Anthropic will purchase and deploy up to 2 gigawatts of AMD's latest-generation Instinct MI450 chips."
@@ -354,7 +354,7 @@
    "https://www.aljazeera.com/economy/2026/8/3/pentagon-boosts-patriot-thaad-interceptor-output-amid-stockpile-strain",
    "https://www.independent.co.uk/news/world/americas/us-politics/patriot-missile-production-us-iran-war-ukraine-b3026708.html"
   ],
-  "expected": "refuted",
+  "expected": "opposed",
   "kind": "corrupted",
   "corruption": "$58.6B -> $5.86B",
   "original": "The deal follows a separate contract awarded to Lockheed Martin worth up to $58.6 billion to produce Patriot interceptor missiles."
@@ -369,7 +369,7 @@
   "origin_urls": [
    "https://www.reuters.com/world/asia-pacific/bangladesh-president-backed-by-ousted-pm-hasina-resign-friday-say-sources-2026-07-23/"
   ],
-  "expected": "refuted",
+  "expected": "opposed",
   "kind": "corrupted",
   "corruption": "unopposed -> contested",
   "original": "Mohammed Shahabuddin, 76, was elected unopposed for a five-year term in 2023 as a nominee of Sheikh Hasina\u2019s now-banned Awami League party."
@@ -385,7 +385,7 @@
    "https://www.cnbc.com/2026/08/03/visa-buys-biocatch-fraud-detection.html",
    "https://www.bloomberg.com/news/videos/2026-08-03/visa-to-buy-fraud-prevention-firm-biocatch-for-2-4b-video"
   ],
-  "expected": "refuted",
+  "expected": "opposed",
   "kind": "corrupted",
   "corruption": "Visa -> Mastercard",
   "original": "Visa is purchasing BioCatch from funds advised by Permira and other shareholders."

@@ -39,16 +39,20 @@ export function sourceType(url) {
 }
 
 /**
- * Official → News → Blog → Forum → Post.
+ * Strongest source first.
  *
- * Within the post tiers, the most authoritative account comes first — Armando
- * asked for posts ranked by standing, not merely admitted or refused, so a
- * relevant institutional account outranks a larger but unrelated one. Sources
- * with no authority score (everything that isn't a post) fall back to newest
- * first, which is the only ordering they have.
+ * `score` is the ranking the pipeline worked out before reading anything — what
+ * kind of source it is, what the outlet is, how much of the web links to it,
+ * how close to the event it published. It replaced a hand-rolled ordering here
+ * that could only see the source's kind, and it is the same number that decided
+ * the order things were read in, so the page and the run agree.
+ *
+ * The fallbacks matter for posts, which the ranking scores alike: among those,
+ * the account with the most standing leads, then the newest.
  */
 export function sortSources(sources) {
   return [...sources].sort((a, b) =>
+    (b.score ?? 0) - (a.score ?? 0) ||
     sourceType(a.url).rank - sourceType(b.url).rank ||
     (b.authority?.score ?? 0) - (a.authority?.score ?? 0) ||
     String(b.date ?? "").localeCompare(String(a.date ?? "")),
@@ -105,6 +109,15 @@ export function quoteLink(url, quote) {
   const encoded = encodeURIComponent(prefix).replace(/-/g, "%2D").replace(/,/g, "%2C");
   return `${url}${url.includes("#") ? "" : "#"}:~:text=${encoded}`;
 }
+
+/**
+ * The verdict word for a claim the evidence contradicts used to be "refuted".
+ * It is "opposed" now, matching the claim ontology and the section of sources
+ * that produced it. Reports saved before the rename still say the old word, so
+ * anything reading historical results normalises through here rather than
+ * comparing against both spellings in five places.
+ */
+export const normalizeVerdict = (v) => (v === "refuted" ? "opposed" : v);
 
 /**
  * The single verdict shown to a reader.

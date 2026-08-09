@@ -99,6 +99,98 @@
   outline-offset: -1px;
 }
 
+/* Claim picker ───────────────────────────────────────────────────────────── */
+
+.picker {
+  position: relative;
+}
+
+.picker .input { max-width: none; width: 200px; }
+
+/* Wider than the control that opens it: these are whole sentences, and a claim
+   truncated to a dropdown's width is not one you can recognise. */
+.pickerPanel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 20;
+  width: 560px;
+  max-width: calc(100vw - 56px);
+  max-height: 380px;
+  overflow-y: auto;
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 14%);
+  padding: 6px;
+}
+
+.pickerHead {
+  position: sticky;
+  top: -6px;
+  background: var(--panel);
+  padding: 8px 10px 7px;
+  margin: -6px -6px 2px;
+  font-size: 10.5px;
+  font-weight: 640;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--faint);
+  border-bottom: 1px solid var(--border);
+}
+
+.pickerRow {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 10px;
+  cursor: pointer;
+  font: inherit;
+  color: var(--text);
+}
+
+.pickerRow:hover,
+.pickerRow:focus-visible {
+  background: var(--accent-soft);
+  outline: none;
+}
+
+.pickerClaim {
+  display: block;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+/* Which story the claim came from — enough to tell two claims about the same
+   subject apart, quiet enough that the claim still leads. */
+.pickerContext {
+  display: block;
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pickerEmpty {
+  padding: 14px 10px;
+  font-size: 13px;
+  color: var(--faint);
+}
+
+/* Foot of the list: either the next page arriving or the end of them. Centred
+   and quiet — it is a status, not a row you can click. */
+.pickerEnd {
+  padding: 10px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--faint);
+}
+
 .button {
   background: var(--accent);
   color: #fff;
@@ -188,12 +280,20 @@
    "retrieval" is exactly as wide as the pad and collided with its message. */
 .logRow {
   display: grid;
-  grid-template-columns: 68px 1fr;
+  grid-template-columns: 42px 68px 1fr;
   gap: 10px;
   align-items: start;
 }
 
 .logPhase { color: var(--faint); }
+
+/* Right-aligned so the seconds line up and a phase that suddenly costs 40s is
+   visible as a shape before it is read. */
+.logTime {
+  color: var(--faint);
+  opacity: 0.7;
+  text-align: right;
+}
 
 /* Verdict ────────────────────────────────────────────────────────────────── */
 
@@ -289,9 +389,81 @@
 }
 
 .supported { color: var(--good); }
-.refuted { color: var(--bad); }
+.opposed { color: var(--bad); }
 .mixed { color: var(--warn); }
 .unverifiable { color: var(--muted); }
+
+/* Prior fact-checks and the speaker's record ─────────────────────────────── */
+
+.priorChecks,
+.speaker {
+  margin-top: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.priorHead {
+  font-size: 11px;
+  font-weight: 640;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.priorRow {
+  display: flex;
+  gap: 11px;
+  align-items: baseline;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.priorRow:first-of-type { border-top: 0; }
+.priorRow:hover .priorClaim { color: var(--text); }
+
+/* The publisher's own words for their verdict — "Pants on Fire", "Mostly
+   False". Left as they wrote them rather than mapped onto our vocabulary. */
+.priorRating {
+  flex: none;
+  font-size: 11px;
+  font-weight: 640;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: var(--neutral-soft);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.priorClaimant { color: var(--faint); }
+
+.priorClaim {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.speakerLine {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.speakerNote {
+  margin: 7px 0 0;
+  font-size: 12.5px;
+  color: var(--faint);
+  line-height: 1.5;
+}
 
 /* Sources ────────────────────────────────────────────────────────────────── */
 
@@ -393,6 +565,40 @@
   background: var(--accent-soft);
 }
 
+/* A passage that is on topic but settles nothing. Every cue here is the
+   opposite of the quote above — no fill, dashed rule, muted text, and a label
+   it cannot be read without — because the whole point is that it must never be
+   mistaken for the evidence. */
+.related {
+  display: block;
+  margin: 12px 0 0;
+  padding: 9px 0 9px 13px;
+  border-left: 2px dashed var(--border-strong);
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.55;
+  text-decoration: none;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.related:hover {
+  border-left-color: var(--accent);
+  color: var(--text);
+}
+
+.relatedTag {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 9.5px;
+  font-weight: 640;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* Unquoted on purpose: quotation marks are what the evidence block uses. */
+.relatedText { display: block; }
+
 /* What we know about the outlet. Armando asked for every source to be flagged
    by reliability and bias, so these are proper pills rather than a footnote —
    legible from a demo screen without leaning in. */
@@ -473,6 +679,50 @@
   color: var(--faint);
   font-style: italic;
 }
+
+/* Neither a warning nor a badge of honour — a fact about the article that a
+   reader deserves to see next to the quote taken from it. */
+.correction {
+  margin: 10px 0 0;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: var(--warn-soft);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.correctionTag {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 9.5px;
+  font-weight: 640;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--warn);
+}
+
+/* Sources repeating another source's report. Folded by default: they are the
+   bulk of a long list and none of them counts toward the verdict. */
+
+.repeats {
+  margin: 2px 0 10px;
+}
+
+.repeatsHead {
+  cursor: pointer;
+  list-style: none;
+  padding: 9px 4px;
+  font-size: 12.5px;
+  color: var(--faint);
+  border-top: 1px dashed var(--border-strong);
+  border-bottom: 1px dashed transparent;
+}
+
+.repeatsHead::-webkit-details-marker { display: none; }
+.repeatsHead::before { content: "▸ "; opacity: 0.6; }
+.repeats[open] .repeatsHead::before { content: "▾ "; }
+.repeatsHead:hover { color: var(--muted); }
 
 /* Folded detail ──────────────────────────────────────────────────────────── */
 

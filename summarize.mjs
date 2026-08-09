@@ -1,6 +1,7 @@
 // Aggregates results/<engine>.jsonl into the Probe A comparison table.
 import fs from "node:fs";
 import { loadClaims, originHosts } from "./lib.mjs";
+import { normalizeVerdict } from "./presentation.mjs";
 
 const claims = Object.fromEntries(loadClaims().map((c) => [c.id, c]));
 const files = fs.readdirSync("results").filter((f) => f.endsWith(".jsonl"));
@@ -10,9 +11,11 @@ for (const f of files) {
   const engine = f.replace(".jsonl", "");
   const rows = fs.readFileSync(`results/${f}`, "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l));
   const ok = rows.filter((r) => !r.error && r.verdict);
-  const correct = ok.filter((r) => r.verdict === r.expected);
+  // Normalised on both sides so runs recorded before the refuted→opposed rename
+  // still score against claims.json as it reads today.
+  const correct = ok.filter((r) => normalizeVerdict(r.verdict) === normalizeVerdict(r.expected));
   const corrupted = rows.filter((r) => r.kind === "corrupted");
-  const caught = corrupted.filter((r) => r.verdict === "refuted");
+  const caught = corrupted.filter((r) => normalizeVerdict(r.verdict) === "opposed");
   const freshReal = rows.filter((r) => r.kind === "real" && r.bucket === "fresh");
   const freshUnv = freshReal.filter((r) => r.verdict === "unverifiable");
 
@@ -30,11 +33,11 @@ for (const f of files) {
 
   console.log(`\n== ${engine} (${rows.length} runs, ${errs} errors, ${parseFails} parse-fails) ==`);
   console.log(`  accuracy vs expected: ${correct.length}/${ok.length}`);
-  console.log(`  corrupted claims caught (refuted): ${caught.length}/${corrupted.length}`);
+  console.log(`  corrupted claims caught (opposed): ${caught.length}/${corrupted.length}`);
   console.log(`  fresh real claims marked unverifiable: ${freshUnv.length}/${freshReal.length}`);
   console.log(`  circularity (cited an origin host): ${circular}/${ok.length}`);
   console.log(`  avg latency ${avgLat}ms · avg api-level sources/claim ${avgSrc}`);
-  const misses = ok.filter((r) => r.verdict !== r.expected);
+  const misses = ok.filter((r) => normalizeVerdict(r.verdict) !== normalizeVerdict(r.expected));
   if (misses.length) {
     console.log(`  misses:`);
     for (const m of misses) console.log(`   - ${m.id} (${m.kind}) got ${m.verdict}, expected ${m.expected}`);

@@ -11,7 +11,9 @@ export interface ClaimInput {
 }
 
 export type Stance = "supporting" | "opposing" | "context" | "irrelevant" | "error";
-export type Verdict = "supported" | "refuted" | "mixed" | "unverifiable";
+/** "opposed", not "refuted", so the verdict uses the same word as the section
+ *  of sources that produced it — and as the claim ontology. */
+export type Verdict = "supported" | "opposed" | "mixed" | "unverifiable";
 export type Modality = "x-post" | "forum" | "blog" | "official" | "web";
 
 /** Who is behind a post, as returned by the search arm that found it. */
@@ -68,6 +70,11 @@ export interface Authority {
   tier: AuthorityTier;
   score: number;
   reasons: string[];
+  /** The claim is about this account, and it is verified — primary evidence,
+   *  and for that reason not independent confirmation. */
+  primary?: boolean;
+  /** Handle of the earlier post from this same account. */
+  repeatOf?: string;
   relevance: "domain" | "location" | "both" | "none" | "unknown";
   type: string;
 }
@@ -78,10 +85,18 @@ export interface SourceStance {
   via: string;
   modality: Modality;
   date?: string | null;
+  /** Pre-read ranking: what kind of source, what outlet, how widely cited, how
+   *  close to the event. Decides read order and display order. */
+  score?: number;
   extracted_via: string;
   stance: Stance;
   confidence?: number | null;
+  /** The sentence that carries the evidence — verbatim, and verified to
+   *  actually support or refute the claim on its own. */
   quote?: string | null;
+  /** Shown only when there is no quote: the sentence closest to the claim's
+   *  subject, verbatim, labelled as related and explicitly not as evidence. */
+  related?: string | null;
   content_note?: string | null;
   error?: string;
   account?: PostAccount | null;
@@ -93,8 +108,21 @@ export interface SourceStance {
   duplicateOf?: string;
   /** Set when the duplicate came from the same outlet as its lead. */
   sameOutlet?: boolean;
+  /** Set when a second post came from an account already quoted — the same
+   *  voice saying more, not a second voice agreeing. */
+  sameAccount?: boolean;
   /** Why this source can never count as independent (wire, self-interest). */
   notIndependent?: string;
+  /** Why this source cannot move the verdict even though it is independent —
+   *  blocklisted, low reliability, or a tertiary source like an encyclopaedia.
+   *  It is still shown, ranked and rated. */
+  notCounted?: string;
+  /** Spotted as a reprint from its headline and never read; carries its lead's
+   *  stance and cannot move the verdict. */
+  reprint?: boolean;
+  /** A published correction or retraction notice found on this article. Shown,
+   *  never scored — correcting the record counts in an outlet's favour. */
+  correction?: string | null;
   /** Why a quote was removed: not verbatim, or not actually evidential. */
   quote_dropped?: string;
   /** Set when a non-authoritative post was moved out of supporting/opposing. */
@@ -128,18 +156,54 @@ export interface UnreadSource {
   reason: string;
 }
 
-/** Where the retrieval funnel lost results, so the caps stay auditable. */
+/** Where the retrieval funnel lost results. Nothing is capped any more, so the
+ *  only losses are duplicates, the claim's own outlets, unusable hosts, and
+ *  reprints of a source already on the list. */
 export interface RetrievalFunnel {
   found: number;
   searchErrors: number;
   originFiltered: number;
   duplicates: number;
-  cappedOut: number;
+  /** Kept and shown, but not read separately — they repeat another source. */
+  reprints: number;
   kept: number;
   perArm: Array<{ via: string; kept: number; seen: number }>;
 }
 
+/** Wall-clock for the run. Concurrent stages are each timed in full, so the
+ *  stages can sum to more than `total_ms` — the gap is the overlap. */
+export interface Timings {
+  total_ms: number;
+  stages: Record<string, number>;
+}
+
+/** One published ClaimReview, from an IFCN signatory via Google's index. */
+export interface FactCheck {
+  claim: string | null;
+  claimant: string | null;
+  claimDate: string | null;
+  publisher: string;
+  publisherSite: string | null;
+  url: string | null;
+  title: string | null;
+  rating: string | null;
+  reviewDate: string | null;
+}
+
+/** Who the claim is attributed to, and their checked history. */
+export interface Speaker {
+  name: string;
+  kind: string | null;
+  reviews: FactCheck[];
+  ratings: { false: number; mixed: number; true: number; other: number };
+  error: string | null;
+}
+
 export interface Report {
+  timings: Timings;
+  fact_checks: FactCheck[];
+  fact_checks_error: string | null;
+  speaker: Speaker | null;
   claim_id: string;
   claim: string;
   story_date?: string | null;
@@ -170,8 +234,10 @@ export interface Report {
 }
 
 export interface ProgressEvent {
-  phase: "start" | "retrieval" | "authority" | "extract" | "stance" | "verify" | "rating" | "done";
+  phase: "start" | "retrieval" | "factcheck" | "authority" | "extract" | "stance" | "verify" | "rating" | "done";
   message: string;
+  /** Milliseconds since the check started. */
+  ms: number;
   [key: string]: unknown;
 }
 

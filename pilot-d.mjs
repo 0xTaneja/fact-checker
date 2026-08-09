@@ -36,7 +36,8 @@ console.log(`claim: ${claim.claim}\n`);
 
 const report = await runFactCheck({
   claim, env, engineName, stanceName,
-  onProgress: ({ phase, message }) => console.log(`[${phase}] ${message}`),
+  onProgress: ({ phase, message, ms }) =>
+    console.log(`${String((ms / 1000).toFixed(1)).padStart(6)}s [${phase}] ${message}`),
 });
 
 const outDir = path.join(DIR, "results", "pilot-d");
@@ -73,7 +74,19 @@ if (report.unread.length) {
 }
 
 const r = report.retrieval;
-console.log(`\nretrieval: ${r.found} found → ${r.kept} read (${r.duplicates} dupe, ${r.originFiltered} origin-outlet, ${r.cappedOut} over cap, ${r.searchErrors} search errors)`);
+console.log(`\nretrieval: ${r.found} found → ${r.kept} kept, ${r.kept - r.reprints} read first-hand (${r.duplicates} dupe, ${r.originFiltered} origin-outlet/unusable, ${r.reprints} reprints, ${r.searchErrors} search errors)`);
 console.log(`  ${r.perArm.map((a) => `${a.via} ${a.kept}/${a.seen}`).join("  ")}`);
 if (report.stance_failed.length) console.log(`stance errors: ${report.stance_failed.length}`);
+
+// Concurrent stages are each timed in full, so the work always sums past the
+// wall clock. That ratio is the useful number: it is how much of the run is
+// happening at once, and bars are scaled to the largest stage rather than to
+// the total, which a stage can now exceed several times over.
+const { total_ms, stages } = report.timings;
+const work = Object.values(stages).reduce((a, b) => a + b, 0);
+const widest = Math.max(...Object.values(stages), 1);
+console.log(`\ntiming: ${(total_ms / 1000).toFixed(1)}s wall · ${(work / 1000).toFixed(1)}s of work across stages (${(work / total_ms).toFixed(1)}× overlap)`);
+for (const [name, ms] of Object.entries(stages).sort((a, b) => b[1] - a[1])) {
+  console.log(`  ${name.padEnd(10)} ${String((ms / 1000).toFixed(1)).padStart(6)}s  ${"█".repeat(Math.round((ms / widest) * 30))}`);
+}
 console.log(`saved: results/pilot-d/${claim.id}.json`);

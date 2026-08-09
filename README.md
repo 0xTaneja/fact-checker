@@ -18,7 +18,7 @@ npm run dev             # http://localhost:3000
 ```
 
 Paste a claim, watch the run stream, read the report. The route streams
-progress over SSE because a check takes 2-3 minutes — far past the point where
+progress over SSE because a check takes about a minute — far past the point where
 a plain request looks hung.
 
 ### Deploying to Vercel
@@ -52,7 +52,7 @@ what was really consulted, not just what the model says.
   × age bucket (fresh ≈ this week / old ≈ months), each with its story date and
   origin source URLs (for circularity checks). Expected: `supported`.
 - 5 corrupted variants (inverted layoffs→expansion, 2GW→20GW, $58.6B→$5.86B,
-  unopposed→contested, Visa→Mastercard). Expected: `refuted`. An engine that
+  unopposed→contested, Visa→Mastercard). Expected: `opposed`. An engine that
   can't catch these is useless.
 
 ### Run
@@ -73,7 +73,7 @@ re-run (delete the jsonl to redo). Full per-claim output prints every source.
 
 - accuracy vs expected verdict
 - corrupted-claim catch rate (the key quality signal)
-- fresh-claim discipline (unverifiable ≠ refuted)
+- fresh-claim discipline (unverifiable ≠ opposed)
 - circularity: how often the engine cited the claim's own origin outlets
   (Claude gets `blocked_domains` = origin hosts — the only engine with real
   domain controls; others are instructed in-prompt only)
@@ -115,7 +115,7 @@ site: fallback], Bright Data blogs/google SERP, SEC EDGAR + Federal Register
 [+ CourtListener with token]) → Tavily/fetch/Oxylabs extraction → Gemini
 Flash stance per source (attributed-claim rule) → supporting[]/opposing[]/
 context[] + engine-vs-evidence disagreement flag. Reports in `results/pilot-d/<id>.json`.
-Smoke-tested: corrupt-79 (13/0 opposing, both verdicts refuted), real-60 (11
+Smoke-tested: corrupt-79 (13/0 opposing, both verdicts opposed), real-60 (11
 supporting incl. the court opinion PDF + @CaSupremeCourt tweet as context;
 lone stance error tripped the review flag as designed).
 

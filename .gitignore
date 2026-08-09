@@ -13,3 +13,6 @@ data/idiap-mbfc.csv
 data/iffy.json
 data/ifcn.txt
 data/wikidata-outlets.json
+
+# Ad-hoc QA runs — throwaway debug output, unlike the benchmark reports beside them.
+results/pilot-d/adhoc-*.json

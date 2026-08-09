@@ -19,56 +19,64 @@ export function keywordQuery(claim, max = 9) {
   return picked.join(" ");
 }
 
+// The two queries an arm makes are independent, so they go together rather than
+// one after the other. Only Brave stays serial below, and only because its free
+// tier allows one request per second.
 export async function tavily(claim, env) {
   if (!env.TAVILY_API_KEY) return null;
-  const out = [];
-  for (const opts of [{ topic: "news" }, {}]) {
+  const search = async (opts) => {
     const res = await fetch("https://api.tavily.com/search", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.TAVILY_API_KEY}` },
       body: JSON.stringify({ query: claim.claim.slice(0, 380), search_depth: "advanced", max_results: 10, ...opts }),
       signal: AbortSignal.timeout(40_000),
     });
-    if (!res.ok) { out.push({ error: `tavily ${res.status}: ${(await res.text()).slice(0, 150)}` }); continue; }
+    if (!res.ok) return [{ error: `tavily ${res.status}: ${(await res.text()).slice(0, 150)}` }];
     const body = await res.json();
-    for (const r of body.results ?? []) out.push({ url: r.url, title: r.title, snippet: r.content?.slice(0, 200), date: r.published_date, via: opts.topic ? "tavily:news" : "tavily:web" });
-  }
-  return out;
+    return (body.results ?? []).map((r) => ({
+      url: r.url, title: r.title, snippet: r.content?.slice(0, 200), date: r.published_date,
+      via: opts.topic ? "tavily:news" : "tavily:web",
+    }));
+  };
+  return (await Promise.all([search({ topic: "news" }), search({})])).flat();
 }
 
 export async function exa(claim, env) {
   if (!env.EXA_API_KEY) return null;
-  const out = [];
-  // "tweet" category removed by Exa (2026) — X coverage comes from xsearch.
-  for (const cat of [null, "personal site"]) {
+  const search = async (cat) => {
     const res = await fetch("https://api.exa.ai/search", {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-api-key": env.EXA_API_KEY },
       body: JSON.stringify({ query: claim.claim.slice(0, 380), numResults: 10, type: "auto", ...(cat ? { category: cat } : {}) }),
       signal: AbortSignal.timeout(40_000),
     });
-    if (!res.ok) { out.push({ error: `exa[${cat ?? "web"}] ${res.status}: ${(await res.text()).slice(0, 150)}` }); continue; }
+    if (!res.ok) return [{ error: `exa[${cat ?? "web"}] ${res.status}: ${(await res.text()).slice(0, 150)}` }];
     const body = await res.json();
-    for (const r of body.results ?? []) out.push({ url: r.url, title: r.title, date: r.publishedDate, via: `exa:${cat ?? "web"}` });
-  }
-  return out;
+    return (body.results ?? []).map((r) => ({ url: r.url, title: r.title, date: r.publishedDate, via: `exa:${cat ?? "web"}` }));
+  };
+  // "tweet" category removed by Exa (2026) — X coverage comes from xsearch.
+  return (await Promise.all([search(null), search("personal site")])).flat();
 }
 
+// Serial, unlike the arms above: the free tier allows one request per second.
 export async function brave(claim, env) {
   if (!env.BRAVE_API_KEY) return null;
   const q = encodeURIComponent(keywordQuery(claim.claim));
-  const out = [];
-  for (const [path, pick, via] of [
+  const endpoints = [
     ["web/search", (b) => b.web?.results, "brave:web"],
     ["news/search", (b) => b.results, "brave:news"],
-  ]) {
+  ];
+  const out = [];
+  for (const [i, [path, pick, via]] of endpoints.entries()) {
+    // Spaced before the call rather than after it, so the last request does not
+    // leave a second of dead time behind it.
+    if (i > 0) await new Promise((r) => setTimeout(r, 1100));
     const res = await fetch(`https://api.search.brave.com/res/v1/${path}?q=${q}&count=10`, {
       headers: { "X-Subscription-Token": env.BRAVE_API_KEY, Accept: "application/json" },
       signal: AbortSignal.timeout(30_000),
     });
     if (!res.ok) { out.push({ error: `${via} ${res.status}: ${(await res.text()).slice(0, 150)}` }); continue; }
     for (const r of pick(await res.json()) ?? []) out.push({ url: r.url, title: r.title, snippet: r.description?.slice(0, 200), date: r.age ?? r.page_age, via });
-    await new Promise((r) => setTimeout(r, 1100)); // free tier: 1 req/s
   }
   return out;
 }
@@ -121,17 +129,16 @@ export async function xsearch(claim, env) {
   const loose = keywordQuery(claim.claim, 3);
   if (loose && !queries.includes(loose)) queries.push(loose);
 
-  const out = [];
-  for (const q of queries) {
+  const search = async (q) => {
     const res = await fetch(`https://api.twitterapi.io/twitter/tweet/advanced_search?query=${encodeURIComponent(q + window)}&queryType=Latest`, {
       headers: { "X-API-Key": env.TWITTERAPI_IO_KEY, Accept: "application/json" },
       signal: AbortSignal.timeout(30_000),
     });
-    if (!res.ok) { out.push({ error: `xsearch ${res.status}: ${(await res.text()).slice(0, 150)}` }); continue; }
+    if (!res.ok) return [{ error: `xsearch ${res.status}: ${(await res.text()).slice(0, 150)}` }];
     const body = await res.json();
-    for (const t of (body.tweets ?? []).slice(0, 12)) {
+    return (body.tweets ?? []).slice(0, 12).map((t) => {
       const a = t.author ?? {};
-      out.push({
+      return {
         url: `https://x.com/${a.userName ?? "i"}/status/${t.id}`,
         title: `@${a.userName ?? "?"}: ${String(t.text ?? "").slice(0, 160)}`,
         date: t.createdAt,
@@ -150,10 +157,11 @@ export async function xsearch(claim, env) {
           isAutomated: a.isAutomated === true,
           createdAt: a.createdAt ?? null,
         },
-      });
-    }
-  }
-  return out;
+      };
+    });
+  };
+
+  return (await Promise.all(queries.map(search))).flat();
 }
 
 // ── Bright Data SERP (same Direct API + zone news-worker uses) ──────────────
@@ -268,21 +276,185 @@ export async function gserp(claim, env) {
   return brightSerp(keywordQuery(claim.claim, 8), env, "brightdata:google");
 }
 
+// ── Professional fact-checks (ClaimReview) ──────────────────────────────────
+
+/**
+ * What the professionals already concluded.
+ *
+ * Google's Fact Check Tools API indexes ClaimReview markup published by IFCN
+ * signatories — PolitiFact, FactCheck.org, AFP Factuel, Full Fact, Snopes and
+ * the rest. Two uses, the same endpoint:
+ *
+ *   by claim text  has anyone already ruled on this exact claim
+ *   by claimant    every claim by this speaker that a fact-checker reviewed —
+ *                  which is a track record, sourced externally, needing no
+ *                  database of our own
+ *
+ * Errors are returned rather than swallowed. An empty fact-check section has to
+ * mean "nobody has checked this", and a disabled API returning nothing quietly
+ * would say the same thing while meaning something else entirely.
+ */
+async function claimReviewSearch(query, env, { pageSize = 10, publisher = null } = {}) {
+  if (!env.FACTCHECK_API_KEY) return { error: "no FACTCHECK_API_KEY configured" };
+  if (!query?.trim()) return { reviews: [] };
+  const params = new URLSearchParams({
+    query: query.slice(0, 200), languageCode: "en",
+    pageSize: String(pageSize), key: env.FACTCHECK_API_KEY,
+    ...(publisher ? { reviewPublisherSiteFilter: publisher } : {}),
+  });
+  try {
+    const res = await fetch(`https://factchecktools.googleapis.com/v1alpha1/claims:search?${params}`, {
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (!res.ok) {
+      const body = await res.text().catch(() => "");
+      const reason = (() => {
+        try { return JSON.parse(body).error?.message; } catch { return null; }
+      })();
+      return { error: `fact-check API ${res.status}${reason ? `: ${reason.slice(0, 120)}` : ""}` };
+    }
+    const claims = (await res.json()).claims ?? [];
+    const reviews = claims.flatMap((c) => (c.claimReview ?? []).map((r) => ({
+      claim: c.text ?? null,
+      claimant: c.claimant ?? null,
+      claimDate: c.claimDate ?? null,
+      publisher: r.publisher?.name ?? r.publisher?.site ?? "unknown",
+      publisherSite: r.publisher?.site ?? null,
+      url: r.url ?? null,
+      title: r.title ?? null,
+      rating: r.textualRating ?? null,
+      reviewDate: r.reviewDate ?? null,
+    })));
+    return { reviews };
+  } catch (e) {
+    return { error: `fact-check search failed (${String(e?.message ?? e).slice(0, 60)})` };
+  }
+}
+
+/** Existing professional rulings on this claim. */
+export function factchecks(claim, env) {
+  return claimReviewSearch(keywordQuery(claim.claim, 7), env, { pageSize: 10 });
+}
+
+/**
+ * Fact-checkers that record WHO made the claim.
+ *
+ * Most do not. The ClaimReview `claimant` field is optional and the majority
+ * fill it with wherever a claim spread — measured across a Trump query, Snopes,
+ * AP, Lead Stories and USA Today returned "x.com", "facebook.com" or nothing at
+ * all, while these three name the person 8, 10 and 10 times out of 10.
+ *
+ * A general search is useless for this: it matches claim text, so it returns
+ * everything written *about* someone rather than everything *by* them. On the
+ * same query it found one usable row in twenty.
+ */
+const SPEAKER_INDEXED = ["politifact.com", "factcheck.org", "washingtonpost.com"];
+
+/**
+ * A speaker's checked history — Armando's discourse integrity, as far as it can
+ * be built without recording anything ourselves. It is only ever what other
+ * fact-checkers have published, which is both its strength (independent of us)
+ * and its limit: silent about anyone they have never covered, and heavily
+ * weighted toward US politics, because that is who these three cover.
+ */
+export async function speakerRecord(speaker, env) {
+  const results = await Promise.all(
+    SPEAKER_INDEXED.map((publisher) => claimReviewSearch(speaker, env, { pageSize: 20, publisher })),
+  );
+  const failed = results.find((r) => r.error);
+  const seen = new Set();
+  const reviews = results
+    .flatMap((r) => r.reviews ?? [])
+    .filter((r) => r.url && !seen.has(r.url) && seen.add(r.url));
+  // Every publisher failing is an outage worth reporting; one failing is not.
+  return reviews.length || !failed ? { reviews } : { error: failed.error, reviews: [] };
+}
+
+// ── Wikipedia references arm — keyless ──────────────────────────────────────
+
+/**
+ * Links Wikipedia keeps for its own machinery rather than as citations.
+ *
+ * Two families: the encyclopaedia's own infrastructure, and the library
+ * authority files that hang off every article about an institution — ISNI, VIAF,
+ * Library of Congress identifiers. Both are metadata about the subject, never
+ * reporting on it, and an article about a court is mostly made of them.
+ */
+const NOT_A_CITATION = new RegExp([
+  "(^|\\.)(wikimedia|wikidata|wikisource|wiktionary|mediawiki)\\.org",
+  "toolforge\\.org|geohack",
+  "worldcat\\.org|isbnsearch|jstor\\.org/stable/\\d+$",
+  "^https?://(dx\\.)?doi\\.|doi\\.org",
+  "isni\\.org|viaf\\.org|id\\.loc\\.gov|d-nb\\.info|catalogue\\.bnf\\.fr|trove\\.nla\\.gov\\.au",
+  "collections\\.yale\\.edu|legislink\\.org",
+  "archive\\.org/(details|search)",
+].join("|"), "i");
+
+/**
+ * The sources Wikipedia's editors chose, not Wikipedia itself.
+ *
+ * An article's reference list is a human-curated bibliography on that subject —
+ * on average a better candidate pool than a search engine's first page, and it
+ * reaches primary documents (agency statements, filings) that keyword search
+ * buries. We are using Wikipedia's editors as a search engine, never as a
+ * witness: the encyclopaedia article itself is a tertiary source and is held to
+ * context by the pipeline.
+ *
+ * Worth least on the freshest claims, which is where it costs least too — a
+ * ruling from three days ago has no article, so the search simply returns
+ * nothing.
+ */
+export async function wikirefs(claim, env, { articles = 2, perArticle = 20 } = {}) {
+  const api = "https://en.wikipedia.org/w/api.php";
+  const opts = { headers: { "User-Agent": "geo-fact-check (dev@geobrowser.io)" }, signal: AbortSignal.timeout(20_000) };
+  try {
+    // The whole claim, not extracted keywords. Wikipedia's search reads natural
+    // language well, and the keyword soup matched the wrong article entirely:
+    // on a ballroom ruling it found the court's own page and returned its
+    // library catalogue entries.
+    const found = await fetch(
+      `${api}?action=query&list=search&format=json&srlimit=${articles}&srsearch=${encodeURIComponent(claim.claim.slice(0, 300))}`,
+      opts,
+    );
+    if (!found.ok) return [{ error: `wikirefs ${found.status}` }];
+    const titles = ((await found.json()).query?.search ?? []).map((r) => r.title);
+    if (!titles.length) return [];
+
+    const perTitle = await Promise.all(titles.map(async (title) => {
+      const res = await fetch(
+        `${api}?action=query&prop=extlinks&format=json&ellimit=500&titles=${encodeURIComponent(title)}`,
+        opts,
+      );
+      if (!res.ok) return [];
+      const page = Object.values((await res.json()).query?.pages ?? {})[0] ?? {};
+      return (page.extlinks ?? [])
+        .map((l) => l["*"])
+        .filter((u) => /^https?:\/\//.test(u ?? "") && !NOT_A_CITATION.test(u))
+        .slice(0, perArticle)
+        .map((url) => ({ url, title: `Cited by Wikipedia: ${title}`, via: "wikipedia:refs" }));
+    }));
+    return perTitle.flat();
+  } catch (e) {
+    return [{ error: `wikirefs failed (${String(e?.message ?? e).slice(0, 60)})` }];
+  }
+}
+
 // ── Primary documents arm — all free/keyless (coverage-audit gap #2) ────────
 export async function docs(claim, env) {
   const q = keywordQuery(claim.claim, 5);
-  const out = [];
+
   // SEC EDGAR full-text search (keyless, needs User-Agent). Multi-term AND
   // over-filters — query the two most distinctive entities separately.
   const entities = distinctivePhrases(claim.claim, 2).filter((p) => !/^[\d$,.%]+/.test(p));
-  for (const entity of entities.length ? entities : [q]) {
+  const edgar = async (entity) => {
     try {
       const res = await fetch(`https://efts.sec.gov/LATEST/search-index?q=${encodeURIComponent(entity.includes(" ") ? `"${entity}"` : entity)}&hits=4`, {
         headers: { "User-Agent": "geo-fact-check probe (contact: dev@geobrowser.io)" },
         signal: AbortSignal.timeout(25_000),
       });
-      if (!res.ok) continue;
+      if (!res.ok) return [];
       const body = await res.json();
+      const out = [];
       for (const h of (body.hits?.hits ?? []).slice(0, 3)) {
         const s = h._source ?? {};
         const [adsh, file] = String(h._id ?? "").split(":");
@@ -294,34 +466,44 @@ export async function docs(claim, env) {
           date: s.file_date, via: "docs:edgar",
         });
       }
-    } catch {}
-  }
+      return out;
+    } catch { return []; }
+  };
+
   // Federal Register (keyless)
-  try {
-    const res = await fetch(`https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=${encodeURIComponent(q)}&per_page=5&order=relevance`, {
-      signal: AbortSignal.timeout(25_000),
-    });
-    if (res.ok) {
+  const fedreg = async () => {
+    try {
+      const res = await fetch(`https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=${encodeURIComponent(q)}&per_page=5&order=relevance`, {
+        signal: AbortSignal.timeout(25_000),
+      });
+      if (!res.ok) return [];
       const body = await res.json();
-      for (const d of (body.results ?? []).slice(0, 5)) {
-        out.push({ url: d.html_url, title: `FedReg ${d.type}: ${String(d.title ?? "").slice(0, 100)}`, date: d.publication_date, via: "docs:fedreg" });
-      }
-    }
-  } catch {}
+      return (body.results ?? []).slice(0, 5).map((d) => ({
+        url: d.html_url, title: `FedReg ${d.type}: ${String(d.title ?? "").slice(0, 100)}`,
+        date: d.publication_date, via: "docs:fedreg",
+      }));
+    } catch { return []; }
+  };
+
   // CourtListener v4 (free token, optional)
-  if (env.COURTLISTENER_TOKEN) {
+  const courts = async () => {
+    if (!env.COURTLISTENER_TOKEN) return [];
     try {
       const res = await fetch(`https://www.courtlistener.com/api/rest/v4/search/?q=${encodeURIComponent(q)}&type=o&order_by=score%20desc`, {
         headers: { Authorization: `Token ${env.COURTLISTENER_TOKEN}` },
         signal: AbortSignal.timeout(25_000),
       });
-      if (res.ok) {
-        const body = await res.json();
-        for (const r of (body.results ?? []).slice(0, 4)) {
-          out.push({ url: `https://www.courtlistener.com${r.absolute_url}`, title: `Court: ${String(r.caseName ?? "").slice(0, 100)}`, date: r.dateFiled, via: "docs:courtlistener" });
-        }
-      }
-    } catch {}
-  }
-  return out;
+      if (!res.ok) return [];
+      const body = await res.json();
+      return (body.results ?? []).slice(0, 4).map((r) => ({
+        url: `https://www.courtlistener.com${r.absolute_url}`,
+        title: `Court: ${String(r.caseName ?? "").slice(0, 100)}`,
+        date: r.dateFiled, via: "docs:courtlistener",
+      }));
+    } catch { return []; }
+  };
+
+  // Three different registries with nothing to say to each other.
+  const lookups = [...(entities.length ? entities : [q]).map((e) => edgar(e)), fedreg(), courts()];
+  return (await Promise.all(lookups)).flat();
 }
