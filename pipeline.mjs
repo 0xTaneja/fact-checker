@@ -13,11 +13,11 @@
 import { parseJson, originHosts, resolveRedirect, unblockerFetch, geminiJson } from "./lib.mjs";
 import { host, modality } from "./presentation.mjs";
 import { assessAccounts } from "./authority.mjs";
-import { rateOutlet, needsBiasEstimate } from "./ratings.mjs";
+import { rateOutlet, needsBiasEstimate, registrable } from "./ratings.mjs";
 import { readTrustSignals, estimateBias } from "./trust-signals.mjs";
 import {
   tavily, exa, brave, xsearch, reddit, blogs, gserp, wikirefs,
-  factchecks, speakerRecord, docs as docsArm,
+  factchecks, speakerRecord, xProfile, docs as docsArm,
 } from "./retrievers.mjs";
 // Statically imported, not `await import(expr)` — a bundler cannot resolve a
 // dynamic specifier, and the web route is bundled.
@@ -741,6 +741,141 @@ Respond with ONLY:
   return { name: String(name).slice(0, 80), kind: reply.kind ?? null };
 }
 
+// ── What the claim is about ─────────────────────────────────────────────────
+
+/**
+ * The entities a claim turns on, the thing at issue, and the kind of event.
+ *
+ * A report that opens with "supported, 6 sources" tells a reader nothing about
+ * *what* was supported. On a claim about a liquidation on Hyperliquid's SK Hynix
+ * perpetual market, a reader who has not been following it needs to know which
+ * exchange, which instrument, which company, and where each of those speaks for
+ * itself. Those primary pages are not evidence — an exchange's own post-mortem
+ * is an interested party — which is exactly why they belong in Extra context.
+ *
+ * The site and handle here are the model's suggestion and nothing more. Both are
+ * checked against the real world before a reader sees them, because a confident
+ * wrong link under an official-looking heading is worse than no link.
+ */
+export async function extractInvolved(claimText, env) {
+  const reply = await geminiJson(
+    `CLAIM: "${claimText}"
+
+Identify what this claim is about, for a reader who has never heard of any of it.
+
+"entities": the named organisations, companies, exchanges, institutions, agencies
+or people the claim actually turns on — the ones a reader would want to look up.
+Two to four, most central first. Skip anything merely mentioned in passing.
+
+For each, give the domain of its official website and its X handle ONLY if you
+actually know them. Both are verified before a reader sees them and a wrong guess
+is silently discarded, so a null costs nothing and a guess buys nothing.
+
+"product": the specific market, instrument, token, product, filing or document at
+issue, if the claim turns on one. Null otherwise.
+"incident": what kind of event this is, as a short noun phrase — "liquidation
+event on a perpetual futures market", "merger announcement", "court ruling".
+
+Respond with ONLY:
+{"entities":[{"name":"...","kind":"company|exchange|institution|government|project|person","role":"under 12 words: why it is in this claim","site":"example.com or null","x":"handle or null"}],"product":"... or null","incident":"... or null"}`,
+    env,
+    { maxOutputTokens: 2048 },
+  );
+  if (!reply || reply.error) return null;
+  const entities = (Array.isArray(reply.entities) ? reply.entities : [])
+    .filter((e) => e?.name && String(e.name).length > 1)
+    .slice(0, 4)
+    .map((e) => ({
+      name: String(e.name).slice(0, 60),
+      kind: String(e.kind ?? "").slice(0, 20) || null,
+      role: e.role ? String(e.role).slice(0, 90) : null,
+      site: e.site && e.site !== "null" ? String(e.site).replace(/^https?:\/\//, "").replace(/\/.*$/, "") : null,
+      x: e.x && e.x !== "null" ? String(e.x).replace(/^@/, "") : null,
+    }));
+  const text = (v) => (v && v !== "null" ? String(v).slice(0, 120) : null);
+  if (!entities.length && !text(reply.incident)) return null;
+  return { entities, product: text(reply.product), incident: text(reply.incident) };
+}
+
+/**
+ * Does this domain spell the entity's name? skhynix.com for SK Hynix,
+ * hyperliquid.xyz for Hyperliquid. True of most official domains, and it
+ * settles them without a request.
+ */
+function domainNamesEntity(domain, name) {
+  const flat = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, "");
+  const label = flat(String(domain).split(".")[0]);
+  const n = flat(name);
+  if (!label || !n) return false;
+  if (label.includes(n)) return true;
+  // Acronym domains are common for institutions: sec.gov, imf.org, bbc.co.uk.
+  // Matched exactly, because a bare substring test lets a three-letter label
+  // pass on any name that happens to contain it — "sec" inside "Second".
+  const initials = String(name).toLowerCase().split(/[^a-z0-9]+/)
+    .filter((w) => w && !["and", "of", "the", "for", "de", "du"].includes(w))
+    .map((w) => w[0]).join("");
+  if (label === initials) return true;
+  return n.includes(label) && label.length >= 5;
+}
+
+/**
+ * Turn the model's suggestions into links that are known to exist.
+ *
+ * Three routes to a primary page, in descending order of how much they prove:
+ *   - the entity's own page among what the search arms already returned, which
+ *     is free and is proof the page exists and is about this claim;
+ *   - its homepage, fetched and confirmed to mention the entity by name;
+ *   - its X account, looked up by handle and confirmed to be real.
+ *
+ * The homepage fetch is the same one the outlet ratings make, so on any entity
+ * that also appeared as a source it costs nothing.
+ */
+async function resolveInvolved(about, candidates, env) {
+  if (!about?.entities?.length) return about;
+
+  const byDomain = new Map();
+  for (const c of candidates) {
+    const d = registrable(host(c.url));
+    if (d && !byDomain.has(d)) byDomain.set(d, c);
+  }
+
+  const entities = await Promise.all(about.entities.map(async (e) => {
+    const domain = e.site ? registrable(e.site) : null;
+
+    const [siteOk, profile] = await Promise.all([
+      // Free first: a domain that spells the name out is its own proof, and most
+      // official domains do. Only the ones that do not are worth a fetch, and
+      // then the whole name has to appear — matching the first word alone let
+      // "SK Hynix" pass on any page containing "risk" or "task".
+      !domain ? Promise.resolve(false)
+        : domainNamesEntity(domain, e.name) ? Promise.resolve(true)
+          : readTrustSignals(`https://${domain}/`, env)
+            .then((s) => Boolean(s?.checked && s.text?.toLowerCase().includes(e.name.toLowerCase())))
+            .catch(() => false),
+      e.x ? xProfile(e.x, env).catch(() => null) : Promise.resolve(null),
+    ]);
+
+    // Their own page among what the arms already returned: their words on this
+    // matter, and free. Only counted once the domain is known to be theirs.
+    const own = siteOk && domain ? byDomain.get(domain) : null;
+
+    return {
+      name: e.name,
+      kind: e.kind,
+      role: e.role,
+      site: siteOk && domain ? `https://${domain}/` : null,
+      x: profile,
+      // A page on their own domain that the search returned: sometimes a
+      // post-mortem, sometimes the product page for the thing at issue. Either
+      // way an interested party, and labelled as one.
+      statement: own ? { url: own.url, title: own.title ?? null } : null,
+    };
+  }));
+
+  // An entity we could not link to anywhere is a name we cannot stand behind.
+  return { ...about, entities: entities.filter((e) => e.site || e.x || e.statement) };
+}
+
 /**
  * Ratings grouped into something a reader can take in at a glance.
  *
@@ -848,6 +983,11 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
     return { ...who, reviews: mine, ratings: summariseRatings(mine), error: found?.error ?? null };
   })();
 
+  // What the claim is about. Started here so the model call overlaps retrieval;
+  // the links it suggests can only be checked once the candidates are in, so
+  // resolving happens further down.
+  const aboutReady = clock.time("about", () => extractInvolved(claim.claim, env)).catch(() => null);
+
   // Started, not awaited. Measured at 45s on one claim and 20s on another, and
   // for that whole time the candidate list is already in hand — every arm
   // finishes inside 7s. Nothing before the report needs the engine's opinion,
@@ -923,6 +1063,13 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
   // one we read, and the rest hang off it.
   candidates = markReprints(candidates);
   funnel.reprints = candidates.filter((c) => c.reprintOf).length;
+
+  // Detached like everything else that nothing downstream waits on: at most one
+  // homepage fetch and one profile lookup per entity, all four in parallel, and
+  // the homepage is the same fetch the outlet ratings already make.
+  const involvedReady = aboutReady
+    .then((about) => (about ? clock.time("about", () => resolveInvolved(about, candidates, env)) : null))
+    .catch(() => null);
 
   const retrieval = {
     ...funnel,
@@ -1245,6 +1392,10 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
      *  their claims before. Null for claims about the world rather than about
      *  what somebody said. */
     speaker: await speakerReady,
+    /** What the claim turns on: the entities, the instrument at issue, and the
+     *  kind of event — each entity with the pages where it speaks for itself.
+     *  Primary and interested, so it heads Extra context rather than evidence. */
+    about: await involvedReady,
     one_sided: oneSided,
     stance_model: stanceName,
     supporting: groups.supporting,

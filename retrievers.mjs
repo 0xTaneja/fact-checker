@@ -164,6 +164,39 @@ export async function xsearch(claim, env) {
   return (await Promise.all(queries.map(search))).flat();
 }
 
+/**
+ * One X account, looked up by handle.
+ *
+ * Used to *verify* a handle rather than to discover one. A model asked for an
+ * organisation's account will produce a plausible handle whether or not it
+ * exists, and a wrong link on an official-looking card is worse than no link,
+ * so nothing is shown until this confirms the account is real and reports who
+ * it actually is.
+ */
+export async function xProfile(handle, env) {
+  const clean = String(handle ?? "").replace(/^@/, "").trim();
+  if (!env.TWITTERAPI_IO_KEY || !/^[A-Za-z0-9_]{1,15}$/.test(clean)) return null;
+  try {
+    const res = await fetch(`https://api.twitterapi.io/twitter/user/info?userName=${encodeURIComponent(clean)}`, {
+      headers: { "X-API-Key": env.TWITTERAPI_IO_KEY, Accept: "application/json" },
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (!res.ok) return null;
+    const d = (await res.json())?.data ?? {};
+    if (!d.userName) return null;
+    return {
+      handle: d.userName,
+      name: d.name ?? null,
+      followers: Number(d.followers ?? 0),
+      isVerified: d.isVerified === true,
+      isBlueVerified: d.isBlueVerified === true,
+      url: `https://x.com/${d.userName}`,
+    };
+  } catch {
+    return null;
+  }
+}
+
 // ── Bright Data SERP (same Direct API + zone news-worker uses) ──────────────
 // Google SERP parsed to JSON via brd_json=1; powers the reddit and blog arms
 // and a general organic arm (covers the Brave/Serper role).

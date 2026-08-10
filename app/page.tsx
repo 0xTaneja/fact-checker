@@ -1,11 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { ProgressEvent, Report, SourceStance, Verdict } from "../pipeline.mjs";
+import type { About, ProgressEvent, Report, SourceStance, Verdict } from "../pipeline.mjs";
 // Value imports come from presentation.mjs, never pipeline.mjs — the latter
 // imports undici and would follow this component into the browser bundle.
 import {
-  authorityLabel, finalVerdict, formatReach, quoteLink, sortSources, sourceType,
+  authorityLabel, finalVerdict, formatFollowers, formatReach, quoteLink, sortSources, sourceType,
 } from "../presentation.mjs";
 // Type only: the module itself carries GraphQL query strings that have no
 // business in a browser bundle, and the server sends the display label with
@@ -488,21 +488,111 @@ function ReportView({ report }: { report: Report }) {
 
       {verdict === "opposed" ? [opposing, supporting] : [supporting, opposing]}
 
-      {report.context.length > 0 && (
-        <details className={styles.details}>
-          <summary className={styles.summary}>
-            Extra context
-            <span className={styles.groupCount}>{report.context.length}</span>
-          </summary>
-          <p className={styles.detailsNote}>
-            Relevant background that neither confirms nor contradicts the claim.
-          </p>
-          {sortSources(report.context).map((s) => (
-            <SourceCard key={s.url} source={s} kind="Context" />
-          ))}
-        </details>
+      {(report.context.length > 0 || report.about) && (
+        <section className={styles.contextSection}>
+          <h2 className={styles.contextHead}>Extra context</h2>
+
+          {/* What the claim is about, kept out of the fold. The background
+              sources below are worth a click; knowing what any of this refers
+              to is not optional reading. */}
+          {report.about && <AboutBlock about={report.about} report={report} />}
+
+          {report.context.length > 0 && (
+            <details className={styles.details}>
+              <summary className={styles.summary}>
+                Background sources
+                <span className={styles.groupCount}>{report.context.length}</span>
+              </summary>
+              <p className={styles.detailsNote}>
+                Relevant background that neither confirms nor contradicts the claim.
+              </p>
+              {sortSources(report.context).map((s) => (
+                <SourceCard key={s.url} source={s} kind="Context" />
+              ))}
+            </details>
+          )}
+        </section>
       )}
     </section>
+  );
+}
+
+/**
+ * What the claim is about, as opposed to whether it is true: the event, the
+ * instrument at issue, why it was classified as it was, and the parties, each
+ * linked to where it speaks for itself.
+ *
+ * These pages are deliberately not evidence. An exchange's own account of an
+ * incident on its own exchange is an interested party, which is why this heads
+ * Extra context rather than the source list.
+ */
+function AboutBlock({ about, report }: { about: About; report: Report }) {
+  const counting = (g: SourceStance[]) => g.filter((s) => s.independent !== false && !s.notCounted).length;
+  const sup = counting(report.supporting);
+  const opp = counting(report.opposing);
+
+  const why =
+    report.evidence_verdict === "unverifiable"
+      ? `Classified unverifiable: ${sup + opp === 0 ? "no independent source settles it either way" : "too little independent evidence to decide"}.`
+      : report.evidence_verdict === "mixed"
+        ? `Classified mixed: ${sup} independent sources support it and ${opp} oppose it, too even a split to call.`
+        : `Classified ${report.evidence_verdict}: ${sup} independent sources support it, ${opp} oppose it.`;
+
+  return (
+    <div className={styles.about}>
+      {(about.incident || about.product) && (
+        <p className={styles.aboutLine}>
+          {about.incident && <>This is a <strong>{about.incident}</strong></>}
+          {about.incident && about.product ? ", concerning " : about.product ? <>This concerns </> : null}
+          {about.product && <strong>{about.product}</strong>}.
+        </p>
+      )}
+      <p className={styles.aboutWhy}>{why}</p>
+
+      {about.entities.length > 0 && (
+        <>
+          <div className={styles.priorHead}>Who and what is involved</div>
+          <div className={styles.involvedGrid}>
+            {about.entities.map((e) => (
+              <div key={e.name} className={styles.involved}>
+                <div className={styles.involvedTop}>
+                  <span className={styles.involvedName}>{e.name}</span>
+                  {e.kind && <span className={styles.involvedKind}>{e.kind}</span>}
+                </div>
+                {e.role && <p className={styles.involvedRole}>{e.role}</p>}
+                <div className={styles.involvedLinks}>
+                  {e.site && (
+                    <a className={styles.involvedLink} href={e.site} target="_blank" rel="noreferrer">
+                      Official site
+                    </a>
+                  )}
+                  {e.x && (
+                    <a className={styles.involvedLink} href={e.x.url} target="_blank" rel="noreferrer">
+                      @{e.x.handle}
+                      <span className={styles.involvedMeta}>
+                        {formatFollowers(e.x.followers)}
+                        {e.x.isVerified ? " · verified" : ""}
+                      </span>
+                    </a>
+                  )}
+                  {/* Sometimes a post-mortem, sometimes the product page for
+                      the thing at issue. Worded to be true of both. */}
+                  {e.statement && (
+                    <a className={styles.involvedLink} href={e.statement.url} target="_blank" rel="noreferrer">
+                      Their page on this
+                    </a>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className={styles.detailsNote}>
+            Primary pages from the parties themselves. Useful for understanding what happened,
+            and not counted as evidence: each has an interest in it.
+          </p>
+        </>
+      )}
+    </div>
   );
 }
 

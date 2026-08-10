@@ -199,11 +199,37 @@ export interface Speaker {
   error: string | null;
 }
 
+/** One organisation or person the claim turns on, with the pages where it
+ *  speaks for itself. Every link here has been confirmed to exist. */
+export interface InvolvedEntity {
+  name: string;
+  kind: string | null;
+  /** Why it is in this claim, in a few words. */
+  role: string | null;
+  /** Its homepage, only when the page was fetched and names the entity. */
+  site: string | null;
+  /** Its X account, only when the handle resolved to a real profile. */
+  x: { handle: string; name: string | null; followers: number; isVerified: boolean; isBlueVerified: boolean; url: string } | null;
+  /** A page on its own domain that the search arms returned: its own words on
+   *  this matter. An interested party, and shown as one. */
+  statement: { url: string; title: string | null } | null;
+}
+
+/** What the claim is about, as opposed to whether it is true. */
+export interface About {
+  entities: InvolvedEntity[];
+  /** The market, instrument, filing or product at issue. */
+  product: string | null;
+  /** The kind of event, as a short noun phrase. */
+  incident: string | null;
+}
+
 export interface Report {
   timings: Timings;
   fact_checks: FactCheck[];
   fact_checks_error: string | null;
   speaker: Speaker | null;
+  about: About | null;
   claim_id: string;
   claim: string;
   story_date?: string | null;
