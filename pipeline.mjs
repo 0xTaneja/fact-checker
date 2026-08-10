@@ -992,7 +992,23 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
   // for that whole time the candidate list is already in hand — every arm
   // finishes inside 7s. Nothing before the report needs the engine's opinion,
   // so waiting for it here left the pipeline idle for half a minute.
-  const engineReady = clock.time("engine", () => checkClaim(claim, env))
+  // If the primary engine returns an error rather than a verdict, the other one
+  // answers instead. The engines are interchangeable by design — same prompt,
+  // same shape out — so this costs a second call only on the failure path.
+  const engineWithFallback = async () => {
+    const primary = await checkClaim(claim, env);
+    if (!primary?.error) return primary;
+    const other = engineName === "claude" ? checkWithGemini : checkWithClaude;
+    const haveKey = engineName === "claude" ? env.GEMINI_API_KEY : env.ANTHROPIC_API_KEY;
+    if (!haveKey) return primary;
+    say("start", `${engineName} could not answer — asking ${engineName === "claude" ? "gemini" : "claude"} instead`);
+    const backup = await other(claim, env).catch((e) => ({ error: String(e).slice(0, 200) }));
+    // Keep the original error if the fallback fails too: two errors are more
+    // informative than the second one alone.
+    return backup?.error ? primary : { ...backup, fell_back_from: engineName };
+  };
+
+  const engineReady = clock.time("engine", engineWithFallback)
     .catch((e) => ({ error: String(e).slice(0, 200) }));
 
   const [tavR, exaR, braveR, xR, redditR, blogR, gserpR, wikiR, docsR, priorChecks] = await clock.time(
@@ -1109,7 +1125,36 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
 
   const readSlot = limiter(READ_CONCURRENCY);
   const modelSlot = limiter(MODEL_CONCURRENCY);
-  const classify = stanceName === "haiku" ? stanceHaiku : stanceGemini;
+
+  // Falling back to Anthropic when Gemini stops answering.
+  //
+  // This is the stage that would ruin a run. The engine failing costs a second
+  // opinion; the stance classifier failing costs everything, because every
+  // source comes back `stance: "error"`, nothing lands in supporting or
+  // opposing, and the report renders "unverifiable" with a hundred sources on
+  // screen. That is worse than an error message, because it looks like a
+  // finding. Not hypothetical either: two Gemini keys in a sibling project hit
+  // "exceeded its monthly spending cap" today.
+  //
+  // geminiJson already retries 429s and 5xxs, so this is for the hard failures
+  // retrying cannot fix: quota gone, key revoked, model withdrawn. After three
+  // consecutive failures the whole run switches over rather than paying a dead
+  // call before every fallback.
+  const GEMINI_FAILURE_LIMIT = 3;
+  let geminiFailures = 0;
+  let geminiDown = false;
+
+  const classify = async (c, pair, e) => {
+    if (stanceName === "haiku" || geminiDown) return stanceHaiku(c, pair, e);
+    const out = await stanceGemini(c, pair, e);
+    if (out?.stance !== "error") { geminiFailures = 0; return out; }
+    if (++geminiFailures >= GEMINI_FAILURE_LIMIT && !geminiDown) {
+      geminiDown = true;
+      say("stance", "Gemini is not answering — switching the rest of this run to Claude");
+    }
+    // This source falls back too, so a failure costs a retry rather than a gap.
+    return env.ANTHROPIC_API_KEY ? stanceHaiku(c, pair, e) : out;
+  };
 
   // Started, not awaited. The gate is a single model call and only the posts
   // depend on it, so the web sources read and get judged while it runs. Posts
