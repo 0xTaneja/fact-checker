@@ -92,8 +92,15 @@ export function reliabilityLabel(score) {
  * deliberately unopinionated 55: an outlet nobody has reviewed is not thereby
  * suspect, and this must never read as an accusation.
  */
-function computeReliability({ rank, blocklisted, ifcnVerified, tier, signals, official, platform }) {
+function computeReliability({ rank, blocklisted, ifcnVerified, tier, signals, official, platform, wikiConsensus }) {
   if (blocklisted) return { score: 15, why: ["listed as an unreliable source"] };
+  // "Deprecated" is Wikipedia's strongest finding — an RfC concluded the source
+  // is generally unreliable and should not be used. "Blacklisted" is excluded
+  // here on purpose: per Wikipedia's own legend it flags link-spam abuse, not
+  // a reliability judgment, so it says nothing this formula should act on.
+  if (wikiConsensus === "deprecated") {
+    return { score: 15, why: ["Wikipedia editors have deprecated this source (RfC consensus)"] };
+  }
 
   // A government or court site publishing about its own procedures is a primary
   // source, and nothing else here measures that.
@@ -106,6 +113,9 @@ function computeReliability({ rank, blocklisted, ifcnVerified, tier, signals, of
 
   if (tier === 1) { score += 20; why.push("tier 1 outlet"); }
   else if (tier === 2) { score += 10; why.push("tier 2 outlet"); }
+
+  if (wikiConsensus === "generally-reliable") { score += 8; why.push("Wikipedia editors consider this generally reliable"); }
+  else if (wikiConsensus === "generally-unreliable") { score -= 8; why.push("Wikipedia editors consider this generally unreliable"); }
 
   // Reddit, X and Wikipedia sit in the global top 100, which says everything
   // about the platform and nothing about the person who posted. Borrowing that
@@ -173,6 +183,7 @@ export function rateOutlet(url, { signals, estimated } = {}) {
         rank, blocklisted: rated.blocklisted, ifcnVerified: rated.ifcnVerified, tier, signals,
         official: kind === "official",
         platform: kind === "x-post" || kind === "forum" || /^(en\.)?wikipedia\.org$/.test(hostname),
+        wikiConsensus: rated.wikiConsensus,
       }),
       basis: COMPUTED, from: null,
     };
@@ -198,6 +209,7 @@ export function rateOutlet(url, { signals, estimated } = {}) {
     mediaType: rated.mediaType ?? null,
     blocklisted: Boolean(rated.blocklisted),
     ifcnVerified: Boolean(rated.ifcnVerified),
+    wikiConsensus: rated.wikiConsensus ?? null,
   };
 }
 

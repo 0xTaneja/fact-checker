@@ -29,6 +29,9 @@ const SOURCES = {
   iffy: "https://opensheet.elk.sh/1ck1_FZC-97uDLIlvRJDTrGqBk0FuDe9yHkluROgpGS8/Iffy-news",
   // CC0. Verified fact-checking organisations.
   ifcn: "https://raw.githubusercontent.com/IFCN/verified-signatories/main/list",
+  // CC BY-SA 4.0. Community reliability consensus, one status per outlet —
+  // the seven subpages of Wikipedia:Reliable sources/Perennial sources.
+  wikiRsp: "https://en.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&page=",
   // CC BY 3.0. Link-graph authority for ~1M domains — the only free signal
   // that reaches the long tail no human rater covers.
   majestic: "https://downloads.majestic.com/majestic_million.csv",
@@ -76,6 +79,69 @@ function splitCsv(line) {
   return out;
 }
 
+/**
+ * Wikipedia's own reliability consensus, one status per domain: generally
+ * reliable / no consensus / generally unreliable / deprecated / blacklisted.
+ * Derived from repeated, closed noticeboard discussions rather than one
+ * editorial team's criteria — a different kind of signal from idiap/MBFC, and
+ * one that reaches outlets MBFC has never reviewed.
+ *
+ * The list lives across seven subpages (…/Perennial_sources/1 through /7);
+ * each row carries a `class="s-<code>"` status marker and a
+ * `{{WP:RSPUSES|domain1|domain2|…}}` template naming the domains it covers.
+ */
+const RSP_STATUS = { gr: "generally-reliable", nc: "no-consensus", gu: "generally-unreliable", d: "deprecated", bl: "blacklisted" };
+// Best → worst. Some domains (Fox News, Bloomberg, Forbes, the Guardian, ~7%
+// of the list) carry more than one row, because Wikipedia's own reliability
+// verdict is topic-conditional ("politics and science" vs. everything else).
+// We have no way to tell what topic a given article is about, so we take the
+// most cautious status across a domain's rows rather than whichever row
+// happened to be parsed last — silently picking by document order produced
+// wrong results in testing. `blacklisted` is spam, not reliability (see the
+// deprecated-only short-circuit below), so it's ranked but excluded when a
+// non-blacklist status exists for the same domain.
+const RSP_SEVERITY = { "generally-reliable": 0, "no-consensus": 1, "generally-unreliable": 2, deprecated: 3, blacklisted: 4 };
+
+async function fetchWikiRsp(cache) {
+  const perDomain = new Map(); // domain -> Set<status>
+  for (let i = 1; i <= 7; i++) {
+    const page = `Wikipedia:Reliable sources/Perennial sources/${i}`;
+    const cachePath = path.join(cache, `wiki-rsp-${i}.wikitext`);
+    let wikitext;
+    if (fs.existsSync(cachePath)) {
+      wikitext = fs.readFileSync(cachePath, "utf8");
+    } else {
+      const res = await fetch(SOURCES.wikiRsp + encodeURIComponent(page), {
+        headers: { "User-Agent": "geo-fact-check (dev@geobrowser.io)" },
+        signal: AbortSignal.timeout(30_000),
+      });
+      if (!res.ok) throw new Error(`wiki-rsp ${res.status} on subpage ${i}`);
+      wikitext = (await res.json()).parse?.wikitext?.["*"] ?? "";
+      fs.writeFileSync(cachePath, wikitext);
+    }
+    const rowRe = /\|- class="s-(\w+)"[^\n]*\n([\s\S]*?)(?=\n\|-|\n\|\})/g;
+    let m;
+    while ((m = rowRe.exec(wikitext))) {
+      const status = RSP_STATUS[m[1]];
+      if (!status) continue;
+      const usesMatch = m[2].match(/\{\{WP:RSPUSES\|([^}]*)\}\}/);
+      if (!usesMatch) continue;
+      for (const d of usesMatch[1].split("|").map((s) => norm(s)).filter(Boolean)) {
+        if (!perDomain.has(d)) perDomain.set(d, new Set());
+        perDomain.get(d).add(status);
+      }
+    }
+  }
+
+  const out = new Map();
+  for (const [domain, statuses] of perDomain) {
+    const nonSpam = [...statuses].filter((s) => s !== "blacklisted");
+    const pool = nonSpam.length ? nonSpam : [...statuses];
+    out.set(domain, pool.reduce((worst, s) => (RSP_SEVERITY[s] > RSP_SEVERITY[worst] ? s : worst)));
+  }
+  return out;
+}
+
 async function main() {
   fs.mkdirSync(DATA, { recursive: true });
   const cache = process.env.RATINGS_CACHE_DIR || DATA;
@@ -119,6 +185,11 @@ async function main() {
     ifcnRows++;
   }
   console.log(`  ifcn       ${ifcnRows} rows`);
+
+  // ── Wikipedia RSP (CC BY-SA 4.0): community reliability consensus ─────────
+  const wikiRsp = await fetchWikiRsp(cache);
+  for (const [domain, status] of wikiRsp) upsert(domain, { wikiConsensus: status, wikiConsensusFrom: "wikipedia-rsp" });
+  console.log(`  wiki-rsp   ${wikiRsp.size} rows`);
 
   // ── Wikidata (CC0): who owns the outlet ───────────────────────────────────
   // Political alignment is a dead end here — only 403 of 168,000 news-outlet
@@ -171,7 +242,7 @@ async function main() {
   fs.writeFileSync(out, JSON.stringify({
     builtFrom: Object.keys(SOURCES),
     licences: {
-      idiap: "Apache-2.0", iffy: "MIT", ifcn: "CC0", majestic: "CC BY 3.0",
+      idiap: "Apache-2.0", iffy: "MIT", ifcn: "CC0", majestic: "CC BY 3.0", wikiRsp: "CC BY-SA 4.0",
     },
     outlets: table,
   }));

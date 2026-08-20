@@ -52,9 +52,15 @@ to bottom shows what was happening when, not a queue.
 
 ### 1. `retrieval` — find candidates
 
-Nine arms fire at once: Tavily (news + web), Brave (news + web), Exa (web +
+Ten arms fire at once: Tavily (news + web), Brave (news + web), Exa (web +
 personal sites), twitterapi.io (X), Reddit, Bright Data blogs, Bright Data
-Google SERP, SEC EDGAR / Federal Register / CourtListener.
+Google SERP, SEC EDGAR / Federal Register / CourtListener, and a Wikipedia
+citations arm (`wikirefs`) that follows the external links on the two closest
+Wikipedia articles. Alongside them, **not as a candidate to be read** — the
+Google Fact Check Tools API (`factchecks`) looks up whether a professional,
+IFCN-affiliated fact-checker has already published a ClaimReview verdict on
+this claim, and if so shows it as itself next to our own working, not folded
+into the evidence count.
 
 Then four filters, all counted in the run log so nothing vanishes silently:
 
@@ -129,10 +135,12 @@ ourselves rather than leaving the card blank.
 | signal | effect |
 |---|---|
 | on the Iffy blocklist | → **15**, stop |
+| Wikipedia editors deprecated it (RfC consensus) | → **15**, stop |
 | government / court / regulator site | → **90**, stop |
 | X, Reddit, Wikipedia | → **50**, stop ("depends on the post, not the platform") |
 | IFCN-verified fact-checker | +20 |
 | our tier 1 / tier 2 outlet | +20 / +10 |
+| Wikipedia editors call it generally reliable / unreliable | +8 / −8 |
 | authority rank (log-scaled) | +20 at the top → 0 at the tail |
 | outside the top million domains | −8 |
 | publishes a corrections policy | +8 |
@@ -151,12 +159,25 @@ Three fixes worth knowing about, all from things that actually appeared:
   corrections policy. Official sources now short-circuit to 90.
 - **Subdomains** inherit the parent (`ir.amd.com` → `amd.com`) instead of
   silently going unrated.
+- **Wikipedia's own verdict is sometimes topic-conditional** — Fox News alone
+  has three separate rows (general / politics & science / talk shows), and
+  ~7% of the ~640 domains it covers carry more than one status. We can't tell
+  what topic a given article is about, so we take the most cautious status
+  across a domain's rows rather than whichever row a naive parse happened to
+  read last — the difference between the two was measured on Fox News
+  (no-consensus vs. generally-unreliable) before the fix.
 
 **Where reliability comes from:** idiap (Apache-2.0) · Iffy Index blocklist
-(MIT, 2,005 domains) · IFCN signatories (CC0, 137) · Wikidata owner/country
-(CC0, 10,560) · Majestic top-million authority rank (CC BY 3.0) · our own
-3-tier list vendored from `news-worker/lib/news-outlets.ts` (28 tier-1, 77
-tier-2). 34,753 outlets total, ~9 MB, rebuilt with `npm run refresh-ratings`.
+(MIT, 2,005 domains) · IFCN signatories (CC0, 137) · Wikipedia Reliable
+Sources/Perennial Sources (CC BY-SA 4.0, ~640 domains — a different kind of
+signal from the rest: repeated, closed community discussions rather than one
+rater's criteria, reaching outlets no commercial rater has ever reviewed) ·
+Wikidata owner/country (CC0, 10,560) · Majestic top-million authority rank
+(CC BY 3.0) · our own 3-tier list vendored from `news-worker/lib/news-outlets.ts`
+(28 tier-1, 90 tier-2 — 13 lean-right/right outlets added 2026-08-20 to correct
+a tier-2 skew that was silently under-scoring reputable right-leaning outlets
+relative to left-leaning peers of similar idiap-rated factual accuracy).
+35,101 outlets total, rebuilt with `npm run refresh-ratings`.
 
 **We did not buy the $10/mo MBFC licence** — measured, and idiap covers *exactly
 the same 40%* of our real outlets as the 8,756-row unlicensed MBFC dump. The

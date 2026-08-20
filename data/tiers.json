@@ -1,5 +1,5 @@
 {
- "note": "Outlet reputation tiers. Vendored copy — the two repos deploy separately so this cannot be imported. Tier 3 is the default for anything absent. This is the ONLY source here that covers crypto/AI trade press; no commercial rater does.",
+ "note": "Outlet reputation tiers. Vendored copy — the two repos deploy separately so this cannot be imported. Tier 3 is the default for anything absent. This is the ONLY source here that covers crypto/AI trade press; no commercial rater does. 2026-08-20: added 13 lean-right/right outlets to tier2 (nypost, washingtonexaminer, dailywire, nationalreview, reason, thedispatch, city-journal, americanaffairsjournal, christianitytoday, barrons, breakingdefense, realclearpolitics, freebeacon) — idiap/MBFC-rated factual>=50, cross-checked against the Iffy blocklist. Tier2 previously had 1 right-leaning outlet (Fox News) against ~24 left/lean-left, which silently penalized right-leaning outlets' computed reliability score relative to equally-reputable left-leaning peers.",
  "copiedFrom": "news-worker lib/news-outlets.ts @ feat/inject-urls-async-pipeline (not yet on main)",
  "tier1": [
   "reuters.com",
@@ -108,6 +108,19 @@
   "thedefiant.io",
   "unchainedcrypto.com",
   "u.today",
-  "bankless.com"
+  "bankless.com",
+  "nypost.com",
+  "washingtonexaminer.com",
+  "dailywire.com",
+  "nationalreview.com",
+  "reason.com",
+  "thedispatch.com",
+  "city-journal.org",
+  "americanaffairsjournal.org",
+  "christianitytoday.com",
+  "barrons.com",
+  "breakingdefense.com",
+  "realclearpolitics.com",
+  "freebeacon.com"
  ]
 }

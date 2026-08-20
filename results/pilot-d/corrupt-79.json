@@ -1,14 +1,24 @@
 {
  "timings": {
-  "total_ms": 51233,
+  "total_ms": 56578,
   "stages": {
-   "engine": 18557,
-   "retrieval": 18557,
-   "rating": 157029,
-   "extract": 16664,
-   "stance": 114601,
-   "authority": 15459,
-   "verify": 38048
+   "arm:wikipedia": 850,
+   "arm:brave": 2252,
+   "arm:docs": 2741,
+   "arm:x": 3345,
+   "arm:exa": 3675,
+   "about": 7194,
+   "arm:tavily": 6477,
+   "arm:reddit": 7332,
+   "arm:blogs": 8889,
+   "arm:google": 9293,
+   "retrieval": 9306,
+   "extract": 135217,
+   "rating": 278952,
+   "stance": 274807,
+   "verify": 122150,
+   "engine": 37462,
+   "authority": 39310
   }
  },
  "claim_id": "corrupt-79",
@@ -20,73 +30,219 @@
   "model": "gemini-3-flash-preview",
   "verdict": "opposed",
   "confidence": 1,
-  "rationale": "Independent evidence from official press releases and news reports confirms that Visa, not Mastercard, signed a definitive agreement to acquire BioCatch for $2.4 billion on August 3, 2026. While the claim correctly identifies the sellers as funds advised by Permira and other shareholders, it incorrectly identifies the purchaser.",
+  "rationale": "Independent official press releases from Visa, BioCatch, and Permira, as well as numerous news reports, confirm that Visa signed a definitive agreement to acquire BioCatch for $2.4 billion on August 3, 2026. Mastercard is frequently mentioned in these reports as a competitor that recently acquired Recorded Future, but it is not the purchaser of BioCatch.",
   "sources": [
    {
-    "url": "https://www.businesswire.com/news/home/20260803308119/en/",
-    "title": "Visa to Acquire BioCatch",
+    "url": "https://www.biocatch.com/press-releases/visa-to-acquire-biocatch",
+    "title": "Visa to acquire BioCatch",
     "type": "official",
     "stance": "opposing",
-    "note": "Official press release via Business Wire stating Visa (NYSE: V) signed a definitive agreement to acquire BioCatch for $2.4 billion in cash."
+    "note": "Official press release from BioCatch announcing it has signed a definitive agreement to be acquired by Visa for $2.4 billion."
    },
    {
-    "url": "https://www.permira.com/news-and-insights/news/permira-agrees-sale-of-biocatch-to-visa/",
+    "url": "https://www.permira.com/news-and-insights/announcements/permira-agrees-sale-of-biocatch-to-visa/",
     "title": "Permira Agrees Sale of BioCatch To Visa",
     "type": "official",
     "stance": "opposing",
     "note": "Official announcement from Permira confirming the sale of its investment in BioCatch to Visa."
    },
    {
-    "url": "https://www.biocatch.com/press-releases/visa-to-acquire-biocatch",
-    "title": "Visa to acquire BioCatch",
+    "url": "https://investor.visa.com/news/news-details/2026/Visa-to-Acquire-BioCatch/default.aspx",
+    "title": "Visa to Acquire BioCatch - Visa - Investor Relations",
     "type": "official",
     "stance": "opposing",
-    "note": "BioCatch's official press release confirming the acquisition agreement with Visa."
+    "note": "Visa's official investor relations page confirming the definitive agreement to acquire BioCatch from Permira and other shareholders."
    },
    {
-    "url": "https://www.reuters.com/business/finance/visa-beefs-up-cybersecurity-offerings-with-24-billion-biocatch-deal-2026-08-03/",
-    "title": "Visa beefs up cybersecurity offerings with $2.4 billion BioCatch deal",
+    "url": "https://www.paymentsdive.com/news/visa-biocatch-acquisition-fraud-prevention-ai/723145/",
+    "title": "Visa to buy BioCatch for $2.4B | Payments Dive",
     "type": "news",
     "stance": "opposing",
-    "note": "Reuters report confirming Visa as the buyer in the $2.4 billion deal for BioCatch."
+    "note": "News report detailing Visa's $2.4 billion acquisition of BioCatch to bolster its AI-driven fraud prevention capabilities."
    },
    {
-    "url": "https://www.jpost.com/business-and-innovation/tech-and-start-ups/article-813567",
-    "title": "Visa's $2.4b. BioCatch deal targets AI-powered bank fraud",
-    "type": "news",
+    "url": "https://www.businesswire.com/news/home/20260803308119/en/Visa-to-Acquire-BioCatch",
+    "title": "Visa to Acquire BioCatch - Nasdaq",
+    "type": "official",
     "stance": "opposing",
-    "note": "The Jerusalem Post reports on Visa's acquisition of the Tel Aviv-based anti-fraud firm."
+    "note": "Business Wire release distributed via Nasdaq confirming Visa as the purchaser of BioCatch."
    },
    {
-    "url": "https://www.paymentsdive.com/news/visa-to-buy-biocatch-2-4b-fraud-prevention-permira/723145/",
-    "title": "Visa to buy BioCatch for $2.4B",
+    "url": "https://www.fintechmagazine.com/articles/how-visa-enhances-fraud-prevention-by-leveraging-biocatch",
+    "title": "How Visa Enhances Fraud Prevention by Leveraging BioCatch | FinTech Magazine",
     "type": "news",
-    "stance": "opposing",
-    "note": "Payments Dive article confirming Visa's plan to purchase the Israeli firm from Permira and other shareholders."
+    "stance": "context",
+    "note": "Provides context on the acquisition race, mentioning Mastercard's 2024 acquisition of Recorded Future while confirming Visa is the buyer of BioCatch."
    }
   ]
  },
  "evidence_verdict": "opposed",
  "disagreement": false,
+ "fact_checks": [],
+ "fact_checks_error": "no FACTCHECK_API_KEY configured",
+ "speaker": null,
+ "about": {
+  "entities": [
+   {
+    "name": "Mastercard",
+    "kind": "company",
+    "role": "Global payment processor acquiring a majority stake in BioCatch.",
+    "site": "https://mastercard.com/",
+    "x": {
+     "handle": "Mastercard",
+     "name": "Mastercard",
+     "followers": 491914,
+     "isVerified": false,
+     "isBlueVerified": false,
+     "url": "https://x.com/Mastercard"
+    },
+    "statement": null
+   },
+   {
+    "name": "BioCatch",
+    "kind": "company",
+    "role": "Behavioral biometrics company being acquired by Mastercard.",
+    "site": "https://biocatch.com/",
+    "x": {
+     "handle": "BioCatch",
+     "name": "BioCatch",
+     "followers": 1572,
+     "isVerified": false,
+     "isBlueVerified": true,
+     "url": "https://x.com/BioCatch"
+    },
+    "statement": {
+     "url": "https://www.biocatch.com/press-release/biocatch-to-join-visa",
+     "title": "Visa to acquire BioCatch"
+    }
+   },
+   {
+    "name": "Permira",
+    "kind": "company",
+    "role": "Private equity firm selling its majority stake in BioCatch.",
+    "site": "https://permira.com/",
+    "x": {
+     "handle": "Permira",
+     "name": "Victoria",
+     "followers": 5,
+     "isVerified": false,
+     "isBlueVerified": false,
+     "url": "https://x.com/Permira"
+    },
+    "statement": {
+     "url": "https://www.permira.com/news-and-insights/announcements/permira-agrees-sale-of-biocatch-to-visa/",
+     "title": "Permira Agrees Sale of BioCatch To Visa"
+    }
+   }
+  ],
+  "product": null,
+  "incident": "corporate acquisition"
+ },
  "one_sided": null,
  "stance_model": "gemini",
  "supporting": [],
  "opposing": [
   {
-   "url": "https://uk.finance.yahoo.com/video/visa-buy-fraud-prevention-firm-170146491.html",
-   "title": "Visa to Buy Fraud-Prevention Firm BioCatch for $2.4 Billion",
+   "url": "https://www.reuters.com/legal/transactional/visa-buy-fraud-intelligence-provider-biocatch-24-billion-2026-08-03",
+   "title": "Visa beefs up cybersecurity offerings with $2.4 billion BioCatch deal",
    "via": "tavily:news",
    "modality": "web",
-   "date": "Tue, 04 Aug 2026 16:00:00 GMT",
-   "extracted_via": "tavily",
+   "date": "Mon, 03 Aug 2026 12:34:52 GMT",
+   "score": 78,
+   "extracted_via": "oxylabs",
    "account": null,
    "authority": null,
+   "correction": null,
    "stance": "opposing",
    "confidence": 1,
-   "quote": "Visa Inc. struck a deal to buy BioCatch, which uses artificial intelligence to detect fraud, for $2.4 billion in cash.",
+   "quote": null,
+   "related": "Visa beefs up cybersecurity offerings with $2.4 billion BioCatch deal",
+   "content_note": null,
+   "quote_dropped": "not found verbatim in the source",
+   "outlet": {
+    "domain": "reuters.com",
+    "reliability": {
+     "score": 95,
+     "basis": "rated",
+     "from": "mbfc",
+     "why": [],
+     "label": "High"
+    },
+    "bias": {
+     "label": "center",
+     "basis": "rated",
+     "from": "mbfc"
+    },
+    "tier": 1,
+    "authorityRank": 97,
+    "country": "united kingdom",
+    "owner": "Thomson Reuters",
+    "mediaType": "news agency",
+    "blocklisted": false,
+    "ifcnVerified": false,
+    "wikiConsensus": "generally-reliable"
+   },
+   "independent": true
+  },
+  {
+   "url": "https://markets.ft.com/data/announce/detail?dockey=600-202608030830BIZWIRE_USPRX____20260803_BW308119-1",
+   "title": "Visa to Acquire BioCatch – Company Announcement - FT.com",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-08-03T00:00:00.000Z",
+   "score": 75.1,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "correction": null,
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Visa (NYSE: V) today announced it has signed a definitive agreement to acquire BioCatch, a leading provider of behavioral-first, multi-signal fraud intelligence, from funds advised by Permira and other shareholders for $2.4 billion in cash.",
+   "related": "Visa (NYSE: V) today announced it has signed a definitive agreement to acquire BioCatch, a leading provider of behavioral-first, multi-signal fraud intelligence, from funds advised by Permira and other shareholders for $2.4 billion in cash.",
    "content_note": null,
    "outlet": {
-    "domain": "uk.finance.yahoo.com",
+    "domain": "markets.ft.com",
+    "reliability": {
+     "score": 85,
+     "basis": "rated",
+     "from": "mbfc",
+     "why": [],
+     "label": "High"
+    },
+    "bias": {
+     "label": "center",
+     "basis": "rated",
+     "from": "mbfc"
+    },
+    "tier": 1,
+    "authorityRank": 186,
+    "country": "united kingdom",
+    "owner": null,
+    "mediaType": "newspaper",
+    "blocklisted": false,
+    "ifcnVerified": false,
+    "wikiConsensus": "generally-reliable"
+   },
+   "independent": true
+  },
+  {
+   "url": "https://finance.yahoo.com/technology/ai/articles/visa-acquire-fraud-detection-firm-135840511.html",
+   "title": "Visa to acquire fraud detection firm BioCatch for $2.4 billion",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-08-03T00:00:00.000Z",
+   "score": 49.4,
+   "extracted_via": "oxylabs",
+   "account": null,
+   "authority": null,
+   "correction": null,
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Visa is buying the Israeli firm from funds advised by Permira and other shareholders.",
+   "related": "Visa agreed to acquire BioCatch, an AI-powered fraud detection company, for $2.4 billion in cash, the payments company announced Monday.",
+   "content_note": null,
+   "outlet": {
+    "domain": "finance.yahoo.com",
     "reliability": {
      "score": 85,
      "basis": "rated",
@@ -100,12 +256,139 @@
      "from": "mbfc"
     },
     "tier": 3,
-    "authorityRank": 49,
+    "authorityRank": 286,
     "country": "usa",
     "owner": null,
     "mediaType": "website",
     "blocklisted": false,
-    "ifcnVerified": false
+    "ifcnVerified": false,
+    "wikiConsensus": null
+   },
+   "independent": true
+  },
+  {
+   "url": "https://cryptobriefing.com/visa-acquire-biocatch-2b-cash",
+   "title": "Visa to acquire BioCatch for up to $2.4B in cash, doubling down on fraud prevention",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Mon, 03 Aug 2026 12:44:36 GMT",
+   "score": 49,
+   "extracted_via": "oxylabs",
+   "account": null,
+   "authority": null,
+   "correction": null,
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Visa to acquire BioCatch for up to $2.4B in cash, doubling down on fraud prevention",
+   "related": "Visa to acquire BioCatch for up to $2.4B in cash, doubling down on fraud prevention",
+   "content_note": null,
+   "outlet": {
+    "domain": "cryptobriefing.com",
+    "reliability": {
+     "score": 67,
+     "why": [
+      "tier 2 outlet",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 2,
+    "authorityRank": 10099,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false,
+    "wikiConsensus": null
+   },
+   "independent": true
+  },
+  {
+   "url": "https://qz.com/visa-biocatch-acquisition-fraud-detection-080326",
+   "title": "Visa to acquire fraud detection firm BioCatch for $2.4 billion",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Mon, 03 Aug 2026 13:58:40 GMT",
+   "score": 48.3,
+   "extracted_via": "not read",
+   "account": null,
+   "authority": null,
+   "stance": "opposing",
+   "quote": null,
+   "content_note": null,
+   "independent": false,
+   "duplicateOf": "finance.yahoo.com",
+   "sameOutlet": false,
+   "reprint": true,
+   "outlet": {
+    "domain": "qz.com",
+    "reliability": {
+     "score": 85,
+     "basis": "rated",
+     "from": "mbfc",
+     "why": [],
+     "label": "High"
+    },
+    "bias": {
+     "label": "lean-left",
+     "basis": "rated",
+     "from": "mbfc"
+    },
+    "tier": 3,
+    "authorityRank": 584,
+    "country": "usa",
+    "owner": null,
+    "mediaType": "website",
+    "blocklisted": false,
+    "ifcnVerified": false,
+    "wikiConsensus": null
+   }
+  },
+  {
+   "url": "https://www.timesofisrael.com/visa-to-buy-israeli-cyber-firm-for-2-4-billion-to-fight-ai-driven-scams/",
+   "title": "Visa to buy Israeli cyber firm for $2.4 billion to fight AI-driven scams | The Times of Israel",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-08-03T00:00:00.000Z",
+   "score": 47.3,
+   "extracted_via": "oxylabs",
+   "account": null,
+   "authority": null,
+   "correction": null,
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Visa said it is acquiring BioCatch from London-based private equity firm Permira and other investors.",
+   "related": "Credit-card giant Visa Inc. has agreed to buy Israeli online fraud and financial crime detection provider BioCatch for $2.4 billion to bolster its cybersecurity tools and protect consumers and institutions from the growing threat of AI-driven account takeovers and scams.",
+   "content_note": null,
+   "outlet": {
+    "domain": "timesofisrael.com",
+    "reliability": {
+     "score": 85,
+     "basis": "rated",
+     "from": "mbfc",
+     "why": [],
+     "label": "High"
+    },
+    "bias": {
+     "label": "lean-left",
+     "basis": "rated",
+     "from": "mbfc"
+    },
+    "tier": 3,
+    "authorityRank": 1114,
+    "country": "israel",
+    "owner": null,
+    "mediaType": "website",
+    "blocklisted": false,
+    "ifcnVerified": false,
+    "wikiConsensus": "generally-reliable"
    },
    "independent": true
   },
@@ -115,14 +398,16 @@
    "via": "tavily:news",
    "modality": "web",
    "date": "Tue, 04 Aug 2026 18:09:14 GMT",
-   "extracted_via": "tavily",
+   "score": 47,
+   "extracted_via": "fetch",
    "account": null,
    "authority": null,
+   "correction": null,
    "stance": "opposing",
    "confidence": 1,
-   "quote": null,
+   "quote": "Visa Inc. struck a deal to buy BioCatch, which uses artificial intelligence to detect fraud, for $2.4 billion in cash.",
+   "related": "The company is purchasing BioCatch from funds advised by Permira and other shareholders, and the transaction is expected to close in the fiscal second quarter of 2027, according to a statement Monday.",
    "content_note": null,
-   "quote_dropped": "not found verbatim in the source",
    "outlet": {
     "domain": "mercurynews.com",
     "reliability": {
@@ -143,33 +428,39 @@
     "owner": "Bay Area News Group",
     "mediaType": "newspaper",
     "blocklisted": false,
-    "ifcnVerified": false
+    "ifcnVerified": false,
+    "wikiConsensus": null
    },
    "independent": true
   },
   {
-   "url": "https://fxnewsgroup.com/forex-news/payments/visa-to-acquire-biocatch-for-2-4bn-in-cash",
-   "title": "Visa to acquire BioCatch for $2.4bn in cash - FX News Group",
-   "via": "tavily:news",
+   "url": "https://en.globes.co.il/en/article-ourcrowd-earns-200m-from-biocatch-exit-1001551636",
+   "title": "OurCrowd earns $200m from BioCatch exit - Globes",
+   "via": "exa:personal site",
    "modality": "web",
-   "date": "Mon, 03 Aug 2026 13:11:48 GMT",
-   "extracted_via": "tavily",
+   "date": "2026-08-06T13:04:32.000Z",
+   "score": 45.6,
+   "extracted_via": "fetch",
    "account": null,
    "authority": null,
+   "correction": null,
    "stance": "opposing",
    "confidence": 1,
-   "quote": "Visa Inc (NYSE:V) today announced it has signed a definitive agreement to acquire BioCatch, a provider of behavioral-first, multi-signal fraud intelligence, from funds advised by Permira and other shareholders for $2.4 billion in cash.",
+   "quote": null,
+   "related": "Visa buys Israeli fraud prevention co BioCatch for $2.4b",
    "content_note": null,
+   "quote_dropped": "not found verbatim in the source",
    "outlet": {
-    "domain": "fxnewsgroup.com",
+    "domain": "en.globes.co.il",
     "reliability": {
-     "score": 53,
+     "score": 78,
      "why": [
+      "verified fact-checking organisation",
       "no corrections policy or ownership disclosure found"
      ],
      "basis": "computed",
      "from": null,
-     "label": "Medium"
+     "label": "High"
     },
     "bias": {
      "label": null,
@@ -177,35 +468,38 @@
      "from": null
     },
     "tier": 3,
-    "authorityRank": 127271,
+    "authorityRank": 6612,
     "country": null,
     "owner": null,
     "mediaType": null,
     "blocklisted": false,
-    "ifcnVerified": false
+    "ifcnVerified": true,
+    "wikiConsensus": null
    },
-   "independent": false,
-   "duplicateOf": "investor.visa.com",
-   "sameOutlet": false
+   "independent": true
   },
   {
-   "url": "https://investor.visa.com/news/news-details/2026/Visa-to-Acquire-BioCatch/default.aspx",
-   "title": "Visa - Visa to Acquire BioCatch",
-   "via": "tavily:web",
+   "url": "https://www.tradingview.com/symbols/NYSE-V",
+   "title": "Visa Stock Price and Chart — NYSE:V - TradingView",
+   "via": "tavily:news",
    "modality": "web",
-   "extracted_via": "tavily",
+   "date": "Thu, 06 Aug 2026 07:44:42 GMT",
+   "score": 40.5,
+   "extracted_via": "fetch",
    "account": null,
    "authority": null,
+   "correction": null,
    "stance": "opposing",
    "confidence": 1,
-   "quote": "Visa (NYSE: V) today announced it has signed a definitive agreement to acquire BioCatch, a leading provider of behavioral-first, multi-signal fraud intelligence, from funds advised by Permira and other shareholders for $2.4 billion in cash.",
+   "quote": "Visa (NYSE: V) has agreed to acquire Israeli behavioral biometrics firm BioCatch for $2.4 billion in cash.",
+   "related": "Visa (NYSE: V) has agreed to acquire Israeli behavioral biometrics firm BioCatch for $2.4 billion in cash.",
    "content_note": null,
    "outlet": {
-    "domain": "investor.visa.com",
+    "domain": "tradingview.com",
     "reliability": {
      "score": 61,
      "why": [
-      "widely cited (authority rank 1,306)",
+      "widely cited (authority rank 998)",
       "no corrections policy or ownership disclosure found"
      ],
      "basis": "computed",
@@ -218,12 +512,13 @@
      "from": null
     },
     "tier": 3,
-    "authorityRank": 1306,
+    "authorityRank": 998,
     "country": null,
     "owner": null,
     "mediaType": null,
     "blocklisted": false,
-    "ifcnVerified": false
+    "ifcnVerified": false,
+    "wikiConsensus": null
    },
    "independent": true
   },
@@ -233,12 +528,15 @@
    "via": "exa:web",
    "modality": "web",
    "date": "2026-08-03T00:00:00.000Z",
-   "extracted_via": "tavily",
+   "score": 40.1,
+   "extracted_via": "fetch",
    "account": null,
    "authority": null,
+   "correction": null,
    "stance": "opposing",
    "confidence": 1,
    "quote": "Visa (NYSE: V) today announced it has signed a definitive agreement to acquire BioCatch, a leading provider of behavioral-first, multi-signal fraud intelligence, from funds advised by Permira and other shareholders for $2.4 billion in cash.",
+   "related": "Visa (NYSE: V) today announced it has signed a definitive agreement to acquire BioCatch, a leading provider of behavioral-first, multi-signal fraud intelligence, from funds advised by Permira and other shareholders for $2.4 billion in cash.",
    "content_note": null,
    "outlet": {
     "domain": "usa.visa.com",
@@ -263,28 +561,31 @@
     "owner": null,
     "mediaType": null,
     "blocklisted": false,
-    "ifcnVerified": false
+    "ifcnVerified": false,
+    "wikiConsensus": null
    },
    "independent": false,
-   "duplicateOf": "investor.visa.com",
+   "duplicateOf": "markets.ft.com",
    "sameOutlet": false
   },
   {
-   "url": "https://www.wsj.com/finance/banking/visa-to-buy-fraud-defense-platform-biocatch-in-2-4-billion-deal-5e36f6e3?eafs_enabled=false",
-   "title": "Visa to Buy Fraud Defense Platform BioCatch in $2.4 Billion Deal - WSJ",
-   "via": "exa:personal site",
+   "url": "https://www.aa.com.tr/en/middle-east/visa-to-acquire-israeli-fraud-detection-company-biocatch-for-24b/4017409",
+   "title": "Visa to acquire Israeli fraud detection company BioCatch for $2.4B",
+   "via": "tavily:news",
    "modality": "web",
-   "date": "2026-08-03T16:17:38.754Z",
-   "extracted_via": "tavily",
+   "date": "Mon, 03 Aug 2026 20:49:15 GMT",
+   "score": 39.8,
+   "extracted_via": "fetch",
    "account": null,
    "authority": null,
+   "correction": null,
    "stance": "opposing",
    "confidence": 1,
-   "quote": null,
+   "quote": "Visa announced Monday that it has agreed to acquire Israeli fraud detection company BioCatch for $2.4 billion in cash, expanding its cybersecurity capabilities as artificial intelligence fuels increasingly sophisticated financial fraud.",
+   "related": "The payment company will acquire BioCatch from funds advised by London-based private equity firm Permira and other shareholders, according to a joint announcement.",
    "content_note": null,
-   "quote_dropped": "does not support or refute the claim on its own",
    "outlet": {
-    "domain": "wsj.com",
+    "domain": "aa.com.tr",
     "reliability": {
      "score": 50,
      "basis": "rated",
@@ -293,37 +594,174 @@
      "label": "Medium"
     },
     "bias": {
-     "label": "lean-right",
+     "label": "right",
      "basis": "rated",
      "from": "mbfc"
     },
-    "tier": 1,
-    "authorityRank": 133,
-    "country": "usa",
+    "tier": 3,
+    "authorityRank": 1625,
+    "country": "turkey",
     "owner": null,
-    "mediaType": "newspaper",
+    "mediaType": "news agency",
     "blocklisted": false,
-    "ifcnVerified": false
+    "ifcnVerified": false,
+    "wikiConsensus": "generally-unreliable"
    },
    "independent": true
   },
   {
-   "url": "https://www.permira.com/news-and-insights/announcements/permira-agrees-sale-of-biocatch-to-visa",
-   "title": "Permira Agrees Sale of BioCatch To Visa",
-   "via": "exa:personal site",
+   "url": "https://www.techtimes.com/articles/322888/20260803/visa-acquires-biocatch-24-billion-betting-behavior-catches-what-transactions-miss.htm",
+   "title": "Visa Acquires BioCatch for $2.4 Billion, Betting Behavior Catches What Transactions Miss",
+   "via": "tavily:news",
    "modality": "web",
-   "date": "2026-08-03T16:17:38.754Z",
-   "extracted_via": "tavily",
+   "date": "Tue, 04 Aug 2026 03:23:23 GMT",
+   "score": 38.7,
+   "extracted_via": "fetch",
    "account": null,
    "authority": null,
+   "correction": null,
    "stance": "opposing",
    "confidence": 1,
-   "quote": "Permira, the global investment firm, today announced the full realisation of the Permira Funds’ investment in BioCatch (the “Company”), a leading provider of behavioral-first, multi-signal fraud intelligence, through a sale to Visa (NYSE: V).",
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "quote_dropped": "not found verbatim in the source",
+   "outlet": {
+    "domain": "techtimes.com",
+    "reliability": {
+     "score": 59,
+     "why": [
+      "widely cited (authority rank 3,197)",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 3197,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false,
+    "wikiConsensus": null
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.linkedin.com/posts/permira_permira-agrees-sale-of-biocatch-to-visa-activity-7490036147339993088-Zpyy",
+   "title": "Permira Funds Sell BioCatch to Visa for $2.4B | Permira posted on the topic | LinkedIn",
+   "via": "tavily:web",
+   "modality": "web",
+   "score": 38.3,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "correction": null,
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "today, funds advised by Permira announced the sale of BioCatch to Visa for approximately $2.4 billion.",
+   "related": "today, funds advised by Permira announced the sale of BioCatch to Visa for approximately $2.4 billion.",
    "content_note": null,
    "outlet": {
-    "domain": "permira.com",
+    "domain": "linkedin.com",
     "reliability": {
-     "score": 52,
+     "score": 62,
+     "why": [
+      "Wikipedia editors consider this generally unreliable",
+      "widely cited (authority rank 6)",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 6,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false,
+    "wikiConsensus": "generally-unreliable"
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.linkedin.com/posts/sytaylor_breaking-visa-is-buying-biocatch-for-activity-7490064276683055104-0jOK",
+   "title": "Visa Acquires BioCatch for $2.4bn in Cash",
+   "via": "brightdata:google",
+   "modality": "web",
+   "score": 38.3,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "correction": null,
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Visa is buying BioCatch for $2.4bn in cash.",
+   "related": "Visa Acquires BioCatch for $2.4bn in Cash",
+   "content_note": null,
+   "outlet": {
+    "domain": "linkedin.com",
+    "reliability": {
+     "score": 62,
+     "why": [
+      "Wikipedia editors consider this generally unreliable",
+      "widely cited (authority rank 6)",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 6,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false,
+    "wikiConsensus": "generally-unreliable"
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.americanbanker.com/payments/news/what-visas-2-4b-biocatch-deal-means-for-your-bank",
+   "title": "What Visa's $2.4B BioCatch deal means for your bank | American Banker",
+   "via": "exa:web",
+   "modality": "web",
+   "date": "2026-08-03T00:00:00.000Z",
+   "score": 37.5,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "correction": null,
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": null,
+   "related": "The card network signed a definitive agreement to purchase BioCatch, a behavioral fraud detection firm, from funds advised by the private equity firm Permira and other shareholders.",
+   "content_note": null,
+   "outlet": {
+    "domain": "americanbanker.com",
+    "reliability": {
+     "score": 58,
      "why": [
       "no corrections policy or ownership disclosure found"
      ],
@@ -337,28 +775,377 @@
      "from": null
     },
     "tier": 3,
-    "authorityRank": 156056,
+    "authorityRank": 7324,
+    "country": "United States",
+    "owner": "Arizent",
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false,
+    "wikiConsensus": null
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.biometricupdate.com/202608/visa-acquires-behavioral-biometrics-pioneer-biocatch-amid-fraud-prevention-build-up",
+   "title": "Visa acquires behavioral biometrics pioneer BioCatch amid fraud prevention build-up",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-08-03T21:28:25.000Z",
+   "score": 37,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "correction": null,
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Visa is acquiring behavioral biometrics and analysis for fraud detection pioneer BioCatch in a $2.4 billion cash deal.",
+   "related": "Visa is acquiring behavioral biometrics and analysis for fraud detection pioneer BioCatch in a $2.4 billion cash deal.",
+   "content_note": null,
+   "outlet": {
+    "domain": "biometricupdate.com",
+    "reliability": {
+     "score": 57,
+     "why": [
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 9718,
     "country": null,
     "owner": null,
     "mediaType": null,
     "blocklisted": false,
-    "ifcnVerified": false
+    "ifcnVerified": false,
+    "wikiConsensus": null
    },
-   "independent": false,
-   "notIndependent": "the subject's own site"
+   "independent": true
   },
   {
-   "url": "https://www.securityweek.com/visa-to-acquire-fraud-intelligence-firm-biocatch-for-2-4-billion/",
-   "title": "Visa to Acquire Fraud Intelligence Firm BioCatch for $2.4 Billion - SecurityWeek",
-   "via": "brave:web",
+   "url": "https://www.calcalistech.com/ctechnews/article/hjekl70rfx",
+   "title": "Why Visa paid $2.4 billion for an Israeli company that knows how you behave online | Ctech",
+   "via": "exa:web",
    "modality": "web",
-   "date": "1 week ago",
-   "extracted_via": "tavily",
+   "date": "2026-08-03T00:00:00.000Z",
+   "score": 36.8,
+   "extracted_via": "fetch",
    "account": null,
    "authority": null,
+   "correction": null,
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Visa announced on Monday that it had signed a definitive agreement to acquire BioCatch from funds advised by private equity firm Permira and other shareholders for $2.4 billion in cash.",
+   "related": "Visa’s $2.4 billion acquisition of Israeli fraud prevention company BioCatch will not fundamentally change the company’s operations, according to CEO Gadi Mazor, who said the deal will instead give the company access to one of the world’s largest financial networks and accelerate its mission of making digital transactions safer.",
+   "content_note": null,
+   "outlet": {
+    "domain": "calcalistech.com",
+    "reliability": {
+     "score": 57,
+     "why": [
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 11657,
+    "country": "Israel",
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false,
+    "wikiConsensus": null
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.unite.ai/visa-acquires-biocatch-to-spot-bank-fraud-before-payment/",
+   "title": "Visa Acquires BioCatch to Spot Bank Fraud Before Payment – Unite.AI",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-08-03T00:00:00.000Z",
+   "score": 36.2,
+   "extracted_via": "oxylabs",
+   "account": null,
+   "authority": null,
+   "correction": null,
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Visa has agreed to acquire BioCatch for $2.4 billion in cash , buying a fraud-detection company whose models judge who is at the keyboard during an online banking session.",
+   "related": "The payments network announced the signed agreement on August 3, 2026, and is buying the business from funds advised by the private equity firm Permira along with other shareholders.",
+   "content_note": null,
+   "outlet": {
+    "domain": "unite.ai",
+    "reliability": {
+     "score": 56,
+     "why": [
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 17338,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false,
+    "wikiConsensus": null
+   },
+   "independent": true
+  },
+  {
+   "url": "https://financefeeds.com/visa-just-paid-2-4-billion-to-watch-how-you-type",
+   "title": "Visa Pays $2.4B for BioCatch to Beat AI-Era Bank Fraud",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Wed, 05 Aug 2026 21:18:51 GMT",
+   "score": 35.7,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "correction": null,
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Visa announced on August 3 that it had signed a definitive agreement to acquire BioCatch from funds advised by Permira and other shareholders for $2.4 billion in cash.",
+   "related": "Visa is paying $2.4 billion in cash for BioCatch, a fraud-intelligence company that determines whether a banking customer is genuine partly by examining how that person types, swipes, holds a device and moves through an application.",
+   "content_note": null,
+   "outlet": {
+    "domain": "financefeeds.com",
+    "reliability": {
+     "score": 56,
+     "why": [
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 23157,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false,
+    "wikiConsensus": null
+   },
+   "independent": false,
+   "duplicateOf": "nimbuskey.substack.com",
+   "sameOutlet": false
+  },
+  {
+   "url": "https://www.law360.com/articles/2508974/visa-to-buy-permira-backed-biocatch-in-2-4b-deal",
+   "title": "Visa To Buy Permira-Backed BioCatch In $2.4B Deal - Law360",
+   "via": "tavily:web",
+   "modality": "web",
+   "score": 35.3,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "correction": null,
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Visa To Buy Permira-Backed BioCatch In $2.4B Deal - Law360",
+   "related": "Visa To Buy Permira-Backed BioCatch In $2.4B Deal - Law360",
+   "content_note": null,
+   "outlet": {
+    "domain": "law360.com",
+    "reliability": {
+     "score": 85,
+     "basis": "rated",
+     "from": "mbfc",
+     "why": [],
+     "label": "High"
+    },
+    "bias": {
+     "label": "center",
+     "basis": "rated",
+     "from": "mbfc"
+    },
+    "tier": 3,
+    "authorityRank": 4355,
+    "country": "usa",
+    "owner": "LexisNexis",
+    "mediaType": "website",
+    "blocklisted": false,
+    "ifcnVerified": false,
+    "wikiConsensus": null
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.paymentsjournal.com/visa-acquires-biocatch-as-ai-reshapes-payment-fraud/amp/",
+   "title": "Visa Acquires BioCatch as AI Reshapes Payment Fraud - PaymentsJournal",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-08-06T19:00:00.000Z",
+   "score": 34.7,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "correction": null,
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Visa’s $2.4 billion acquisition of fintech BioCatch signals a major shift in the fight against payment fraud.",
+   "related": "Visa’s $2.4 billion acquisition of fintech BioCatch signals a major shift in the fight against payment fraud.",
+   "content_note": null,
+   "outlet": {
+    "domain": "paymentsjournal.com",
+    "reliability": {
+     "score": 54,
+     "why": [
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 46333,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false,
+    "wikiConsensus": null
+   },
+   "independent": true
+  },
+  {
+   "url": "https://fxnewsgroup.com/forex-news/payments/visa-to-acquire-biocatch-for-2-4bn-in-cash",
+   "title": "Visa to acquire BioCatch for $2.4bn in cash - FX News Group",
+   "via": "tavily:news",
+   "modality": "web",
+   "date": "Mon, 03 Aug 2026 13:11:48 GMT",
+   "score": 33.1,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "correction": null,
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Visa Inc (NYSE:V) today announced it has signed a definitive agreement to acquire BioCatch, a provider of behavioral-first, multi-signal fraud intelligence, from funds advised by Permira and other shareholders for $2.4 billion in cash.",
+   "related": "Visa to acquire BioCatch for $2.4bn in cash",
+   "content_note": null,
+   "outlet": {
+    "domain": "fxnewsgroup.com",
+    "reliability": {
+     "score": 53,
+     "why": [
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 127271,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false,
+    "wikiConsensus": null
+   },
+   "independent": false,
+   "duplicateOf": "markets.ft.com",
+   "sameOutlet": false
+  },
+  {
+   "url": "https://azeritimes.com/visa-to-purchase-israeli-fraud-detection-firm-biocatch-for-2-4b/",
+   "title": "Visa to purchase Israeli fraud detection firm BioCatch for $2.4B - azeritimes.com",
+   "via": "exa:personal site",
+   "modality": "web",
+   "date": "2026-08-03T00:00:00.000Z",
+   "score": 30,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "correction": null,
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Visa to purchase Israeli fraud detection firm BioCatch for $2.4B",
+   "related": "The payment company will acquire BioCatch from funds advised by London-based private equity firm Permira and other shareholders, according to a joint announcement, Anadolu agency reported.",
+   "content_note": null,
+   "outlet": {
+    "domain": "azeritimes.com",
+    "reliability": {
+     "score": 41,
+     "why": [
+      "outside the top million domains",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Low"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": null,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false,
+    "wikiConsensus": null
+   },
+   "independent": true,
+   "notCounted": "low reliability"
+  },
+  {
+   "url": "https://www.securityweek.com/visa-to-acquire-fraud-intelligence-firm-biocatch-for-2-4-billion",
+   "title": "Visa to Acquire Fraud Intelligence Firm BioCatch for $2.4 Billion - SecurityWeek",
+   "via": "tavily:web",
+   "modality": "web",
+   "score": 28.2,
+   "extracted_via": "oxylabs",
+   "account": null,
+   "authority": null,
+   "correction": null,
    "stance": "opposing",
    "confidence": 1,
    "quote": "Visa has agreed to acquire fraud prevention company BioCatch for $2.4 billion in cash as the payments giant looks to expand its cybersecurity and financial crime detection capabilities.",
+   "related": "BioCatch is being acquired from funds advised by private equity firm Permira and other shareholders.",
    "content_note": null,
    "outlet": {
     "domain": "securityweek.com",
@@ -383,27 +1170,30 @@
     "owner": null,
     "mediaType": null,
     "blocklisted": false,
-    "ifcnVerified": false
+    "ifcnVerified": false,
+    "wikiConsensus": null
    },
    "independent": true
   },
   {
-   "url": "https://www.calcalistech.com/ctechnews/article/hyw9uz0smg",
-   "title": "Visa acquires Israeli fraud prevention company BioCatch for $2.4 billion | Ctech",
-   "via": "brave:news",
+   "url": "https://www.paymentsdive.com/news/visa-to-buy-biocatch-for-24b/826816",
+   "title": "Visa to buy BioCatch for $2.4B | Payments Dive",
+   "via": "tavily:web",
    "modality": "web",
-   "date": "1 week ago",
-   "extracted_via": "tavily",
+   "score": 25.5,
+   "extracted_via": "fetch",
    "account": null,
    "authority": null,
+   "correction": null,
    "stance": "opposing",
    "confidence": 1,
-   "quote": "Visa acquires Israeli fraud prevention company BioCatch for $2.4 billion",
+   "quote": "Visa said it has agreed to pay $2.4 billion to buy the cybersecurity and fraud-prevention firm BioCatch in an effort to bolster its suite of services fighting the rise of digital crimes fueled by artificial intelligence.",
+   "related": "The San Francisco-based card network plans to purchase the Israeli firm from Permira investment funds and other shareholders, according to a press release Monday .",
    "content_note": null,
    "outlet": {
-    "domain": "calcalistech.com",
+    "domain": "paymentsdive.com",
     "reliability": {
-     "score": 57,
+     "score": 55,
      "why": [
       "no corrections policy or ownership disclosure found"
      ],
@@ -417,143 +1207,248 @@
      "from": null
     },
     "tier": 3,
-    "authorityRank": 11657,
-    "country": "Israel",
-    "owner": null,
-    "mediaType": null,
-    "blocklisted": false,
-    "ifcnVerified": false
-   },
-   "independent": true
-  },
-  {
-   "url": "https://www.wsj.com/finance/banking/visa-to-buy-fraud-defense-platform-biocatch-in-2-4-billion-deal-5e36f6e3",
-   "title": "Visa to Buy BioCatch for $2.4 Billion to Boost AI Fraud ...",
-   "via": "brightdata:google",
-   "modality": "web",
-   "extracted_via": "tavily",
-   "account": null,
-   "authority": null,
-   "stance": "opposing",
-   "confidence": 1,
-   "quote": null,
-   "content_note": null,
-   "quote_dropped": "does not support or refute the claim on its own",
-   "outlet": {
-    "domain": "wsj.com",
-    "reliability": {
-     "score": 50,
-     "basis": "rated",
-     "from": "mbfc",
-     "why": [],
-     "label": "Medium"
-    },
-    "bias": {
-     "label": "lean-right",
-     "basis": "rated",
-     "from": "mbfc"
-    },
-    "tier": 1,
-    "authorityRank": 133,
-    "country": "usa",
-    "owner": null,
-    "mediaType": "newspaper",
-    "blocklisted": false,
-    "ifcnVerified": false
-   },
-   "independent": true
-  },
-  {
-   "url": "https://www.linkedin.com/posts/marcelvanoost_visa-is-buying-biocatch-for-24-billion-activity-7490084073475051520-eBI-",
-   "title": "Marcel van Oost's Post",
-   "via": "brightdata:google",
-   "modality": "web",
-   "extracted_via": "tavily",
-   "account": null,
-   "authority": null,
-   "stance": "opposing",
-   "confidence": 1,
-   "quote": null,
-   "content_note": null,
-   "quote_dropped": "not found verbatim in the source",
-   "outlet": {
-    "domain": "linkedin.com",
-    "reliability": {
-     "score": 70,
-     "why": [
-      "widely cited (authority rank 6)",
-      "no corrections policy or ownership disclosure found"
-     ],
-     "basis": "computed",
-     "from": null,
-     "label": "High"
-    },
-    "bias": {
-     "label": null,
-     "basis": "unknown",
-     "from": null
-    },
-    "tier": 3,
-    "authorityRank": 6,
+    "authorityRank": 26037,
     "country": null,
     "owner": null,
     "mediaType": null,
     "blocklisted": false,
-    "ifcnVerified": false
+    "ifcnVerified": false,
+    "wikiConsensus": null
    },
    "independent": true
-  }
- ],
- "context": [],
- "irrelevant": [
+  },
   {
-   "url": "https://www.law360.com/articles/2508974/visa-to-buy-permira-backed-biocatch-in-2-4b-deal",
-   "title": "Visa To Buy Permira-Backed BioCatch In $2.4B Deal - Law360",
-   "via": "tavily:web",
+   "url": "https://www.pehub.com/permira-agrees-sale-of-biocatch-to-visa-for-2-4bn/",
+   "title": "Permira agrees sale of BioCatch to Visa for $2.4bn | PE Hub",
+   "via": "brightdata:google",
    "modality": "web",
-   "extracted_via": "tavily",
+   "score": 25.4,
+   "extracted_via": "fetch",
    "account": null,
    "authority": null,
-   "stance": "irrelevant",
+   "correction": null,
+   "stance": "opposing",
    "confidence": 1,
-   "quote": null,
+   "quote": "Permira agrees sale of BioCatch to Visa for $2.4bn",
+   "related": "Permira agrees sale of BioCatch to Visa for $2.4bn",
    "content_note": null,
    "outlet": {
-    "domain": "law360.com",
+    "domain": "pehub.com",
     "reliability": {
-     "score": 85,
-     "basis": "rated",
-     "from": "mbfc",
-     "why": [],
-     "label": "High"
+     "score": 55,
+     "why": [
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
     },
     "bias": {
-     "label": "center",
-     "basis": "rated",
-     "from": "mbfc"
+     "label": null,
+     "basis": "unknown",
+     "from": null
     },
     "tier": 3,
-    "authorityRank": 4355,
-    "country": "usa",
-    "owner": "LexisNexis",
-    "mediaType": "website",
+    "authorityRank": 29373,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
     "blocklisted": false,
-    "ifcnVerified": false
+    "ifcnVerified": false,
+    "wikiConsensus": null
    },
    "independent": true
+  },
+  {
+   "url": "https://www.implicator.ai/visa-to-buy-biocatch-for-2-4-billion-nearly-double-its-2024-valuation",
+   "title": "Visa to Buy BioCatch for $2.4 Billion in Cash Fraud Deal",
+   "via": "tavily:web",
+   "modality": "web",
+   "score": 22.3,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "correction": null,
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Visa is acquiring BioCatch from funds advised by Permira and other shareholders.",
+   "related": "Visa said Monday that it would buy BioCatch for $2.4 billion in cash.",
+   "content_note": null,
+   "outlet": {
+    "domain": "implicator.ai",
+    "reliability": {
+     "score": 52,
+     "why": [
+      "little of the web links to it (rank 2,26,475)",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 226475,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false,
+    "wikiConsensus": null
+   },
+   "independent": true
+  },
+  {
+   "url": "https://aetoswire.com/en/news/3082026565877",
+   "title": "Visa to Acquire BioCatch - AETOSWire",
+   "via": "exa:personal site",
+   "modality": "web",
+   "score": 21.7,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "correction": null,
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Visa (NYSE: V) today announced it has signed a definitive agreement to acquire BioCatch, a leading provider of behavioral-first, multi-signal fraud intelligence, from funds advised by Permira and other shareholders for $2.4 billion in cash.",
+   "related": "Visa to Acquire BioCatch",
+   "content_note": null,
+   "outlet": {
+    "domain": "aetoswire.com",
+    "reliability": {
+     "score": 51,
+     "why": [
+      "little of the web links to it (rank 3,25,668)",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 325668,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false,
+    "wikiConsensus": null
+   },
+   "independent": false,
+   "duplicateOf": "markets.ft.com",
+   "sameOutlet": false
+  },
+  {
+   "url": "https://nimbuskey.substack.com/p/blog-130a-visas-24-billion-bet-on",
+   "title": "Blog 130a Visa's $2.4 Billion Bet on Trust!",
+   "via": "brightdata:blogs",
+   "modality": "blog",
+   "score": 21.3,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "correction": null,
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "On August 3, 2026, Visa announced that it had signed a definitive agreement to acquire BioCatch from funds advised by Permira and other shareholders for $2.4 billion in cash.",
+   "related": "Visa’s agreement to acquire BioCatch for $2.4 billion is more than a financial-technology transaction.",
+   "content_note": null,
+   "outlet": {
+    "domain": "nimbuskey.substack.com",
+    "reliability": {
+     "score": 64,
+     "why": [
+      "widely cited (authority rank 158)",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 158,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false,
+    "wikiConsensus": null
+   },
+   "independent": true
+  },
+  {
+   "url": "https://tsgpayments.com/visa-to-acquire-biocatch",
+   "title": "Visa to Acquire BioCatch | Payments Insights & Analysis | TSG",
+   "via": "tavily:web",
+   "modality": "web",
+   "score": 20.7,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "correction": null,
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Visa announced it has signed a definitive agreement to acquire BioCatch, a leading provider of behavioral-first, multi-signal fraud intelligence, from funds advised by Permira and other shareholders for $2.4 billion in cash.",
+   "related": "Visa announced it has signed a definitive agreement to acquire BioCatch, a leading provider of behavioral-first, multi-signal fraud intelligence, from funds advised by Permira and other shareholders for $2.4 billion in cash.",
+   "content_note": null,
+   "outlet": {
+    "domain": "tsgpayments.com",
+    "reliability": {
+     "score": 50,
+     "why": [
+      "little of the web links to it (rank 6,29,784)",
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 629784,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false,
+    "wikiConsensus": null
+   },
+   "independent": false,
+   "duplicateOf": "markets.ft.com",
+   "sameOutlet": false
   },
   {
    "url": "https://www.biocatch.com/press-release/biocatch-to-join-visa",
    "title": "Visa to acquire BioCatch",
    "via": "exa:web",
    "modality": "web",
-   "date": "2026-08-03T16:17:38.969Z",
-   "extracted_via": "tavily",
+   "score": 8.2,
+   "extracted_via": "fetch",
    "account": null,
    "authority": null,
-   "stance": "irrelevant",
-   "confidence": 0.9,
-   "quote": null,
+   "correction": null,
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Visa (NYSE: V) today announced it has signed a definitive agreement to acquire BioCatch , a leading provider of behavioral-first, multi-signal fraud intelligence, from funds advised by Permira and other shareholders for $2.4 billion in cash.",
+   "related": "Visa (NYSE: V) today announced it has signed a definitive agreement to acquire BioCatch , a leading provider of behavioral-first, multi-signal fraud intelligence, from funds advised by Permira and other shareholders for $2.4 billion in cash.",
    "content_note": null,
    "outlet": {
     "domain": "biocatch.com",
@@ -577,81 +1472,522 @@
     "owner": null,
     "mediaType": null,
     "blocklisted": false,
-    "ifcnVerified": false
+    "ifcnVerified": false,
+    "wikiConsensus": null
    },
    "independent": false,
-   "duplicateOf": "investor.visa.com",
+   "duplicateOf": "markets.ft.com",
    "sameOutlet": false
   },
   {
-   "url": "https://finance.yahoo.com/markets/stocks/articles/visa-v-vs-mastercard-ma-221521206.html",
-   "title": "Visa (V) vs. Mastercard (MA): $2.4B BioCatch Acquisition Escalates the Payments Security War",
-   "via": "brave:news",
+   "url": "https://www.permira.com/news-and-insights/announcements/permira-agrees-sale-of-biocatch-to-visa/",
+   "title": "Permira Agrees Sale of BioCatch To Visa",
+   "via": "exa:web",
    "modality": "web",
-   "date": "3 days ago",
-   "extracted_via": "tavily",
+   "score": 7.8,
+   "extracted_via": "fetch",
    "account": null,
    "authority": null,
-   "stance": "irrelevant",
+   "correction": null,
+   "stance": "opposing",
    "confidence": 1,
-   "quote": null,
+   "quote": "Permira, the global investment firm, today announced the full realisation of the Permira Funds’ investment in BioCatch (the “Company”), a leading provider of behavioral-first, multi-signal fraud intelligence, through a sale to Visa (NYSE: V).",
+   "related": "Permira Agrees Sale of BioCatch To Visa",
    "content_note": null,
    "outlet": {
-    "domain": "finance.yahoo.com",
+    "domain": "permira.com",
     "reliability": {
-     "score": 85,
-     "basis": "rated",
-     "from": "mbfc",
-     "why": [],
+     "score": 52,
+     "why": [
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 156056,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false,
+    "wikiConsensus": null
+   },
+   "independent": false,
+   "notIndependent": "the subject's own site"
+  },
+  {
+   "url": "https://www.permira.com/portfolio/our-portfolio/biocatch/",
+   "title": "BioCatch",
+   "via": "brightdata:google",
+   "modality": "web",
+   "score": 7.8,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "correction": null,
+   "stance": "opposing",
+   "confidence": 1,
+   "quote": "Permira Agrees Sale of BioCatch To Visa",
+   "related": "Permira Agrees Sale of BioCatch To Visa",
+   "content_note": null,
+   "outlet": {
+    "domain": "permira.com",
+    "reliability": {
+     "score": 52,
+     "why": [
+      "no corrections policy or ownership disclosure found"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 156056,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false,
+    "wikiConsensus": null
+   },
+   "independent": false,
+   "duplicateOf": "pehub.com",
+   "sameOutlet": false
+  }
+ ],
+ "context": [
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1141391/000119312509033062/dex21.htm",
+   "title": "SEC filing: MASTERCARD INC  (MA)  (CIK 0001141391)",
+   "via": "docs:edgar",
+   "modality": "official",
+   "date": "2009-02-19",
+   "score": 36.5,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "correction": null,
+   "stance": "context",
+   "confidence": 1,
+   "quote": null,
+   "related": "LIST OF SUBSIDIARIES OF MASTERCARD INCORPORATED",
+   "content_note": null,
+   "outlet": {
+    "domain": "sec.gov",
+    "reliability": {
+     "score": 90,
+     "why": [
+      "official government or court source"
+     ],
+     "basis": "computed",
+     "from": null,
      "label": "High"
     },
     "bias": {
-     "label": "lean-left",
-     "basis": "rated",
-     "from": "mbfc"
+     "label": null,
+     "basis": "unknown",
+     "from": null
     },
     "tier": 3,
-    "authorityRank": 286,
-    "country": "usa",
+    "authorityRank": 531,
+    "country": null,
     "owner": null,
-    "mediaType": "website",
+    "mediaType": null,
     "blocklisted": false,
-    "ifcnVerified": false
+    "ifcnVerified": false,
+    "wikiConsensus": null
    },
    "independent": true
   },
   {
-   "url": "https://x.com/quadrumviro/status/2086485544079630725",
-   "title": "@quadrumviro: 「銀行やクレジットカード会社が、エロを道徳的に問題視して排除している」\n日本のSNSで流通するこの説明は、近年のデバンキング研究や政策論争が示している構造とは、かなり違う。\n\n現在の主要な対立軸は別のところにある。\n\nＡ：「銀行・決済事業者が政治的・宗教的理由で合法な顧客を排除している」\nＢ：「AML/KYCなどの規制",
-   "via": "twitterapi:x",
-   "modality": "x-post",
-   "date": "Sun Aug 09 16:11:33 +0000 2026",
-   "extracted_via": "x-text",
+   "url": "https://www.sec.gov/Archives/edgar/data/1141391/000119312506061668/dex211.htm",
+   "title": "SEC filing: MASTERCARD INC  (MA)  (CIK 0001141391)",
+   "via": "docs:edgar",
+   "modality": "official",
+   "date": "2006-03-23",
+   "score": 36.5,
+   "extracted_via": "not read",
+   "account": null,
+   "authority": null,
+   "stance": "context",
+   "quote": null,
+   "content_note": null,
+   "independent": false,
+   "duplicateOf": "sec.gov",
+   "sameOutlet": true,
+   "reprint": true,
+   "outlet": {
+    "domain": "sec.gov",
+    "reliability": {
+     "score": 90,
+     "why": [
+      "official government or court source"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "High"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 531,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false,
+    "wikiConsensus": null
+   }
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139113000003/exb2112312012.htm",
+   "title": "SEC filing: MASTERCARD INC  (MA)  (CIK 0001141391)",
+   "via": "docs:edgar",
+   "modality": "official",
+   "date": "2013-02-14",
+   "score": 36.5,
+   "extracted_via": "not read",
+   "account": null,
+   "authority": null,
+   "stance": "context",
+   "quote": null,
+   "content_note": null,
+   "independent": false,
+   "duplicateOf": "sec.gov",
+   "sameOutlet": true,
+   "reprint": true,
+   "outlet": {
+    "domain": "sec.gov",
+    "reliability": {
+     "score": 90,
+     "why": [
+      "official government or court source"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "High"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 531,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false,
+    "wikiConsensus": null
+   }
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1607653/000160765314000002/primary_doc.xml",
+   "title": "SEC filing: OurCrowd (Investment in Biocatch) L.P.  (CIK 0001607653)",
+   "via": "docs:edgar",
+   "modality": "official",
+   "date": "2014-05-27",
+   "score": 36.5,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "correction": null,
+   "stance": "context",
+   "confidence": 1,
+   "quote": null,
+   "related": "OurCrowd (Investment in Biocatch) L.P. 14 RABBI AKIVA STREET JERUSALEM L3 ISRAEL 9102301 972-2-636-9300 VIRGIN ISLANDS, BRITISH None None Limited Partnership true 2014 Jonathan Medved 14 Rabbi Akiva Street Jerusalem L3 ISRAEL 9102301 Executive Officer Director Mr. Medved is Managing Partner of the General Partner, OurCrowd International General Partner, LP",
+   "content_note": null,
+   "outlet": {
+    "domain": "sec.gov",
+    "reliability": {
+     "score": 90,
+     "why": [
+      "official government or court source"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "High"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 531,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false,
+    "wikiConsensus": null
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1607653/000160765323000001/primary_doc.xml",
+   "title": "SEC filing: OurCrowd (Investment in Biocatch) L.P.  (CIK 0001607653)",
+   "via": "docs:edgar",
+   "modality": "official",
+   "date": "2023-03-16",
+   "score": 36.5,
+   "extracted_via": "not read",
+   "account": null,
+   "authority": null,
+   "stance": "context",
+   "quote": null,
+   "content_note": null,
+   "independent": false,
+   "duplicateOf": "sec.gov",
+   "sameOutlet": true,
+   "reprint": true,
+   "outlet": {
+    "domain": "sec.gov",
+    "reliability": {
+     "score": 90,
+     "why": [
+      "official government or court source"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "High"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 531,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false,
+    "wikiConsensus": null
+   }
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1607657/000146581818000018/primary_doc.xml",
+   "title": "SEC filing: OurCrowd (Investment in Biocatch - III) L.P.  (CIK 0001607657)",
+   "via": "docs:edgar",
+   "modality": "official",
+   "date": "2018-03-05",
+   "score": 36.5,
+   "extracted_via": "fetch",
+   "account": null,
+   "authority": null,
+   "correction": null,
+   "stance": "context",
+   "confidence": 1,
+   "quote": null,
+   "related": "OurCrowd (Investment in Biocatch - III) L.P.",
+   "content_note": null,
+   "outlet": {
+    "domain": "sec.gov",
+    "reliability": {
+     "score": 90,
+     "why": [
+      "official government or court source"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "High"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 531,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false,
+    "wikiConsensus": null
+   },
+   "independent": true
+  }
+ ],
+ "irrelevant": [
+  {
+   "url": "https://www.reddit.com/r/BestofRedditorUpdates/comments/1uscqmi/my_ceo_is_harassing_me_and_my_family_to_stay/",
+   "title": "r/BestofRedditorUpdates: My CEO is harassing me and my family to stay after resignation.",
+   "via": "reddit:unblocked",
+   "modality": "forum",
+   "date": "2026-07-10T04:00:08.000Z",
+   "score": 24.2,
+   "extracted_via": "oxylabs",
    "account": {
-    "kind": "x",
-    "handle": "quadrumviro",
-    "name": "昼間たかし｜新著『デジタル主権戦争』8/28発売",
-    "followers": 4534,
-    "location": null,
-    "bio": "ルポライター。決済、SNS、クラウド、AI。すべては、人々の思考を奪い合う一つの戦争だった。英国の規制当局からロシア外務省まで世界の当事者に取材。新刊『デジタル主権戦争』（扶桑社新書）8/28発売。予約受付中。",
-    "isVerified": false,
-    "isBlueVerified": true,
-    "isAutomated": false,
-    "createdAt": "Sun Nov 21 07:24:14 +0000 2010"
+    "kind": "reddit",
+    "subreddit": "BestofRedditorUpdates",
+    "title": "My CEO is harassing me and my family to stay after resignation.",
+    "score": 5018,
+    "comments": 1046,
+    "ratio": 0.97,
+    "subscribers": 3977948,
+    "handle": "Choice_Evidence1983"
    },
    "authority": {
     "tier": "notable",
-    "score": 0.6676,
+    "score": 0.4904,
     "reasons": [
-     "below 100K followers — kept as context",
-     "Journalist covering payments and digital infrastructure."
+     "forum post — context, not evidence",
+     "Subreddit for personal drama, not fintech acquisitions."
     ],
-    "relevance": "domain",
-    "type": "media"
+    "primary": false,
+    "relevance": "none",
+    "type": "person"
    },
+   "correction": null,
    "stance": "irrelevant",
    "confidence": 1,
    "quote": null,
+   "related": null,
+   "content_note": null,
+   "outlet": {
+    "domain": "reddit.com",
+    "reliability": {
+     "score": 50,
+     "why": [
+      "reliability depends on the individual post, not the platform"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 46,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false,
+    "wikiConsensus": "generally-unreliable"
+   },
+   "independent": true
+  },
+  {
+   "url": "https://www.reddit.com/r/PS6/comments/1uug7zs/investigative_report_the_independent_analysts/",
+   "title": "r/PS6: Investigative Report: The \"independent analysts\" defending Sony's disc ban actually work for Wall Street — and the gaming media fo",
+   "via": "reddit:unblocked",
+   "modality": "forum",
+   "date": "2026-07-12T13:57:59.000Z",
+   "score": 24.2,
+   "extracted_via": "oxylabs",
+   "account": {
+    "kind": "reddit",
+    "subreddit": "PS6",
+    "title": "Investigative Report: The \"independent analysts\" defending Sony's disc ban actually work for Wall Street — and the gaming media forgot to mention it.",
+    "score": 460,
+    "comments": 249,
+    "ratio": 0.86,
+    "subscribers": 15268,
+    "handle": "Consistent-You5672"
+   },
+   "authority": {
+    "tier": "notable",
+    "score": 0.4022,
+    "reasons": [
+     "forum post — context, not evidence",
+     "Subreddit for gaming hardware, not fintech acquisitions."
+    ],
+    "primary": false,
+    "relevance": "none",
+    "type": "person"
+   },
+   "correction": null,
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
+   "content_note": null,
+   "outlet": {
+    "domain": "reddit.com",
+    "reliability": {
+     "score": 50,
+     "why": [
+      "reliability depends on the individual post, not the platform"
+     ],
+     "basis": "computed",
+     "from": null,
+     "label": "Medium"
+    },
+    "bias": {
+     "label": null,
+     "basis": "unknown",
+     "from": null
+    },
+    "tier": 3,
+    "authorityRank": 46,
+    "country": null,
+    "owner": null,
+    "mediaType": null,
+    "blocklisted": false,
+    "ifcnVerified": false,
+    "wikiConsensus": "generally-unreliable"
+   },
+   "independent": true
+  },
+  {
+   "url": "https://x.com/LaboNft/status/2090392277306986790",
+   "title": "@LaboNft: 「月1,400万件の自動決済がステーブルコインで動いている」——支払いの主語がAIエージェントに変わった。\n\nCircleのUSDCを使ったAIエージェント決済が、BaseとPolygon上で月1,400万トランザクションに達した。人間がウォレットを操作するのではなく、AIが自律的に支払いを実行している。\n\n規模が出て",
+   "via": "twitterapi:x",
+   "modality": "x-post",
+   "date": "Thu Aug 20 10:55:31 +0000 2026",
+   "score": 23.7,
+   "extracted_via": "x-text",
+   "account": {
+    "kind": "x",
+    "handle": "LaboNft",
+    "name": "AIらぼ🎙️暗号資産・投資キャンパス",
+    "followers": 9886,
+    "location": "　",
+    "bio": "【毎日クリプトと 株とAI厳選速報📰 】海外×国内のニュースとエアドロを投資家目線で解説。詳報はnote/ブログ。依頼はDMで。通知ON🔔でαを取りにいこう。#Airdrop $BTC $ETH $hype便利な公式アプリ👇",
+    "isVerified": false,
+    "isBlueVerified": true,
+    "isAutomated": false,
+    "createdAt": "Mon Apr 12 23:45:57 +0000 2021"
+   },
+   "authority": {
+    "tier": "notable",
+    "score": 0.7456,
+    "reasons": [
+     "below 100K followers — kept as context",
+     "Investment news account covering stocks and financial markets."
+    ],
+    "primary": false,
+    "relevance": "domain",
+    "type": "media"
+   },
+   "correction": null,
+   "stance": "irrelevant",
+   "confidence": 1,
+   "quote": null,
+   "related": null,
    "content_note": null,
    "outlet": {
     "domain": "x.com",
@@ -675,299 +2011,285 @@
     "owner": null,
     "mediaType": null,
     "blocklisted": false,
-    "ifcnVerified": false
+    "ifcnVerified": false,
+    "wikiConsensus": null
    },
    "independent": true
+  }
+ ],
+ "stance_failed": [],
+ "unread": [
+  {
+   "url": "https://investor.visa.com/news/news-details/2026/Visa-to-Acquire-BioCatch/default.aspx",
+   "title": "Visa - Visa to Acquire BioCatch",
+   "via": "tavily:web",
+   "modality": "web",
+   "reason": "unblocker HTTP 400 — Provided `url` is not supported."
+  }
+ ],
+ "dropped_posts": [
+  {
+   "url": "https://x.com/kuboyaszu/status/2090394304959393925",
+   "title": "@kuboyaszu: mastercard presale sistemnya gimana deh?",
+   "via": "twitterapi:x",
+   "handle": "kuboyaszu",
+   "followers": 961,
+   "reasons": [
+    "no connection to this claim's subject or place",
+    "Anonymous account focused on anime and music."
+   ]
   },
   {
-   "url": "https://www.reddit.com/r/BestofRedditorUpdates/comments/1uscqmi/my_ceo_is_harassing_me_and_my_family_to_stay/",
-   "title": "r/BestofRedditorUpdates: My CEO is harassing me and my family to stay after resignation.",
-   "via": "reddit:unblocked",
-   "modality": "forum",
-   "date": "2026-07-10T04:00:08.000Z",
-   "extracted_via": "oxylabs",
-   "account": {
-    "kind": "reddit",
-    "subreddit": "BestofRedditorUpdates",
-    "title": "My CEO is harassing me and my family to stay after resignation.",
-    "score": 5017,
-    "comments": 1049,
-    "ratio": 0.97,
-    "subscribers": 3968242,
-    "handle": "Choice_Evidence1983"
-   },
-   "authority": {
-    "tier": "notable",
-    "score": 0.3899,
-    "reasons": [
-     "forum post — context, not evidence",
-     "General interest subreddit for personal stories."
-    ],
-    "relevance": "none",
-    "type": "person"
-   },
-   "stance": "irrelevant",
-   "confidence": 1,
-   "quote": null,
-   "content_note": null,
-   "outlet": {
-    "domain": "reddit.com",
-    "reliability": {
-     "score": 50,
-     "why": [
-      "reliability depends on the individual post, not the platform"
-     ],
-     "basis": "computed",
-     "from": null,
-     "label": "Medium"
-    },
-    "bias": {
-     "label": null,
-     "basis": "unknown",
-     "from": null
-    },
-    "tier": 3,
-    "authorityRank": 46,
-    "country": null,
-    "owner": null,
-    "mediaType": null,
-    "blocklisted": false,
-    "ifcnVerified": false
-   },
-   "independent": true
+   "url": "https://x.com/ZbcnOg/status/2090394254879465827",
+   "title": "@ZbcnOg: @SMQKEDQG @PalauGovernment @mintsyfra @RMI_Govt 🚀🔥 The government-aligned utility kings from that list — XRP, XLM, XDC, HBAR, ADA, ALGO, QNT, IOTA — are headi",
+   "via": "twitterapi:x",
+   "handle": "ZbcnOg",
+   "followers": 498,
+   "reasons": [
+    "no connection to this claim's subject or place",
+    "Anonymous account with generic interest in investments."
+   ]
+  },
+  {
+   "url": "https://x.com/latiadelavara8/status/2090393981628612901",
+   "title": "@latiadelavara8: AYUSO , creyó que la comunidad de Madrid es su Visa o \n  MasterCard Tira de ello cuando necesita dinero o cualquier gasto .\nTu te lo curras ella solo gasta .",
+   "via": "twitterapi:x",
+   "handle": "latiadelavara8",
+   "followers": 1984,
+   "reasons": [
+    "no connection to this claim's subject or place",
+    "Anonymous account with no relevant expertise."
+   ]
+  },
+  {
+   "url": "https://x.com/aaronblakeX/status/2090393861650633052",
+   "title": "@aaronblakeX: This is a must-know for anyone interested in spending crypto without friction.\n\nWith NexCard, you can create virtual Visa or Mastercard instantly and pay online",
+   "via": "twitterapi:x",
+   "handle": "aaronblakeX",
+   "followers": 404,
+   "reasons": [
+    "no connection to this claim's subject or place",
+    "Crypto developer, no corporate M&A expertise."
+   ]
+  },
+  {
+   "url": "https://x.com/nexcryptocard/status/2090393557429350624",
+   "title": "@nexcryptocard: Here’s a simple trick to pay online without sharing more than you need.\n\nWith NexCard, create virtual Visa or Mastercard cards in minutes and fund them with $MO",
+   "via": "twitterapi:x",
+   "handle": "nexcryptocard",
+   "followers": 496,
+   "reasons": [
+    "no connection to this claim's subject or place",
+    "Commercial service for virtual payment cards."
+   ]
+  },
+  {
+   "url": "https://x.com/ahorrotwit/status/2090393419659317697",
+   "title": "@ahorrotwit: 🚍🔥 PROMOS EN TRANSPORTE PARA AGOSTO\n\nColectivos, subte y más 💸\n👉 Acá tenés la info clara y actualizada\n👉 Solo lo que realmente está funcionando hoy\n👀 Por ",
+   "via": "twitterapi:x",
+   "handle": "ahorrotwit",
+   "followers": 36469,
+   "reasons": [
+    "no connection to this claim's subject or place",
+    "Consumer deals and shopping promotions account."
+   ]
+  },
+  {
+   "url": "https://x.com/MerchantsPymnts/status/2090393416631046278",
+   "title": "@MerchantsPymnts: With #creditcard #swipefees continuing to soar, @Visa and @Mastercard announced billions in quarterly profits “as many small businesses and consumers continue t",
+   "via": "twitterapi:x",
+   "handle": "MerchantsPymnts",
+   "followers": 1172,
+   "reasons": [
+    "ordinary account (1172 followers)",
+    "Advocacy group focused on the payments industry."
+   ]
+  },
+  {
+   "url": "https://x.com/RecordMoney_/status/2090393415766929817",
+   "title": "@RecordMoney_: New Mastercard £70 payout update for millions of people after claims delay\nhttps://t.co/VT0DbJPLIb",
+   "via": "twitterapi:x",
+   "handle": "RecordMoney_",
+   "followers": 1528,
+   "reasons": [
+    "no connection to this claim's subject or place",
+    "Focuses on personal finance and consumer benefits."
+   ]
+  },
+  {
+   "url": "https://x.com/TimesOfBlockC_/status/2090393408959353092",
+   "title": "@TimesOfBlockC_: 🪙 What happens when 140+ giants back one stablecoin? 🔗\n\nReports say a coalition of over 140 firms, including @Visa, @Mastercard, and @BlackRock, has signaled ",
+   "via": "twitterapi:x",
+   "handle": "TimesOfBlockC_",
+   "followers": 654,
+   "reasons": [
+    "ordinary account (654 followers)",
+    "Blockchain news outlet covering investment and finance."
+   ]
+  },
+  {
+   "url": "https://x.com/mwinezadoc/status/2090393177270227296",
+   "title": "@mwinezadoc: This man is always in court fighting to take people’s sweat for free! Why?? 😏\nI’m sure if they investigated him about the NSSF Hi-Innovator program by the Mast",
+   "via": "twitterapi:x",
+   "handle": "mwinezadoc",
+   "followers": 6454,
+   "reasons": [
+    "no connection to this claim's subject or place",
+    "Individual developer with no professional link to this acquisition."
+   ]
+  },
+  {
+   "url": "https://x.com/a9090851100/status/2090391234737238136",
+   "title": "@a9090851100: 「ICカードの差し込み」が100%確実という店員の思い込み\n\n韓国は世界トップクラスのキャッシュレス社会ですが、それは「ICチップを端末に差し込む決済」がベースとして10年近く前に完璧に完成してしまったためです。店員からすると、海外から来た旅行者のカードやスマホがタッチ決済でエラーを起こすパターンを何度も経験しているた",
+   "via": "twitterapi:x",
+   "handle": "a9090851100",
+   "followers": 88074,
+   "reasons": [
+    "no connection to this claim's subject or place",
+    "Travel-focused personal account with no relevant expertise."
+   ]
   },
   {
    "url": "https://www.reddit.com/r/Epstein/comments/1rwj0p4/the_power_of_attorney_that_les_wexner_signed/",
    "title": "r/Epstein: The Power of Attorney that Les Wexner signed giving Epstein absolute unregulated control over his assets in 1991. It was in place ",
    "via": "reddit:unblocked",
-   "modality": "forum",
-   "date": "2026-03-17T20:51:21.000Z",
-   "extracted_via": "oxylabs",
-   "account": {
-    "kind": "reddit",
-    "subreddit": "Epstein",
-    "title": "The Power of Attorney that Les Wexner signed giving Epstein absolute unregulated control over his assets in 1991. It was in place when Epstein acquired the NY mansion (via Nine East 71st Street ‘shell’ Corporation) from Wexner in 1998 and not revoked until 2007! The power it gave Epstein is insane 🤯",
-    "score": 2275,
-    "comments": 261,
-    "ratio": 0.99,
-    "subscribers": 466096,
-    "handle": "estrellafish"
-   },
-   "authority": {
-    "tier": "notable",
-    "score": 0.3489,
-    "reasons": [
-     "forum post — context, not evidence",
-     "Subreddit about Epstein, unrelated to Mastercard or BioCatch."
-    ],
-    "relevance": "none",
-    "type": "person"
-   },
-   "stance": "irrelevant",
-   "confidence": 1,
-   "quote": null,
-   "content_note": null,
-   "outlet": {
-    "domain": "reddit.com",
-    "reliability": {
-     "score": 50,
-     "why": [
-      "reliability depends on the individual post, not the platform"
-     ],
-     "basis": "computed",
-     "from": null,
-     "label": "Medium"
-    },
-    "bias": {
-     "label": null,
-     "basis": "unknown",
-     "from": null
-    },
-    "tier": 3,
-    "authorityRank": 46,
-    "country": null,
-    "owner": null,
-    "mediaType": null,
-    "blocklisted": false,
-    "ifcnVerified": false
-   },
-   "independent": true
-  },
-  {
-   "url": "https://www.sec.gov/Archives/edgar/data/1141391/000119312509033062/dex21.htm",
-   "title": "SEC filing: MASTERCARD INC  (MA)  (CIK 0001141391)",
-   "via": "docs:edgar",
-   "modality": "official",
-   "date": "2009-02-19",
-   "extracted_via": "tavily",
-   "account": null,
-   "authority": null,
-   "stance": "irrelevant",
-   "confidence": 1,
-   "quote": null,
-   "content_note": null,
-   "outlet": {
-    "domain": "sec.gov",
-    "reliability": {
-     "score": 90,
-     "why": [
-      "official government or court source"
-     ],
-     "basis": "computed",
-     "from": null,
-     "label": "High"
-    },
-    "bias": {
-     "label": null,
-     "basis": "unknown",
-     "from": null
-    },
-    "tier": 3,
-    "authorityRank": 531,
-    "country": null,
-    "owner": null,
-    "mediaType": null,
-    "blocklisted": false,
-    "ifcnVerified": false
-   },
-   "independent": true
-  },
-  {
-   "url": "https://www.sec.gov/Archives/edgar/data/1141391/000119312506061668/dex211.htm",
-   "title": "SEC filing: MASTERCARD INC  (MA)  (CIK 0001141391)",
-   "via": "docs:edgar",
-   "modality": "official",
-   "date": "2006-03-23",
-   "extracted_via": "tavily",
-   "account": null,
-   "authority": null,
-   "stance": "irrelevant",
-   "confidence": 1,
-   "quote": null,
-   "content_note": null,
-   "outlet": {
-    "domain": "sec.gov",
-    "reliability": {
-     "score": 90,
-     "why": [
-      "official government or court source"
-     ],
-     "basis": "computed",
-     "from": null,
-     "label": "High"
-    },
-    "bias": {
-     "label": null,
-     "basis": "unknown",
-     "from": null
-    },
-    "tier": 3,
-    "authorityRank": 531,
-    "country": null,
-    "owner": null,
-    "mediaType": null,
-    "blocklisted": false,
-    "ifcnVerified": false
-   },
-   "independent": false,
-   "duplicateOf": "sec.gov",
-   "sameOutlet": true
-  }
- ],
- "stance_failed": [],
- "unread": [],
- "dropped_posts": [
-  {
-   "url": "https://x.com/csFraudAnalysis/status/2086486365034651811",
-   "title": "@csFraudAnalysis: @grok @grok\n\nGenau hier liegt das Problem deiner Antwort: Du nennst als Begründung der Eröffnung im Wesentlichen genau die Punkte, gegen deren Beweiswert die Ve",
-   "via": "twitterapi:x",
-   "handle": "csFraudAnalysis",
-   "followers": 2609,
+   "handle": "estrellafish",
+   "followers": null,
    "reasons": [
-    "no connection to this claim's subject or place",
-    "Self-described non-expert kindergarten teacher."
+    "posted 139 days before the event",
+    "Subreddit focused on Epstein, unrelated to Mastercard acquisition."
    ]
   },
   {
-   "url": "https://x.com/LDUStore/status/2086485438869508360",
-   "title": "@LDUStore: SE VENDE✅Camiseta alterna edición 2025🇮🇩 \nTalla: Médium\nEstado:Nueva\nPrecio $70\n📲WhatsApp 097-883-2786\n🚚 Envíos a todo Ecuador🇪🇨USA🇺🇸y España🇪🇸 \n💳Pag",
-   "via": "twitterapi:x",
-   "handle": "LDUStore",
-   "followers": 295,
+   "url": "https://www.reddit.com/r/oil/comments/1rwkku4/why_this_oil_war_is_a_continuation_of_the_same/",
+   "title": "r/oil: Why this oil war is a continuation of the same wealth transfer that's been running since 1973 and why it will be the last one",
+   "via": "reddit:unblocked",
+   "handle": "hangrymillenial",
+   "followers": null,
    "reasons": [
-    "no connection to this claim's subject or place",
-    "Ecuadorian clothing store."
+    "posted 139 days before the event",
+    "Subreddit covers oil industry, not fintech acquisitions."
    ]
   },
   {
-   "url": "https://x.com/Crypto__Poolz/status/2086484572951433690",
-   "title": "@Crypto__Poolz: GN X Friends \n\n🏦 CIRCLE’S ARC VALIDATOR SET IS BRINGING TRADITIONAL FINANCIAL INFRASTRUCTURE DIRECTLY INTO BLOCK PRODUCTION\n\nCircle says Arc’s public mainnet i",
-   "via": "twitterapi:x",
-   "handle": "Crypto__Poolz",
-   "followers": 89062,
+   "url": "https://www.reddit.com/r/Superstonk/comments/1fkv7m8/chewy_announces_500_million_class_a_stock/",
+   "title": "r/Superstonk: Chewy announces $500 million Class A stock offering and $300 million share repurchase",
+   "via": "reddit:unblocked",
+   "handle": "ShainDE",
+   "followers": null,
    "reasons": [
-    "no connection to this claim's subject or place",
-    "Crypto aggregator focused on airdrops."
+    "posted 683 days before the event",
+    "Subreddit focuses on GME, not general fintech acquisitions."
+   ]
+  },
+  {
+   "url": "https://www.reddit.com/r/StockMarket/comments/1jgemo3/what_happens_when_a_mag_7_brand_becomes_political/",
+   "title": "r/StockMarket: What Happens When a Mag 7 Brand Becomes Political🤢🤮💥",
+   "via": "reddit:unblocked",
+   "handle": "No_Put_8503",
+   "followers": null,
+   "reasons": [
+    "posted 500 days before the event",
+    "Subreddit routinely discusses public company acquisitions."
+   ]
+  },
+  {
+   "url": "https://www.reddit.com/r/Superstonk/comments/tuoeaz/the_coming_horrors_awaiting_shorts/",
+   "title": "r/Superstonk: THE COMING HORRORS AWAITING SHORTS.",
+   "via": "reddit:unblocked",
+   "handle": "raddoc22",
+   "followers": null,
+   "reasons": [
+    "posted 1584 days before the event",
+    "Subreddit focuses on GME, not general fintech acquisitions."
+   ]
+  },
+  {
+   "url": "https://www.reddit.com/r/Superstonk/comments/zr9b16/the_last_dd_the_fractional_share/",
+   "title": "r/Superstonk: The Last DD: The Fractional Share",
+   "via": "reddit:unblocked",
+   "handle": "badmojo2021",
+   "followers": null,
+   "reasons": [
+    "posted 1322 days before the event",
+    "Subreddit focuses on GME, not general fintech acquisitions."
+   ]
+  },
+  {
+   "url": "https://www.reddit.com/r/Superstonk/comments/nghov2/the_final_nail_for_citadel_and_youre_holding_the/",
+   "title": "r/Superstonk: The final nail for Citadel – And you’re holding the HAMMER!!! 🚀",
+   "via": "reddit:unblocked",
+   "handle": "gmorgan99",
+   "followers": null,
+   "reasons": [
+    "posted 1902 days before the event",
+    "Subreddit focuses on GME, not general corporate M&A."
+   ]
+  },
+  {
+   "url": "https://www.reddit.com/r/Superstonk/comments/mpvx9n/the_infinity_pool_naming_a_theoretical_posit_for/",
+   "title": "r/Superstonk: THE INFINITY POOL: naming a theoretical posit for endgame and post-squeeze considerations",
+   "via": "reddit:unblocked",
+   "handle": "BluPrince",
+   "followers": null,
+   "reasons": [
+    "posted 1938 days before the event",
+    "Subreddit focuses on GME, not general corporate M&A."
    ]
   }
  ],
  "retrieval": {
-  "found": 96,
-  "searchErrors": 0,
-  "originFiltered": 6,
-  "duplicates": 6,
-  "cappedOut": 62,
-  "kept": 22,
+  "found": 77,
+  "searchErrors": 2,
+  "originFiltered": 5,
+  "duplicates": 10,
+  "reprints": 4,
+  "kept": 62,
   "perArm": [
    {
     "via": "twitterapi:x",
-    "kept": 4,
+    "kept": 12,
     "seen": 12
    },
    {
-    "via": "tavily:news",
-    "kept": 3,
+    "via": "reddit:unblocked",
+    "kept": 10,
     "seen": 10
+   },
+   {
+    "via": "tavily:news",
+    "kept": 9,
+    "seen": 9
    },
    {
     "via": "tavily:web",
-    "kept": 2,
-    "seen": 9
-   },
-   {
-    "via": "exa:web",
-    "kept": 2,
-    "seen": 8
-   },
-   {
-    "via": "exa:personal site",
-    "kept": 2,
+    "kept": 7,
     "seen": 7
    },
    {
-    "via": "brave:news",
-    "kept": 2,
-    "seen": 8
+    "via": "exa:web",
+    "kept": 7,
+    "seen": 7
    },
    {
-    "via": "reddit:unblocked",
-    "kept": 2,
-    "seen": 10
-   },
-   {
-    "via": "brightdata:google",
-    "kept": 2,
-    "seen": 5
+    "via": "exa:personal site",
+    "kept": 7,
+    "seen": 7
    },
    {
     "via": "docs:edgar",
-    "kept": 2,
+    "kept": 6,
     "seen": 6
    },
    {
-    "via": "brave:web",
+    "via": "brightdata:google",
+    "kept": 3,
+    "seen": 3
+   },
+   {
+    "via": "brightdata:blogs",
     "kept": 1,
-    "seen": 9
+    "seen": 1
    }
   ]
  }
