@@ -459,45 +459,13 @@ export async function factchecks(claim, env) {
 const SPEAKER_INDEXED = ["politifact.com", "factcheck.org", "washingtonpost.com"];
 
 /**
- * PolitiFact's published tally for a speaker, from a vendored table.
- *
- * The rulings above are individual and recent; this is the whole history in one
- * number — 1,148 rulings on Donald Trump, 676 of them false or pants-on-fire.
- * It is a local lookup, which matters more than it sounds: the fact-check API
- * needs FACTCHECK_API_KEY, and without one the track record was simply blank.
- * This answers with no key, no quota and no network.
- *
- * Ratings are PolitiFact's own, reproduced under CC BY 4.0 — see
- * scripts/build-speaker-record.mjs for provenance.
- */
-let _speakers;
-const speakerKey = (name) =>
-  String(name ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "")
-    .toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
-
-export function publishedRecord(speaker) {
-  if (!_speakers) {
-    const file = path.join(path.dirname(fileURLToPath(import.meta.url)), "data", "speaker-record.json");
-    try { _speakers = JSON.parse(fs.readFileSync(file, "utf8")).speakers ?? {}; }
-    catch { _speakers = {}; }
-  }
-  return _speakers[speakerKey(speaker)] ?? null;
-}
-
-/**
  * A speaker's checked history — Armando's discourse integrity, as far as it can
  * be built without recording anything ourselves. It is only ever what other
  * fact-checkers have published, which is both its strength (independent of us)
  * and its limit: silent about anyone they have never covered, and heavily
- * weighted toward US politics, because that is who covers it.
- *
- * Two layers, because they fail differently. `reviews` are the individual
- * recent rulings and need the API; `record` is the published lifetime tally and
- * needs nothing. When the key is missing the record still answers, so a missing
- * key costs detail rather than the whole section.
+ * weighted toward US politics, because that is who these three cover.
  */
 export async function speakerRecord(speaker, env) {
-  const record = publishedRecord(speaker);
   const results = await Promise.all(
     SPEAKER_INDEXED.map((publisher) => claimReviewSearch(speaker, env, { pageSize: 20, publisher })),
   );
@@ -506,11 +474,8 @@ export async function speakerRecord(speaker, env) {
   const reviews = results
     .flatMap((r) => r.reviews ?? [])
     .filter((r) => r.url && !seen.has(r.url) && seen.add(r.url));
-  // Every publisher failing is an outage worth reporting; one failing is not —
-  // and neither is worth reporting as a failure when the tally came through.
-  return reviews.length || !failed || record
-    ? { reviews, record }
-    : { error: failed.error, reviews: [], record: null };
+  // Every publisher failing is an outage worth reporting; one failing is not.
+  return reviews.length || !failed ? { reviews } : { error: failed.error, reviews: [] };
 }
 
 // ── Wikipedia references arm — keyless ──────────────────────────────────────
