@@ -13,11 +13,11 @@
 import { parseJson, originHosts, resolveRedirect, unblockerFetch, geminiJson } from "./lib.mjs";
 import { host, modality } from "./presentation.mjs";
 import { assessAccounts } from "./authority.mjs";
-import { rateOutlet, needsBiasEstimate, registrable } from "./ratings.mjs";
+import { rateOutlet, needsBiasEstimate, registrable, topOutletsByBias } from "./ratings.mjs";
 import { readTrustSignals, estimateBias } from "./trust-signals.mjs";
 import {
   tavily, exa, brave, xsearch, reddit, blogs, gserp, wikirefs,
-  factchecks, speakerRecord, xProfile, docs as docsArm,
+  factchecks, speakerRecord, xProfile, docs as docsArm, tavilyBalance,
 } from "./retrievers.mjs";
 // Statically imported, not `await import(expr)` — a bundler cannot resolve a
 // dynamic specifier, and the web route is bundled.
@@ -973,14 +973,19 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
     // their record.
     const surname = who.name.toLowerCase().split(" ").pop();
     const mine = (found?.reviews ?? []).filter((r) => r.claimant?.toLowerCase().includes(surname));
+    // PolitiFact's lifetime tally, which arrives whether or not the API did.
+    const record = found?.record ?? null;
+    const falses = record ? (record.counts.false ?? 0) + (record.counts.pantsOnFire ?? 0) : 0;
     say(
       "factcheck",
       mine.length
         ? `Claim attributed to ${who.name} — fact-checkers have ruled on ${mine.length} of their claims before`
-        : `Claim attributed to ${who.name} — no prior rulings on their claims found`,
+        : record
+          ? `Claim attributed to ${who.name} — PolitiFact has ruled on ${record.total} of their claims, ${falses} false or pants-on-fire`
+          : `Claim attributed to ${who.name} — no prior rulings on their claims found`,
       { speaker: who.name },
     );
-    return { ...who, reviews: mine, ratings: summariseRatings(mine), error: found?.error ?? null };
+    return { ...who, reviews: mine, ratings: summariseRatings(mine), record, error: found?.error ?? null };
   })();
 
   // What the claim is about. Started here so the model call overlaps retrieval;
@@ -1052,20 +1057,73 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
 
   const seen = new Set();
   let candidates = [];
-  for (const r of pool) {
-    if (!r?.url) { if (r?.error) funnel.searchErrors++; continue; }
-    if (r.error) { funnel.searchErrors++; continue; }
-    funnel.found++;
-    const h = host(r.url);
-    if (oHosts.includes(h) || NOT_A_PUBLISHER.test(h) || JUNK.test(h) || isDraftHost(h)) {
-      funnel.originFiltered++;
-      continue;
+  const admit = (results) => {
+    for (const r of results) {
+      if (!r?.url) { if (r?.error) funnel.searchErrors++; continue; }
+      if (r.error) { funnel.searchErrors++; continue; }
+      funnel.found++;
+      const h = host(r.url);
+      if (oHosts.includes(h) || NOT_A_PUBLISHER.test(h) || JUNK.test(h) || isDraftHost(h)) {
+        funnel.originFiltered++;
+        continue;
+      }
+      const key = canonicalUrl(r.url);
+      if (seen.has(key)) { funnel.duplicates++; continue; }
+      seen.add(key);
+      perVia[r.via] = (perVia[r.via] ?? 0) + 1;
+      candidates.push(r);
     }
-    const key = canonicalUrl(r.url);
-    if (seen.has(key)) { funnel.duplicates++; continue; }
-    seen.add(key);
-    perVia[r.via] = (perVia[r.via] ?? 0) + 1;
-    candidates.push(r);
+  };
+  admit(pool);
+
+  // ── Left/right/center balance ─────────────────────────────────────────────
+  //
+  // The vendored bias table itself isn't skewed (left 30% / right 38% /
+  // center 31% of the ~3,400 rated outlets) — an underrepresented side here
+  // is almost always which outlets a claim's organic searches happened to
+  // surface, not a shortage of rated outlets that lean that way. So this
+  // only ever adds candidates from real, already-rated outlets on the short
+  // side; it never removes one to fix a ratio, and never fires on a guess —
+  // only a *rated* label counts, because compounding a search decision on
+  // top of an LLM-estimated lean would be one guess built on another. Below
+  // three rated outlets there isn't enough signal yet to call it a skew.
+  const BALANCE_TARGET = { left: 0.4, right: 0.4, center: 0.2 };
+  const BALANCE_MIN_TOTAL = 3;
+  const BALANCE_GAP = 0.15;
+  const biasBucket = (label) =>
+    label === "left" || label === "lean-left" ? "left"
+      : label === "right" || label === "lean-right" ? "right"
+        : label === "center" ? "center" : null;
+
+  const ratedMix = { left: 0, right: 0, center: 0 };
+  for (const c of candidates) {
+    const bias = rateOutlet(c.url)?.bias;
+    const bucket = bias?.basis === "rated" ? biasBucket(bias.label) : null;
+    if (bucket) ratedMix[bucket]++;
+  }
+  const ratedTotal = ratedMix.left + ratedMix.right + ratedMix.center;
+
+  if (ratedTotal >= BALANCE_MIN_TOTAL) {
+    const short = Object.keys(BALANCE_TARGET)
+      .filter((b) => ratedMix[b] / ratedTotal < BALANCE_TARGET[b] - BALANCE_GAP);
+    if (short.length) {
+      say(
+        "retrieval",
+        `Source mix leans away from balanced (${ratedMix.left} left, ${ratedMix.right} right, ${ratedMix.center} center of ${ratedTotal} rated) — widening search for ${short.join(", ")}…`,
+      );
+      const supplements = await clock.time("retrieval:balance", () => Promise.all(
+        short.map((bucket) => {
+          const domains = topOutletsByBias(bucket);
+          return domains.length ? arm(`tavily:balance-${bucket}`, (c, e) => tavilyBalance(c, e, domains, bucket)) : [];
+        }),
+      ));
+      const before = candidates.length;
+      admit(supplements.flat());
+      const added = candidates.length - before;
+      if (added) {
+        say("retrieval", `Found ${added} more candidate${added === 1 ? "" : "s"} from underrepresented outlets`);
+      }
+    }
   }
 
   // Ranked before anything is read, from local tables only. Reading then runs

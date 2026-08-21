@@ -191,6 +191,13 @@ export function rateOutlet(url, { signals, estimated } = {}) {
     domain: hostname,
     reliability,
     bias,
+    // How many people actually go there, and how differently the two parties
+    // trust it (Pew, 30 US outlets). Deliberately its own field and deliberately
+    // not part of either score above: reach is not carefulness. The New York
+    // Times rates high on reliability and low on reach, and a reader is better
+    // served seeing both than seeing them averaged into one number that means
+    // neither.
+    audience: rated.audience ?? null,
     tier,
     authorityRank: rank,
     country: rated.country ?? rated.wdCountry ?? null,
@@ -205,4 +212,38 @@ export function rateOutlet(url, { signals, estimated } = {}) {
 export function needsBiasEstimate(url) {
   const hostname = host(url);
   return Boolean(hostname) && !(lookup(ratings(), hostname) ?? {}).bias;
+}
+
+// ── bias-bucket domain lists ────────────────────────────────────────────────
+
+const BIAS_BUCKETS = {
+  left: new Set(["left", "lean-left"]),
+  right: new Set(["right", "lean-right"]),
+  center: new Set(["center"]),
+};
+
+let _biasDomains;
+
+/**
+ * Well-known, well-rated domains carrying a given bias label, most-linked
+ * first — used to widen retrieval toward an underrepresented side of a
+ * claim's source mix (see the balance check in pipeline.mjs). Filtered to a
+ * factual score of 60+ so this only ever points a search at outlets a rater
+ * has vouched for, never at the long tail of the rated table.
+ */
+export function topOutletsByBias(bucket, limit = 15) {
+  if (!_biasDomains) {
+    const t = ratings();
+    const a = authority();
+    const byBucket = { left: [], right: [], center: [] };
+    for (const [domain, r] of Object.entries(t)) {
+      if (!r.bias || r.factual == null || r.factual < 60) continue;
+      for (const name of Object.keys(BIAS_BUCKETS)) {
+        if (BIAS_BUCKETS[name].has(r.bias)) byBucket[name].push({ domain, rank: a.get(domain) ?? Infinity });
+      }
+    }
+    for (const name of Object.keys(byBucket)) byBucket[name].sort((x, y) => x.rank - y.rank);
+    _biasDomains = byBucket;
+  }
+  return (_biasDomains[bucket] ?? []).slice(0, limit).map((x) => x.domain);
 }

@@ -32,6 +32,57 @@ const SOURCES = {
   // CC BY 3.0. Link-graph authority for ~1M domains — the only free signal
   // that reaches the long tail no human rater covers.
   majestic: "https://downloads.majestic.com/majestic_million.csv",
+  // Pew Research Center, News Media Tracker (American Trends Panel wave 165,
+  // 9,482 US adults). Free to use with attribution. Thirty outlets only, but it
+  // is the one free source that measures something no rater does: how many
+  // people actually go there, and how differently Republicans and Democrats
+  // trust it. Armando asked for exactly this — "the New York Times is generally
+  // recognized as high reliability, but its popularity is very low" — and no
+  // reliability rating can answer it, because reach and quality are different
+  // questions. Tab 2 of the published sheet; tab 1 is the methodology notes.
+  pew: "https://opensheet.elk.sh/10UKS5LiJi9qmPshiBAH0Hoelgvto1qYCoW2qNTo2hVg/2",
+};
+
+/**
+ * Pew names its outlets for readers, not machines, so the thirty rows have to
+ * be pointed at domains by hand. Written out in full rather than fuzzy-matched:
+ * a wrong guess here silently attaches one outlet's audience to another's, and
+ * thirty lines is a cheap price for never having to wonder.
+ *
+ * "The Joe Rogan Experience" is deliberately absent — it is a podcast with no
+ * news domain to key on, and mapping it to a platform URL would attach its
+ * audience to Spotify.
+ */
+const PEW_DOMAIN = {
+  "ABC News": "abcnews.go.com",
+  "NBC News": "nbcnews.com",
+  "CBS News": "cbsnews.com",
+  Telemundo: "telemundo.com",
+  "The Wall Street Journal": "wsj.com",
+  "New York Post": "nypost.com",
+  NPR: "npr.org",
+  "The Hill": "thehill.com",
+  "The Atlantic": "theatlantic.com",
+  "The Guardian": "theguardian.com",
+  Forbes: "forbes.com",
+  "The Associated Press": "apnews.com",
+  Newsmax: "newsmax.com",
+  Breitbart: "breitbart.com",
+  Univision: "univision.com",
+  "Fox News": "foxnews.com",
+  CNN: "cnn.com",
+  MSNBC: "msnbc.com",
+  "The New York Times": "nytimes.com",
+  "The Washington Post": "washingtonpost.com",
+  PBS: "pbs.org",
+  Axios: "axios.com",
+  "USA Today": "usatoday.com",
+  HuffPost: "huffpost.com",
+  Newsweek: "newsweek.com",
+  Politico: "politico.com",
+  "BBC News": "bbc.com",
+  "The Daily Wire": "dailywire.com",
+  "Tucker Carlson Network": "tuckercarlson.com",
 };
 
 const norm = (h) =>
@@ -120,6 +171,38 @@ async function main() {
   }
   console.log(`  ifcn       ${ifcnRows} rows`);
 
+  // ── Pew (attribution): who actually reads it, and who trusts it ───────────
+  // Kept apart from the reliability score on purpose. Reach is not quality —
+  // conflating them would let a large audience vouch for a careless outlet and
+  // penalise a careful one nobody reads, which is the exact confusion Armando
+  // pointed at. The partisan split rides along because a source Republicans and
+  // Democrats trust equally is telling a reader something a single average hides.
+  const pew = JSON.parse(await fetchText(SOURCES.pew, path.join(cache, "pew.json")));
+  const num = (v) => {
+    const n = Number(String(v ?? "").replace(/[^0-9.-]/g, ""));
+    return Number.isFinite(n) ? n : undefined;
+  };
+  const byOutlet = new Map();
+  for (const row of pew) {
+    const domain = PEW_DOMAIN[row.Outlet_Display];
+    if (!domain) continue;
+    const a = byOutlet.get(domain) ?? {};
+    const total = num(row.Total);
+    if (row.Measure === "use") a.reach = total;
+    else if (row.Measure === "heard-of") a.awareness = total;
+    else if (row.Measure === "trust") {
+      a.trust = total;
+      a.trustRepublican = num(row["Rep/Lean Rep"]);
+      a.trustDemocrat = num(row["Dem/Lean Dem"]);
+    } else if (row.Measure === "distrust") a.distrust = total;
+    byOutlet.set(domain, a);
+  }
+  for (const [domain, a] of byOutlet) {
+    upsert(domain, { audience: { ...a, from: "pew", year: 2025 } });
+  }
+  const unmapped = [...new Set(pew.map((r) => r.Outlet_Display))].filter((n) => !PEW_DOMAIN[n]);
+  console.log(`  pew        ${byOutlet.size} outlets${unmapped.length ? `  (skipped: ${unmapped.join(", ")})` : ""}`);
+
   // ── Wikidata (CC0): who owns the outlet ───────────────────────────────────
   // Political alignment is a dead end here — only 403 of 168,000 news-outlet
   // items carry it, and none of the outlets we actually cite. Ownership is a
@@ -141,8 +224,28 @@ async function main() {
       if (country && !/^Q\d+$/.test(country)) patch.wdCountry = country;
       if (Object.keys(patch).length) { upsert(domain, patch); wikidataRows++; }
     }
+  } else {
+    // The Wikidata step is the one source with no URL to re-fetch: it comes
+    // from a SPARQL query someone ran by hand and cached. Rebuilding without
+    // that cache used to drop ownership for 10,560 outlets and country for
+    // 30,050 — silently, because the run still exits 0 and every other column
+    // looks right. Carrying the previous table's values forward makes a refresh
+    // safe to run on a machine that never had the cache.
+    const prev = path.join(DATA, "ratings.json");
+    if (fs.existsSync(prev)) {
+      const old = JSON.parse(fs.readFileSync(prev, "utf8")).outlets ?? {};
+      for (const [domain, v] of Object.entries(old)) {
+        const patch = {};
+        if (v.owner) patch.owner = v.owner;
+        if (v.wdCountry) patch.wdCountry = v.wdCountry;
+        if (Object.keys(patch).length) { upsert(domain, patch); wikidataRows++; }
+      }
+      console.log(`  wikidata   ${wikidataRows} rows carried over from the previous table (no cache)`);
+    }
   }
-  console.log(`  wikidata   ${wikidataRows} rows${wikidataRows ? "" : "  (no cache — see scripts/README for the SPARQL query)"}`);
+  if (fs.existsSync(wdPath) || !wikidataRows) {
+    console.log(`  wikidata   ${wikidataRows} rows${wikidataRows ? "" : "  (no cache — see scripts/README for the SPARQL query)"}`);
+  }
 
   // ── Majestic (CC BY 3.0): link-graph authority for the long tail ──────────
   // Written to its own gzipped file rather than folded into the table above.
@@ -172,6 +275,7 @@ async function main() {
     builtFrom: Object.keys(SOURCES),
     licences: {
       idiap: "Apache-2.0", iffy: "MIT", ifcn: "CC0", majestic: "CC BY 3.0",
+      pew: "Pew Research Center — free reuse with attribution",
     },
     outlets: table,
   }));

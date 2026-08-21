@@ -3,13 +3,15 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Geo claim fact-checker \u2014 CLI probes plus a web UI for checking a claim against independent sources",
+  "description": "Geo claim fact-checker — CLI probes plus a web UI for checking a claim against independent sources",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "check": "node pilot-d.mjs",
-    "refresh-ratings": "node scripts/build-ratings.mjs"
+    "refresh-ratings": "node scripts/build-ratings.mjs",
+    "refresh-factcheck-publishers": "node scripts/build-factcheck-publishers.mjs",
+    "refresh-speaker-record": "node scripts/build-speaker-record.mjs"
   },
   "dependencies": {
     "next": "^16.3.0",
