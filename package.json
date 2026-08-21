@@ -9,7 +9,9 @@
     "build": "next build",
     "start": "next start",
     "check": "node pilot-d.mjs",
-    "refresh-ratings": "node scripts/build-ratings.mjs"
+    "refresh-ratings": "node scripts/build-ratings.mjs",
+    "refresh-factcheck-publishers": "node scripts/build-factcheck-publishers.mjs",
+    "refresh-speaker-record": "node scripts/build-speaker-record.mjs"
   },
   "dependencies": {
     "next": "^16.3.0",

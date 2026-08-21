@@ -973,14 +973,19 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
     // their record.
     const surname = who.name.toLowerCase().split(" ").pop();
     const mine = (found?.reviews ?? []).filter((r) => r.claimant?.toLowerCase().includes(surname));
+    // PolitiFact's lifetime tally, which arrives whether or not the API did.
+    const record = found?.record ?? null;
+    const falses = record ? (record.counts.false ?? 0) + (record.counts.pantsOnFire ?? 0) : 0;
     say(
       "factcheck",
       mine.length
         ? `Claim attributed to ${who.name} — fact-checkers have ruled on ${mine.length} of their claims before`
-        : `Claim attributed to ${who.name} — no prior rulings on their claims found`,
+        : record
+          ? `Claim attributed to ${who.name} — PolitiFact has ruled on ${record.total} of their claims, ${falses} false or pants-on-fire`
+          : `Claim attributed to ${who.name} — no prior rulings on their claims found`,
       { speaker: who.name },
     );
-    return { ...who, reviews: mine, ratings: summariseRatings(mine), error: found?.error ?? null };
+    return { ...who, reviews: mine, ratings: summariseRatings(mine), record, error: found?.error ?? null };
   })();
 
   // What the claim is about. Started here so the model call overlaps retrieval;

@@ -1,6 +1,9 @@
 // Probe B retrievers — one function per search API, normalized result shape:
 // { url, title, snippet?, date?, via } . Each returns [] when its key is absent.
 
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { unblockerFetch } from "./lib.mjs";
 
 const STOP = new Set("the a an and or of in on at to for with by from as is are was were has have had be been this that its their his her they it he she we you not no also over under about after before during between more most than up down out into amid".split(" "));
@@ -389,9 +392,56 @@ async function claimReviewSearch(query, env, { pageSize = 10, publisher = null }
   }
 }
 
-/** Existing professional rulings on this claim. */
-export function factchecks(claim, env) {
-  return claimReviewSearch(keywordQuery(claim.claim, 7), env, { pageSize: 10 });
+// ── Publisher scope ─────────────────────────────────────────────────────────
+
+/**
+ * How wide a fact-check publisher's beat is, from the directory's Claim
+ * Solutions tab. Armando's instruction: national and state yes, single-city
+ * desks no — a "9News Truth Test" ruling on a county commissioner is not
+ * evidence about a national claim, and with ten results to fill it can push out
+ * the publisher that actually covered the story.
+ *
+ * It ranks rather than filters, and that is deliberate. The directory files NPR
+ * Fact Check as "Local / city" and PolitiFact — the flagship — as "State /
+ * province", so a hard drop on this column would delete the two best US sources
+ * we have. Ranking gets the same result where the data is right and costs
+ * nothing where it is wrong.
+ */
+let _scopes;
+function publisherScopes() {
+  if (!_scopes) {
+    const file = path.join(path.dirname(fileURLToPath(import.meta.url)), "data", "factcheck-publishers.json");
+    const raw = JSON.parse(fs.readFileSync(file, "utf8"));
+    _scopes = new Map();
+    for (const d of raw.local) _scopes.set(d, "local");
+    for (const d of raw.state) _scopes.set(d, "state");
+    for (const d of raw.national) _scopes.set(d, "national");
+  }
+  return _scopes;
+}
+
+const SCOPE_RANK = { national: 0, state: 1, unknown: 2, local: 3 };
+
+function scopeOfPublisher(site) {
+  if (!site) return "unknown";
+  const host = String(site).replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0].toLowerCase();
+  return publisherScopes().get(host) ?? "unknown";
+}
+
+/**
+ * Existing professional rulings on this claim, widest beat first.
+ *
+ * Asks for more than it keeps: the ranking is only worth anything if there is
+ * something to rank, and a page of ten filled by city desks cannot be reordered
+ * into national coverage that was never fetched.
+ */
+export async function factchecks(claim, env) {
+  const found = await claimReviewSearch(keywordQuery(claim.claim, 7), env, { pageSize: 30 });
+  if (found.error) return found;
+  const ranked = found.reviews
+    .map((r) => ({ ...r, scope: scopeOfPublisher(r.publisherSite) }))
+    .sort((a, b) => SCOPE_RANK[a.scope] - SCOPE_RANK[b.scope]);
+  return { reviews: ranked.slice(0, 10) };
 }
 
 /**
@@ -409,13 +459,45 @@ export function factchecks(claim, env) {
 const SPEAKER_INDEXED = ["politifact.com", "factcheck.org", "washingtonpost.com"];
 
 /**
+ * PolitiFact's published tally for a speaker, from a vendored table.
+ *
+ * The rulings above are individual and recent; this is the whole history in one
+ * number — 1,148 rulings on Donald Trump, 676 of them false or pants-on-fire.
+ * It is a local lookup, which matters more than it sounds: the fact-check API
+ * needs FACTCHECK_API_KEY, and without one the track record was simply blank.
+ * This answers with no key, no quota and no network.
+ *
+ * Ratings are PolitiFact's own, reproduced under CC BY 4.0 — see
+ * scripts/build-speaker-record.mjs for provenance.
+ */
+let _speakers;
+const speakerKey = (name) =>
+  String(name ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+
+export function publishedRecord(speaker) {
+  if (!_speakers) {
+    const file = path.join(path.dirname(fileURLToPath(import.meta.url)), "data", "speaker-record.json");
+    try { _speakers = JSON.parse(fs.readFileSync(file, "utf8")).speakers ?? {}; }
+    catch { _speakers = {}; }
+  }
+  return _speakers[speakerKey(speaker)] ?? null;
+}
+
+/**
  * A speaker's checked history — Armando's discourse integrity, as far as it can
  * be built without recording anything ourselves. It is only ever what other
  * fact-checkers have published, which is both its strength (independent of us)
  * and its limit: silent about anyone they have never covered, and heavily
- * weighted toward US politics, because that is who these three cover.
+ * weighted toward US politics, because that is who covers it.
+ *
+ * Two layers, because they fail differently. `reviews` are the individual
+ * recent rulings and need the API; `record` is the published lifetime tally and
+ * needs nothing. When the key is missing the record still answers, so a missing
+ * key costs detail rather than the whole section.
  */
 export async function speakerRecord(speaker, env) {
+  const record = publishedRecord(speaker);
   const results = await Promise.all(
     SPEAKER_INDEXED.map((publisher) => claimReviewSearch(speaker, env, { pageSize: 20, publisher })),
   );
@@ -424,8 +506,11 @@ export async function speakerRecord(speaker, env) {
   const reviews = results
     .flatMap((r) => r.reviews ?? [])
     .filter((r) => r.url && !seen.has(r.url) && seen.add(r.url));
-  // Every publisher failing is an outage worth reporting; one failing is not.
-  return reviews.length || !failed ? { reviews } : { error: failed.error, reviews: [] };
+  // Every publisher failing is an outage worth reporting; one failing is not —
+  // and neither is worth reporting as a failure when the tally came through.
+  return reviews.length || !failed || record
+    ? { reviews, record }
+    : { error: failed.error, reviews: [], record: null };
 }
 
 // ── Wikipedia references arm — keyless ──────────────────────────────────────
