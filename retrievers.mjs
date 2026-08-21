@@ -1,9 +1,6 @@
 // Probe B retrievers — one function per search API, normalized result shape:
 // { url, title, snippet?, date?, via } . Each returns [] when its key is absent.
 
-import fs from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { unblockerFetch } from "./lib.mjs";
 
 const STOP = new Set("the a an and or of in on at to for with by from as is are was were has have had be been this that its their his her they it he she we you not no also over under about after before during between more most than up down out into amid".split(" "));
@@ -392,56 +389,9 @@ async function claimReviewSearch(query, env, { pageSize = 10, publisher = null }
   }
 }
 
-// ── Publisher scope ─────────────────────────────────────────────────────────
-
-/**
- * How wide a fact-check publisher's beat is, from the directory's Claim
- * Solutions tab. Armando's instruction: national and state yes, single-city
- * desks no — a "9News Truth Test" ruling on a county commissioner is not
- * evidence about a national claim, and with ten results to fill it can push out
- * the publisher that actually covered the story.
- *
- * It ranks rather than filters, and that is deliberate. The directory files NPR
- * Fact Check as "Local / city" and PolitiFact — the flagship — as "State /
- * province", so a hard drop on this column would delete the two best US sources
- * we have. Ranking gets the same result where the data is right and costs
- * nothing where it is wrong.
- */
-let _scopes;
-function publisherScopes() {
-  if (!_scopes) {
-    const file = path.join(path.dirname(fileURLToPath(import.meta.url)), "data", "factcheck-publishers.json");
-    const raw = JSON.parse(fs.readFileSync(file, "utf8"));
-    _scopes = new Map();
-    for (const d of raw.local) _scopes.set(d, "local");
-    for (const d of raw.state) _scopes.set(d, "state");
-    for (const d of raw.national) _scopes.set(d, "national");
-  }
-  return _scopes;
-}
-
-const SCOPE_RANK = { national: 0, state: 1, unknown: 2, local: 3 };
-
-function scopeOfPublisher(site) {
-  if (!site) return "unknown";
-  const host = String(site).replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0].toLowerCase();
-  return publisherScopes().get(host) ?? "unknown";
-}
-
-/**
- * Existing professional rulings on this claim, widest beat first.
- *
- * Asks for more than it keeps: the ranking is only worth anything if there is
- * something to rank, and a page of ten filled by city desks cannot be reordered
- * into national coverage that was never fetched.
- */
-export async function factchecks(claim, env) {
-  const found = await claimReviewSearch(keywordQuery(claim.claim, 7), env, { pageSize: 30 });
-  if (found.error) return found;
-  const ranked = found.reviews
-    .map((r) => ({ ...r, scope: scopeOfPublisher(r.publisherSite) }))
-    .sort((a, b) => SCOPE_RANK[a.scope] - SCOPE_RANK[b.scope]);
-  return { reviews: ranked.slice(0, 10) };
+/** Existing professional rulings on this claim. */
+export function factchecks(claim, env) {
+  return claimReviewSearch(keywordQuery(claim.claim, 7), env, { pageSize: 10 });
 }
 
 /**
