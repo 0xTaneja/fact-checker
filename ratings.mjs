@@ -187,10 +187,37 @@ export function rateOutlet(url, { signals, estimated } = {}) {
       ? { label: estimated.bias, basis: "estimated", from: estimated.from ?? "grounded-llm", why: estimated.why }
       : { label: null, basis: "unknown", from: null };
 
+  // Every rater's opinion, side by side — never averaged into a number nobody
+  // can trace. The pipeline's working score stays MBFC's for now (flipping it
+  // to a median is a deliberate later step, after real runs are watched); what
+  // changes today is that no rater's view is hidden behind another's.
+  const raters = [];
+  if (rated.factual != null) {
+    raters.push({ key: rated.factualFrom ?? "mbfc", kind: "reliability", value: rated.factual, label: reliabilityLabel(rated.factual) });
+  }
+  if (rated.bias) raters.push({ key: rated.biasFrom ?? "mbfc", kind: "bias", label: rated.bias });
+  if (rated.rsp) raters.push({ key: "wikipedia_rsp", kind: "reliability", label: rated.rsp.status, split: rated.rsp.split });
+  if (rated.verity) raters.push({ key: "verity_llm", kind: "bias", lr: rated.verity.lr, cp: rated.verity.cp, n: rated.verity.n });
+  if (rated.scope) raters.push({ key: "scope_selfhosted", kind: "reliability", value: rated.scope.factual, bias: rated.scope.bias });
+
+  // Raters disagreeing is information, not noise to average away: one says
+  // High while another says Low, and a reader deserves to see the dispute.
+  const classes = new Set();
+  for (const r of raters) {
+    if (r.kind !== "reliability") continue;
+    if (r.value != null) classes.add(reliabilityLabel(r.value));
+    else if (r.label === "generally-reliable") classes.add("High");
+    else if (r.label === "no-consensus") classes.add("Medium");
+    else if (r.label) classes.add("Low"); // generally-unreliable, deprecated, blacklisted
+  }
+  const ratersDisagree = classes.has("High") && classes.has("Low");
+
   return {
     domain: hostname,
     reliability,
     bias,
+    raters,
+    ratersDisagree,
     // How many people actually go there, and how differently the two parties
     // trust it (Pew, 30 US outlets). Deliberately its own field and deliberately
     // not part of either score above: reach is not carefulness. The New York
@@ -202,6 +229,12 @@ export function rateOutlet(url, { signals, estimated } = {}) {
     // are community politics as well as quality judgements, so this informs the
     // reader without moving the verdict — until real runs justify giving it teeth.
     rsp: rated.rsp ?? null,
+    /** Crawled Verity two-axis lean (LR left→right, CP critical→pro-establishment,
+     *  both 1–5). LLM-origin labels, so display-only like every estimate. */
+    verity: rated.verity ?? null,
+    /** Our own SCOPE-generated profile, for the trade-press outlets no rater
+     *  covers. Self-generated, so it may inform a reader and never a verdict. */
+    scope: rated.scope ?? null,
     tier,
     authorityRank: rank,
     country: rated.country ?? rated.wdCountry ?? null,

@@ -20,3 +20,4 @@ data/politifact-speakers.json
 results/pilot-d/adhoc-*.json
 data/allsides.json
 data/claimreview.json.gz
+data/verity.json
