@@ -21,3 +21,4 @@ results/pilot-d/adhoc-*.json
 data/allsides.json
 data/claimreview.json.gz
 data/verity.json
+data/rsp-*.json
