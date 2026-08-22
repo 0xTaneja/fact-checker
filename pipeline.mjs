@@ -19,7 +19,7 @@ import {
 } from "./ratings.mjs";
 import { readTrustSignals, estimateBias } from "./trust-signals.mjs";
 import {
-  tavily, exa, brave, xsearch, reddit, blogs, gserp, wikirefs,
+  tavily, exa, brave, xsearch, reddit, blogs, gserp, wikirefs, factcheckers,
   factchecks, speakerRecord, xProfile, docs as docsArm, tavilyBalance,
 } from "./retrievers.mjs";
 // Statically imported, not `await import(expr)` — a bundler cannot resolve a
@@ -1008,7 +1008,7 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
   const engineReady = clock.time("engine", engineWithFallback)
     .catch((e) => ({ error: String(e).slice(0, 200) }));
 
-  const [tavR, exaR, braveR, xR, redditR, blogR, gserpR, wikiR, docsR, priorChecks] = await clock.time(
+  const [tavR, exaR, braveR, xR, redditR, blogR, gserpR, wikiR, docsR, fcR, priorChecks] = await clock.time(
     "retrieval",
     () => Promise.all([
       // Timed individually. The arms run together, so the stage only ever shows
@@ -1017,6 +1017,9 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
       arm("tavily", tavily), arm("exa", exa), arm("brave", brave),
       arm("x", xsearch), arm("reddit", reddit), arm("blogs", blogs),
       arm("google", gserp), arm("wikipedia", wikirefs), arm("docs", docsArm),
+      // The professional fact-checkers' own reporting, as candidates to read —
+      // distinct from `factchecks` below, which fetches their published ratings.
+      arm("factcheckers", factcheckers),
       // Not candidates to be read — a professional's published ruling on this
       // claim is shown as itself, alongside our own working.
       factchecks(claim, env).catch((e) => ({ error: String(e).slice(0, 120) })),
@@ -1036,7 +1039,8 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
   };
   const perVia = {};
   const pool = [...(tavR ?? []), ...(exaR ?? []), ...(braveR ?? []), ...(xR ?? []),
-    ...(redditR ?? []), ...(blogR ?? []), ...(gserpR ?? []), ...(wikiR ?? []), ...(docsR ?? [])];
+    ...(redditR ?? []), ...(blogR ?? []), ...(gserpR ?? []), ...(wikiR ?? []), ...(docsR ?? []),
+    ...(fcR ?? [])];
   const funnel = { found: 0, searchErrors: 0, originFiltered: 0, duplicates: 0, reprints: 0 };
 
   const seen = new Set();

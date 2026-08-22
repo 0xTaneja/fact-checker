@@ -393,6 +393,87 @@ async function claimReviewSearch(query, env, { pageSize = 10, publisher = null }
   }
 }
 
+// ── Professional fact-checkers as a search arm ──────────────────────────────
+//
+// The prior-rulings lookups above find published ClaimReview verdicts. This is
+// different: it searches the fact-checkers' own sites for ARTICLES about the
+// claim, which then enter the candidate pool to be read, judged and quoted
+// like any other source — a fact-checker's reporting as evidence, not just its
+// one-word rating. Three lanes, all free:
+//
+//   tavily:factcheckers  the 369-domain national bucket from the Claim
+//                        Solutions tab, as a domain-restricted search — one
+//                        query covers Snopes, PolitiFact, AFP, Full Fact and
+//                        everyone else at once
+//   factcheck.org        their own wp-json search — more precise than a web
+//                        search on their site, and free of a key entirely
+//   snopes:rss           the live feed's ~20 newest items, title-matched —
+//                        tiny window, but Snopes is absent from the DC feed
+//                        and its archive cannot be searched without scraping
+
+export async function factcheckers(claim, env) {
+  const q = keywordQuery(claim.claim, 6);
+  if (!q) return [];
+
+  const bucket = async () => {
+    if (!env.TAVILY_API_KEY) return [];
+    const domains = publisherScopes();
+    const national = [...domains.entries()].filter(([, s]) => s === "national").map(([d]) => d);
+    const res = await fetch("https://api.tavily.com/search", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.TAVILY_API_KEY}` },
+      body: JSON.stringify({
+        query: claim.claim.slice(0, 380), max_results: 8,
+        // Tavily caps the domain list; the bucket is alphabetical, so a plain
+        // slice keeps an arbitrary-but-stable 300 of the 369.
+        include_domains: national.slice(0, 300),
+      }),
+      signal: AbortSignal.timeout(40_000),
+    });
+    if (!res.ok) return [{ error: `factcheckers ${res.status}: ${(await res.text()).slice(0, 120)}` }];
+    return ((await res.json()).results ?? []).map((r) => ({
+      url: r.url, title: r.title, snippet: r.content?.slice(0, 200), date: r.published_date,
+      via: "tavily:factcheckers",
+    }));
+  };
+
+  const factcheckOrg = async () => {
+    const res = await fetch(
+      `https://www.factcheck.org/wp-json/wp/v2/posts?search=${encodeURIComponent(q)}&per_page=6&_fields=link,title,date`,
+      { signal: AbortSignal.timeout(20_000), headers: { "User-Agent": "Mozilla/5.0 (compatible; geo-fact-checker)" } },
+    );
+    if (!res.ok) return [{ error: `factcheck.org ${res.status}` }];
+    return (await res.json()).map((p) => ({
+      url: p.link, title: String(p.title?.rendered ?? "").replace(/&#\d+;|&[a-z]+;/g, "'"),
+      date: p.date, via: "factcheck.org",
+    }));
+  };
+
+  const snopesRss = async () => {
+    const res = await fetch("https://www.snopes.com/feed/", {
+      signal: AbortSignal.timeout(20_000), headers: { "User-Agent": "Mozilla/5.0 (compatible; geo-fact-checker)" },
+    });
+    if (!res.ok) return [{ error: `snopes ${res.status}` }];
+    const xml = await res.text();
+    const terms = q.toLowerCase().split(" ").filter(Boolean);
+    const items = [];
+    for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+      const title = /<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/.exec(m[1])?.[1]?.trim();
+      const link = /<link>([\s\S]*?)<\/link>/.exec(m[1])?.[1]?.trim();
+      const date = /<pubDate>([\s\S]*?)<\/pubDate>/.exec(m[1])?.[1]?.trim();
+      if (!title || !link) continue;
+      const hay = title.toLowerCase();
+      if (terms.filter((t) => hay.includes(t)).length >= 2) {
+        items.push({ url: link, title, date, via: "snopes:rss" });
+      }
+    }
+    return items;
+  };
+
+  const settled = await Promise.allSettled([bucket(), factcheckOrg(), snopesRss()]);
+  return settled.flatMap((s) => (s.status === "fulfilled" ? s.value : [{ error: String(s.reason).slice(0, 120) }]));
+}
+
 // ── The Data Commons ClaimReview mirror ─────────────────────────────────────
 //
 // The bulk feed (CC BY) as a local corpus — see scripts/refresh-claimreview.mjs
