@@ -277,10 +277,6 @@ export interface About {
 
 export interface Report {
   timings: Timings;
-  /** Present only when the pre-flight gate refused the claim: it is an
-   *  opinion, prediction, question or too vague for evidence to settle.
-   *  Every list in such a report is empty and nothing was spent. */
-  not_checkable?: { checkable: boolean; kind: string | null; why: string | null };
   fact_checks: FactCheck[];
   fact_checks_error: string | null;
   speaker: Speaker | null;

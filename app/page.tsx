@@ -385,32 +385,6 @@ function ClaimPicker({ onPick, disabled }: {
 }
 
 function ReportView({ report }: { report: Report }) {
-  // The gate refused the claim: nothing was searched and every list is empty.
-  // Said as its own page rather than rendered as a hollow "unverifiable" —
-  // which would read as a finding about the world when the finding is about
-  // the claim.
-  if (report.not_checkable) {
-    const kind = report.not_checkable.kind;
-    const label =
-      kind === "opinion" ? "an opinion"
-        : kind === "prediction" ? "a prediction about events that haven't happened"
-          : kind === "question" ? "a question, not an assertion"
-            : "too vague for evidence to settle";
-    return (
-      <section className={styles.result}>
-        <div className={`${styles.verdictCard} ${styles.unverifiable}`}>
-          <div className={styles.verdictValue}>not checkable</div>
-          <div className={styles.verdictMeaning}>
-            This reads as {label}
-            {report.not_checkable.why ? ` — ${report.not_checkable.why}` : ""}. Evidence cannot
-            support or refute it, so nothing was searched. Rephrase it as a specific factual
-            assertion and it can be checked.
-          </div>
-        </div>
-      </section>
-    );
-  }
-
   const { verdict, engineVerdict, disagreement } = finalVerdict(report);
 
   // An opposed claim leads with what contradicts it; anything else leads with
