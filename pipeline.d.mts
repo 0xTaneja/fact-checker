@@ -54,6 +54,21 @@ export interface OutletRating {
     from: string | null;
     why?: string[];
   };
+  /** Pew audience survey: reach and partisan trust split. US outlets only. */
+  audience: {
+    reach?: number; awareness?: number; trust?: number; distrust?: number;
+    trustRepublican?: number; trustDemocrat?: number;
+    from: string; year: number;
+  } | null;
+  /** Wikipedia Perennial Sources community consensus. Display-only — never
+   *  moves the verdict. `split` = the community judged different desks of the
+   *  same outlet differently; the worse standing is shown. */
+  rsp: {
+    status: "generally-reliable" | "no-consensus" | "generally-unreliable" | "deprecated" | "blacklisted";
+    name?: string;
+    year?: number;
+    split?: boolean;
+  } | null;
   tier: 1 | 2 | 3;
   authorityRank: number | null;
   country: string | null;
