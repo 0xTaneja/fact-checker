@@ -69,6 +69,9 @@ export interface OutletRating {
     year?: number;
     split?: boolean;
   } | null;
+  /** AllSides bias rating (CC BY-NC — private use now, license before prod).
+   *  `split` = different desks of the outlet carry different verdicts. */
+  allsides: { bias: string; name: string; split?: boolean } | null;
   /** Crawled Verity two-axis lean, 1–5 each. LLM-origin; display-only. */
   verity: { name?: string; lr: number; cp: number; n: number } | null;
   /** Our own SCOPE-generated profile. Self-generated; never moves a verdict. */

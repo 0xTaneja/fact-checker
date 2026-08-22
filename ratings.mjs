@@ -196,6 +196,7 @@ export function rateOutlet(url, { signals, estimated } = {}) {
     raters.push({ key: rated.factualFrom ?? "mbfc", kind: "reliability", value: rated.factual, label: reliabilityLabel(rated.factual) });
   }
   if (rated.bias) raters.push({ key: rated.biasFrom ?? "mbfc", kind: "bias", label: rated.bias });
+  if (rated.allsides) raters.push({ key: "allsides", kind: "bias", label: rated.allsides.bias, split: rated.allsides.split });
   if (rated.rsp) raters.push({ key: "wikipedia_rsp", kind: "reliability", label: rated.rsp.status, split: rated.rsp.split });
   if (rated.verity) raters.push({ key: "verity_llm", kind: "bias", lr: rated.verity.lr, cp: rated.verity.cp, n: rated.verity.n });
   if (rated.scope) raters.push({ key: "scope_selfhosted", kind: "reliability", value: rated.scope.factual, bias: rated.scope.bias });
@@ -229,6 +230,10 @@ export function rateOutlet(url, { signals, estimated } = {}) {
     // are community politics as well as quality judgements, so this informs the
     // reader without moving the verdict — until real runs justify giving it teeth.
     rsp: rated.rsp ?? null,
+    /** AllSides bias rating, joined by verified name→domain routes. CC BY-NC:
+     *  fine while this runs privately; a production release needs their
+     *  commercial consent (see emails-for-production). */
+    allsides: rated.allsides ?? null,
     /** Crawled Verity two-axis lean (LR left→right, CP critical→pro-establishment,
      *  both 1–5). LLM-origin labels, so display-only like every estimate. */
     verity: rated.verity ?? null,

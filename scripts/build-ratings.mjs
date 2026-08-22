@@ -359,6 +359,87 @@ async function main() {
   fs.writeFileSync(authorityPath, zlib.gzipSync(ranked.join("\n"), { level: 9 }));
   console.log(`  majestic   ${ranked.length} rows → authority.txt.gz`);
 
+  // ── AllSides (CC BY-NC 4.0): the second human bias rater ─────────────────
+  // From the harvested ratings API dump (data/allsides.json, gitignored). The
+  // API returns names without domains, so rows are joined to domains through
+  // names we already trust — the Pew hand-map, Wikipedia RSP row names and
+  // Verity crawl names — plus slug candidates verified against the Majestic
+  // million. A row that no route can pin to a domain is dropped, never
+  // guessed: a wrong join silently attaches one outlet's politics to another.
+  const asPath = path.join(DATA, "allsides.json");
+  if (fs.existsSync(asPath)) {
+    const AS_BIAS = {
+      left: "left", "lean left": "lean-left", center: "center",
+      "lean right": "lean-right", right: "right", mixed: "mixed",
+    };
+    const nameKey = (s) => String(s ?? "").toLowerCase()
+      .replace(/\([^)]*\)/g, "").replace(/^the\s+/, "")
+      .replace(/[^a-z0-9 ]+/g, "").replace(/\s+/g, " ").trim();
+
+    // Domains for names, most-trusted route first — later routes never
+    // overwrite an earlier claim.
+    const name2dom = new Map();
+    const claim = (name, domain) => {
+      const k = nameKey(name);
+      if (k && !name2dom.has(k)) name2dom.set(k, domain);
+    };
+    for (const [name, domain] of Object.entries(PEW_DOMAIN)) claim(name, domain);
+    for (const [domain, v] of outlets) {
+      if (v.rsp?.name) claim(v.rsp.name, domain);
+      if (v.verity?.name) claim(v.verity.name, domain);
+    }
+
+    // One outlet, several desks: "Fox News", "Fox News (Opinion)". The plain
+    // row speaks for the outlet; differing desk verdicts are marked split.
+    const byId = new Map();
+    for (const page of JSON.parse(fs.readFileSync(asPath, "utf8"))) {
+      for (const r of page?.data?.results ?? []) byId.set(r.id, r);
+    }
+    const groups = new Map();
+    for (const r of byId.values()) {
+      const type = r.newsSourceType?.name;
+      if (!["News Media", "Fact Check", "News Aggregator", "Think Tank / Policy Group"].includes(type)) continue;
+      const bias = AS_BIAS[String(r.newsBias?.title ?? "").toLowerCase()];
+      if (!bias) continue; // "Not Rated" rows carry nothing worth joining
+      const k = nameKey(r.title);
+      if (!k) continue;
+      (groups.get(k) ?? groups.set(k, []).get(k)).push({ title: r.title.trim(), bias });
+    }
+
+    const rankedSet = new Set(ranked);
+    const claimed = new Set();
+    let joined = 0;
+    let slugged = 0;
+    for (const [k, rows] of groups) {
+      let domain = name2dom.get(k);
+      if (!domain) {
+        // Slug route, verified: the name as a bare domain, only when that
+        // domain demonstrably exists (Majestic top million) and the slug is
+        // long enough that a collision is implausible.
+        const slug = k.replace(/ /g, "");
+        if (slug.length >= 6) {
+          domain = [`${slug}.com`, `${slug}.org`, `${slug}.net`, `${slug}.news`, `the${slug}.com`]
+            .find((c) => rankedSet.has(c));
+          if (domain) slugged++;
+        }
+        if (!domain) continue;
+      }
+      if (claimed.has(domain)) continue;
+      claimed.add(domain);
+      const primary = rows.find((r) => !r.title.includes("(")) ?? rows[0];
+      const biases = new Set(rows.map((r) => r.bias));
+      upsert(domain, {
+        allsides: {
+          bias: primary.bias,
+          name: primary.title,
+          ...(biases.size > 1 ? { split: true } : {}),
+        },
+      });
+      joined++;
+    }
+    console.log(`  allsides   ${byId.size} rows → ${joined} domains (${slugged} via verified slug)`);
+  }
+
   const table = Object.fromEntries(
     [...outlets.entries()].map(([d, v]) => [d, Object.fromEntries(Object.entries(v).filter(([, x]) => x != null))]),
   );
@@ -370,6 +451,7 @@ async function main() {
       idiap: "Apache-2.0", iffy: "MIT", ifcn: "CC0", majestic: "CC BY 3.0",
       pew: "Pew Research Center — free reuse with attribution",
       rsp: "CC BY-SA 4.0 (Wikipedia:Reliable sources/Perennial sources)",
+      allsides: "CC BY-NC 4.0 (AllSides) — noncommercial use only, attribution required",
     },
     outlets: table,
   }));
