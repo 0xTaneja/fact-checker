@@ -192,7 +192,8 @@ export interface Timings {
   stages: Record<string, number>;
 }
 
-/** One published ClaimReview, from an IFCN signatory via Google's index. */
+/** One published ClaimReview — from Google's query API, or from the local
+ *  Data Commons bulk-feed mirror (the two lanes answer together and merge). */
 export interface FactCheck {
   claim: string | null;
   claimant: string | null;
@@ -203,6 +204,10 @@ export interface FactCheck {
   title: string | null;
   rating: string | null;
   reviewDate: string | null;
+  /** Mirror-only: the fact-checker's stated reason for the rating. */
+  explanation?: string | null;
+  /** Mirror-only: URLs where the claim appeared. */
+  appearances?: string[];
 }
 
 /** Who the claim is attributed to, and their checked history. */

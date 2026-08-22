@@ -2,6 +2,7 @@
 // { url, title, snippet?, date?, via } . Each returns [] when its key is absent.
 
 import fs from "node:fs";
+import zlib from "node:zlib";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { unblockerFetch } from "./lib.mjs";
@@ -392,6 +393,69 @@ async function claimReviewSearch(query, env, { pageSize = 10, publisher = null }
   }
 }
 
+// ── The Data Commons ClaimReview mirror ─────────────────────────────────────
+//
+// The bulk feed (CC BY) as a local corpus — see scripts/refresh-claimreview.mjs
+// for why it exists. It runs BESIDE the query API, never instead of it: the two
+// lanes answer together and merge, because each holds rulings the other lacks
+// (the API's crawled publishers vs the feed's markup-tool submitters, plus the
+// feed's explanations and appearance URLs the API never returns). Where the
+// mirror file is absent — fresh clone, serverless — the lane is quietly empty.
+
+let _dc;
+function dcCorpus() {
+  if (_dc === undefined) {
+    try {
+      const file = path.join(path.dirname(fileURLToPath(import.meta.url)), "data", "claimreview.json.gz");
+      _dc = JSON.parse(zlib.gunzipSync(fs.readFileSync(file)).toString()).reviews ?? null;
+    } catch { _dc = null; }
+  }
+  return _dc;
+}
+
+/** Rulings on this claim from the mirror: a review matches when most of the
+ *  claim's distinctive terms appear in its claim text. Strong matches first. */
+function dcFactchecks(claimText) {
+  const corpus = dcCorpus();
+  if (!corpus) return [];
+  const terms = keywordQuery(claimText, 12).toLowerCase().split(" ").filter(Boolean);
+  // One or two terms match half the corpus; that is noise, not a lookup.
+  if (terms.length < 3) return [];
+  // Names and countries are cheap — "donald trump united states" matches every
+  // Trump ruling in the corpus. A number is the opposite: when the claim turns
+  // on one, a ruling that lacks it is about something else, however many of
+  // the other words it shares.
+  const numeric = terms.filter((t) => /\d/.test(t));
+  // A matched number carries most of the precision on its own — rulings often
+  // phrase the claim without its claimant ("The U.S. has given Ukraine $350
+  // billion"), so demanding many shared words on top of the number loses the
+  // exact rulings this lookup exists to find. Without a number, shared words
+  // are all there is, and names are the cheapest of them — so the bar is high.
+  const need = numeric.length ? 3 : Math.max(3, Math.ceil(terms.length * 0.7));
+  const hits = [];
+  for (const r of corpus) {
+    if (!r.claim) continue;
+    const hay = r.claim.toLowerCase();
+    if (numeric.length && !numeric.some((t) => hay.includes(t))) continue;
+    let n = 0;
+    for (const t of terms) if (hay.includes(t)) n++;
+    if (n >= need) hits.push([n, r]);
+  }
+  return hits.sort((a, b) => b[0] - a[0]).slice(0, 20).map(([, r]) => r);
+}
+
+/** Every ruling in the mirror naming this speaker as the claimant — the
+ *  corpus-scale join the query API cannot do. Newest first. */
+function dcSpeaker(name) {
+  const corpus = dcCorpus();
+  if (!corpus) return [];
+  const n = String(name).toLowerCase();
+  return corpus
+    .filter((r) => r.claimant && r.claimant.toLowerCase().includes(n))
+    .sort((a, b) => String(b.reviewDate ?? "").localeCompare(String(a.reviewDate ?? "")))
+    .slice(0, 60);
+}
+
 // ── Publisher scope ─────────────────────────────────────────────────────────
 
 /**
@@ -436,11 +500,17 @@ function scopeOfPublisher(site) {
  * into national coverage that was never fetched.
  */
 export async function factchecks(claim, env) {
-  const found = await claimReviewSearch(keywordQuery(claim.claim, 7), env, { pageSize: 30 });
-  if (found.error) return found;
-  const ranked = found.reviews
+  // Both lanes at once — the API and the local mirror each hold rulings the
+  // other lacks, so neither is a fallback for the other.
+  const api = await claimReviewSearch(keywordQuery(claim.claim, 7), env, { pageSize: 30 });
+  const seen = new Set();
+  const ranked = [...(api.reviews ?? []), ...dcFactchecks(claim.claim)]
+    .filter((r) => r.url && !seen.has(r.url) && seen.add(r.url))
     .map((r) => ({ ...r, scope: scopeOfPublisher(r.publisherSite) }))
     .sort((a, b) => SCOPE_RANK[a.scope] - SCOPE_RANK[b.scope]);
+  // The API's error still matters when the mirror also found nothing — an empty
+  // section has to mean "nobody has ruled", not "the key is missing".
+  if (!ranked.length && api.error) return api;
   return { reviews: ranked.slice(0, 10) };
 }
 
@@ -503,8 +573,9 @@ export async function speakerRecord(speaker, env) {
   );
   const failed = results.find((r) => r.error);
   const seen = new Set();
-  const reviews = results
-    .flatMap((r) => r.reviews ?? [])
+  // The mirror joins by claimant across the whole corpus, so it reaches every
+  // publisher that names speakers — not just the three the API path trusts.
+  const reviews = [...results.flatMap((r) => r.reviews ?? []), ...dcSpeaker(speaker)]
     .filter((r) => r.url && !seen.has(r.url) && seen.add(r.url));
   // Every publisher failing is an outage worth reporting; one failing is not —
   // and neither is worth reporting as a failure when the tally came through.

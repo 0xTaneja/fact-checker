@@ -18,3 +18,5 @@ data/politifact-speakers.json
 
 # Ad-hoc QA runs — throwaway debug output, unlike the benchmark reports beside them.
 results/pilot-d/adhoc-*.json
+data/allsides.json
+data/claimreview.json.gz
