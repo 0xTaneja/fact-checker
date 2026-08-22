@@ -136,3 +136,28 @@ export function finalVerdict(report) {
     disagreement: Boolean(report.disagreement),
   };
 }
+
+/**
+ * One line per rater, for the trust-pill hover: every opinion under its own
+ * name, never averaged. The order is the order they earn trust — published
+ * human raters first, community consensus, then the LLM-origin estimates,
+ * each labelled as what it is.
+ */
+export function raterLines(outlet) {
+  const lines = [];
+  for (const r of outlet?.raters ?? []) {
+    if (r.key === "mbfc") {
+      lines.push(r.kind === "reliability" ? `MBFC: ${r.label} (${r.value}/100)` : `MBFC bias: ${r.label}`);
+    } else if (r.key === "allsides") {
+      lines.push(`AllSides: ${r.label}${r.split ? " — desks differ" : ""}`);
+    } else if (r.key === "wikipedia_rsp") {
+      lines.push(`Wikipedia editors: ${r.label}${r.split ? " — split decision" : ""}`);
+    } else if (r.key === "verity_llm") {
+      lines.push(`Verity (LLM estimate): left-right ${r.lr}/5 · establishment ${r.cp}/5 · from ${r.n} stories`);
+    } else if (r.key === "scope_selfhosted") {
+      const bias = r.bias != null ? ` · bias ${r.bias > 0 ? "+" : ""}${r.bias} of ±10` : "";
+      lines.push(`SCOPE (our own profile): reliability ${r.value ?? "?"}/100${bias}`);
+    }
+  }
+  return lines;
+}

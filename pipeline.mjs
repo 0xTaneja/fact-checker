@@ -1162,6 +1162,11 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
   }
   const ratedTotal = ratedMix.left + ratedMix.right + ratedMix.center;
 
+  // Recorded for the report: did the widening fire, and did it find anything.
+  // The retrieval-time mix above is only half the story — the half the reader
+  // sees is the final mix of counted sources, computed where the report is
+  // assembled.
+  let balanceWidened = null;
   if (ratedTotal >= BALANCE_MIN_TOTAL) {
     const short = Object.keys(BALANCE_TARGET)
       .filter((b) => ratedMix[b] / ratedTotal < BALANCE_TARGET[b] - BALANCE_GAP);
@@ -1179,6 +1184,7 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
       const before = candidates.length;
       admit(supplements.flat());
       const added = candidates.length - before;
+      balanceWidened = { for: short, added };
       if (added) {
         say("retrieval", `Found ${added} more candidate${added === 1 ? "" : "s"} from underrepresented outlets`);
       }
@@ -1529,6 +1535,16 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
     ? { supporting: supSide, opposing: oppSide }
     : null;
 
+  // The final lean of what actually counted — not the retrieval-time mix, which
+  // supplements can join and extraction can thin. This is the number Armando
+  // checks by counting pills on screen, so the report has to carry it.
+  const balanceMix = { left: 0, right: 0, center: 0, unrated: 0 };
+  for (const s of [...groups.supporting, ...groups.opposing]) {
+    if (s.independent === false || s.notCounted) continue;
+    const b = s.outlet?.bias?.basis === "rated" ? biasBucket(s.outlet.bias.label) : null;
+    if (b) balanceMix[b]++; else balanceMix.unrated++;
+  }
+
   const timings = clock.report();
   say("done", `Report ready in ${(timings.total_ms / 1000).toFixed(1)}s`, { timings });
 
@@ -1559,6 +1575,10 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
      *  Primary and interested, so it heads Extra context rather than evidence. */
     about: await involvedReady,
     one_sided: oneSided,
+    /** The lean of the counted sources, plus whether the balance search fired.
+     *  The acceptance test for balance is counting pills on screen — so the
+     *  report carries the count. */
+    balance: { ...balanceMix, widened: balanceWidened },
     stance_model: stanceName,
     supporting: groups.supporting,
     opposing: groups.opposing,

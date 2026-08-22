@@ -847,3 +847,12 @@
   color: var(--faint);
   max-width: 66ch;
 }
+
+/* One rater says High, another says Low — a dispute worth a reader's eye,
+   styled as a caution rather than a verdict. */
+.flagWarn {
+  color: var(--warn);
+  background: var(--warn-soft);
+  border-radius: 20px;
+  padding: 1px 8px;
+}

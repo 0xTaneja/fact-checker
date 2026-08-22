@@ -303,6 +303,12 @@ export interface Report {
   /** Set when rated outlets backing and opposing the claim split cleanly along
    *  political lines — a political disagreement, not a factual one. */
   one_sided: { supporting: string; opposing: string } | null;
+  /** Lean of the sources that counted toward the verdict, and whether the
+   *  balance widening fired at retrieval. Absent on gate-refused reports. */
+  balance?: {
+    left: number; right: number; center: number; unrated: number;
+    widened: { for: string[]; added: number } | null;
+  };
   stance_model: string;
   supporting: SourceStance[];
   opposing: SourceStance[];

@@ -32,3 +32,6 @@ export function finalVerdict(report: Report): {
   engineVerdict: Verdict | null;
   disagreement: boolean;
 };
+
+/** One line per rater for the trust-pill hover — every opinion, its own name. */
+export function raterLines(outlet: { raters?: Array<Record<string, unknown>> } | null | undefined): string[];

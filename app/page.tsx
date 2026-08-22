@@ -5,7 +5,7 @@ import type { About, ProgressEvent, Report, SourceStance, Verdict } from "../pip
 // Value imports come from presentation.mjs, never pipeline.mjs — the latter
 // imports undici and would follow this component into the browser bundle.
 import {
-  authorityLabel, finalVerdict, formatFollowers, formatReach, quoteLink, sortSources, sourceType,
+  authorityLabel, finalVerdict, formatFollowers, formatReach, quoteLink, raterLines, sortSources, sourceType,
 } from "../presentation.mjs";
 // Type only: the module itself carries GraphQL query strings that have no
 // business in a browser bundle, and the server sends the display label with
@@ -385,6 +385,32 @@ function ClaimPicker({ onPick, disabled }: {
 }
 
 function ReportView({ report }: { report: Report }) {
+  // The gate refused the claim: nothing was searched and every list is empty.
+  // Said as its own page rather than rendered as a hollow "unverifiable" —
+  // which would read as a finding about the world when the finding is about
+  // the claim.
+  if (report.not_checkable) {
+    const kind = report.not_checkable.kind;
+    const label =
+      kind === "opinion" ? "an opinion"
+        : kind === "prediction" ? "a prediction about events that haven't happened"
+          : kind === "question" ? "a question, not an assertion"
+            : "too vague for evidence to settle";
+    return (
+      <section className={styles.result}>
+        <div className={`${styles.verdictCard} ${styles.unverifiable}`}>
+          <div className={styles.verdictValue}>not checkable</div>
+          <div className={styles.verdictMeaning}>
+            This reads as {label}
+            {report.not_checkable.why ? ` — ${report.not_checkable.why}` : ""}. Evidence cannot
+            support or refute it, so nothing was searched. Rephrase it as a specific factual
+            assertion and it can be checked.
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   const { verdict, engineVerdict, disagreement } = finalVerdict(report);
 
   // An opposed claim leads with what contradicts it; anything else leads with
@@ -418,6 +444,24 @@ function ReportView({ report }: { report: Report }) {
             {opp} independent opposing
           </span>
         </div>
+
+        {/* The lean of what counted — the number the balance work exists to
+            move, so the reader gets the count rather than counting pills. */}
+        {report.balance && (report.balance.left + report.balance.right + report.balance.center) > 0 && (
+          <div className={styles.balanceLegend}>
+            <span>
+              Lean of counted sources: {report.balance.left} left · {report.balance.center} center
+              · {report.balance.right} right
+              {report.balance.unrated ? ` · ${report.balance.unrated} unrated` : ""}
+            </span>
+            {report.balance.widened && (
+              <span>
+                widened for {report.balance.widened.for.join(" and ")}
+                {report.balance.widened.added ? ` (+${report.balance.widened.added})` : " (nothing found)"}
+              </span>
+            )}
+          </div>
+        )}
       </div>
 
       {/* The rationale below comes from the research engine, so when the engine
@@ -453,6 +497,13 @@ function ReportView({ report }: { report: Report }) {
                 <strong>{f.publisher}</strong>
                 {f.claimant && <span className={styles.priorClaimant}> · claim by {f.claimant}</span>}
                 {f.claim && <span className={styles.priorClaim}>{f.claim}</span>}
+                {/* The fact-checker's stated reason, carried by the bulk-feed
+                    mirror — the query API never returns it. */}
+                {f.explanation && (
+                  <span className={styles.priorClaim}>
+                    {f.explanation.length > 220 ? `${f.explanation.slice(0, 220)}…` : f.explanation}
+                  </span>
+                )}
               </span>
             </a>
           ))}
@@ -655,6 +706,11 @@ function SourceCard({ source, kind }: { source: SourceStance; kind: SourceKind }
   const standing = authorityLabel(source);
   const reach = formatReach(source.account);
   const o = source.outlet;
+  // Every rater's opinion, one per line, shown on hover of either pill. The
+  // pills keep saying one thing; the hover is where the dissent lives until
+  // the UI revamp gives it real estate.
+  const raters = raterLines(o);
+  const ratersTitle = raters.length > 1 ? `All raters:\n${raters.join("\n")}` : "";
 
   return (
     <div
@@ -743,9 +799,12 @@ function SourceCard({ source, kind }: { source: SourceStance; kind: SourceKind }
           {o?.reliability.label && (
             <span
               className={`${styles.pill} ${RELIABILITY_CLASS[o.reliability.label]}`}
-              title={o.reliability.basis === "rated"
-                ? `Factual-reporting rating from ${o.reliability.from ?? "a media rater"}`
-                : o.reliability.why.join(" · ") || "Worked out from the outlet's own site"}
+              title={[
+                o.reliability.basis === "rated"
+                  ? `Factual-reporting rating from ${o.reliability.from ?? "a media rater"}`
+                  : o.reliability.why.join(" · ") || "Worked out from the outlet's own site",
+                ratersTitle,
+              ].filter(Boolean).join("\n\n")}
             >
               {o.reliability.label} reliability
               {o.reliability.basis === "computed" && <span className={styles.est}>est</span>}
@@ -755,14 +814,34 @@ function SourceCard({ source, kind }: { source: SourceStance; kind: SourceKind }
             <>
               <span
                 className={`${styles.pill} ${styles.pillBias}`}
-                title={o.bias.basis === "rated"
-                  ? `Bias rating from ${o.bias.from ?? "a media rater"}`
-                  : `Estimated from the outlet's own pages — not a published rating. ${o.bias.why?.join(" ") ?? ""}`}
+                title={[
+                  o.bias.basis === "rated"
+                    ? `Bias rating from ${o.bias.from ?? "a media rater"}`
+                    : `Estimated from the outlet's own pages — not a published rating. ${o.bias.why?.join(" ") ?? ""}`,
+                  ratersTitle,
+                ].filter(Boolean).join("\n\n")}
               >
                 {BIAS_LABEL[o.bias.label] ?? o.bias.label}
                 {o.bias.basis === "estimated" && <span className={styles.est}>est</span>}
               </span>
             </>
+          )}
+          {/* One rater says High while another says Low. Surfaced, not
+              averaged — hovering lists every opinion by name. */}
+          {o?.ratersDisagree && (
+            <span className={styles.flagWarn} title={ratersTitle || raters.join("\n")}>
+              raters disagree
+            </span>
+          )}
+          {/* Reach is not quality: shown as its own fact, never folded into
+              the reliability score. */}
+          {o?.audience?.trust != null && (
+            <span
+              className={styles.pill}
+              title={`Pew ${o.audience.year} US survey: ${o.audience.reach ?? "?"}% get news here · ${o.audience.trust}% trust it (Republicans ${o.audience.trustRepublican ?? "?"}% · Democrats ${o.audience.trustDemocrat ?? "?"}%)`}
+            >
+              US audience
+            </span>
           )}
           {o?.owner && <span className={styles.owner}>{o.owner}</span>}
           {standing && <span className={styles.pill}>{standing}</span>}
