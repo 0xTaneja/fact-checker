@@ -436,8 +436,14 @@ export function scoreCandidate(candidate, claimText, storyDate) {
   const outlet = rateOutlet(candidate.url) ?? {};
   let score = KIND_WEIGHT[modality(candidate.url)] ?? 10;
 
-  if (outlet.tier === 1) score += 25;
-  else if (outlet.tier === 2) score += 12;
+  // Our own tier list is a fallback, not a rater: it speaks only where no
+  // rater covers the outlet. A rated outlet's standing comes from its rating —
+  // stacking our tier bonus on top would be exactly the "rely on our own tier"
+  // habit the raters exist to replace.
+  if (outlet.reliability?.basis !== "rated") {
+    if (outlet.tier === 1) score += 25;
+    else if (outlet.tier === 2) score += 12;
+  }
 
   // Only a published factual-reporting score counts here. The computed one is
   // built partly from tier and authority rank, which are already above.
@@ -697,6 +703,53 @@ const MODEL_CONCURRENCY = 20;
  *  unbounded meant a hundred of both at once the moment the caps came off. */
 const RATING_CONCURRENCY = 12;
 
+// ── Is this even checkable ──────────────────────────────────────────────────
+
+/**
+ * The pre-flight gate: is this a factual assertion that evidence could settle?
+ *
+ * "Bitcoin is the future of money" is an opinion; a check would burn eighty
+ * seconds and five cents of API work to return a confused "unverifiable" —
+ * which looks like a finding about the world when the real finding is about
+ * the claim. Refusing up front is cheaper and more honest.
+ *
+ * One small call before any money is spent. Fails OPEN: if the gate itself
+ * errors, the claim is checked — this exists to save wasted runs, never to
+ * lose real ones. (The check-worthiness idea is ClaimBuster's; its hosted API
+ * is dead and its model has no runnable release, so the same judgement runs
+ * on the house model instead.)
+ */
+export async function checkWorthiness(claimText, env) {
+  const reply = await geminiJson(
+    `CLAIM: "${claimText}"
+
+Is this a CHECKABLE FACTUAL CLAIM — a specific assertion about the world that
+evidence could support or refute?
+
+Not checkable:
+- "opinion": a value judgement or preference ("X is the future of money")
+- "prediction": about events that have not happened yet
+- "question": not an assertion at all
+- "vague": no specific entity, quantity, event or time to verify
+
+A claim that is checkable but probably false is still CHECKABLE — judging
+truth is the pipeline's job, not this gate's.
+
+Respond with ONLY:
+{"checkable":true|false,"kind":"factual|opinion|prediction|question|vague","why":"under 12 words"}`,
+    env,
+    { maxOutputTokens: 512 },
+  );
+  if (!reply || reply.error || typeof reply.checkable !== "boolean") {
+    return { checkable: true, kind: null, why: null };
+  }
+  return {
+    checkable: reply.checkable,
+    kind: String(reply.kind ?? "").slice(0, 20) || null,
+    why: reply.why ? String(reply.why).slice(0, 90) : null,
+  };
+}
+
 // ── Who is making the claim ─────────────────────────────────────────────────
 
 /**
@@ -946,8 +999,26 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
   // hindsight.
   const say = (phase, message, detail = {}) => onProgress({ phase, message, ms: clock.elapsed(), ...detail });
 
-  // ── 1+2. verdict engine ∥ retrieval fan-out ───────────────────────────────
+  // ── 0. the gate — before anything costs money ─────────────────────────────
   say("start", `Checking claim with ${engineName} (stance: ${stanceName})`);
+  const worthiness = await clock.time("gate", () => checkWorthiness(claim.claim, env));
+  if (!worthiness.checkable) {
+    say("done", `Not a checkable factual claim — ${worthiness.kind ?? "unverifiable by evidence"}${worthiness.why ? `: ${worthiness.why}` : ""}`);
+    return {
+      timings: clock.report(),
+      claim_id: claim.id, claim: claim.claim, story_date: claim.story_date, expected: claim.expected,
+      not_checkable: worthiness,
+      engine: { name: engineName, error: "not checked — the claim is not a checkable factual assertion" },
+      evidence_verdict: "unverifiable", disagreement: false,
+      fact_checks: [], fact_checks_error: null, speaker: null, about: null, one_sided: null,
+      stance_model: stanceName,
+      supporting: [], opposing: [], context: [], irrelevant: [], stance_failed: [],
+      unread: [], dropped_posts: [],
+      retrieval: { found: 0, searchErrors: 0, originFiltered: 0, duplicates: 0, reprints: 0, kept: 0, perArm: [] },
+    };
+  }
+
+  // ── 1+2. verdict engine ∥ retrieval fan-out ───────────────────────────────
   const checkClaim = engineName === "claude" ? checkWithClaude : checkWithGemini;
 
   say("retrieval", "Searching news, web, blogs, forums, X, and official documents…");

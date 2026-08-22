@@ -69,6 +69,23 @@ export interface OutletRating {
     year?: number;
     split?: boolean;
   } | null;
+  /** Crawled Verity two-axis lean, 1–5 each. LLM-origin; display-only. */
+  verity: { name?: string; lr: number; cp: number; n: number } | null;
+  /** Our own SCOPE-generated profile. Self-generated; never moves a verdict. */
+  scope: { bias: number | null; factual: number | null; credibility?: number | null } | null;
+  /** Every rater's opinion side by side — never silently averaged. */
+  raters: Array<{
+    key: string;
+    kind: "reliability" | "bias";
+    value?: number;
+    label?: string;
+    lr?: number; cp?: number; n?: number;
+    bias?: number | null;
+    split?: boolean;
+  }>;
+  /** True when one rater calls the outlet High and another calls it Low —
+   *  a dispute the reader deserves to see, not an average to hide. */
+  ratersDisagree: boolean;
   tier: 1 | 2 | 3;
   authorityRank: number | null;
   country: string | null;
@@ -246,6 +263,10 @@ export interface About {
 
 export interface Report {
   timings: Timings;
+  /** Present only when the pre-flight gate refused the claim: it is an
+   *  opinion, prediction, question or too vague for evidence to settle.
+   *  Every list in such a report is empty and nothing was spent. */
+  not_checkable?: { checkable: boolean; kind: string | null; why: string | null };
   fact_checks: FactCheck[];
   fact_checks_error: string | null;
   speaker: Speaker | null;
