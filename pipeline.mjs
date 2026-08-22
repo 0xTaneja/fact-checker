@@ -13,7 +13,10 @@
 import { parseJson, originHosts, resolveRedirect, unblockerFetch, geminiJson } from "./lib.mjs";
 import { host, modality } from "./presentation.mjs";
 import { assessAccounts } from "./authority.mjs";
-import { rateOutlet, needsBiasEstimate, registrable, topOutletsByBias } from "./ratings.mjs";
+import {
+  rateOutlet, needsBiasEstimate, registrable, topOutletsByBias,
+  PR_WIRE, NOT_A_PUBLISHER, JUNK, MIN_COUNTING_RELIABILITY,
+} from "./ratings.mjs";
 import { readTrustSignals, estimateBias } from "./trust-signals.mjs";
 import {
   tavily, exa, brave, xsearch, reddit, blogs, gserp, wikirefs,
@@ -367,15 +370,8 @@ Respond with ONLY: {"carries_evidence":true|false,"why":"under 10 words"}`,
 }
 
 // ── Independence ────────────────────────────────────────────────────────────
-
-/**
- * Press-release distribution wires. These are not publishers — they are how a
- * company's announcement reaches everyone else — so a claim "confirmed" by a
- * wire and its reprints is confirmed by nobody. Seen in testing: a Wintermute
- * claim backed by prnewswire, wintermute.com and seven outlets carrying the
- * same release, reported as "independent sources confirm it".
- */
-const PR_WIRE = /^(www\.)?(prnewswire|businesswire|globenewswire|prweb|accesswire|einpresswire|newswire|presswire|marketwired|prlog|openpr|newsfile|issuewire)\.[a-z.]+$/;
+// Press-release wires (PR_WIRE) are defined in ratings.mjs, beside the other
+// never-a-publisher lists, so the balance targeting shares them.
 
 /**
  * Is this domain the subject of the claim talking about itself? A company's own
@@ -609,10 +605,6 @@ function markSyndicationInOrder(sources, threshold) {
  * reference lists are a search arm. See `wikirefs` in retrievers.mjs.
  */
 const TERTIARY = /(^|\.)(wikipedia|wikiwand|dbpedia|britannica)\.[a-z.]+$/;
-
-/** Below this a source is not solid enough to decide anything, whatever it
- *  says. Deliberately the Medium threshold, so only "Low" is affected. */
-const MIN_COUNTING_RELIABILITY = 45;
 
 /**
  * Why a source cannot move the verdict, or null when it can.
@@ -1035,16 +1027,8 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
   // Every drop is counted, because "23 candidates" alone hides how much was
   // found and thrown away — and the caps are the main tuning dial here.
   const oHosts = originHosts(claim);
-  // A search engine or aggregator is a route to a source, never a source. These
-  // leak in as grounding-redirect and SERP URLs, and once through they get a
-  // publisher's rating and a bias label, which is worse than dropping them.
-  const NOT_A_PUBLISHER = /^(news\.)?google\.[a-z.]+$|^news\.yahoo\.|^(www\.)?bing\.com$|^duckduckgo\.com$|^t\.co$|^lnkd\.in$/;
-  // Sites that can never settle a factual claim, whatever they say. Homework
-  // answers and quote-scraper pages restate things confidently with no reporting
-  // behind them, and a staging server is a publisher's unfinished draft — one
-  // showed up in testing as `digital-dev.thehill.com`, inheriting The Hill's
-  // rating for a page The Hill never published.
-  const JUNK = /^(www\.)?(brainly|chegg|quizlet|coursehero|numerade|doubtnut|toppr|vedantu|byjus|socratic|sparknotes|homeworklib|studocu|scribd|answers|study|enotes|cliffsnotes)\.[a-z.]+$|biggo\.|tradingkey\.|^(www\.)?(youtube|instagram|facebook|tiktok|pinterest)\.[a-z.]+$/;
+  // NOT_A_PUBLISHER (search engines, aggregators) and JUNK (homework mills,
+  // social video) come from ratings.mjs — shared with the balance targeting.
   const isDraftHost = (h) => {
     const parts = h.split(".");
     // Only a subdomain counts — dev.to and test.com are real sites.

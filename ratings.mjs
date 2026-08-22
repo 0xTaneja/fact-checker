@@ -214,7 +214,46 @@ export function needsBiasEstimate(url) {
   return Boolean(hostname) && !(lookup(ratings(), hostname) ?? {}).bias;
 }
 
+// ── domains that can never carry evidence ───────────────────────────────────
+// Shared by the retrieval filter in pipeline.mjs and the balance targeting
+// below, so the two can never disagree about what counts as a publisher.
+
+/**
+ * Press-release distribution wires. These are not publishers — they are how a
+ * company's announcement reaches everyone else — so a claim "confirmed" by a
+ * wire and its reprints is confirmed by nobody. Seen in testing: a Wintermute
+ * claim backed by prnewswire, wintermute.com and seven outlets carrying the
+ * same release, reported as "independent sources confirm it".
+ */
+export const PR_WIRE = /^(www\.)?(prnewswire|businesswire|globenewswire|prweb|accesswire|einpresswire|newswire|presswire|marketwired|prlog|openpr|newsfile|issuewire)\.[a-z.]+$/;
+
+/** A search engine or aggregator is a route to a source, never a source. These
+ *  leak in as grounding-redirect and SERP URLs, and once through they get a
+ *  publisher's rating and a bias label, which is worse than dropping them. */
+export const NOT_A_PUBLISHER = /^(news\.)?google\.[a-z.]+$|^news\.yahoo\.|^(www\.)?bing\.com$|^duckduckgo\.com$|^t\.co$|^lnkd\.in$/;
+
+/** Sites that can never settle a factual claim, whatever they say. Homework
+ *  answers and quote-scraper pages restate things confidently with no reporting
+ *  behind them, and a staging server is a publisher's unfinished draft — one
+ *  showed up in testing as `digital-dev.thehill.com`, inheriting The Hill's
+ *  rating for a page The Hill never published. */
+export const JUNK = /^(www\.)?(brainly|chegg|quizlet|coursehero|numerade|doubtnut|toppr|vedantu|byjus|socratic|sparknotes|homeworklib|studocu|scribd|answers|study|enotes|cliffsnotes)\.[a-z.]+$|biggo\.|tradingkey\.|^(www\.)?(youtube|instagram|facebook|tiktok|pinterest)\.[a-z.]+$/;
+
+/** Below this a source is not solid enough to decide anything, whatever it
+ *  says. Deliberately the Medium threshold, so only "Low" is affected. */
+export const MIN_COUNTING_RELIABILITY = 45;
+
 // ── bias-bucket domain lists ────────────────────────────────────────────────
+
+/**
+ * Portals, platforms and hosts whose bias rating describes the company rather
+ * than the articles: msn.com carries other outlets' reporting, blogspot
+ * carries anyone's. A rater's label on these says nothing about what a search
+ * will find there, so they are never balance targets — MBFC's lean-left 85
+ * for bing.com is how a "widen left" search ended up pointed at a search
+ * engine whose results the admission filter then threw straight back out.
+ */
+const NOT_AN_OUTLET = /^(www\.)?(msn|yahoo|aol|go|apple|flipboard|smartnews|newsbreak|blogspot|wordpress|medium|substack|wikipedia|x|twitter|reddit)\.[a-z.]+$/;
 
 const BIAS_BUCKETS = {
   left: new Set(["left", "lean-left"]),
@@ -227,9 +266,16 @@ let _biasDomains;
 /**
  * Well-known, well-rated domains carrying a given bias label, most-linked
  * first — used to widen retrieval toward an underrepresented side of a
- * claim's source mix (see the balance check in pipeline.mjs). Filtered to a
- * factual score of 60+ so this only ever points a search at outlets a rater
- * has vouched for, never at the long tail of the rated table.
+ * claim's source mix (see the balance check in pipeline.mjs).
+ *
+ * The reliability floor is MIN_COUNTING_RELIABILITY — the same bar a source
+ * must clear to move a verdict — and deliberately not a stricter one. The
+ * first cut used 60, and in the rated table every major US right-leaning
+ * outlet sits at exactly 50: the search built to add right-leaning sources
+ * could not name foxnews.com, and "widen right" returned business wires and
+ * European papers instead. An outlet the verdict is allowed to count is an
+ * outlet the search is allowed to look for; what stays out is what the
+ * verdict also refuses — the blocklist, and anything under the floor.
  */
 export function topOutletsByBias(bucket, limit = 15) {
   if (!_biasDomains) {
@@ -237,7 +283,13 @@ export function topOutletsByBias(bucket, limit = 15) {
     const a = authority();
     const byBucket = { left: [], right: [], center: [] };
     for (const [domain, r] of Object.entries(t)) {
-      if (!r.bias || r.factual == null || r.factual < 60) continue;
+      if (!r.bias || r.blocklisted) continue;
+      if (r.factual == null || r.factual < MIN_COUNTING_RELIABILITY) continue;
+      if (NOT_AN_OUTLET.test(domain) || PR_WIRE.test(domain) || NOT_A_PUBLISHER.test(domain) || JUNK.test(domain)) continue;
+      // Agencies, courts and universities have no press lean to balance — a
+      // "center" label on cdc.gov is the same category error the bias
+      // estimator refuses to make about official sources.
+      if (/\.(edu|int)$/.test(domain) || modality(`https://${domain}/`) === "official") continue;
       for (const name of Object.keys(BIAS_BUCKETS)) {
         if (BIAS_BUCKETS[name].has(r.bias)) byBucket[name].push({ domain, rank: a.get(domain) ?? Infinity });
       }
