@@ -74,8 +74,19 @@ export interface OutletRating {
   allsides: { bias: string; name: string; split?: boolean } | null;
   /** Crawled Verity two-axis lean, 1–5 each. LLM-origin; display-only. */
   verity: { name?: string; lr: number; cp: number; n: number } | null;
-  /** Our own SCOPE-generated profile. Self-generated; never moves a verdict. */
-  scope: { bias: number | null; factual: number | null; credibility?: number | null } | null;
+  /** Our own SCOPE-generated profile. Self-generated; never moves a verdict.
+   *  `factual` is MBFC-comparable 0-100 (mapped from the label);
+   *  `factualRisk` is SCOPE's native 0-10 where lower is better. */
+  scope: {
+    name?: string;
+    bias: number | null;
+    biasLabel?: string | null;
+    factual: number | null;
+    factualLabel?: string | null;
+    factualRisk?: number | null;
+    credibility?: number | null;
+    mediaType?: string | null;
+  } | null;
   /** Every rater's opinion side by side — never silently averaged. */
   raters: Array<{
     key: string;
