@@ -15,7 +15,8 @@
     "refresh-claimreview": "node scripts/refresh-claimreview.mjs",
     "refresh-adfontes": "node scripts/refresh-adfontes.mjs",
     "refresh-euvsdisinfo": "node scripts/refresh-euvsdisinfo.mjs",
-    "seed-trackrecord": "node scripts/seed-trackrecord.mjs"
+    "seed-trackrecord": "node scripts/seed-trackrecord.mjs",
+    "rewind": "node scripts/rewind-check.mjs"
   },
   "dependencies": {
     "neo4j-driver": "^6.2.0",

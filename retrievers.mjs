@@ -26,23 +26,32 @@ export function keywordQuery(claim, max = 9) {
 // The two queries an arm makes are independent, so they go together rather than
 // one after the other. Only Brave stays serial below, and only because its free
 // tier allows one request per second.
+/** One Tavily call. The claims pipeline pairs two of these; rewind makes one
+ *  per fact with `include_raw_content` so the page text arrives with the hit. */
+export async function tavilySearch(query, env, opts = {}) {
+  if (!env.TAVILY_API_KEY) return null;
+  const res = await fetch("https://api.tavily.com/search", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.TAVILY_API_KEY}` },
+    body: JSON.stringify({ query: String(query).slice(0, 380), search_depth: "advanced", max_results: 10, ...opts }),
+    signal: AbortSignal.timeout(40_000),
+  });
+  if (!res.ok) return [{ error: `tavily ${res.status}: ${(await res.text()).slice(0, 150)}` }];
+  const body = await res.json();
+  return (body.results ?? []).map((r) => ({
+    url: r.url, title: r.title, snippet: r.content?.slice(0, 200),
+    raw: r.raw_content ?? null, date: r.published_date,
+    via: opts.topic ? "tavily:news" : "tavily:web",
+  }));
+}
+
 export async function tavily(claim, env) {
   if (!env.TAVILY_API_KEY) return null;
-  const search = async (opts) => {
-    const res = await fetch("https://api.tavily.com/search", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.TAVILY_API_KEY}` },
-      body: JSON.stringify({ query: claim.claim.slice(0, 380), search_depth: "advanced", max_results: 10, ...opts }),
-      signal: AbortSignal.timeout(40_000),
-    });
-    if (!res.ok) return [{ error: `tavily ${res.status}: ${(await res.text()).slice(0, 150)}` }];
-    const body = await res.json();
-    return (body.results ?? []).map((r) => ({
-      url: r.url, title: r.title, snippet: r.content?.slice(0, 200), date: r.published_date,
-      via: opts.topic ? "tavily:news" : "tavily:web",
-    }));
-  };
-  return (await Promise.all([search({ topic: "news" }), search({})])).flat();
+  const both = await Promise.all([
+    tavilySearch(claim.claim, env, { topic: "news" }),
+    tavilySearch(claim.claim, env),
+  ]);
+  return both.flat();
 }
 
 /**

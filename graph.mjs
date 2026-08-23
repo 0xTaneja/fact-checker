@@ -276,10 +276,51 @@ export function reportSteps(report, checkId, date) {
   return steps;
 }
 
+/** A rewind run: the Entity joins the graph by its Geo id, the judgement is a
+ *  Rewind node carrying the tally, with per-fact detail as JSON for now — the
+ *  fact rows become their own nodes when Armando's schema review settles. */
+export function rewindSteps(report, rewindId, date) {
+  return [{
+    cypher: `
+      MERGE (e:Entity {key: $entityId})
+        ON CREATE SET e.origin = 'geo'
+      SET e.name = $name, e.geoId = $entityId
+      MERGE (w:Rewind {id: $rewindId})
+      SET w += $props
+      MERGE (w)-[:ABOUT]->(e)`,
+    params: {
+      entityId: report.entity.id, name: report.entity.name, rewindId,
+      props: {
+        date,
+        accurate: report.tally.accurate, outdated: report.tally.outdated,
+        wrong: report.tally.wrong, unverifiable: report.tally.unverifiable,
+        totalMs: report.timings?.total_ms ?? null,
+        origin: "check",
+        facts: JSON.stringify(report.facts.map((f) => ({
+          property: f.property, stored: f.stored, verdict: f.verdict, proposed_fix: f.proposed_fix,
+        }))),
+      },
+    },
+  }];
+}
+
 /**
  * Queue this report for the graph and flush everything pending. Never throws:
  * the check's answer must not depend on a side database being up.
  */
+export async function writeRewind(report, env) {
+  if (!cfg(env).password) return { skipped: "no NEO4J_PASSWORD" };
+  try {
+    const rewindId = crypto.randomUUID();
+    outboxWrite(rewindId, rewindSteps(report, rewindId, new Date().toISOString()));
+    return await flushOutbox(env);
+  } catch (e) {
+    console.warn(`graph: rewind write failed: ${String(e.message ?? e).slice(0, 140)}`);
+    return { error: String(e.message ?? e).slice(0, 140) };
+  }
+}
+
+/** See writeRewind — same contract, for the claims pipeline. */
 export async function writeReport(report, env) {
   if (!cfg(env).password) return { skipped: "no NEO4J_PASSWORD" };
   try {

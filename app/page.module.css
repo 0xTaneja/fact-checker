@@ -856,3 +856,33 @@
   border-radius: 20px;
   padding: 1px 8px;
 }
+
+/* Mode tabs — claim check vs entity rewind, one box shared. ──────────────── */
+
+.modeTabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+}
+
+.modeTab {
+  border: 0;
+  background: transparent;
+  color: var(--faint);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 560;
+  padding: 5px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.modeTab:disabled { cursor: not-allowed; opacity: 0.6; }
+
+.modeTabOn {
+  background: var(--accent);
+  color: #fff;
+}

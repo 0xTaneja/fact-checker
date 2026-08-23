@@ -53,3 +53,30 @@ export function latestStories(
 ): Promise<GeoStory[]>;
 
 export function claimsOf(story: GeoStory, space: string): GeoClaim[];
+
+/** A picker hit from entity search — enough to choose between namesakes. */
+export interface GeoEntityHit {
+  id: string;
+  name: string;
+  description: string | null;
+  types: string[];
+}
+
+/** One entity in full, as rewind decomposes it. */
+export interface GeoEntityFull extends GeoEntityHit {
+  spaceIds: string[];
+  values: Array<{ property: string; value: string | number | boolean }>;
+  relations: Array<{ type: string; to: string; toId: string | null }>;
+}
+
+/** Entities matching a name: exact-name lookup merged ahead of a contains
+ *  pool, statement-shaped types (Claim, News story) ranked last. With no
+ *  query, browses `typeId` newest-first (never all of Geo unfiltered). */
+export function searchEntities(opts?: {
+  query?: string;
+  first?: number;
+  offset?: number;
+  typeId?: string | null;
+}): Promise<GeoEntityHit[]>;
+
+export function fetchEntity(id: string): Promise<GeoEntityFull | null>;

@@ -10,7 +10,8 @@ import {
 // Type only: the module itself carries GraphQL query strings that have no
 // business in a browser bundle, and the server sends the display label with
 // each claim rather than making the client own a second copy of the map.
-import type { GeoClaim } from "../geo-claims.mjs";
+import type { GeoClaim, GeoEntityHit } from "../geo-claims.mjs";
+import type { RewindFact, RewindReport } from "../rewind.mjs";
 import styles from "./page.module.css";
 
 /**
@@ -82,9 +83,15 @@ export default function Page() {
   const [authRequired, setAuthRequired] = useState(false);
   const [password, setPassword] = useState("");
 
+  /** "claim" checks a statement; "entity" rewinds what Geo stores — an entity
+   *  picked from Geo, or a pasted blob checked as-is. */
+  const [mode, setMode] = useState<"claim" | "entity">("claim");
+  const [pickedEntity, setPickedEntity] = useState<GeoEntityHit | null>(null);
+
   const [running, setRunning] = useState(false);
   const [log, setLog] = useState<ProgressEvent[]>([]);
   const [report, setReport] = useState<Report | null>(null);
+  const [rewindReport, setRewindReport] = useState<RewindReport | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const logRef = useRef<HTMLPreElement>(null);
@@ -101,6 +108,7 @@ export default function Page() {
     if (logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight;
   }, [log]);
 
+
   function pick(preset: Preset) {
     setPicked(preset);
     setClaim(preset.claim);
@@ -112,12 +120,13 @@ export default function Page() {
     setRunning(true);
     setError(null);
     setReport(null);
+    setRewindReport(null);
     setLog([]);
 
     if (authRequired && password) localStorage.setItem(PASSWORD_KEY, password);
 
     try {
-      const res = await fetch("/api/check", {
+      const res = await fetch(mode === "entity" ? "/api/rewind" : "/api/check", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -125,8 +134,13 @@ export default function Page() {
         },
         // For a claim loaded from Geo, the outlets its story was reported from
         // travel with it — that is what lets the check rule them out as
-        // evidence for the claim they published.
-        body: JSON.stringify({ claim, date, originUrls: picked?.originUrls ?? [] }),
+        // evidence for the claim they published. An entity rewind sends either
+        // the picked entity or the pasted blob, whichever the box holds.
+        body: JSON.stringify(
+          mode === "entity"
+            ? pickedEntity ? { entityId: pickedEntity.id } : { text: claim }
+            : { claim, date, originUrls: picked?.originUrls ?? [] },
+        ),
       });
 
       if (!res.ok || !res.body) {
@@ -152,6 +166,7 @@ export default function Page() {
           if (!event || !raw) continue;
           const data = JSON.parse(raw);
           if (event === "progress") setLog((prev) => [...prev, data as ProgressEvent]);
+          else if (event === "report" && mode === "entity") setRewindReport(data as RewindReport);
           else if (event === "report") setReport(data as Report);
           else if (event === "failed") setError(data.error ?? "The check failed.");
         }
@@ -163,7 +178,9 @@ export default function Page() {
     }
   }
 
-  const canRun = claim.trim().length >= 15 && (!authRequired || password.length > 0);
+  const canRun = (mode === "entity"
+    ? Boolean(pickedEntity) || claim.trim().length >= 40
+    : claim.trim().length >= 15) && (!authRequired || password.length > 0);
   // How long the finished run took, read off the last event rather than timed
   // in the browser — the server's clock is the one that matters here.
   const elapsed = secs(log[log.length - 1]?.ms);
@@ -175,31 +192,68 @@ export default function Page() {
         <span className={styles.badge}>beta</span>
       </div>
       <p className={styles.tagline}>
-        Searches the web independently of where the claim came from, across news, official
-        documents, blogs, forums and X, then reads every source and judges whether each one
-        actually supports or opposes the claim.
+        {mode === "claim"
+          ? `Searches the web independently of where the claim came from, across news, official
+             documents, blogs, forums and X, then reads every source and judges whether each one
+             actually supports or opposes the claim.`
+          : `Checks whether what Geo stores about an entity is still true, property by property —
+             with proposed fixes for what the world moved past. Or paste any bio or role text
+             and it checks that instead.`}
       </p>
 
       <div className={styles.panel}>
+        <div className={styles.modeTabs} role="tablist">
+          <button
+            role="tab"
+            aria-selected={mode === "claim"}
+            className={`${styles.modeTab} ${mode === "claim" ? styles.modeTabOn : ""}`}
+            onClick={() => setMode("claim")}
+            disabled={running}
+          >
+            Check a claim
+          </button>
+          <button
+            role="tab"
+            aria-selected={mode === "entity"}
+            className={`${styles.modeTab} ${mode === "entity" ? styles.modeTabOn : ""}`}
+            onClick={() => setMode("entity")}
+            disabled={running}
+          >
+            Rewind an entity
+          </button>
+        </div>
+
         <textarea
           id="claim"
           className={styles.textarea}
           value={claim}
-          onChange={(e) => { setClaim(e.target.value); setPicked(null); }}
-          placeholder="Visa is purchasing BioCatch for $2.4 billion."
+          onChange={(e) => { setClaim(e.target.value); setPicked(null); setPickedEntity(null); }}
+          placeholder={mode === "claim"
+            ? "Visa is purchasing BioCatch for $2.4 billion."
+            : "Pick an entity from Geo below — or paste a bio, a role, any stored text…"}
           disabled={running}
         />
 
         <div className={styles.controls}>
-          <input
-            aria-label="Story date (optional)"
-            type="date"
-            className={styles.input}
-            value={date}
-            onChange={(e) => setDate(e.target.value)}
-            disabled={running || Boolean(picked)}
-          />
-          <ClaimPicker onPick={pick} disabled={running} />
+          {mode === "claim" && (
+            <>
+              <input
+                aria-label="Story date (optional)"
+                type="date"
+                className={styles.input}
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+                disabled={running || Boolean(picked)}
+              />
+              <ClaimPicker onPick={pick} disabled={running} />
+            </>
+          )}
+          {mode === "entity" && (
+            <EntityPicker
+              onPick={(h) => { setPickedEntity(h); setClaim(h.name); }}
+              disabled={running}
+            />
+          )}
           {authRequired && (
             <input
               aria-label="Access password"
@@ -213,13 +267,19 @@ export default function Page() {
           )}
           <span className={styles.spacer} />
           <button className={styles.button} onClick={run} disabled={running || !canRun}>
-            {running ? "Checking…" : "Check claim"}
+            {running
+              ? mode === "entity" ? "Rewinding…" : "Checking…"
+              : mode === "entity" ? "Rewind" : "Check claim"}
           </button>
         </div>
       </div>
 
       <p className={styles.hint}>
-        Works best on one self-contained fact, with names spelled out. A check takes about a minute.
+        {mode === "claim"
+          ? "Works best on one self-contained fact, with names spelled out. A check takes about a minute."
+          : pickedEntity
+            ? `Checking Geo entity “${pickedEntity.name}” (${pickedEntity.types.join(", ") || "untyped"}). A rewind takes about a minute.`
+            : "Pick an entity from the search results, or paste at least a sentence or two of text to check."}
       </p>
 
       {error && <div className={styles.error}>{error}</div>}
@@ -248,7 +308,71 @@ export default function Page() {
       )}
 
       {report && <ReportView report={report} />}
+      {rewindReport && <RewindView report={rewindReport} />}
     </main>
+  );
+}
+
+/* Rewind ─────────────────────────────────────────────────────────────────── */
+
+/** The rewind vocabulary on the claim page's palette: outdated is amber, not
+ *  red — was true, superseded is the tool's headline finding, not a failure. */
+const REWIND_VERDICT_CLASS: Record<string, string> = {
+  accurate: styles.supported, outdated: styles.mixed,
+  wrong: styles.opposed, unverifiable: styles.unverifiable,
+};
+
+const REWIND_STANCE_CLASS: Record<string, string> = {
+  confirms: styles.supported, contradicts: styles.opposed,
+  supersedes: styles.mixed, context: styles.unverifiable,
+};
+
+function RewindView({ report }: { report: RewindReport }) {
+  const t = report.tally;
+  return (
+    <div className={styles.result}>
+      <div className={styles.verdictCard}>
+        <div className={styles.verdictValue}>
+          {report.facts.length} facts · {t.accurate} accurate · {t.outdated} outdated · {t.wrong} wrong · {t.unverifiable} unverifiable
+        </div>
+        <div className={styles.verdictMeaning}>
+          {report.entity.name}
+          {report.entity.types.length ? ` (${report.entity.types.join(", ")})` : ""} — stored facts
+          checked {report.checked_at}.{report.note ? ` ${report.note}` : ""}
+        </div>
+      </div>
+      {report.facts.map((f, i) => <RewindFactCard key={i} fact={f} />)}
+    </div>
+  );
+}
+
+function RewindFactCard({ fact }: { fact: RewindFact }) {
+  const sources = fact.sources.filter((s) => s.stance !== "context");
+  const edge = fact.verdict === "accurate" ? styles.sourceSupporting
+    : fact.verdict === "unverifiable" ? styles.sourceContext : styles.sourceOpposing;
+  return (
+    <div className={`${styles.source} ${edge}`}>
+      <div className={styles.sourceTitle}>
+        <span className={`${styles.pill} ${REWIND_VERDICT_CLASS[fact.verdict] ?? ""}`}>{fact.verdict}</span>{" "}
+        <strong>{fact.property}</strong>
+      </div>
+      <div>{fact.stored}</div>
+      {fact.rationale && <div className={styles.rationale}>{fact.rationale}</div>}
+      {fact.proposed_fix && (
+        <div className={styles.correction}>
+          <span className={styles.correctionTag}>Propose</span> {fact.proposed_fix}
+        </div>
+      )}
+      {sources.map((s) => (
+        <div key={s.url} className={styles.sourceNote}>
+          <span className={`${styles.pill} ${REWIND_STANCE_CLASS[s.stance] ?? ""}`}>{s.stance}</span>{" "}
+          <a href={s.url} target="_blank" rel="noreferrer">{s.title ?? hostOf(s.url)}</a>
+          {s.date ? ` · ${s.date.slice(0, 10)}` : ""}
+          {s.outlet?.reliability?.label ? ` · ${hostOf(s.url)} rated ${s.outlet.reliability.label}` : ""}
+          {s.quote && <div className={styles.quote}>“{s.quote}”</div>}
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -377,6 +501,143 @@ function ClaimPicker({ onPick, disabled }: {
                 ? `${claims.length} loaded · search to reach older claims`
                 : `${claims.length} claim${claims.length === 1 ? "" : "s"} · that’s all of them`}
             </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** The types the picker offers. Keys are resolved to live type ids on the
+ *  server — the client never owns Geo ids. */
+const ENTITY_KINDS = [
+  { key: "person", label: "People" },
+  { key: "project", label: "Projects" },
+  { key: "company", label: "Companies" },
+  { key: "all", label: "Everything" },
+] as const;
+type EntityKind = (typeof ENTITY_KINDS)[number]["key"];
+
+const ENTITY_PAGE = 30;
+
+/**
+ * Load an entity without leaving the tool — the rewind twin of ClaimPicker.
+ *
+ * Browsable by type (newest first) because "search or nothing" hides what is
+ * actually in Geo; "Everything" needs a search text, since all of Geo
+ * newest-first is just whatever the pipelines published last.
+ */
+function EntityPicker({ onPick, disabled }: {
+  onPick: (hit: GeoEntityHit) => void;
+  disabled: boolean;
+}) {
+  const [query, setQuery] = useState("");
+  const [kind, setKind] = useState<EntityKind>("person");
+  const [open, setOpen] = useState(false);
+  const [hits, setHits] = useState<GeoEntityHit[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [more, setMore] = useState(true);
+  const seq = useRef(0);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  const load = useCallback((text: string, kindKey: EntityKind, offset: number) => {
+    if (!text && kindKey === "all") { setHits([]); setMore(false); setLoading(false); return; }
+    const mine = ++seq.current;
+    setLoading(true);
+    fetch(`/api/rewind?q=${encodeURIComponent(text)}&type=${kindKey}&offset=${offset}&first=${ENTITY_PAGE}`)
+      .then((r) => r.json())
+      .then((d) => {
+        if (mine !== seq.current) return;
+        const page: GeoEntityHit[] = d.entities ?? [];
+        setMore(Boolean(d.more));
+        setHits((prev) => {
+          if (offset === 0) return page;
+          const seen = new Set(prev.map((e) => e.id));
+          return [...prev, ...page.filter((e) => !seen.has(e.id))];
+        });
+      })
+      .catch(() => { if (mine === seq.current) setMore(false); })
+      .finally(() => { if (mine === seq.current) setLoading(false); });
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const text = query.trim();
+    const timer = setTimeout(() => load(text, kind, 0), text ? 300 : 0);
+    return () => clearTimeout(timer);
+  }, [open, query, kind, load]);
+
+  function onScroll() {
+    const el = panelRef.current;
+    if (!el || loading || !more) return;
+    if (el.scrollHeight - el.scrollTop - el.clientHeight < 120) load(query.trim(), kind, hits.length);
+  }
+
+  const searching = loading && hits.length === 0;
+  const kindLabel = ENTITY_KINDS.find((k) => k.key === kind)?.label ?? "";
+
+  return (
+    <div
+      className={styles.picker}
+      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}
+    >
+      <input
+        aria-label="Search entities on Geo"
+        className={styles.input}
+        placeholder="Search entities on Geo…"
+        value={query}
+        onChange={(e) => { setQuery(e.target.value); setOpen(true); }}
+        onFocus={() => setOpen(true)}
+        onKeyDown={(e) => { if (e.key === "Escape") setOpen(false); }}
+        disabled={disabled}
+      />
+
+      {open && (
+        <div className={styles.pickerPanel} ref={panelRef} onScroll={onScroll}>
+          <div className={styles.pickerHead}>
+            <span className={styles.modeTabs}>
+              {ENTITY_KINDS.map((k) => (
+                <button
+                  key={k.key}
+                  type="button"
+                  className={`${styles.modeTab} ${kind === k.key ? styles.modeTabOn : ""}`}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => setKind(k.key)}
+                >
+                  {k.label}
+                </button>
+              ))}
+            </span>
+          </div>
+          <div className={styles.pickerHead}>
+            {searching ? "Searching Geo…"
+              : query.trim() ? `Matches in Geo · ${hits.length}${more ? "+" : ""}`
+                : kind === "all" ? "Type to search everything on Geo"
+                  : `Latest ${kindLabel.toLowerCase()} on Geo`}
+          </div>
+
+          {hits.map((h) => (
+            <button
+              key={h.id}
+              type="button"
+              className={styles.pickerRow}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => { onPick(h); setOpen(false); }}
+            >
+              <span className={styles.pickerClaim}>{h.name}</span>
+              <span className={styles.pickerContext}>
+                {h.types.join(", ") || "untyped"}
+                {h.description ? ` — ${h.description.slice(0, 90)}` : ""}
+              </span>
+            </button>
+          ))}
+
+          {loading && hits.length > 0 && <div className={styles.pickerEnd}>Loading more…</div>}
+          {!loading && !hits.length && (query.trim() || kind !== "all") && (
+            <div className={styles.pickerEmpty}>Nothing on Geo matches that.</div>
+          )}
+          {!more && !loading && hits.length > 0 && (
+            <div className={styles.pickerEnd}>{hits.length} loaded · search to narrow</div>
           )}
         </div>
       )}

@@ -60,6 +60,9 @@ FOR (s:Stance) REQUIRE s.id IS UNIQUE;
 CREATE CONSTRAINT rating_id IF NOT EXISTS
 FOR (t:Rating) REQUIRE t.id IS UNIQUE;
 
+CREATE CONSTRAINT rewind_id IF NOT EXISTS
+FOR (w:Rewind) REQUIRE w.id IS UNIQUE;
+
 // ── Later (not yet) ──────────────────────────────────────────────────────────
 // Full-text index on Claim text for the Ruling↔Claim matcher, once the mirror
 // sync exists. Deliberately absent until there is data to search.
