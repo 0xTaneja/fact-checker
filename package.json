@@ -13,7 +13,8 @@
     "refresh-factcheck-publishers": "node scripts/build-factcheck-publishers.mjs",
     "refresh-speaker-record": "node scripts/build-speaker-record.mjs",
     "refresh-claimreview": "node scripts/refresh-claimreview.mjs",
-    "refresh-adfontes": "node scripts/refresh-adfontes.mjs"
+    "refresh-adfontes": "node scripts/refresh-adfontes.mjs",
+    "refresh-euvsdisinfo": "node scripts/refresh-euvsdisinfo.mjs"
   },
   "dependencies": {
     "next": "^16.3.0",

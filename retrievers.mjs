@@ -486,12 +486,43 @@ export async function factcheckers(claim, env) {
 let _dc;
 function dcCorpus() {
   if (_dc === undefined) {
+    const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "data");
+    let rows = null;
     try {
-      const file = path.join(path.dirname(fileURLToPath(import.meta.url)), "data", "claimreview.json.gz");
-      _dc = JSON.parse(zlib.gunzipSync(fs.readFileSync(file)).toString()).reviews ?? null;
-    } catch { _dc = null; }
+      rows = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(dir, "claimreview.json.gz"))).toString()).reviews ?? null;
+    } catch { /* no mirror on this machine */ }
+    // EUvsDisinfo cases ride the same lane: each is a professional ruling on a
+    // claim, in the same row shape, from the one corpus outside ClaimReview.
+    // The disproof lives behind their site's bot wall, so `explanation` is
+    // null and the link carries the reader there.
+    try {
+      const eu = JSON.parse(fs.readFileSync(path.join(dir, "euvsdisinfo.json"), "utf8")).cases ?? [];
+      const mapped = eu.map((c) => ({
+        claim: c.claim, claimant: null, claimDate: null,
+        publisher: "EUvsDisinfo (EU StratCom)", publisherSite: "euvsdisinfo.eu",
+        url: c.url, title: null, rating: "Disinformation", reviewDate: c.reviewDate,
+        explanation: null, appearances: [],
+      }));
+      rows = rows ? rows.concat(mapped) : mapped;
+    } catch { /* no EU harvest on this machine */ }
+    _dc = rows;
   }
   return _dc;
+}
+
+/** Each ruling's own distinctive terms, computed once per process — the
+ *  reverse direction of the match needs them for every lookup. */
+let _dcRulingTerms;
+function dcRulingTerms(corpus) {
+  if (!_dcRulingTerms) {
+    // Terms under four characters are poison in the reverse direction: a
+    // ruling whose "claim" is spaced-out shouting ("N O T I C I A …") yields
+    // ten single-letter terms that substring-match every claim on earth.
+    _dcRulingTerms = corpus.map((r) =>
+      r.claim ? keywordQuery(r.claim, 10).toLowerCase().split(" ").filter((t) => t.length >= 4) : null,
+    );
+  }
+  return _dcRulingTerms;
 }
 
 /** Rulings on this claim from the mirror: a review matches when most of the
@@ -513,14 +544,34 @@ function dcFactchecks(claimText) {
   // exact rulings this lookup exists to find. Without a number, shared words
   // are all there is, and names are the cheapest of them — so the bar is high.
   const need = numeric.length ? 3 : Math.max(3, Math.ceil(terms.length * 0.7));
+  // A long term matches on its stem — the claim says "stokes", the ruling says
+  // "stoke", and losing that pair to morphology is how an exact ruling misses
+  // the bar. Six characters keeps "deliberately"/"deliberate" together without
+  // letting short words blur into each other.
+  const matches = (hay, t) => hay.includes(t) || (t.length > 6 && hay.includes(t.slice(0, 6)));
+  const claimHay = claimText.toLowerCase();
   const hits = [];
-  for (const r of corpus) {
+  const rTerms = dcRulingTerms(corpus);
+  for (let i = 0; i < corpus.length; i++) {
+    const r = corpus[i];
     if (!r.claim) continue;
     const hay = r.claim.toLowerCase();
     if (numeric.length && !numeric.some((t) => hay.includes(t))) continue;
     let n = 0;
-    for (const t of terms) if (hay.includes(t)) n++;
-    if (n >= need) hits.push([n, r]);
+    for (const t of terms) if (matches(hay, t)) n++;
+    // Both directions, because either side can carry extra clauses: forward —
+    // most of the claim's terms appear in the ruling; reverse — the ruling's
+    // own distinctive terms are nearly all inside the claim, which stays
+    // precise however long the claim runs on, since it is the ruling that
+    // must be contained.
+    let hit = n >= need;
+    if (!hit && rTerms[i] && rTerms[i].length >= 4) {
+      let m = 0;
+      for (const t of rTerms[i]) if (matches(claimHay, t)) m++;
+      hit = m / rTerms[i].length >= 0.8;
+      if (hit) n = m;
+    }
+    if (hit) hits.push([n, r]);
   }
   return hits.sort((a, b) => b[0] - a[0]).slice(0, 20).map(([, r]) => r);
 }
