@@ -1,0 +1,293 @@
+// graph.mjs — the Neo4j lane: every finished check lands in the track-record
+// graph, and the seeder shares its speaker-identity rules from here.
+//
+// Writes go through an outbox (Rushab's design): the intended write is saved
+// as a file in neo4j/outbox/ first, then everything pending is applied to the
+// database oldest-first, and a file is deleted only once its transaction
+// committed. A stopped container costs nothing — the files wait, and the next
+// run replays them before its own. The pipeline never fails on this lane:
+// no NEO4J_PASSWORD in the environment means the lane is quietly off
+// (serverless deploys), and a down database means the outbox grows.
+
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+import { fileURLToPath } from "node:url";
+import neo4j from "neo4j-driver";
+import { registrable } from "./ratings.mjs";
+import { bucketRating } from "./pipeline.mjs";
+
+const DIR = path.dirname(fileURLToPath(import.meta.url));
+const OUTBOX = path.join(DIR, "neo4j", "outbox");
+
+const cfg = (env) => ({
+  uri: env?.NEO4J_URI ?? process.env.NEO4J_URI ?? "bolt://localhost:7687",
+  user: env?.NEO4J_USERNAME ?? process.env.NEO4J_USERNAME ?? "neo4j",
+  password: env?.NEO4J_PASSWORD ?? process.env.NEO4J_PASSWORD,
+});
+
+export function graphDriver(env) {
+  const { uri, user, password } = cfg(env);
+  if (!password) return null;
+  return neo4j.driver(uri, neo4j.auth.basic(user, password), { disableLosslessIntegers: true });
+}
+
+// ── Speaker identity ────────────────────────────────────────────────────────
+//
+// Claimant strings arrive dirty ("Donald J. Trump", "Viral image", "Bloggers").
+// Everyone becomes a Speaker; `kind` keeps non-people out of person lists
+// instead of pretending they don't exist — "viral posts" have thousands of
+// rulings and that is track-record material too.
+
+// The rulings corpus is multilingual — "Mensagem em redes sociais" (pt),
+// "Sosyal medya" (tr) and "Redes sociales" (es) are among its biggest
+// claimants, so the viral patterns have to speak those languages too.
+const VIRAL = /\b(facebook|instagram|twitter|tiktok|snapchat|whatsapp|telegram|reddit|youtube|threads|fb)\b|\b(posts|memes?|images?|videos?|bloggers?|chain e-?mails?|viral|social media|internet users?|websites?|multiple sources|various)\b|redes socia(les|is)|sosyal medya|r[eé]seaux sociaux|soziale medien|sociale media|\b(mensagem|mensajes?|publicaci[oó]n(es)?|usu[aá]rios?|internaut[ae]s|correntes?|gebruikers?|nutzer(innen)?|netzwerke|an[oó]nim[oa]?s?|anonymous|users?|tweets?|someone)\b/i;
+const ORG = /\b(party|committee|campaign|pac|caucus|association|coalition|institute|foundation|network|administration|department|agency|union|group|council|congress|senate|university|govt|government|ministry)\b/i;
+
+export function claimantKind(name) {
+  const t = String(name ?? "").trim();
+  // "n/a" is a checker saying the claimant is nobody in particular — that is
+  // an unknown, not a person and not a platform.
+  if (/^(n\/?a|unknown|not applicable|none)$/i.test(t)) return "unknown";
+  // A one-or-two-letter claimant is a platform ("X"), never a person's name.
+  if (t.length <= 2 || VIRAL.test(t)) return "viral";
+  if (ORG.test(t)) return "org";
+  return "person";
+}
+
+const tokensOf = (name) =>
+  String(name ?? "")
+    .toLowerCase()
+    .normalize("NFKD").replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9 ]+/g, " ")
+    .split(/\s+/).filter(Boolean);
+
+/** name:<slug> key from a raw claimant/speaker string, initials kept. */
+export function speakerKey(name) {
+  const t = tokensOf(name);
+  return t.length ? `name:${t.join("-")}` : null;
+}
+
+/**
+ * Middle-initial merge, collision-safe and key-stable. "Donald J. Trump"
+ * folds into "Donald Trump" only when BOTH hold: plain "Donald Trump" exists
+ * as a claimant in its own right, and no second variant collapses to the same
+ * base (the two Bush presidents both shrink to "george-bush", so neither is
+ * touched). Requiring the plain form keeps keys immutable across re-seeds —
+ * without it, "George P. Bush" alone would take the base key today and lose
+ * it the day "George W. Bush" enters the corpus. A missed merge is two nodes
+ * to join later; a wrong or unstable merge poisons the record.
+ * Returns Map<rawName, canonicalKey>.
+ */
+export function collapseInitialVariants(rawNames) {
+  const full = new Map(); // raw -> full slug tokens
+  for (const raw of rawNames) {
+    const t = tokensOf(raw);
+    if (t.length) full.set(raw, t);
+  }
+  const fullSlugs = new Set([...full.values()].map((t) => t.join("-")));
+  const byBase = new Map(); // base slug -> Set<full slug> that shrank to it
+  for (const t of full.values()) {
+    const base = t.filter((x) => x.length > 1);
+    if (base.length >= 2 && base.length < t.length) {
+      const key = base.join("-");
+      if (!byBase.has(key)) byBase.set(key, new Set());
+      byBase.get(key).add(t.join("-"));
+    }
+  }
+  const out = new Map();
+  for (const [raw, t] of full) {
+    const base = t.filter((x) => x.length > 1);
+    const baseSlug = base.join("-");
+    const shrank = base.length >= 2 && base.length < t.length;
+    const safe = shrank && byBase.get(baseSlug).size === 1 && fullSlugs.has(baseSlug);
+    out.set(raw, `name:${safe ? baseSlug : t.join("-")}`);
+  }
+  return out;
+}
+
+const domainOf = (site) => {
+  const host = String(site ?? "").replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0];
+  return host.includes(".") ? registrable(host) : null;
+};
+
+// ── The outbox ──────────────────────────────────────────────────────────────
+
+function outboxWrite(id, steps) {
+  fs.mkdirSync(OUTBOX, { recursive: true });
+  const file = path.join(OUTBOX, `${Date.now()}-${id}.json`);
+  fs.writeFileSync(file, JSON.stringify({ id, steps }));
+  return file;
+}
+
+/**
+ * Apply every pending outbox file, oldest first, one transaction per file.
+ * Stops at the first failure — if the database is down for the first file it
+ * is down for the rest, and order is part of the contract.
+ */
+export async function flushOutbox(env) {
+  let files = [];
+  try { files = fs.readdirSync(OUTBOX).filter((f) => f.endsWith(".json")).sort(); } catch { /* no outbox yet */ }
+  if (!files.length) return { applied: 0, pending: 0 };
+  const driver = graphDriver(env);
+  if (!driver) return { applied: 0, pending: files.length };
+  let applied = 0;
+  const session = driver.session();
+  try {
+    for (const f of files) {
+      const { steps } = JSON.parse(fs.readFileSync(path.join(OUTBOX, f), "utf8"));
+      await session.executeWrite(async (tx) => {
+        for (const s of steps) await tx.run(s.cypher, s.params);
+      });
+      fs.unlinkSync(path.join(OUTBOX, f));
+      applied++;
+    }
+  } catch (e) {
+    console.warn(`graph: outbox stalled after ${applied}/${files.length}: ${String(e.message ?? e).slice(0, 140)}`);
+  } finally {
+    await session.close();
+    await driver.close();
+  }
+  return { applied, pending: files.length - applied };
+}
+
+// ── The report writer ───────────────────────────────────────────────────────
+
+/** Build the write steps for one finished report — pure, no I/O, testable. */
+export function reportSteps(report, checkId, date) {
+  const claimKey = crypto.createHash("sha256")
+    .update(report.claim.toLowerCase().replace(/\s+/g, " ").trim())
+    .digest("hex");
+
+  const steps = [{
+    cypher: `
+      MERGE (c:Claim {key: $claimKey})
+        ON CREATE SET c.origin = 'check'
+      SET c.text = $claimText, c.sourceId = $sourceId
+      MERGE (k:Check {id: $checkId})
+      SET k += $props
+      MERGE (k)-[:ABOUT]->(c)`,
+    params: {
+      claimKey, claimText: report.claim, sourceId: report.claim_id ?? null, checkId,
+      props: {
+        date,
+        verdict: report.evidence_verdict,
+        engineVerdict: report.engine?.verdict ?? null,
+        engineModel: report.engine?.model ?? null,
+        confidence: report.engine?.confidence ?? null,
+        disagreement: !!report.disagreement,
+        stanceModel: report.stance_model ?? null,
+        storyDate: report.story_date ?? null,
+        totalMs: report.timings?.total_ms ?? null,
+        balanceLeft: report.balance?.left ?? null,
+        balanceRight: report.balance?.right ?? null,
+        balanceCenter: report.balance?.center ?? null,
+        balanceUnrated: report.balance?.unrated ?? null,
+        origin: "check",
+        // Run diagnostics stay on the Check node, as agreed — JSON because
+        // Neo4j properties hold primitives, not nested maps.
+        diagnostics: JSON.stringify({
+          one_sided: report.one_sided ?? null,
+          unread: report.unread?.length ?? 0,
+          dropped_posts: report.dropped_posts?.length ?? 0,
+          retrieval: report.retrieval ?? null,
+        }),
+      },
+    },
+  }];
+
+  if (report.speaker?.name) {
+    steps.push({
+      cypher: `
+        MERGE (s:Speaker {key: $key})
+          ON CREATE SET s.name = $name, s.kind = $kind, s.origin = 'check'
+        WITH s
+        MATCH (c:Claim {key: $claimKey})
+        MERGE (c)-[:ATTRIBUTED_TO]->(s)`,
+      params: {
+        key: speakerKey(report.speaker.name), name: report.speaker.name,
+        kind: claimantKind(report.speaker.name), claimKey,
+      },
+    });
+  }
+
+  const stanceRows = ["supporting", "opposing", "context", "irrelevant", "stance_failed"]
+    .flatMap((g) => (report[g] ?? []).map((s) => ({
+      id: `${checkId}:${s.url}`,
+      url: s.url,
+      title: s.title ?? null,
+      stance: s.stance,
+      via: s.via ?? null,
+      confidence: s.confidence ?? null,
+      counted: (s.stance === "supporting" || s.stance === "opposing") &&
+        s.independent !== false && !s.notCounted,
+      domain: s.outlet?.domain ?? null,
+    })));
+  if (stanceRows.length) {
+    steps.push({
+      cypher: `
+        MATCH (k:Check {id: $checkId})
+        UNWIND $rows AS row
+        MERGE (st:Stance {id: row.id})
+        SET st.stance = row.stance, st.url = row.url, st.via = row.via,
+            st.confidence = row.confidence, st.counted = row.counted
+        MERGE (k)-[:HAS]->(st)
+        MERGE (a:Article {url: row.url})
+          ON CREATE SET a.origin = 'check'
+        SET a.title = coalesce(row.title, a.title)
+        MERGE (st)-[:FROM]->(a)
+        FOREACH (d IN CASE WHEN row.domain IS NULL THEN [] ELSE [row.domain] END |
+          MERGE (o:Outlet {domain: d})
+          MERGE (a)-[:PUBLISHED_BY]->(o))`,
+      params: { checkId, rows: stanceRows },
+    });
+  }
+
+  // Professional rulings the check surfaced — this is where (Ruling)-[:ABOUT]->
+  // (Claim) edges come from: a ruling only links to a claim once a check has
+  // put them side by side.
+  const rulingRows = (report.fact_checks ?? [])
+    .filter((r) => r.url)
+    .map((r) => ({
+      url: r.url, claim: r.claim ?? null, rating: r.rating ?? null,
+      bucket: bucketRating(r.rating), publisher: r.publisher ?? null,
+      reviewDate: r.reviewDate ?? null, domain: domainOf(r.publisherSite ?? r.url),
+    }));
+  if (rulingRows.length) {
+    steps.push({
+      cypher: `
+        MATCH (c:Claim {key: $claimKey})
+        UNWIND $rows AS row
+        MERGE (r:Ruling {url: row.url})
+          ON CREATE SET r.origin = 'check'
+        SET r.claim = coalesce(r.claim, row.claim), r.rating = coalesce(row.rating, r.rating),
+            r.bucket = coalesce(row.bucket, r.bucket),
+            r.publisher = coalesce(row.publisher, r.publisher),
+            r.reviewDate = coalesce(row.reviewDate, r.reviewDate)
+        MERGE (r)-[:ABOUT]->(c)
+        FOREACH (d IN CASE WHEN row.domain IS NULL THEN [] ELSE [row.domain] END |
+          MERGE (o:Outlet {domain: d})
+          MERGE (r)-[:PUBLISHED_BY]->(o))`,
+      params: { claimKey, rows: rulingRows },
+    });
+  }
+
+  return steps;
+}
+
+/**
+ * Queue this report for the graph and flush everything pending. Never throws:
+ * the check's answer must not depend on a side database being up.
+ */
+export async function writeReport(report, env) {
+  if (!cfg(env).password) return { skipped: "no NEO4J_PASSWORD" };
+  try {
+    const checkId = crypto.randomUUID();
+    outboxWrite(checkId, reportSteps(report, checkId, new Date().toISOString()));
+    return await flushOutbox(env);
+  } catch (e) {
+    console.warn(`graph: write failed: ${String(e.message ?? e).slice(0, 140)}`);
+    return { error: String(e.message ?? e).slice(0, 140) };
+  }
+}

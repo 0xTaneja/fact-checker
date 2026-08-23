@@ -484,7 +484,7 @@ export async function factcheckers(claim, env) {
 // mirror file is absent — fresh clone, serverless — the lane is quietly empty.
 
 let _dc;
-function dcCorpus() {
+export function dcCorpus() {
   if (_dc === undefined) {
     const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "data");
     let rows = null;

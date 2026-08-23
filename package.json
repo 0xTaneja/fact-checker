@@ -14,9 +14,11 @@
     "refresh-speaker-record": "node scripts/build-speaker-record.mjs",
     "refresh-claimreview": "node scripts/refresh-claimreview.mjs",
     "refresh-adfontes": "node scripts/refresh-adfontes.mjs",
-    "refresh-euvsdisinfo": "node scripts/refresh-euvsdisinfo.mjs"
+    "refresh-euvsdisinfo": "node scripts/refresh-euvsdisinfo.mjs",
+    "seed-trackrecord": "node scripts/seed-trackrecord.mjs"
   },
   "dependencies": {
+    "neo4j-driver": "^6.2.0",
     "next": "^16.3.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",

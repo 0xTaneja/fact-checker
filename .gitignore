@@ -24,3 +24,8 @@ data/verity.json
 data/rsp-*.json
 data/adfontes.json
 data/euvsdisinfo.json
+
+# Local Neo4j volume — the database's own files, never repo material.
+neo4j/data/
+# Graph write-ahead outbox — pending writes replayed on the next run.
+neo4j/outbox/

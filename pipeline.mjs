@@ -891,18 +891,23 @@ const RATING_PATTERNS = [
   // Snopes uses this for "they really did say it", which is a fact about the
   // quotation and not about the claim. It must not read as a true rating.
   ["other", /correct attribution|outdated|research in progress|unrated/],
-  ["false", /pants on fire|\bfalse\b|fake|incorrect|no evidence|unfounded|fabricat|four pinocchio|three pinocchio|scam|hoax/],
-  ["mixed", /half|mixture|mixed|partly|misleading|exaggerat|lacks context|unproven|not the whole story|distorts|disputed|spins the facts|one pinocchio|two pinocchio|needs context|overstat/],
-  ["true", /\btrue\b|correct|accurate|confirmed|geppetto|verified/],
+  // Multilingual, because the rulings corpus is: Brazilian and Latin American
+  // checkers rate in Portuguese and Spanish, Turkish ones in Turkish — an
+  // English-only read filed 284 of one speaker's rulings under "other".
+  ["false", /pants on fire|\bfalse\b|fake|incorrect|no evidence|unfounded|fabricat|four pinocchio|three pinocchio|scam|hoax|\bfals[oa]s?\b|\bfaux\b|\bfalsch\b|yanl[ıi]ş|sin evidencias?|sem evid[eê]ncias?/],
+  ["mixed", /half|mixture|mixed|partly|misleading|exaggerat|lacks context|unproven|not the whole story|distorts|disputed|spins the facts|one pinocchio|two pinocchio|needs context|overstat|engan[oa]s[oa]|enga[ñn]os[oa]|trompeur|yan[ıi]lt[ıi]c[ıi]|impreciso/],
+  ["true", /\btrue\b|correct|accurate|confirmed|geppetto|verified|verdadeir[oa]|verdader[oa]|\bvrai\b|\bwahr\b|do[ğg]ru/],
 ];
+
+export function bucketRating(rating) {
+  const text = String(rating ?? "").toLowerCase();
+  const hit = RATING_PATTERNS.find(([, pattern]) => pattern.test(text));
+  return hit ? hit[0] : "other";
+}
 
 export function summariseRatings(reviews) {
   const buckets = { false: 0, mixed: 0, true: 0, other: 0 };
-  for (const r of reviews) {
-    const text = String(r.rating ?? "").toLowerCase();
-    const hit = RATING_PATTERNS.find(([, pattern]) => pattern.test(text));
-    buckets[hit ? hit[0] : "other"]++;
-  }
+  for (const r of reviews) buckets[bucketRating(r.rating)]++;
   return buckets;
 }
 
@@ -1483,7 +1488,7 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
   const timings = clock.report();
   say("done", `Report ready in ${(timings.total_ms / 1000).toFixed(1)}s`, { timings });
 
-  return {
+  const report = {
     timings,
     claim_id: claim.id,
     claim: claim.claim,
@@ -1529,4 +1534,13 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
     dropped_posts: dropped,
     retrieval,
   };
+
+  // Track-record graph, best-effort: the module only loads when the env says a
+  // database exists, and writeReport never throws — the answer must not depend
+  // on a side database being up.
+  if (env?.NEO4J_PASSWORD ?? process.env.NEO4J_PASSWORD) {
+    await (await import("./graph.mjs")).writeReport(report, env);
+  }
+
+  return report;
 }
