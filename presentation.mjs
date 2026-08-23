@@ -150,6 +150,9 @@ export function raterLines(outlet) {
       lines.push(r.kind === "reliability" ? `MBFC: ${r.label} (${r.value}/100)` : `MBFC bias: ${r.label}`);
     } else if (r.key === "allsides") {
       lines.push(`AllSides: ${r.label}${r.split ? " — desks differ" : ""}`);
+    } else if (r.key === "adfontes") {
+      const bias = r.biasLabel ? ` · bias ${r.biasLabel} (${r.bias > 0 ? "+" : ""}${r.bias} of ±42)` : "";
+      lines.push(`Ad Fontes: ${r.label} (${r.raw}/64)${bias}`);
     } else if (r.key === "wikipedia_rsp") {
       lines.push(`Wikipedia editors: ${r.label}${r.split ? " — split decision" : ""}`);
     } else if (r.key === "verity_llm") {

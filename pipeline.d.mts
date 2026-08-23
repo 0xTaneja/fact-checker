@@ -72,6 +72,14 @@ export interface OutletRating {
   /** AllSides bias rating (CC BY-NC — private use now, license before prod).
    *  `split` = different desks of the outlet carry different verdicts. */
   allsides: { bias: string; name: string; split?: boolean } | null;
+  /** Ad Fontes ratings from the gitignored prototype overlay (native scales:
+   *  bias ±42, reliability 0-64). Null on machines without the file. */
+  adfontes: {
+    name?: string | null;
+    bias: number | null; biasLabel: string | null;
+    reliability: number | null; reliabilityLabel: string | null;
+    coverage?: string | null; owner?: string | null;
+  } | null;
   /** Crawled Verity two-axis lean, 1–5 each. LLM-origin; display-only. */
   verity: { name?: string; lr: number; cp: number; n: number } | null;
   /** Our own SCOPE-generated profile. Self-generated; never moves a verdict.
@@ -92,10 +100,14 @@ export interface OutletRating {
     key: string;
     kind: "reliability" | "bias";
     value?: number;
-    label?: string;
+    label?: string | null;
     lr?: number; cp?: number; n?: number;
     bias?: number | null;
+    biasLabel?: string | null;
+    raw?: number | null;
     split?: boolean;
+    /** Coarse High/Medium/Low class used by the dispute flag. */
+    cls?: string | null;
   }>;
   /** True when one rater calls the outlet High and another calls it Low —
    *  a dispute the reader deserves to see, not an average to hide. */

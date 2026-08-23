@@ -71,6 +71,36 @@ const lookup = (table, hostname) =>
   table.get?.(hostname) ?? table.get?.(registrable(hostname)) ??
   table[hostname] ?? table[registrable(hostname)];
 
+/**
+ * Ad Fontes ratings, as a runtime overlay rather than a build-time source.
+ *
+ * Deliberately separate from the committed table: this data is All Rights
+ * Reserved with no licence to redistribute, so it lives in a gitignored file
+ * (scripts/refresh-adfontes.mjs) that a fresh clone simply won't have —
+ * prototype-only until their Data Platform is licensed. Every other rater
+ * ships in ratings.json; this one must not.
+ */
+let _adfontes;
+function adfontes() {
+  if (_adfontes === undefined) {
+    try {
+      _adfontes = JSON.parse(fs.readFileSync(path.join(DATA, "adfontes.json"), "utf8")).outlets ?? null;
+    } catch { _adfontes = null; }
+  }
+  return _adfontes;
+}
+
+/** Ad Fontes' reliability wording → the coarse class the dispute flag compares.
+ *  Order matters: "Generally Reliable/Analysis OR Other Issues" must read as
+ *  Medium, not match "Reliable" first. */
+const AF_CLASS = (label) => {
+  const t = String(label ?? "");
+  if (/unreliable|problematic|misleading|inaccurate|fabricated/i.test(t)) return "Low";
+  if (/other issues|opinion|mixed/i.test(t)) return "Medium";
+  if (/reliable|fact/i.test(t)) return "High";
+  return null;
+};
+
 // ── reliability ─────────────────────────────────────────────────────────────
 
 /** A rated outlet's factual-reporting score is the reliability score. */
@@ -191,26 +221,32 @@ export function rateOutlet(url, { signals, estimated } = {}) {
   // can trace. The pipeline's working score stays MBFC's for now (flipping it
   // to a median is a deliberate later step, after real runs are watched); what
   // changes today is that no rater's view is hidden behind another's.
+  const af = adfontes() ? lookup(adfontes(), hostname) : null;
+
   const raters = [];
   if (rated.factual != null) {
-    raters.push({ key: rated.factualFrom ?? "mbfc", kind: "reliability", value: rated.factual, label: reliabilityLabel(rated.factual) });
+    raters.push({ key: rated.factualFrom ?? "mbfc", kind: "reliability", value: rated.factual, label: reliabilityLabel(rated.factual), cls: reliabilityLabel(rated.factual) });
   }
   if (rated.bias) raters.push({ key: rated.biasFrom ?? "mbfc", kind: "bias", label: rated.bias });
   if (rated.allsides) raters.push({ key: "allsides", kind: "bias", label: rated.allsides.bias, split: rated.allsides.split });
-  if (rated.rsp) raters.push({ key: "wikipedia_rsp", kind: "reliability", label: rated.rsp.status, split: rated.rsp.split });
+  if (af) {
+    raters.push({
+      key: "adfontes", kind: "reliability", label: af.reliabilityLabel, raw: af.reliability,
+      bias: af.bias, biasLabel: af.biasLabel, cls: AF_CLASS(af.reliabilityLabel),
+    });
+  }
+  if (rated.rsp) {
+    const cls = rated.rsp.status === "generally-reliable" ? "High"
+      : rated.rsp.status === "no-consensus" ? "Medium" : "Low";
+    raters.push({ key: "wikipedia_rsp", kind: "reliability", label: rated.rsp.status, split: rated.rsp.split, cls });
+  }
   if (rated.verity) raters.push({ key: "verity_llm", kind: "bias", lr: rated.verity.lr, cp: rated.verity.cp, n: rated.verity.n });
-  if (rated.scope) raters.push({ key: "scope_selfhosted", kind: "reliability", value: rated.scope.factual, bias: rated.scope.bias });
+  if (rated.scope) raters.push({ key: "scope_selfhosted", kind: "reliability", value: rated.scope.factual, bias: rated.scope.bias, cls: reliabilityLabel(rated.scope.factual) });
 
   // Raters disagreeing is information, not noise to average away: one says
   // High while another says Low, and a reader deserves to see the dispute.
   const classes = new Set();
-  for (const r of raters) {
-    if (r.kind !== "reliability") continue;
-    if (r.value != null) classes.add(reliabilityLabel(r.value));
-    else if (r.label === "generally-reliable") classes.add("High");
-    else if (r.label === "no-consensus") classes.add("Medium");
-    else if (r.label) classes.add("Low"); // generally-unreliable, deprecated, blacklisted
-  }
+  for (const r of raters) if (r.kind === "reliability" && r.cls) classes.add(r.cls);
   const ratersDisagree = classes.has("High") && classes.has("Low");
 
   return {
@@ -234,6 +270,10 @@ export function rateOutlet(url, { signals, estimated } = {}) {
      *  fine while this runs privately; a production release needs their
      *  commercial consent (see emails-for-production). */
     allsides: rated.allsides ?? null,
+    /** Ad Fontes ratings from the gitignored prototype overlay — native
+     *  scales (bias ±42, reliability 0-64). Absent on any machine without
+     *  the file, and never part of the committed table. */
+    adfontes: af ?? null,
     /** Crawled Verity two-axis lean (LR left→right, CP critical→pro-establishment,
      *  both 1–5). LLM-origin labels, so display-only like every estimate. */
     verity: rated.verity ?? null,
