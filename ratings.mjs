@@ -183,6 +183,31 @@ function computeReliability({ rank, blocklisted, ifcnVerified, tier, signals, of
  * @param estimated  optional { bias, why } from the grounded estimator, used
  *                   only when no rater covers the outlet
  */
+/**
+ * The space's own source registry: every entity tagged "Source accepted by the
+ * space" in Geo (all spaces, one Root tag), harvested by
+ * scripts/refresh-accepted-sources.mjs. This is Armando's alignment list — the
+ * sources the fact-checker is allowed to judge with. Null when the file is
+ * missing, and every consumer must then behave as if alignment is off.
+ */
+let _accepted;
+export function acceptedSources() {
+  if (_accepted === undefined) {
+    try {
+      const raw = JSON.parse(fs.readFileSync(path.join(DATA, "accepted-sources.json"), "utf8"));
+      const persons = new Map();
+      for (const s of raw.sources ?? []) {
+        const handle = s.kind === "person" && s.x ? s.x.split("/").pop()?.replace(/^@/, "").toLowerCase() : null;
+        if (handle) persons.set(handle, s.name);
+      }
+      _accepted = { domains: new Set(raw.domains ?? []), persons };
+    } catch {
+      _accepted = null;
+    }
+  }
+  return _accepted;
+}
+
 export function rateOutlet(url, { signals, estimated } = {}) {
   const hostname = host(url);
   if (!hostname) return null;
@@ -280,6 +305,13 @@ export function rateOutlet(url, { signals, estimated } = {}) {
     /** Our own SCOPE-generated profile, for the trade-press outlets no rater
      *  covers. Self-generated, so it may inform a reader and never a verdict. */
     scope: rated.scope ?? null,
+    /** Whether Geo's own registry accepts this outlet as a source — the
+     *  alignment flag (null = registry file absent, alignment off). Acceptance
+     *  overrides our reliability tables for counting: the space's decision is
+     *  the credibility decision. */
+    accepted: acceptedSources()
+      ? acceptedSources().domains.has(hostname) || acceptedSources().domains.has(registrable(hostname))
+      : null,
     tier,
     authorityRank: rank,
     country: rated.country ?? rated.wdCountry ?? null,

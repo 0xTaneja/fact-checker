@@ -15,6 +15,7 @@
     "refresh-claimreview": "node scripts/refresh-claimreview.mjs",
     "refresh-adfontes": "node scripts/refresh-adfontes.mjs",
     "refresh-euvsdisinfo": "node scripts/refresh-euvsdisinfo.mjs",
+    "refresh-accepted-sources": "node scripts/refresh-accepted-sources.mjs",
     "seed-trackrecord": "node scripts/seed-trackrecord.mjs",
     "rewind": "node scripts/rewind-check.mjs"
   },

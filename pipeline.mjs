@@ -11,10 +11,10 @@
 // (C winner), attributed-claim rule in prompt; engine-vs-evidence disagreement
 // flag → human review.
 import { parseJson, originHosts, resolveRedirect, unblockerFetch, geminiJson } from "./lib.mjs";
-import { host, modality } from "./presentation.mjs";
+import { host, modality, NOT_ACCEPTED } from "./presentation.mjs";
 import { assessAccounts } from "./authority.mjs";
 import {
-  rateOutlet, needsBiasEstimate, registrable, topOutletsByBias,
+  rateOutlet, needsBiasEstimate, registrable, topOutletsByBias, acceptedSources,
   PR_WIRE, NOT_A_PUBLISHER, JUNK, MIN_COUNTING_RELIABILITY,
 } from "./ratings.mjs";
 import { readTrustSignals, estimateBias } from "./trust-signals.mjs";
@@ -625,6 +625,17 @@ const TERTIARY = /(^|\.)(wikipedia|wikiwand|dbpedia|britannica)\.[a-z.]+$/;
  * dissent line and turn a settled claim into "credible sources conflict".
  */
 function whyNotCounted(source) {
+  // Alignment (Armando, 2026-08-25): press evidence judges with the sources
+  // Geo itself accepts. Acceptance overrides our tables — the space's decision
+  // IS the credibility decision, so an accepted outlet counts even where our
+  // raters would refuse it. Non-press lanes (official documents, posts) keep
+  // their own rules: the registry will never list every court and company
+  // site, and posts answer to the authority gate. When the registry file is
+  // absent (accepted === null), alignment is off and the old rules stand.
+  if (source.outlet?.accepted) return null;
+  if (source.outlet?.accepted === false && (source.modality === "web" || source.modality === "blog")) {
+    return NOT_ACCEPTED;
+  }
   if (source.outlet?.blocklisted) return "listed as an unreliable source";
   if ((source.outlet?.reliability?.score ?? 50) < MIN_COUNTING_RELIABILITY) {
     return "low reliability";
@@ -1117,7 +1128,12 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
       );
       const supplements = await clock.time("retrieval:balance", () => Promise.all(
         short.map((bucket) => {
-          const domains = topOutletsByBias(bucket);
+          // Widening must not reintroduce what alignment excludes: with the
+          // registry present, only space-accepted outlets are worth fetching —
+          // a non-accepted one could never count anyway.
+          const acc = acceptedSources();
+          const domains = topOutletsByBias(bucket)
+            .filter((d) => !acc || acc.domains.has(d));
           return domains.length ? arm(`tavily:balance-${bucket}`, (c, e) => tavilyBalance(c, e, domains, bucket)) : [];
         }),
       ));

@@ -112,6 +112,11 @@ export interface OutletRating {
   /** True when one rater calls the outlet High and another calls it Low —
    *  a dispute the reader deserves to see, not an average to hide. */
   ratersDisagree: boolean;
+  /** Whether Geo's own registry ("Source accepted by the space") accepts this
+   *  outlet. Acceptance overrides our tables for counting; a non-accepted
+   *  press source is shown but never judges. Null = registry file absent,
+   *  alignment off. */
+  accepted: boolean | null;
   tier: 1 | 2 | 3;
   authorityRank: number | null;
   country: string | null;

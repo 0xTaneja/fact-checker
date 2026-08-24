@@ -119,6 +119,11 @@ export function quoteLink(url, quote) {
  */
 export const normalizeVerdict = (v) => (v === "refuted" ? "opposed" : v);
 
+/** The notCounted reason carried by press sources outside the space's
+ *  accepted-source registry — the report UI groups these into their own
+ *  "Not accepted by the space" section, shown but never judging. */
+export const NOT_ACCEPTED = "not a space-accepted source";
+
 /**
  * The single verdict shown to a reader.
  *

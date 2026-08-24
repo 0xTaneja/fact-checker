@@ -5,7 +5,7 @@ import type { About, ProgressEvent, Report, SourceStance, Verdict } from "../pip
 // Value imports come from presentation.mjs, never pipeline.mjs — the latter
 // imports undici and would follow this component into the browser bundle.
 import {
-  authorityLabel, finalVerdict, formatFollowers, formatReach, quoteLink, raterLines, sortSources, sourceType,
+  authorityLabel, finalVerdict, formatFollowers, formatReach, NOT_ACCEPTED, quoteLink, raterLines, sortSources, sourceType,
 } from "../presentation.mjs";
 // Type only: the module itself carries GraphQL query strings that have no
 // business in a browser bundle, and the server sends the display label with
@@ -648,10 +648,17 @@ function EntityPicker({ onPick, disabled }: {
 function ReportView({ report }: { report: Report }) {
   const { verdict, engineVerdict, disagreement } = finalVerdict(report);
 
+  // Alignment: press sources outside the space's accepted-source registry
+  // leave the evidence groups entirely and get their own section below —
+  // Armando's ask is that what judges is visibly HIS list, and what doesn't
+  // judge says so out loud rather than sitting in the list looking counted.
+  const aligned = (g: SourceStance[]) => g.filter((s) => s.notCounted !== NOT_ACCEPTED);
+  const notAccepted = [...report.supporting, ...report.opposing].filter((s) => s.notCounted === NOT_ACCEPTED);
+
   // An opposed claim leads with what contradicts it; anything else leads with
   // what backs it up. The reader should meet the decisive evidence first.
-  const supporting = <SourceGroup key="s" name="Supporting" kind="Supporting" sources={report.supporting} />;
-  const opposing = <SourceGroup key="o" name="Opposing" kind="Opposing" sources={report.opposing} />;
+  const supporting = <SourceGroup key="s" name="Supporting" kind="Supporting" sources={aligned(report.supporting)} />;
+  const opposing = <SourceGroup key="o" name="Opposing" kind="Opposing" sources={aligned(report.opposing)} />;
 
   const sup = report.supporting.filter((x) => x.independent !== false).length;
   const opp = report.opposing.filter((x) => x.independent !== false).length;
@@ -773,6 +780,25 @@ function ReportView({ report }: { report: Report }) {
       )}
 
       {verdict === "opposed" ? [opposing, supporting] : [supporting, opposing]}
+
+      {notAccepted.length > 0 && (
+        <section className={styles.contextSection}>
+          <details className={styles.details}>
+            <summary className={styles.summary}>
+              Not accepted by the space
+              <span className={styles.groupCount}>{notAccepted.length}</span>
+            </summary>
+            <p className={styles.detailsNote}>
+              These outlets are not tagged &ldquo;Source accepted by the space&rdquo; in Geo.
+              They are shown for completeness and are <strong>not used in judging</strong> the
+              verdict — each card keeps the stance it took.
+            </p>
+            {sortSources(notAccepted).map((s) => (
+              <SourceCard key={s.url} source={s} kind={s.stance === "opposing" ? "Opposing" : "Supporting"} />
+            ))}
+          </details>
+        </section>
+      )}
 
       {(report.context.length > 0 || report.about) && (
         <section className={styles.contextSection}>
@@ -1080,6 +1106,11 @@ function SourceCard({ source, kind }: { source: SourceStance; kind: SourceKind }
           )}
           {o?.owner && <span className={styles.owner}>{o.owner}</span>}
           {standing && <span className={styles.pill}>{standing}</span>}
+          {o?.accepted && (
+            <span className={styles.flagGood} title="Tagged “Source accepted by the space” in Geo">
+              accepted source
+            </span>
+          )}
           {o?.ifcnVerified && <span className={styles.flagGood}>IFCN fact-checker</span>}
           {o?.blocklisted && <span className={styles.flagBad}>flagged unreliable</span>}
         </div>

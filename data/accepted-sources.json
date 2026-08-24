@@ -1,0 +1,5109 @@
+{
+ "fetched": "2026-08-24",
+ "tag": "044f2dc2ce504281a69afda8b5285853",
+ "tagName": "Source accepted by the space",
+ "counts": {
+  "entities": 306,
+  "outlets": 243,
+  "persons": 63,
+  "domains": 272
+ },
+ "domains": [
+  "19thnews.org",
+  "abc.net.au",
+  "abc.xyz",
+  "abcnews.com",
+  "afp.com",
+  "africanews.com",
+  "ajmc.com",
+  "al-monitor.com",
+  "aljazeera.com",
+  "alliekmiller.com",
+  "ambcrypto.com",
+  "americasquarterly.org",
+  "analyticsindiamag.com",
+  "andrewng.org",
+  "apnews.com",
+  "arabnews.com",
+  "arstechnica.com",
+  "artificialintelligence-news.com",
+  "axios.com",
+  "bankless.com",
+  "bbc.com",
+  "beckershospitalreview.com",
+  "beincrypto.com",
+  "bentossell.com",
+  "berkeley.edu",
+  "biopharmadive.com",
+  "biospace.com",
+  "bitcoin.com",
+  "bitcoinist.com",
+  "bitcoinmagazine.com",
+  "blockonomi.com",
+  "blockworks.com",
+  "bloomberg.com",
+  "bloomberglaw.com",
+  "bloomingbit.io",
+  "bmj.com",
+  "boltsmag.org",
+  "bostonglobe.com",
+  "breakingdefense.com",
+  "businessinsider.com",
+  "businesstimes.com.sg",
+  "calcalistech.com",
+  "cbc.ca",
+  "cbsnews.com",
+  "centerforpolitics.org",
+  "channelnewsasia.com",
+  "cnbc.com",
+  "cnn.com",
+  "cohere.com",
+  "coindesk.com",
+  "coinedition.com",
+  "coinjournal.net",
+  "coinpedia.org",
+  "coinspeaker.com",
+  "cointelegraph.com",
+  "crypto.news",
+  "cryptobriefing.com",
+  "cryptonews.com",
+  "cryptopolitan.com",
+  "cryptoslate.com",
+  "cryptotimes.io",
+  "csmonitor.com",
+  "cursor.com",
+  "dailyhodl.com",
+  "dailymail.co.uk",
+  "dailymaverick.co.za",
+  "dair-institute.org",
+  "darioamodei.com",
+  "dawn.com",
+  "decrypt.co",
+  "deepmind.google",
+  "defensenews.com",
+  "defenseone.com",
+  "digitaltrends.com",
+  "digitimes.com",
+  "dlnews.com",
+  "dw.com",
+  "dwarkesh.com",
+  "economist.com",
+  "elpais.com",
+  "endpts.com",
+  "engadget.com",
+  "euractiv.com",
+  "eurasianet.org",
+  "euronews.com",
+  "factcheck.org",
+  "federalnewsnetwork.com",
+  "fiercehealthcare.com",
+  "fiercepharma.com",
+  "financialpost.com",
+  "firstpost.com",
+  "forbes.com",
+  "foreignaffairs.com",
+  "foreignpolicy.com",
+  "fortune.com",
+  "forwardfuture.ai",
+  "foxbusiness.com",
+  "foxnews.com",
+  "france24.com",
+  "freebeacon.com",
+  "ft.com",
+  "gizmodo.com",
+  "globalnews.ca",
+  "gncrypto.news",
+  "govexec.com",
+  "gulfnews.com",
+  "haaretz.com",
+  "haydenelizabethfield.com",
+  "healio.com",
+  "healthaffairs.org",
+  "healthcaredive.com",
+  "healthcareitnews.com",
+  "hindustantimes.com",
+  "huffpost.com",
+  "ieee.org",
+  "independent.co.uk",
+  "indiatimes.com",
+  "investing.com",
+  "jack-clark.net",
+  "jacobin.com",
+  "jamanetwork.com",
+  "japantimes.co.jp",
+  "jasonwei.net",
+  "jimfan.me",
+  "jpost.com",
+  "justsecurity.org",
+  "karendhao.com",
+  "karpathy.ai",
+  "kffhealthnews.org",
+  "koreaherald.com",
+  "kozyr.com",
+  "kyivindependent.com",
+  "kyivpost.com",
+  "lastweekin.ai",
+  "latimes.com",
+  "lawfaremedia.org",
+  "lecun.org",
+  "lemonde.fr",
+  "lexfridman.com",
+  "livemint.com",
+  "marketingaiinstitute.com",
+  "marketwatch.com",
+  "marktechpost.com",
+  "mattwolfe.com",
+  "medcitynews.com",
+  "medicalxpress.com",
+  "medpagetoday.com",
+  "medscape.com",
+  "meta.com",
+  "mezha.net",
+  "microsoft.ai",
+  "microsoft.com",
+  "middleeasteye.net",
+  "middleeastmonitor.com",
+  "mistral.ai",
+  "modernhealthcare.com",
+  "motherjones.com",
+  "muckrack.com",
+  "nationalpost.com",
+  "nationalreview.com",
+  "natolambert.com",
+  "nature.com",
+  "nbcnews.com",
+  "nejm.org",
+  "newrepublic.com",
+  "news-medical.net",
+  "news24.com",
+  "newsmax.com",
+  "newsweek.com",
+  "newyorker.com",
+  "nikkei.com",
+  "noambrown.com",
+  "npr.org",
+  "nvidia.com",
+  "nypost.com",
+  "nytimes.com",
+  "nzherald.co.nz",
+  "openai.com",
+  "perplexity.ai",
+  "platformer.news",
+  "politico.com",
+  "politico.eu",
+  "politifact.com",
+  "propublica.org",
+  "prospect.org",
+  "protos.com",
+  "pymnts.com",
+  "rand.org",
+  "realclearpolitics.com",
+  "reason.com",
+  "reuters.com",
+  "rollcall.com",
+  "rubenhassid.ai",
+  "rundown.ai",
+  "scale.com",
+  "sciencedaily.com",
+  "scmp.com",
+  "semafor.com",
+  "siliconangle.com",
+  "simonwillison.net",
+  "sky.com",
+  "slate.com",
+  "smh.com.au",
+  "spectator.com",
+  "stanford.edu",
+  "stateline.org",
+  "statnews.com",
+  "straitstimes.com",
+  "taipeitimes.com",
+  "talkingpointsmemo.com",
+  "techcrunch.com",
+  "technologyreview.com",
+  "techpolicy.press",
+  "techtimes.com",
+  "texastribune.org",
+  "the-decoder.com",
+  "theamericanconservative.com",
+  "theatlantic.com",
+  "theblock.co",
+  "thebulletin.org",
+  "thebulwark.com",
+  "theconversation.com",
+  "thedefiant.io",
+  "thediplomat.com",
+  "thedispatch.com",
+  "theepochtimes.com",
+  "thefederalist.com",
+  "theglobeandmail.com",
+  "theguardian.com",
+  "thehackernews.com",
+  "thehill.com",
+  "thehindu.com",
+  "theinformation.com",
+  "theintercept.com",
+  "thejakartapost.com",
+  "thelancet.com",
+  "themarshallproject.org",
+  "themoscowtimes.com",
+  "thenation.com",
+  "thenationalnews.com",
+  "thenews.com.pk",
+  "thenewstack.io",
+  "thenextweb.com",
+  "theprint.in",
+  "theregister.com",
+  "thestar.com",
+  "theverge.com",
+  "thinkingmachines.ai",
+  "time.com",
+  "timesofisrael.com",
+  "tomshardware.com",
+  "toronto.edu",
+  "u.today",
+  "unchainedcrypto.com",
+  "unn.ua",
+  "upenn.edu",
+  "usatoday.com",
+  "venturebeat.com",
+  "vox.com",
+  "warontherocks.com",
+  "washingtonexaminer.com",
+  "washingtonmonthly.com",
+  "washingtonpost.com",
+  "washingtontimes.com",
+  "wired.com",
+  "worldlabs.ai",
+  "wsj.com",
+  "yahoo.com",
+  "yoshuabengio.org",
+  "zackkass.com",
+  "zdnet.com",
+  "zerohedge.com"
+ ],
+ "sources": [
+  {
+   "id": "d37f5f0668602fee64fd720fa7aaac0b",
+   "name": "Christian Science Monitor",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.csmonitor.com",
+   "domain": "csmonitor.com",
+   "x": "https://x.com/csmonitor",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "f175bf76c04eb3542e9d1e56098fb0a1",
+   "name": "Webb Wright",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://gizmodo.com/author/wwright",
+   "domain": "gizmodo.com",
+   "x": "https://x.com/_webbwright",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "e0913a72f1a74504b7b194e61b9f2c6e",
+   "name": "Noam Brown",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://noambrown.com/",
+   "domain": "noambrown.com",
+   "x": "https://x.com/polynoamial",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "b5a31f8182b042437ede0f84ee02f104"
+   ]
+  },
+  {
+   "id": "c8b4a323b5e84325bdf88cc2e1accf9e",
+   "name": "CNN",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://edition.cnn.com",
+   "domain": "cnn.com",
+   "x": "https://x.com/CNN",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "c9f267dcb0d270718c2a3c45a64afd32",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "475e6d70263d14806578eedfb98bff74",
+   "name": "Newsmax",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://newsmax.com",
+   "domain": "newsmax.com",
+   "x": "https://x.com/NEWSMAX",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "48a7071fff464fa22d379b04e87a3f6f",
+   "name": "The Information",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://theinformation.com",
+   "domain": "theinformation.com",
+   "x": "https://x.com/theinformation",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "1265e0b6d872f8dd5d26fc7c57b62513",
+   "name": "The Verge",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.theverge.com",
+   "domain": "theverge.com",
+   "x": "https://x.com/verge",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "8e9757e8cfe5c68a2c7b932cc4accae9",
+   "name": "Cointelegraph",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://cointelegraph.com",
+   "domain": "cointelegraph.com",
+   "x": "https://x.com/Cointelegraph",
+   "spaces": [
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "2af699997694210a3589bbb6217f28be",
+   "name": "Middle East Monitor",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://middleeastmonitor.com",
+   "domain": "middleeastmonitor.com",
+   "x": "https://x.com/MiddleEastMnt",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "3ee41f836dae1fad7e89f3c44ea6fd7c",
+   "name": "VentureBeat",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://venturebeat.com",
+   "domain": "venturebeat.com",
+   "x": "https://x.com/VentureBeat",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "c79da9a59a8658724f9898ba2ec2fbd4",
+   "name": "Maxwell Zeff",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://wired.com/author/maxwell-zeff",
+   "domain": "wired.com",
+   "x": "https://x.com/ZeffMax",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "2f961afc42d290e1e9f9e5b60ebf0e01",
+   "name": "Real Clear Politics",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.realclearpolitics.com",
+   "domain": "realclearpolitics.com",
+   "x": "https://x.com/RCPolitics",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "80feef00341798c8a575ead11b2f88a3",
+   "name": "Bankless",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.bankless.com",
+   "domain": "bankless.com",
+   "x": "https://x.com/Bankless",
+   "spaces": [
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "f3bc57b1811a4f6780ddc47d1a1a1571",
+   "name": "Crypto Briefing",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://cryptobriefing.com",
+   "domain": "cryptobriefing.com",
+   "x": "https://x.com/Crypto_Briefing",
+   "spaces": [
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "6862e0891f7a4f8e61991264132928f9",
+   "name": "Business Insider",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.businessinsider.com",
+   "domain": "businessinsider.com",
+   "x": "https://x.com/BusinessInsider",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "c9f267dcb0d270718c2a3c45a64afd32",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "e89111df5dc58d5f064dfb3c0cdf79b2",
+   "name": "HuffPost",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.huffpost.com",
+   "domain": "huffpost.com",
+   "x": "https://x.com/HuffPost",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "b7bb2292b3454786a4c80cf22404aaa3",
+   "name": "The Guardian",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.theguardian.com",
+   "domain": "theguardian.com",
+   "x": "https://x.com/guardian",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "a25a8bd80abe43c6b72d400f57400e89",
+   "name": "Middle East Eye",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.middleeasteye.net",
+   "domain": "middleeasteye.net",
+   "x": "https://x.com/MiddleEastEye",
+   "spaces": [
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "f2f7b493eb97e9cd4b47db9a7b3c8b69",
+   "name": "Newsweek",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.newsweek.com",
+   "domain": "newsweek.com",
+   "x": "https://x.com/Newsweek",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "729e6801c61c116fdd4b93bb72626af9",
+   "name": "Paul Roetzer",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://marketingaiinstitute.com/",
+   "domain": "marketingaiinstitute.com",
+   "x": "https://x.com/paulroetzer",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "feaea6de6c8aa5f5cec14fce98e78cd4",
+   "name": "Zero Hedge",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://zerohedge.com",
+   "domain": "zerohedge.com",
+   "x": "https://x.com/zerohedge",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "c9f267dcb0d270718c2a3c45a64afd32",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "00d6e81b45dc419296062c9974a6f1d6",
+   "name": "AP News",
+   "types": [
+    "Project",
+    "News agency",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://apnews.com",
+   "domain": "apnews.com",
+   "x": "https://x.com/AP",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "c9f267dcb0d270718c2a3c45a64afd32",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "6fbe309c34c8707948d3695d260e167c",
+   "name": "Mint",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://livemint.com",
+   "domain": "livemint.com",
+   "x": "https://x.com/livemint",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "f3e9b815395fd209b3c4e4c3e0979429",
+   "name": "The Hindu",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.thehindu.com",
+   "domain": "thehindu.com",
+   "x": "https://x.com/the_hindu",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "f05d6edf0e0862336c1cd20db21260e3",
+   "name": "The Times of India",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://timesofindia.indiatimes.com",
+   "domain": "indiatimes.com",
+   "x": "https://x.com/timesofindia",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "ef4b9519024773bb68c7ac4565ee6415",
+   "name": "Fox News",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.foxnews.com",
+   "domain": "foxnews.com",
+   "x": "https://x.com/FoxNews",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "d0b01e0b9211aedc9b39a16bc21e6375",
+   "name": "MIT Technology Review",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.technologyreview.com",
+   "domain": "technologyreview.com",
+   "x": "https://x.com/techreview",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "b463c3be7434e28d6a12506b6f653d64",
+   "name": "Will Douglas Heaven",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://muckrack.com/strwbilly",
+   "domain": "muckrack.com",
+   "x": "https://x.com/strwbilly",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "6e33e145ac50c1a2b20be2ba95c6a72f",
+   "name": "Financial Post",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://financialpost.com",
+   "domain": "financialpost.com",
+   "x": "https://x.com/financialpost",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "f6e89e9c35140c73200bcd8b77a6fe0f",
+   "name": "Financial Times",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.ft.com",
+   "domain": "ft.com",
+   "x": "https://x.com/FinancialTimes",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "c9f267dcb0d270718c2a3c45a64afd32",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "f9473957164e73d9d42295fb49244187",
+   "name": "The Hill",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://thehill.com",
+   "domain": "thehill.com",
+   "x": "https://x.com/thehill",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "a719c82b8a574242b08d550ff31b164e",
+   "name": "Jensen Huang",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://nvidianews.nvidia.com/bios/jensen-huang",
+   "domain": "nvidia.com",
+   "x": "https://x.com/JensenHuang",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "b5a31f8182b042437ede0f84ee02f104",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "49d2b2c66f4847378b1c1168e0b04d3c",
+   "name": "Forbes",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.forbes.com",
+   "domain": "forbes.com",
+   "x": "https://x.com/Forbes",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "c9f267dcb0d270718c2a3c45a64afd32",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "4a9bba089e2f6164de684be66e9d8453",
+   "name": "Daily Mail",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.dailymail.co.uk",
+   "domain": "dailymail.co.uk",
+   "x": "https://x.com/DailyMail",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "d9184d9cdf2bb6b2ef376544d0ad1b96",
+   "name": "CryptoSlate",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://cryptoslate.com",
+   "domain": "cryptoslate.com",
+   "x": "https://x.com/CryptoSlate",
+   "spaces": [
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "86c84bd8fc3d3a140b696aeb8f4bf3dd",
+   "name": "STAT News",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.statnews.com",
+   "domain": "statnews.com",
+   "x": "https://x.com/statnews",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "273fe3511786998d60dcb7eb22c9181a",
+   "name": "Ukrainian National News",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://unn.ua",
+   "domain": "unn.ua",
+   "x": "https://x.com/UNN_News_agency",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "f1ba9c9929014119bd1d3efd7de000d4",
+   "name": "Claude blog",
+   "types": [
+    "Blog"
+   ],
+   "kind": "outlet",
+   "website": null,
+   "domain": null,
+   "x": null,
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "845a1900a8d72e375a6964d71b781ed2",
+   "name": "CoinJournal",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://coinjournal.net",
+   "domain": "coinjournal.net",
+   "x": "https://x.com/CoinJournal",
+   "spaces": [
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "96f3dabbc9fb9d6a999f3fe57693642d",
+   "name": "Protos",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://protos.com",
+   "domain": "protos.com",
+   "x": "https://x.com/Protos",
+   "spaces": [
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "33098547b88f9ab099210f87809d9cb0",
+   "name": "Reason",
+   "types": [
+    "Project",
+    "Magazine",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://reason.com",
+   "domain": "reason.com",
+   "x": "https://x.com/reason",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "034a283d557259493eb1d5feb20a3b93",
+   "name": "The National",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://thenationalnews.com",
+   "domain": "thenationalnews.com",
+   "x": "https://x.com/TheNationalNews",
+   "spaces": [
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "995d999964d3121eae4a7de1f4cfbce0",
+   "name": "Federal News Network",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://federalnewsnetwork.com",
+   "domain": "federalnewsnetwork.com",
+   "x": "https://x.com/FederalNewsNet",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "4959c64fa4df0b9b00a02ee4baa8cd08",
+   "name": "The Register",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.theregister.com",
+   "domain": "theregister.com",
+   "x": "https://x.com/TheRegister",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "303abf10887041d2ba5b4b8f21bebc1f",
+   "name": "Bitcoin Magazine",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://bitcoinmagazine.com",
+   "domain": "bitcoinmagazine.com",
+   "x": "https://x.com/BitcoinMagazine",
+   "spaces": [
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "c13fc22f958572858cc883353257ad63",
+   "name": "ABC News",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://abcnews.com",
+   "domain": "abcnews.com",
+   "x": "https://x.com/ABC",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "71413ee41e8f34a0de746d1cbf01f62d",
+   "name": "El Pais",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://english.elpais.com",
+   "domain": "elpais.com",
+   "x": "https://x.com/elpaisinenglish",
+   "spaces": [
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "b950159237a34aea8d522fcab3735a91",
+   "name": "OpenAI",
+   "types": [
+    "Project",
+    "Provider",
+    "Lab"
+   ],
+   "kind": "outlet",
+   "website": "https://openai.com",
+   "domain": "openai.com",
+   "x": "https://x.com/OpenAI",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "ddfd01098a71083119eb130a01a6d4c5"
+   ]
+  },
+  {
+   "id": "81a544d38500c70302c5ceac75fd4d8a",
+   "name": "DW",
+   "types": [
+    "Project",
+    "Public broadcaster",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.dw.com",
+   "domain": "dw.com",
+   "x": "https://x.com/dwnews",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "825bb0bf4e79f7c24491b27bcea5eeab",
+   "name": "Los Angeles Times",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.latimes.com",
+   "domain": "latimes.com",
+   "x": "https://x.com/latimes",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "c49cba00e39d4571aec4310a950238cd",
+   "name": "Bloomberg",
+   "types": [
+    "Project",
+    "News agency",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.bloomberg.com",
+   "domain": "bloomberg.com",
+   "x": "https://x.com/business",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "c9f267dcb0d270718c2a3c45a64afd32",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "6d0beb7c36cd69503812d54fbbb0557d",
+   "name": "Investing.com",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://investing.com",
+   "domain": "investing.com",
+   "x": "https://x.com/Investingcom",
+   "spaces": [
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "aa59db3a2752ee7059c8fd606dc32dfd",
+   "name": "Bloomberg Law",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://news.bloomberglaw.com",
+   "domain": "bloomberglaw.com",
+   "x": "https://x.com/BLaw",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "c9f267dcb0d270718c2a3c45a64afd32",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "2c17a5f672617de137742f0929d4ce09",
+   "name": "The Times of Israel",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://timesofisrael.com",
+   "domain": "timesofisrael.com",
+   "x": "https://x.com/TimesofIsrael",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "0fbb99f1a20404a4c04a8877b6cdfe32",
+   "name": "Roll Call",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://rollcall.com",
+   "domain": "rollcall.com",
+   "x": "https://x.com/rollcall",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "e0b3d649913d4eec6d814ceec5921919",
+   "name": "Africanews",
+   "types": [
+    "Project",
+    "Public broadcaster",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.africanews.com",
+   "domain": "africanews.com",
+   "x": "https://x.com/africanews",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "c7c405994522ad9ca41fa855d5841490",
+   "name": "South China Morning Post",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.scmp.com",
+   "domain": "scmp.com",
+   "x": "https://x.com/SCMPNews",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "c9f267dcb0d270718c2a3c45a64afd32",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "b033b4adc8c267b2e9ae0eabbb9f4ae1",
+   "name": "Last Week in AI",
+   "types": [
+    "Newsletter",
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://lastweekin.ai",
+   "domain": "lastweekin.ai",
+   "x": null,
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "8c5586dcded0f488504ff068f56eed32",
+   "name": "Fierce Healthcare",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.fiercehealthcare.com",
+   "domain": "fiercehealthcare.com",
+   "x": "https://x.com/FierceHealth",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "2a99d28f69fc31723b5a29bbd79b55a5",
+   "name": "Ars Technica",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://arstechnica.com",
+   "domain": "arstechnica.com",
+   "x": "https://x.com/arstechnica",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "6f4c05199561c5034ad8eb50beffb426",
+   "name": "Firstpost",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://firstpost.com",
+   "domain": "firstpost.com",
+   "x": "https://x.com/firstpost",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "4cabb69f5d9269ab56732635fc08a12e",
+   "name": "Tech Times",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://techtimes.com",
+   "domain": "techtimes.com",
+   "x": "https://x.com/TechTimes_News",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "c9f267dcb0d270718c2a3c45a64afd32",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "c3d73a271a18794ec77eaba47f4f3871",
+   "name": "GNcrypto",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://gncrypto.news",
+   "domain": "gncrypto.news",
+   "x": null,
+   "spaces": [
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "23b8f3bf321be1fe6d55ac104ff64ed4",
+   "name": "Taipei Times",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.taipeitimes.com",
+   "domain": "taipeitimes.com",
+   "x": "https://x.com/taipei_times",
+   "spaces": [
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "7f6e8dd2894e455d832c5059bfabe608",
+   "name": "Andrej Karpathy",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://karpathy.ai/",
+   "domain": "karpathy.ai",
+   "x": "https://x.com/karpathy",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "941964642f4d3e70ef48f54a3915277d",
+    "b5a31f8182b042437ede0f84ee02f104"
+   ]
+  },
+  {
+   "id": "acb1503798b246bb94bccb5bef22e625",
+   "name": "Matt Wolfe",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://mattwolfe.com/",
+   "domain": "mattwolfe.com",
+   "x": "https://x.com/mreflow",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "b5a31f8182b042437ede0f84ee02f104"
+   ]
+  },
+  {
+   "id": "0f18bc3191afa5c64e0ce052e8dbf856",
+   "name": "The New York Times",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.nytimes.com",
+   "domain": "nytimes.com",
+   "x": "https://x.com/nytimes",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "c9f267dcb0d270718c2a3c45a64afd32",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "1125a120872186b23aaeee36efaf1411",
+   "name": "Slate",
+   "types": [
+    "Project",
+    "Magazine",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://slate.com",
+   "domain": "slate.com",
+   "x": "https://x.com/Slate",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "b4f14b6afd398c91e97d6db3b4d8f36c",
+   "name": "Fortune",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://fortune.com",
+   "domain": "fortune.com",
+   "x": "https://x.com/FortuneMagazine",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "c9f267dcb0d270718c2a3c45a64afd32",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "4a35234c3be5dc58b70d6f12c3980a8c",
+   "name": "Semafor",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.semafor.com",
+   "domain": "semafor.com",
+   "x": "https://x.com/semafor",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "c9f267dcb0d270718c2a3c45a64afd32",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "95129e9f94029006fb37fea875c1dec5",
+   "name": "The Wall Street Journal",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.wsj.com",
+   "domain": "wsj.com",
+   "x": "https://x.com/WSJ",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "c9f267dcb0d270718c2a3c45a64afd32",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "72938385118bd6192db717786850110f",
+   "name": "Dawn",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.dawn.com",
+   "domain": "dawn.com",
+   "x": "https://x.com/dawn_com",
+   "spaces": [
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "58157f9615ca45069fdaf4200a2482ff",
+   "name": "Decrypt",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://decrypt.co",
+   "domain": "decrypt.co",
+   "x": "https://x.com/DecryptMedia",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "61798aa37eb0752a3b02646983862180",
+   "name": "The Decoder",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://the-decoder.com",
+   "domain": "the-decoder.com",
+   "x": "https://x.com/TheDecoderEN",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "00710688c43af86fd449ef303e4cc7d5",
+   "name": "The Economic Times",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://economictimes.indiatimes.com",
+   "domain": "indiatimes.com",
+   "x": "https://x.com/EconomicTimes",
+   "spaces": [
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "57f9415602e2489fb65f60942b534f57",
+   "name": "Simon Willison",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://simonwillison.net/",
+   "domain": "simonwillison.net",
+   "x": "https://x.com/simonw",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "ddfd01098a71083119eb130a01a6d4c5"
+   ]
+  },
+  {
+   "id": "9889a7f538502b5eec90b882850902d9",
+   "name": "The Boston Globe",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://bostonglobe.com",
+   "domain": "bostonglobe.com",
+   "x": "https://x.com/BostonGlobe",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "c9f267dcb0d270718c2a3c45a64afd32",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "0651af9412bab963e4918a142e523f5f",
+   "name": "The Korea Herald",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.koreaherald.com",
+   "domain": "koreaherald.com",
+   "x": "https://x.com/TheKoreaHerald",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "868e978714030d6c896bb25559cd5f71",
+   "name": "TNW",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://thenextweb.com",
+   "domain": "thenextweb.com",
+   "x": "https://x.com/thenextweb",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "8cee36522aeb903e99e4d0e312d14a07",
+   "name": "ScienceDaily",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.sciencedaily.com",
+   "domain": "sciencedaily.com",
+   "x": "https://x.com/ScienceDaily",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546"
+   ]
+  },
+  {
+   "id": "25f6e8b9d75093e3f5f0ceb05db66ef9",
+   "name": "Emily Forlini",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://fortune.com/author/emily-forlini",
+   "domain": "fortune.com",
+   "x": "https://x.com/EmilyForlini",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "36acf26f1dac3300fef3552e0f665663",
+   "name": "Shirin Ghaffary",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://bloomberg.com/authors/AWgQvzatnYQ/shirin-ghaffary",
+   "domain": "bloomberg.com",
+   "x": "https://x.com/shiringhaffary",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "c3458e3ca597610dd672a465c2ae6fa8",
+   "name": "Fox Business",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://foxbusiness.com",
+   "domain": "foxbusiness.com",
+   "x": "https://x.com/FoxBusiness",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "537a3c1bab76384774e12b95297cd29e",
+   "name": "The Diplomat",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://thediplomat.com",
+   "domain": "thediplomat.com",
+   "x": "https://x.com/Diplomat_APAC",
+   "spaces": [
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "1fa1820052b77999cd088f1fddf6611f",
+   "name": "SiliconANGLE",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://siliconangle.com",
+   "domain": "siliconangle.com",
+   "x": "https://x.com/SiliconANGLE",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "6cfa6f1034f4799b3299ff592dad982f",
+   "name": "The Conversation",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://theconversation.com",
+   "domain": "theconversation.com",
+   "x": "https://x.com/ConversationUS",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "617b19b8d7934ef8bc10f154e63e997d",
+   "name": "RAND Corporation",
+   "types": [
+    "Think tank",
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.rand.org",
+   "domain": "rand.org",
+   "x": "https://x.com/RANDCorporation",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "a9f886876843d3d71d20db91290556f0",
+   "name": "POLITICO Europe",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.politico.eu",
+   "domain": "politico.eu",
+   "x": "https://x.com/POLITICOEurope",
+   "spaces": [
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "61b8039b30ed82a5e533298974aea2d6",
+   "name": "Rowan Cheung",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://rundown.ai/",
+   "domain": "rundown.ai",
+   "x": "https://x.com/rowancheung",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "06433c6947aa7dde5300deaf050c331b",
+   "name": "Axios",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.axios.com",
+   "domain": "axios.com",
+   "x": "https://x.com/axios",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "c9f267dcb0d270718c2a3c45a64afd32",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "4b1f0285d8a7d3c47ca5b7672beab67a",
+   "name": "Ben Tossell",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://bentossell.com/",
+   "domain": "bentossell.com",
+   "x": "https://x.com/bentossell",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "4004b6305155d49575ab274a508d2ca0",
+   "name": "The Sydney Morning Herald",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.smh.com.au",
+   "domain": "smh.com.au",
+   "x": "https://x.com/smh",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "f62ea679444c69a0cd281b262f7005f5",
+   "name": "The Intercept",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://theintercept.com",
+   "domain": "theintercept.com",
+   "x": "https://x.com/theintercept",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "f058a5a7e21cf9247cfd5422bdf245f0",
+   "name": "The Defiant",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://thedefiant.io",
+   "domain": "thedefiant.io",
+   "x": "https://x.com/DefiantNews",
+   "spaces": [
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "182abe07a2b3408a9971993f2dd0e5d8",
+   "name": "Zack Kass",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://zackkass.com/",
+   "domain": "zackkass.com",
+   "x": "https://x.com/iamthezack",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "b5a31f8182b042437ede0f84ee02f104"
+   ]
+  },
+  {
+   "id": "d71d234f3fcf4187a3093ee8071128f1",
+   "name": "Nous Research blog",
+   "types": [
+    "Blog"
+   ],
+   "kind": "outlet",
+   "website": null,
+   "domain": null,
+   "x": null,
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "5f3e7fe87bdc0e8928693cc316daf14e",
+   "name": "News-Medical.net",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://news-medical.net",
+   "domain": "news-medical.net",
+   "x": "https://x.com/NewsMedical",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546"
+   ]
+  },
+  {
+   "id": "e8993e1c90ab738116f525b5465e2c46",
+   "name": "Fierce Pharma",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.fiercepharma.com",
+   "domain": "fiercepharma.com",
+   "x": "https://x.com/FiercePharma",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "9a06827b4e5ba130a5ddac4ebf3bc361",
+   "name": "IEEE Spectrum",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://spectrum.ieee.org",
+   "domain": "ieee.org",
+   "x": "https://x.com/IEEESpectrum",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546"
+   ]
+  },
+  {
+   "id": "d51ae78ab297aaf22b88d84d90721add",
+   "name": "Nikkei Asia",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://asia.nikkei.com",
+   "domain": "nikkei.com",
+   "x": "https://x.com/NikkeiAsia",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "c9f267dcb0d270718c2a3c45a64afd32",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "0be1e61b9b284a10b8cd8e46bee357dd",
+   "name": "Arthur Mensch",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://mistral.ai/about",
+   "domain": "mistral.ai",
+   "x": "https://x.com/arthurmensch",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "941964642f4d3e70ef48f54a3915277d",
+    "b5a31f8182b042437ede0f84ee02f104",
+    "a070b8c196f28118335186ec4b4abce7"
+   ]
+  },
+  {
+   "id": "bf1c004fb25c5d7d0c2cc6bf108e4b00",
+   "name": "Talking Points Memo",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://talkingpointsmemo.com",
+   "domain": "talkingpointsmemo.com",
+   "x": "https://x.com/TPM",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "4ff8a656bf756af14afe0228dd676a8f",
+   "name": "ABC News Australia",
+   "types": [
+    "Project",
+    "Public broadcaster",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.abc.net.au",
+   "domain": "abc.net.au",
+   "x": "https://x.com/abcnews",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "96b60b68ee6e47a1d948ad3045178ff6",
+   "name": "NEJM",
+   "types": [
+    "Project",
+    "Publisher",
+    "Journal"
+   ],
+   "kind": "outlet",
+   "website": "https://www.nejm.org",
+   "domain": "nejm.org",
+   "x": "https://x.com/NEJM",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "4d95422105167d556ed3efcbcc45344a",
+   "name": "The Dispatch",
+   "types": [
+    "Project",
+    "Magazine",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://thedispatch.com",
+   "domain": "thedispatch.com",
+   "x": "https://x.com/thedispatch",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "d197c16b5c90f745b9a238ab6752162b",
+   "name": "Toronto Star",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.thestar.com",
+   "domain": "thestar.com",
+   "x": "https://x.com/TorontoStar",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "1dc0c2a1a10a45e48373199a049f3c07",
+   "name": "Al Jazeera",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.aljazeera.com",
+   "domain": "aljazeera.com",
+   "x": "https://x.com/AJEnglish",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "ff38b046b6484f29830ad1ad7d48ddea",
+   "name": "Breaking Defense",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://breakingdefense.com",
+   "domain": "breakingdefense.com",
+   "x": "https://x.com/BreakingDefense",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "6ee7775e58a8e202be70214bdd6c2a32",
+   "name": "POLITICO",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.politico.com",
+   "domain": "politico.com",
+   "x": "https://x.com/politico",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "74a0b76c01b8731d4992729d36de210a",
+   "name": "Anca Dragan",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://people.eecs.berkeley.edu/~anca",
+   "domain": "berkeley.edu",
+   "x": "https://x.com/ancadianadragan",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "28a5b85a832d93b8fd185d5f0b823d2c",
+   "name": "Stephanie Palazzolo",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://theinformation.com/u/stephaniepalazzolo1",
+   "domain": "theinformation.com",
+   "x": "https://x.com/steph_palazzolo",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "97cace4f53a5cb99fbaaa82b6d6fa47d",
+   "name": "The American Prospect",
+   "types": [
+    "Project",
+    "Magazine",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://prospect.org",
+   "domain": "prospect.org",
+   "x": "https://x.com/TheProspect",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "9937213ca597e6bb5c130b50b44623aa",
+   "name": "BioSpace",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://biospace.com",
+   "domain": "biospace.com",
+   "x": "https://x.com/biospace",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546"
+   ]
+  },
+  {
+   "id": "5daf6b8a9fa74587a88325a11b570ccd",
+   "name": "CNBC",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.cnbc.com",
+   "domain": "cnbc.com",
+   "x": "https://x.com/CNBC",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "c9f267dcb0d270718c2a3c45a64afd32",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "edd1d1c084284344010227f66903d1ea",
+   "name": "Euronews",
+   "types": [
+    "Project",
+    "Public broadcaster",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.euronews.com",
+   "domain": "euronews.com",
+   "x": "https://x.com/euronews",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "c8a15d5d0e0946d2a2404834db1bc7bb",
+   "name": "BBC",
+   "types": [
+    "Project",
+    "Public broadcaster",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.bbc.com",
+   "domain": "bbc.com",
+   "x": "https://x.com/BBC",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "c9f267dcb0d270718c2a3c45a64afd32",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "5818ea00df054dd4831407e3803873de",
+   "name": "Fei-Fei Li",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://worldlabs.ai/about",
+   "domain": "worldlabs.ai",
+   "x": "https://x.com/drfeifei",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "941964642f4d3e70ef48f54a3915277d",
+    "b5a31f8182b042437ede0f84ee02f104",
+    "0477636ace64280fc43a9f440a502291"
+   ]
+  },
+  {
+   "id": "3b006ba2ce22b486135cbba71973af7f",
+   "name": "Vincent Chow",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://scmp.com/author/vincent-chow",
+   "domain": "scmp.com",
+   "x": "https://x.com/vince_chow1",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "87e9e39ffb58912dac9b7c9974d797cf",
+   "name": "The Marshall Project",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.themarshallproject.org",
+   "domain": "themarshallproject.org",
+   "x": "https://x.com/MarshallProj",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "4ac6fc208484e8ff128e245f5bd2bdc4",
+   "name": "The Washington Times",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://washingtontimes.com",
+   "domain": "washingtontimes.com",
+   "x": "https://x.com/WashTimes",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "76961bc36053d9164b5049c027d531b7",
+   "name": "Hindustan Times",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.hindustantimes.com",
+   "domain": "hindustantimes.com",
+   "x": "https://x.com/htTweets",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "529387a5688d84ad8f828a14fa1bbc2e",
+   "name": "Wired",
+   "types": [
+    "Project",
+    "Magazine",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.wired.com",
+   "domain": "wired.com",
+   "x": "https://x.com/WIRED",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "c9f267dcb0d270718c2a3c45a64afd32",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "e9e2cdcca724bd1fa3276c25fbbc10be",
+   "name": "MedPage Today",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.medpagetoday.com",
+   "domain": "medpagetoday.com",
+   "x": "https://x.com/medpagetoday",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "903c9476b89494cf2440ea769e6b60df",
+   "name": "CoinPedia",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://coinpedia.org",
+   "domain": "coinpedia.org",
+   "x": "https://x.com/CoinpediaNews",
+   "spaces": [
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "d1813c08d667790856623e9d77a84ef5",
+   "name": "Christopher Manning",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://nlp.stanford.edu/~manning",
+   "domain": "stanford.edu",
+   "x": "https://x.com/chrmanning",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "84e461f6086ab6171165814107051989",
+   "name": "Sabato's Crystal Ball",
+   "types": [
+    "Newsletter",
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://centerforpolitics.org/crystalball",
+   "domain": "centerforpolitics.org",
+   "x": null,
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "05933080b25b5a7e47a0b1ec5972c531",
+   "name": "Bulletin of the Atomic Scientists",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://thebulletin.org",
+   "domain": "thebulletin.org",
+   "x": "https://x.com/BulletinAtomic",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "6aab57e64c1758682a9fb78c4aee3b25",
+   "name": "The Crypto Times",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://cryptotimes.io",
+   "domain": "cryptotimes.io",
+   "x": "https://x.com/CryptoTimes_io",
+   "spaces": [
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "bfd5b8eab22f7aaff8b4fb6a7917decc",
+   "name": "Health Affairs",
+   "types": [
+    "Project",
+    "Publisher",
+    "Journal"
+   ],
+   "kind": "outlet",
+   "website": "https://www.healthaffairs.org",
+   "domain": "healthaffairs.org",
+   "x": "https://x.com/Health_Affairs",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "5a8d4ec170d14a90a6b7e22616518aab",
+   "name": "The Washington Post",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.washingtonpost.com",
+   "domain": "washingtonpost.com",
+   "x": "https://x.com/washingtonpost",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "c9f267dcb0d270718c2a3c45a64afd32",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "041904b61eb551180b94de510ffd4ac7",
+   "name": "The Jerusalem Post",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.jpost.com",
+   "domain": "jpost.com",
+   "x": "https://x.com/Jerusalem_Post",
+   "spaces": [
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "73544f6544fc1a364ad36dc659aedd33",
+   "name": "DIGITIMES",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://digitimes.com",
+   "domain": "digitimes.com",
+   "x": "https://x.com/digitimes",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "a601138e36548ef206955f05f44ff0db",
+   "name": "Coin Edition",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://coinedition.com",
+   "domain": "coinedition.com",
+   "x": "https://x.com/CoinEdition",
+   "spaces": [
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "a30de17d77a4c1a680823d428c996469",
+   "name": "AMBCrypto",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://ambcrypto.com",
+   "domain": "ambcrypto.com",
+   "x": "https://x.com/CryptoAmb",
+   "spaces": [
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "70cb6a996921e1ff6ef093e8d10598f1",
+   "name": "Washington Examiner",
+   "types": [
+    "Project",
+    "Magazine",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.washingtonexaminer.com",
+   "domain": "washingtonexaminer.com",
+   "x": "https://x.com/dcexaminer",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "258d8c6743df42a8b5ba41b224ab7dc7",
+   "name": "Andrew Ng",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://andrewng.org/",
+   "domain": "andrewng.org",
+   "x": "https://x.com/AndrewYNg",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "941964642f4d3e70ef48f54a3915277d"
+   ]
+  },
+  {
+   "id": "fb11de21cc254733872c98eaa1283469",
+   "name": "Ethan Mollick",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://mgmt.wharton.upenn.edu/profile/emollick",
+   "domain": "upenn.edu",
+   "x": "https://x.com/emollick",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "b5a31f8182b042437ede0f84ee02f104",
+    "0477636ace64280fc43a9f440a502291"
+   ]
+  },
+  {
+   "id": "3e1ced3e14c745538f6763f91cd076dd",
+   "name": "Reuters",
+   "types": [
+    "Project",
+    "News agency",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.reuters.com",
+   "domain": "reuters.com",
+   "x": "https://x.com/Reuters",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "c9f267dcb0d270718c2a3c45a64afd32",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "5715528ff8920690f2a372cc624d10b2",
+   "name": "MarkTechPost",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.marktechpost.com",
+   "domain": "marktechpost.com",
+   "x": "https://x.com/Marktechpost",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "8de07634834f445da304841a7a798c66",
+   "name": "Mark Zuckerberg",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://about.meta.com/media-gallery/executives/mark-zuckerberg/",
+   "domain": "meta.com",
+   "x": "https://x.com/finkd",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "b5a31f8182b042437ede0f84ee02f104",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "f1603520854febf39597a9b33c89456d",
+   "name": "Gizmodo",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://gizmodo.com",
+   "domain": "gizmodo.com",
+   "x": "https://x.com/Gizmodo",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "be4c65a9488440f3aa86d06b1340f963",
+   "name": "France 24",
+   "types": [
+    "Project",
+    "Public broadcaster",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.france24.com",
+   "domain": "france24.com",
+   "x": "https://x.com/FRANCE24",
+   "spaces": [
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "862c0a41238b4bb9a875252673f1d0c1",
+   "name": "New York Post",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://nypost.com",
+   "domain": "nypost.com",
+   "x": "https://x.com/nypost",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "5062ff1bcdf4702fc24a192cbc20c726",
+   "name": "Ruben Hassid",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://rubenhassid.ai/",
+   "domain": "rubenhassid.ai",
+   "x": "https://x.com/rubenhassid",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "e0d7f37c55ed4a45a859a61b98b16cef",
+   "name": "Demis Hassabis",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://deepmind.google/about",
+   "domain": "deepmind.google",
+   "x": "https://x.com/demishassabis",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "941964642f4d3e70ef48f54a3915277d",
+    "b5a31f8182b042437ede0f84ee02f104"
+   ]
+  },
+  {
+   "id": "20ae0051564d49f98b0ba222982b118a",
+   "name": "Alexandr Wang",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://scale.com/blog/author/alexandr-wang",
+   "domain": "scale.com",
+   "x": "https://x.com/alexandr_wang",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "3281021389e44a016eef65e7eac3abc7",
+   "name": "Defense One",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.defenseone.com",
+   "domain": "defenseone.com",
+   "x": "https://x.com/DefenseOne",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "868b9f441b8b154932694c1f3846fcc8",
+   "name": "Americas Quarterly",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://americasquarterly.org",
+   "domain": "americasquarterly.org",
+   "x": "https://x.com/AmerQuarterly",
+   "spaces": [
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "88c58e0f1d57420e90bc665040b4f6b7",
+   "name": "OpenAI release notes",
+   "types": [
+    "Blog"
+   ],
+   "kind": "outlet",
+   "website": null,
+   "domain": null,
+   "x": null,
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "40562443f869493093fca8fba8645df9",
+   "name": "Cassie Kozyrkov",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://kozyr.com/",
+   "domain": "kozyr.com",
+   "x": "https://x.com/decisionleader",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "941964642f4d3e70ef48f54a3915277d"
+   ]
+  },
+  {
+   "id": "2a9e35c094184b538a1e3707ebcabf4a",
+   "name": "Nous Research releases",
+   "types": [
+    "Blog"
+   ],
+   "kind": "outlet",
+   "website": null,
+   "domain": null,
+   "x": null,
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "f7aa4236cc900eef602ad59ceb7808ef",
+   "name": "Robert Hart",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://muckrack.com/robert-david",
+   "domain": "muckrack.com",
+   "x": "https://x.com/TheRobertHart",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "e95c4c0bd29b3f06dd3a83f587873181",
+   "name": "Hadas Gold",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://muckrack.com/hadas-gold",
+   "domain": "muckrack.com",
+   "x": "https://x.com/Hadas_Gold",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "73578f85025849bfa32b96be0ac279ab",
+   "name": "OpenAI developer blog",
+   "types": [
+    "Blog"
+   ],
+   "kind": "outlet",
+   "website": null,
+   "domain": null,
+   "x": "https://x.com/OpenAIDevs",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "10d2874ae9cd2c70ccb0ed383b5d0e79",
+   "name": "The Epoch Times",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://theepochtimes.com",
+   "domain": "theepochtimes.com",
+   "x": "https://x.com/EpochTimes",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "c9f267dcb0d270718c2a3c45a64afd32",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "93f73264e6f00f5a519e99e59bd2a6cc",
+   "name": "Digital Trends",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://digitaltrends.com",
+   "domain": "digitaltrends.com",
+   "x": "https://x.com/DigitalTrends",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "4f5d09296dd84d72ac11422f86cd550e",
+   "name": "The Block",
+   "types": [
+    "Project",
+    "Publisher",
+    "Company"
+   ],
+   "kind": "outlet",
+   "website": "https://www.theblock.co",
+   "domain": "theblock.co",
+   "x": "https://x.com/TheBlockCo",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "cdc17db4f6424df5be2e7899c2f51dbe",
+   "name": "Percy Liang",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://profiles.stanford.edu/percy-liang",
+   "domain": "stanford.edu",
+   "x": "https://x.com/percyliang",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "c42b5a587efcd1161be176a0424ba614",
+   "name": "The Business Times",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://businesstimes.com.sg",
+   "domain": "businesstimes.com.sg",
+   "x": "https://x.com/BusinessTimes",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "74a554d8ab83f2984a0dd87243b98b7b",
+   "name": "Bitcoin.com News",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://news.bitcoin.com",
+   "domain": "bitcoin.com",
+   "x": "https://x.com/BitcoinNews",
+   "spaces": [
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "93fa845dfdb749c2bb909aa113c77517",
+   "name": "OpenAI news",
+   "types": [
+    "Blog"
+   ],
+   "kind": "outlet",
+   "website": null,
+   "domain": null,
+   "x": "https://x.com/OpenAINewsroom",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "7c7239da440a41b2af18988f91a717f9",
+   "name": "Anthropic engineering",
+   "types": [
+    "Blog"
+   ],
+   "kind": "outlet",
+   "website": null,
+   "domain": null,
+   "x": null,
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "70b1d51fcee34ff4a92c79a9a3c6c773",
+   "name": "Mustafa Suleyman",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://microsoft.ai/",
+   "domain": "microsoft.ai",
+   "x": "https://x.com/mustafasuleyman",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "941964642f4d3e70ef48f54a3915277d",
+    "0477636ace64280fc43a9f440a502291"
+   ]
+  },
+  {
+   "id": "f3c420eeba824a8392dc8daaeec45c4f",
+   "name": "Chelsea Finn",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://ai.stanford.edu/~cbfinn",
+   "domain": "stanford.edu",
+   "x": "https://x.com/chelseabfinn",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "30a537eadee47d2794001bfe422562ae",
+   "name": "News24",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.news24.com",
+   "domain": "news24.com",
+   "x": "https://x.com/News24",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "0e24a1fcddeef5287e1e9274d9765ed1",
+   "name": "Mezha",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://mezha.net",
+   "domain": "mezha.net",
+   "x": "https://x.com/mezha_net",
+   "spaces": [
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "778c3432dbf3a2714f6222db09f82182",
+   "name": "Blockonomi",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://blockonomi.com",
+   "domain": "blockonomi.com",
+   "x": "https://x.com/blockonomi",
+   "spaces": [
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "8194d0ce98bf45599fcf0be70822f335",
+   "name": "Geoffrey Hinton",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://cs.toronto.edu/~hinton",
+   "domain": "toronto.edu",
+   "x": "https://x.com/geoffreyhinton",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "941964642f4d3e70ef48f54a3915277d",
+    "a070b8c196f28118335186ec4b4abce7"
+   ]
+  },
+  {
+   "id": "156832585e60abf64b4b5c4cb4186658",
+   "name": "The Independent",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.independent.co.uk",
+   "domain": "independent.co.uk",
+   "x": "https://x.com/Independent",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "21e5099500896d9048fb1a69f5482989",
+   "name": "DL News",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.dlnews.com",
+   "domain": "dlnews.com",
+   "x": "https://x.com/dlnews",
+   "spaces": [
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "bb0e363d197bf051dec14eb064d7fdd7",
+   "name": "The News International",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://thenews.com.pk",
+   "domain": "thenews.com.pk",
+   "x": "https://x.com/thenews_intl",
+   "spaces": [
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "585f5858e8c24c569bf39ab6de9ce450",
+   "name": "Aravind Srinivas",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://perplexity.ai/",
+   "domain": "perplexity.ai",
+   "x": "https://x.com/AravSrinivas",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "b5a31f8182b042437ede0f84ee02f104",
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "a1cee235d8d2c83f8899cca6f5d6c825",
+   "name": "Gulf News",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://gulfnews.com",
+   "domain": "gulfnews.com",
+   "x": "https://x.com/gulf_news",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "1fc3d2fd627eb54e5f6fb305d82dff5a",
+   "name": "Techcrunch",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://techcrunch.com",
+   "domain": "techcrunch.com",
+   "x": "https://x.com/TechCrunch",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "d01f232f798c45f7a9df9f0c64e36a64",
+   "name": "Nvidia technical blog",
+   "types": [
+    "Blog"
+   ],
+   "kind": "outlet",
+   "website": null,
+   "domain": null,
+   "x": "https://x.com/NVIDIAAIDev",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "7ca7c37621df03d021389bc6a1798233",
+   "name": "MedCity News",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://medcitynews.com",
+   "domain": "medcitynews.com",
+   "x": "https://x.com/medcitynews",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "c7212102ef19e5dbb33f867dcb17a4cd",
+   "name": "The Hacker News",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://thehackernews.com",
+   "domain": "thehackernews.com",
+   "x": "https://x.com/thehackersnews",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "6bae05601e62b90a1d6bb94a66586ba8",
+   "name": "Unchained",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://unchainedcrypto.com",
+   "domain": "unchainedcrypto.com",
+   "x": "https://x.com/Unchained_pod",
+   "spaces": [
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "b09ac5f9a42e4d6eb12ee41ae20126b7",
+   "name": "Anthropic Trust Center",
+   "types": [
+    "Blog"
+   ],
+   "kind": "outlet",
+   "website": null,
+   "domain": null,
+   "x": null,
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "afaf55fcab551945feed21a96a7608db",
+   "name": "Jacobin",
+   "types": [
+    "Project",
+    "Magazine",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://jacobin.com",
+   "domain": "jacobin.com",
+   "x": "https://x.com/jacobin",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "631a244204774a99bc61054fb0718db8",
+   "name": "CBC News",
+   "types": [
+    "Project",
+    "Public broadcaster",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.cbc.ca",
+   "domain": "cbc.ca",
+   "x": "https://x.com/CBC",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "8ad16b42f8984b82af40c1e1863d9684",
+   "name": "Le Monde",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.lemonde.fr",
+   "domain": "lemonde.fr",
+   "x": "https://x.com/lemondefr",
+   "spaces": [
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "12178b3a055bbb0de31d900e504bb3ad",
+   "name": "Healthcare Dive",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.healthcaredive.com",
+   "domain": "healthcaredive.com",
+   "x": "https://x.com/healthcaredive",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "94e3f5966e8980b872441989526dbc38",
+   "name": "The Print",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://theprint.in",
+   "domain": "theprint.in",
+   "x": "https://x.com/ThePrintIndia",
+   "spaces": [
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "2f26ca6195417802161993b36f76016a",
+   "name": "The Bulwark",
+   "types": [
+    "Project",
+    "Magazine",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.thebulwark.com",
+   "domain": "thebulwark.com",
+   "x": "https://x.com/BulwarkOnline",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "fd5e06fa70b36812d08394817dfec280",
+   "name": "Madhumita Murgia",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://ft.com/madhumita-murgia",
+   "domain": "ft.com",
+   "x": "https://x.com/madhumita29",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "b23cce4a4edacfc7f195a30910f0bb3c",
+   "name": "ZDNET",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.zdnet.com",
+   "domain": "zdnet.com",
+   "x": "https://x.com/ZDNET",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "d540e5601617471e947e5eacb3a3339e",
+   "name": "CBS News",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.cbsnews.com",
+   "domain": "cbsnews.com",
+   "x": "https://x.com/CBSNews",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "15b13fec86078f8f763c3705f4fc4ea9",
+   "name": "The American Journal of Managed Care",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://ajmc.com",
+   "domain": "ajmc.com",
+   "x": "https://x.com/AJMC_Journal",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546"
+   ]
+  },
+  {
+   "id": "75d171e938154e9dbf611c6f5015ffef",
+   "name": "Jason Wei",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://jasonwei.net/",
+   "domain": "jasonwei.net",
+   "x": "https://x.com/_jasonwei",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "941964642f4d3e70ef48f54a3915277d"
+   ]
+  },
+  {
+   "id": "be7689e8fe984da6a38f7b48f7f53046",
+   "name": "Import AI",
+   "types": [
+    "Newsletter",
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://jack-clark.net",
+   "domain": "jack-clark.net",
+   "x": null,
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "4949a5c6feb44db08837179cd700cb7b",
+   "name": "Yahoo News",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.yahoo.com",
+   "domain": "yahoo.com",
+   "x": "https://x.com/YahooNews",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "c9f267dcb0d270718c2a3c45a64afd32",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "3012a5442e003133880bf865e5ed8371",
+   "name": "PYMNTS",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://pymnts.com",
+   "domain": "pymnts.com",
+   "x": "https://x.com/pymnts",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "cc70719fa7d24b7b975a8a4d666e268a",
+   "name": "NBC News",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.nbcnews.com",
+   "domain": "nbcnews.com",
+   "x": "https://x.com/NBCNews",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "3cb1aec6b042426694a359b5a7aa752a",
+   "name": "Daily Maverick",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.dailymaverick.co.za",
+   "domain": "dailymaverick.co.za",
+   "x": "https://x.com/dailymaverick",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "9b95a1812a5928c3af6c73c734ce0c35",
+   "name": "USA TODAY",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.usatoday.com",
+   "domain": "usatoday.com",
+   "x": "https://x.com/USATODAY",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "e3e2ea68ebb249428462ba501d09c88d",
+   "name": "The Straits Times",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.straitstimes.com",
+   "domain": "straitstimes.com",
+   "x": "https://x.com/straits_times",
+   "spaces": [
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "701e4ebe55861112f8763bcfab04c7a9",
+   "name": "Al-Monitor",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://al-monitor.com",
+   "domain": "al-monitor.com",
+   "x": "https://x.com/almonitor",
+   "spaces": [
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "14bd5434fbd0495a86f3f3dc15f18a6a",
+   "name": "Dario Amodei",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://darioamodei.com/",
+   "domain": "darioamodei.com",
+   "x": "https://x.com/DarioAmodei",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "941964642f4d3e70ef48f54a3915277d",
+    "b5a31f8182b042437ede0f84ee02f104"
+   ]
+  },
+  {
+   "id": "5637f5bcc069c2b33782cb3101f51723",
+   "name": "crypto.news",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://crypto.news",
+   "domain": "crypto.news",
+   "x": "https://x.com/cryptodotnews",
+   "spaces": [
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "dc713cb7f6236e204cfb0529e0c56541",
+   "name": "The New Yorker",
+   "types": [
+    "Project",
+    "Magazine",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.newyorker.com",
+   "domain": "newyorker.com",
+   "x": "https://x.com/NewYorker",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "99d8be7370b9e6f7c2bc4db10b5c9323",
+   "name": "MarketWatch",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.marketwatch.com",
+   "domain": "marketwatch.com",
+   "x": "https://x.com/MarketWatch",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "c9f267dcb0d270718c2a3c45a64afd32",
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "16b033fe1c3549168c780c19f4d024e8",
+   "name": "Sergey Levine",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://people.eecs.berkeley.edu/~svlevine",
+   "domain": "berkeley.edu",
+   "x": "https://x.com/svlevine",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "b5a31f8182b042437ede0f84ee02f104"
+   ]
+  },
+  {
+   "id": "feaa5c6ec6d206062a1b238ce1aa4fba",
+   "name": "Channel News Asia",
+   "types": [
+    "Project",
+    "Public broadcaster",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.channelnewsasia.com",
+   "domain": "channelnewsasia.com",
+   "x": "https://x.com/ChannelNewsAsia",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "02669e32c6cf6728b4c292660cf489a1",
+   "name": "AFP",
+   "types": [
+    "Project",
+    "News agency",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.afp.com",
+   "domain": "afp.com",
+   "x": "https://x.com/AFPcom",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "0477f877a5b14c4fb780f20260bbb0a2",
+   "name": "Jim Fan",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://jimfan.me/",
+   "domain": "jimfan.me",
+   "x": "https://x.com/DrJimFan",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "941964642f4d3e70ef48f54a3915277d"
+   ]
+  },
+  {
+   "id": "fe5c8952a700211c5b10ccf616aab516",
+   "name": "bloomingbit",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://en.bloomingbit.io",
+   "domain": "bloomingbit.io",
+   "x": "https://x.com/bloomingbit_io",
+   "spaces": [
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "2d37bc3127bd44bbbb0c8dc668859398",
+   "name": "Blockworks",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://blockworks.com",
+   "domain": "blockworks.com",
+   "x": "https://x.com/Blockworks",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "1a7e520c95def7b2be328a08f14bc44a",
+   "name": "BMJ",
+   "types": [
+    "Project",
+    "Publisher",
+    "Journal"
+   ],
+   "kind": "outlet",
+   "website": "https://www.bmj.com",
+   "domain": "bmj.com",
+   "x": "https://x.com/BMJ_Open",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "b0f674c66e464360ad9374e64ec4fd81",
+   "name": "Aidan Gomez",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://cohere.com/about",
+   "domain": "cohere.com",
+   "x": "https://x.com/aidangomez",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "575ed466c5b0144a10c79b19b97c99ea",
+   "name": "JAMA",
+   "types": [
+    "Project",
+    "Publisher",
+    "Journal"
+   ],
+   "kind": "outlet",
+   "website": "https://jamanetwork.com",
+   "domain": "jamanetwork.com",
+   "x": "https://x.com/JAMA_current",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "89fe52f3df25246a7eea5a28c5736a8c",
+   "name": "Medscape",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.medscape.com",
+   "domain": "medscape.com",
+   "x": "https://x.com/Medscape",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546"
+   ]
+  },
+  {
+   "id": "d5687a0c0e0f48fdb65a67cc6e2df43c",
+   "name": "Time",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://time.com",
+   "domain": "time.com",
+   "x": "https://x.com/TIME",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "a4a6cf3e58932c1a449449aa14c78b6b",
+   "name": "Euractiv",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.euractiv.com",
+   "domain": "euractiv.com",
+   "x": "https://x.com/Euractiv",
+   "spaces": [
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "c97fe3d1ba2cb8ca3797b45b65f3f9f1",
+   "name": "Vox",
+   "types": [
+    "Project",
+    "Magazine",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.vox.com",
+   "domain": "vox.com",
+   "x": "https://x.com/voxdotcom",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "9344eabb9f0d09069e487374d00f194b",
+   "name": "Karen Hao",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://karendhao.com/",
+   "domain": "karendhao.com",
+   "x": "https://x.com/_KarenHao",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "b14824569bc6ce27833620c3cf1fe6e2",
+   "name": "Government Executive",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.govexec.com",
+   "domain": "govexec.com",
+   "x": "https://x.com/GovExec",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "1eff1c8e88e1b0b072e5ff8ca457c453",
+   "name": "The Federalist",
+   "types": [
+    "Project",
+    "Magazine",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://thefederalist.com",
+   "domain": "thefederalist.com",
+   "x": "https://x.com/FDRLST",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "889b520e1dc78e26717e01f2d59593f8",
+   "name": "Tech Policy Press",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.techpolicy.press",
+   "domain": "techpolicy.press",
+   "x": "https://x.com/techpolicypress",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "b218b092a79648b3b9908d69f968f48c",
+   "name": "Michael Truell",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://cursor.com/",
+   "domain": "cursor.com",
+   "x": "https://x.com/mntruell",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "b5a31f8182b042437ede0f84ee02f104"
+   ]
+  },
+  {
+   "id": "309b3d229970c6b85b958cee9ebc013e",
+   "name": "Coinspeaker",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.coinspeaker.com",
+   "domain": "coinspeaker.com",
+   "x": "https://x.com/coinspeaker",
+   "spaces": [
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "5c27af7e25f747adaed4dfe10fda8228",
+   "name": "Sam Altman",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://openai.com/index/sam-altman/",
+   "domain": "openai.com",
+   "x": "sama",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "941964642f4d3e70ef48f54a3915277d",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "56395a166527f31ff92e6763334b4be8",
+   "name": "Arab News",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.arabnews.com",
+   "domain": "arabnews.com",
+   "x": "https://x.com/arabnews",
+   "spaces": [
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "22af93b5ef8d10887dcc8fe879b5c6d4",
+   "name": "Healio",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.healio.com",
+   "domain": "healio.com",
+   "x": "https://x.com/GoHealio",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546"
+   ]
+  },
+  {
+   "id": "62d248f2a4c94abfa2d80407ef58877d",
+   "name": "Timnit Gebru",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://dair-institute.org/",
+   "domain": "dair-institute.org",
+   "x": "https://x.com/timnitGebru",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "941964642f4d3e70ef48f54a3915277d"
+   ]
+  },
+  {
+   "id": "51e983064a94a9167830fb3cfc73f5a9",
+   "name": "Engadget",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://engadget.com",
+   "domain": "engadget.com",
+   "x": "https://x.com/engadget",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "581a2d5efe4f44f4b9eb346a9f0108d7",
+   "name": "Satya Nadella",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://news.microsoft.com/exec/satya-nadella/",
+   "domain": "microsoft.com",
+   "x": "satyanadella",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "b5a31f8182b042437ede0f84ee02f104",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "0a0ccb9651500c9374c60ef7af55f416",
+   "name": "Becker's Hospital Review",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.beckershospitalreview.com",
+   "domain": "beckershospitalreview.com",
+   "x": "https://x.com/BeckersHR",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "9f56933a4bb8f2a23d37b4d71d1ebda2",
+   "name": "Melissa Heikkila",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://muckrack.com/melissa-heikkila",
+   "domain": "muckrack.com",
+   "x": "https://x.com/Melissahei",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "1bfcd211fed44ba394149e1b583c8315",
+   "name": "The Globe and Mail",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.theglobeandmail.com",
+   "domain": "theglobeandmail.com",
+   "x": "https://x.com/globeandmail",
+   "spaces": [
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "44b975d9d2b60051979c554e71ec72a9",
+   "name": "Global News",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://globalnews.ca",
+   "domain": "globalnews.ca",
+   "x": "https://x.com/globalnews",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "e0a7f8be084d4d808abcb876edf5cc77",
+   "name": "Lex Fridman",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://lexfridman.com/",
+   "domain": "lexfridman.com",
+   "x": "https://x.com/lexfridman",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "b5a31f8182b042437ede0f84ee02f104",
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "4efd2f1f22e44f4bae495ed3ab59958f",
+   "name": "Defense News",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.defensenews.com",
+   "domain": "defensenews.com",
+   "x": "https://x.com/defense_news",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "35fac07295c35a40c0abc0aa12b4f463",
+   "name": "The Lancet",
+   "types": [
+    "Project",
+    "Publisher",
+    "Journal"
+   ],
+   "kind": "outlet",
+   "website": "https://www.thelancet.com",
+   "domain": "thelancet.com",
+   "x": "https://x.com/TheLancet",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "694b58e8977a6c3a85f66b5264937f1d",
+   "name": "BeInCrypto",
+   "types": [
+    "Project",
+    "Publisher",
+    "Company"
+   ],
+   "kind": "outlet",
+   "website": "https://beincrypto.com",
+   "domain": "beincrypto.com",
+   "x": "https://x.com/beincrypto",
+   "spaces": [
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "32d4b60c3a6824d39588941d55070d82",
+   "name": "Haaretz",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.haaretz.com",
+   "domain": "haaretz.com",
+   "x": "https://x.com/haaretzcom",
+   "spaces": [
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "3d6c6bedd371610f249b85f65272d11f",
+   "name": "The New Republic",
+   "types": [
+    "Project",
+    "Magazine",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://newrepublic.com",
+   "domain": "newrepublic.com",
+   "x": "https://x.com/newrepublic",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "74b79a32ca50dd868fb535aea881d203",
+   "name": "Bitcoinist",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://bitcoinist.com",
+   "domain": "bitcoinist.com",
+   "x": null,
+   "spaces": [
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "137be0baf1ff755eba3a6c91a22d9a3f",
+   "name": "National Post",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://nationalpost.com",
+   "domain": "nationalpost.com",
+   "x": "https://x.com/nationalpost",
+   "spaces": [
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "487becfdc332e8b60247c8259a0f5cb7",
+   "name": "CoinDesk",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.coindesk.com",
+   "domain": "coindesk.com",
+   "x": "https://x.com/CoinDesk",
+   "spaces": [
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "62c2479f040c4ed58e431a5cf29efc76",
+   "name": "Nvidia newsroom",
+   "types": [
+    "Blog"
+   ],
+   "kind": "outlet",
+   "website": null,
+   "domain": null,
+   "x": "https://x.com/nvidianewsroom",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "a6323b2ca0e1f5852307d23ad9b3f05f",
+   "name": "Tom's Hardware",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://tomshardware.com",
+   "domain": "tomshardware.com",
+   "x": "https://x.com/tomshardware",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "ce90b4f93fa92adf8ec844915ec43a9c",
+   "name": "The Atlantic",
+   "types": [
+    "Project",
+    "Magazine",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.theatlantic.com",
+   "domain": "theatlantic.com",
+   "x": "https://x.com/TheAtlantic",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "641d101e3375522ce335bf888c5547fe",
+   "name": "The 19th",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://19thnews.org",
+   "domain": "19thnews.org",
+   "x": "https://x.com/19thnews",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "24e939c5b7f800b7a2935067fbd295a5",
+   "name": "Eurasianet",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://eurasianet.org",
+   "domain": "eurasianet.org",
+   "x": "https://x.com/eurasianet",
+   "spaces": [
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "753ea030c8b2c86be710faf2674d436d",
+   "name": "The Jakarta Post",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.thejakartapost.com",
+   "domain": "thejakartapost.com",
+   "x": "https://x.com/thejakartapost",
+   "spaces": [
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "54c73164728267852af7c5e8a34cd408",
+   "name": "ProPublica",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.propublica.org",
+   "domain": "propublica.org",
+   "x": "https://x.com/propublica",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "711425c08e8cb5a24be78334ec9c9d24",
+   "name": "War on the Rocks",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://warontherocks.com",
+   "domain": "warontherocks.com",
+   "x": "https://x.com/WarOnTheRocks",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "1dc39e42342cfeeeac132094384f7f83",
+   "name": "Crypto News",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://cryptonews.com",
+   "domain": "cryptonews.com",
+   "x": "https://x.com/cryptonews",
+   "spaces": [
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "9106a116c6d47c0424bf7d811b3dd198",
+   "name": "Washington Monthly",
+   "types": [
+    "Project",
+    "Magazine",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://washingtonmonthly.com",
+   "domain": "washingtonmonthly.com",
+   "x": "https://x.com/monthly",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "7296be01146c4d9104539737b2ab7fd2",
+   "name": "Kaiser Health News",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://kffhealthnews.org",
+   "domain": "kffhealthnews.org",
+   "x": "https://x.com/KFFHealthNews",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "a8790419623ed39f463b7c10606ece4c",
+   "name": "Allie K. Miller",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://alliekmiller.com/",
+   "domain": "alliekmiller.com",
+   "x": "https://x.com/alliekmiller",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "40388b12ad6c477993b9b187089b75f8",
+   "name": "Mira Murati",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://thinkingmachines.ai/",
+   "domain": "thinkingmachines.ai",
+   "x": "https://x.com/miramurati",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "941964642f4d3e70ef48f54a3915277d"
+   ]
+  },
+  {
+   "id": "ace522e695e4f771e88ca7a93aeca230",
+   "name": "The Economist",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.economist.com",
+   "domain": "economist.com",
+   "x": "https://x.com/TheEconomist",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "c9f267dcb0d270718c2a3c45a64afd32",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "d8a8be5716e81a05e3c70c83232be2b0",
+   "name": "Modern Healthcare",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.modernhealthcare.com",
+   "domain": "modernhealthcare.com",
+   "x": "https://x.com/modrnhealthcr",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "ca8eff98ae4d8168b6bd8cc9446b8fee",
+   "name": "Wes Roth",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": null,
+   "domain": null,
+   "x": "https://x.com/WesRoth",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "bdf65da774c3495b95f1225843a15aa2",
+   "name": "Yann LeCun",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://yann.lecun.org/",
+   "domain": "lecun.org",
+   "x": "https://x.com/ylecun",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "941964642f4d3e70ef48f54a3915277d",
+    "b5a31f8182b042437ede0f84ee02f104"
+   ]
+  },
+  {
+   "id": "52b5e91cb8f944d1b71de770d36ffa4e",
+   "name": "Sundar Pichai",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://abc.xyz/investor/other/management/",
+   "domain": "abc.xyz",
+   "x": "sundarpichai",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "b5a31f8182b042437ede0f84ee02f104",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "d819ac18b0a64acf878c15a1f6c3a769",
+   "name": "Anthropic newsroom",
+   "types": [
+    "Blog"
+   ],
+   "kind": "outlet",
+   "website": null,
+   "domain": null,
+   "x": null,
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "1545677d8de6f6e23e54fea5527b7ae5",
+   "name": "James O'Donnell",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://event.technologyreview.com/emtech-ai-2026/speaker/2041073/james-o%27donnell",
+   "domain": "technologyreview.com",
+   "x": "https://x.com/odonnell_jm",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "450ec7b745974655b5cf683257cacc33",
+   "name": "Hugging Face blog",
+   "types": [
+    "Blog"
+   ],
+   "kind": "outlet",
+   "website": null,
+   "domain": null,
+   "x": null,
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "d1c93ee69de9f079c850e87d276e9dca",
+   "name": "Kyiv Post",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://kyivpost.com",
+   "domain": "kyivpost.com",
+   "x": "https://x.com/KyivPost",
+   "spaces": [
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "a52097ece638c604951ba4640ead813c",
+   "name": "U.Today",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://u.today",
+   "domain": "u.today",
+   "x": "https://x.com/Utoday_en",
+   "spaces": [
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "caa4a03e99d76915568e8df2ce4f90f1",
+   "name": "Saritha Rai",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://bloomberg.com/authors/ASxkTfI9dW8/saritha-rai",
+   "domain": "bloomberg.com",
+   "x": "https://x.com/SarithaRai",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "c8eb13c8ee27e25f5e3083b9a5bcfac9",
+   "name": "AI News",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.artificialintelligence-news.com",
+   "domain": "artificialintelligence-news.com",
+   "x": null,
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "cafb2d9382fe8fcdc679942b625b2b8d",
+   "name": "Sky News",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://news.sky.com",
+   "domain": "sky.com",
+   "x": "https://x.com/SkyNews",
+   "spaces": [
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "ee62315e06c6598705004d27c0342815",
+   "name": "Analytics India Magazine",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://analyticsindiamag.com",
+   "domain": "analyticsindiamag.com",
+   "x": "https://x.com/Analyticsindiam",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "759781ce23edd6680f42081a94a90a2f",
+   "name": "Healthcare IT News",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.healthcareitnews.com",
+   "domain": "healthcareitnews.com",
+   "x": "https://x.com/HealthITNews",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "b1c0aa1b0c5b46bfae229f9004e4c32f",
+   "name": "NPR",
+   "types": [
+    "Project",
+    "Public broadcaster",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.npr.org",
+   "domain": "npr.org",
+   "x": "https://x.com/NPR",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "3ddf51a1d69b265b7e68a8d49d3ae3ec",
+   "name": "Jeremy Kahn",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://fortune.com/author/jeremy-kahn",
+   "domain": "fortune.com",
+   "x": "https://x.com/jeremyakahn",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "9755601d8d7dce6c90a4e98541ae9c7b",
+   "name": "Cryptopolitan",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.cryptopolitan.com",
+   "domain": "cryptopolitan.com",
+   "x": "https://x.com/CPOfficialtx",
+   "spaces": [
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "1ac33848e6134002a8a3b6719a6b8563",
+   "name": "Anthropic science",
+   "types": [
+    "Blog"
+   ],
+   "kind": "outlet",
+   "website": null,
+   "domain": null,
+   "x": null,
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "5f8eb3629c397213ef2ab96d324b6c73",
+   "name": "Nature Medicine",
+   "types": [
+    "Project",
+    "Publisher",
+    "Journal"
+   ],
+   "kind": "outlet",
+   "website": "https://www.nature.com",
+   "domain": "nature.com",
+   "x": "https://x.com/Nature",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "9c7789f29ab9189b9c346eb98140ccd1",
+   "name": "Washington Free Beacon",
+   "types": [
+    "Project",
+    "Magazine",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://freebeacon.com",
+   "domain": "freebeacon.com",
+   "x": "https://x.com/FreeBeacon",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "83532cf94ed8045b057af71327466875",
+   "name": "The Daily Hodl",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://dailyhodl.com",
+   "domain": "dailyhodl.com",
+   "x": "https://x.com/TheDailyHodl",
+   "spaces": [
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "43d94d0693364f1cb0c36ae2b30afb9c",
+   "name": "Pieter Abbeel",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://www2.eecs.berkeley.edu/Faculty/Homepages/abbeel.html",
+   "domain": "berkeley.edu",
+   "x": "https://x.com/pabbeel",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "58526f51fa3803e26a98cebc66ea83fe",
+   "name": "PolitiFact",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.politifact.com",
+   "domain": "politifact.com",
+   "x": "https://x.com/PolitiFact",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "d4d8dd57ca25d3d0740f1ea659d0ad26",
+   "name": "Frederic Lardinois",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://thenewstack.io/author/frederic-lardinois",
+   "domain": "thenewstack.io",
+   "x": "https://x.com/fredericl",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "99185d7459d2a30aeb1c8507d5f441f9",
+   "name": "FactCheck.org",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.factcheck.org",
+   "domain": "factcheck.org",
+   "x": "https://x.com/factcheckdotorg",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "5acdf0465302ad926fa3e310fc50b716",
+   "name": "The American Conservative",
+   "types": [
+    "Project",
+    "Magazine",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.theamericanconservative.com",
+   "domain": "theamericanconservative.com",
+   "x": "https://x.com/amconmag",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "994bd8d75b439794621e59d84eb3393d",
+   "name": "The Kyiv Independent",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://kyivindependent.com",
+   "domain": "kyivindependent.com",
+   "x": "https://x.com/KyivIndependent",
+   "spaces": [
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "9704f7ed7714824ae01cbb076731816f",
+   "name": "The Japan Times",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.japantimes.co.jp",
+   "domain": "japantimes.co.jp",
+   "x": "https://x.com/japantimes",
+   "spaces": [
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "9749e52151339ac2c596622ea120cca0",
+   "name": "Stateline",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://stateline.org",
+   "domain": "stateline.org",
+   "x": "https://x.com/Stateline_News",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "04c361c429d1b9655134b86a4fad9d78",
+   "name": "CTech by Calcalist",
+   "types": [
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://calcalistech.com",
+   "domain": "calcalistech.com",
+   "x": "https://x.com/Calcalistech",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "c3df414db4f7c0cfea156b7c8fad900b",
+   "name": "The New Zealand Herald",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.nzherald.co.nz",
+   "domain": "nzherald.co.nz",
+   "x": "https://x.com/nzherald",
+   "spaces": [
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "c25224c3277c431d9e8a6f8f59fc3d4f",
+   "name": "Nathan Lambert",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://natolambert.com/",
+   "domain": "natolambert.com",
+   "x": "https://x.com/natolambert",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "b5a31f8182b042437ede0f84ee02f104"
+   ]
+  },
+  {
+   "id": "d9352a109a081af91ad38721bb146b00",
+   "name": "Foreign Policy",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://foreignpolicy.com",
+   "domain": "foreignpolicy.com",
+   "x": "https://x.com/ForeignPolicy",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "797bdee3938e967e8730bcd5eec95e0f",
+   "name": "The Spectator",
+   "types": [
+    "Project",
+    "Magazine",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://spectator.com",
+   "domain": "spectator.com",
+   "x": "https://x.com/spectator",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "4e83b16b3cf4102238ee1c819af12e5a",
+   "name": "Deepa Seetharaman",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://reuters.com/authors/deepa-seetharaman",
+   "domain": "reuters.com",
+   "x": "https://x.com/dseetharaman",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "1dff5bd7b71989a9f5c880cd1334a51d",
+   "name": "Medical X Press",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://medicalxpress.com",
+   "domain": "medicalxpress.com",
+   "x": "https://x.com/medical_xpress",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546"
+   ]
+  },
+  {
+   "id": "1c4002b23a2285cd3f29eb6cbfa7d61c",
+   "name": "Just Security",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.justsecurity.org",
+   "domain": "justsecurity.org",
+   "x": "https://x.com/just_security",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "9335ca3eae16af75763395b63105cb37",
+   "name": "Platformer",
+   "types": [
+    "Newsletter",
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.platformer.news",
+   "domain": "platformer.news",
+   "x": "https://x.com/platformer",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "d4450555434e4ad5817de1da584aae5f",
+   "name": "Foreign Affairs",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.foreignaffairs.com",
+   "domain": "foreignaffairs.com",
+   "x": "https://x.com/ForeignAffairs",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "5529e4fcd178bbbdda59c268ee337ee0",
+   "name": "Matthew Berman",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://forwardfuture.ai/",
+   "domain": "forwardfuture.ai",
+   "x": "https://x.com/MatthewBerman",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "431ac3f2afbbae83ebb9af925100c094",
+   "name": "Bolts Magazine",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://boltsmag.org",
+   "domain": "boltsmag.org",
+   "x": "https://x.com/boltsmag",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "697dca882c5a145c866d6162d8244cd7",
+   "name": "Mother Jones",
+   "types": [
+    "Project",
+    "Magazine",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.motherjones.com",
+   "domain": "motherjones.com",
+   "x": "https://x.com/MotherJones",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "8d41abbd2f888bc484674922fb23a156",
+   "name": "Lawfare",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.lawfaremedia.org",
+   "domain": "lawfaremedia.org",
+   "x": "https://x.com/lawfare",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "cd7b282efc3b9ab77f43f42b69d3ac14",
+   "name": "The Nation",
+   "types": [
+    "Project",
+    "Magazine",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.thenation.com",
+   "domain": "thenation.com",
+   "x": "https://x.com/thenation",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "411d7f6cc4254003b0a4074d8e563bfd",
+   "name": "Yoshua Bengio",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://yoshuabengio.org/en",
+   "domain": "yoshuabengio.org",
+   "x": "https://x.com/Yoshua_Bengio",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "941964642f4d3e70ef48f54a3915277d",
+    "0477636ace64280fc43a9f440a502291"
+   ]
+  },
+  {
+   "id": "d715242199a1993de2f6d05ede279068",
+   "name": "Endpoints News",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://endpts.com",
+   "domain": "endpts.com",
+   "x": "https://x.com/endpts",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "047cff642d5a4ca3bdc6642de0a0133c",
+   "name": "National Review",
+   "types": [
+    "Project",
+    "Magazine",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.nationalreview.com",
+   "domain": "nationalreview.com",
+   "x": "https://x.com/NRO",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "c1b5cde6ed5f4ba38ba26f47ee9a1d73",
+   "name": "Dwarkesh Patel",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://dwarkesh.com/",
+   "domain": "dwarkesh.com",
+   "x": "https://x.com/dwarkesh_sp",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "b5a31f8182b042437ede0f84ee02f104",
+    "c9f267dcb0d270718c2a3c45a64afd32"
+   ]
+  },
+  {
+   "id": "29e723c1923ace1126c440b37ce7d2d3",
+   "name": "The Texas Tribune",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.texastribune.org",
+   "domain": "texastribune.org",
+   "x": "https://x.com/TexasTribune",
+   "spaces": [
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  },
+  {
+   "id": "bb5f22b5146b3833e3c64c64a08969dd",
+   "name": "The Moscow Times",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.themoscowtimes.com",
+   "domain": "themoscowtimes.com",
+   "x": "https://x.com/MoscowTimes",
+   "spaces": [
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "4ad07f37e7ea166eeefb3b4fc2ab9ed8",
+   "name": "Hayden Field",
+   "types": [
+    "Person"
+   ],
+   "kind": "person",
+   "website": "https://haydenelizabethfield.com/",
+   "domain": "haydenelizabethfield.com",
+   "x": "https://x.com/haydenfield",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b"
+   ]
+  },
+  {
+   "id": "431897c251db6e9624634905bb70a28e",
+   "name": "BioPharma Dive",
+   "types": [
+    "Project",
+    "Publisher"
+   ],
+   "kind": "outlet",
+   "website": "https://www.biopharmadive.com",
+   "domain": "biopharmadive.com",
+   "x": "https://x.com/BioPharmaDive",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5"
+   ]
+  }
+ ]
+}

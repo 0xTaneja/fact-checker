@@ -17,6 +17,7 @@
 
 import { geminiJson } from "./lib.mjs";
 import { formatFollowers } from "./presentation.mjs";
+import { acceptedSources } from "./ratings.mjs";
 
 /** Armando's bar: at or above this, an account's opinion is treated as evidence. */
 export const AUTHORITATIVE_FOLLOWERS = 100_000;
@@ -171,6 +172,15 @@ export function rankAccount(account, claimText = "", storyDate = null) {
     return null;
   };
   const decideStanding = () => {
+    // A voice the space itself accepts — the person carries the "Source
+    // accepted by the space" tag in Geo — outranks every standing heuristic
+    // below: the registry is the space's own judgement of who to listen to,
+    // and follower bars measure audiences, not that.
+    const handle = account.handle ? String(account.handle).replace(/^@/, "").toLowerCase() : null;
+    if (handle && acceptedSources()?.persons.has(handle)) {
+      reasons.push("a source accepted by the space");
+      return "authoritative";
+    }
     // Reddit is judged on the strength of the community behind a post, never on
     // topical fit. Fit is the stance classifier's job and it does it better,
     // having read the post rather than its title — judging it twice here only

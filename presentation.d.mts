@@ -35,3 +35,7 @@ export function finalVerdict(report: Report): {
 
 /** One line per rater for the trust-pill hover — every opinion, its own name. */
 export function raterLines(outlet: { raters?: Array<Record<string, unknown>> } | null | undefined): string[];
+
+/** The notCounted reason for press sources outside the space's accepted-source
+ *  registry — the UI groups these into their own section. */
+export const NOT_ACCEPTED: string;
