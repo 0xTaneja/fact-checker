@@ -41,32 +41,6 @@ const SOURCES = {
   // reliability rating can answer it, because reach and quality are different
   // questions. Tab 2 of the published sheet; tab 1 is the methodology notes.
   pew: "https://opensheet.elk.sh/10UKS5LiJi9qmPshiBAH0Hoelgvto1qYCoW2qNTo2hVg/2",
-  // CC BY-SA 4.0. Wikipedia's Perennial Sources list — the community's standing
-  // consensus on ~500 heavily-discussed sources, from years of noticeboard RfCs.
-  // A genuinely independent axis: it measures "did this outlet survive scrutiny
-  // by thousands of editors", not a rater's methodology — and it is the only
-  // free source with any verdict on crypto press. Fetched via the official
-  // MediaWiki API (the list is split across 8 transcluded subpages plus /X).
-  rsp: "https://en.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&formatversion=2&page=",
-};
-
-const RSP_PAGES = ["1", "2", "3", "4", "5", "6", "7", "8", "X"];
-
-/** Row classes on the RSP table → readable status. Rows whose class is not one
- *  of these five (rare typos like `s-m`) are skipped rather than guessed at. */
-const RSP_STATUS = {
-  gr: "generally-reliable",
-  nc: "no-consensus",
-  gu: "generally-unreliable",
-  d: "deprecated",
-  b: "blacklisted",
-};
-
-/** Worse standing wins when one domain appears in several rows — Fox News has
- *  separate entries for news, politics and science, all on foxnews.com. */
-const RSP_SEVERITY = {
-  "generally-reliable": 0, "no-consensus": 1, "generally-unreliable": 2,
-  deprecated: 3, blacklisted: 4,
 };
 
 /**
@@ -229,55 +203,10 @@ async function main() {
   const unmapped = [...new Set(pew.map((r) => r.Outlet_Display))].filter((n) => !PEW_DOMAIN[n]);
   console.log(`  pew        ${byOutlet.size} outlets${unmapped.length ? `  (skipped: ${unmapped.join(", ")})` : ""}`);
 
-  // ── Wikipedia RSP (CC BY-SA 4.0): community reliability consensus ─────────
-  // Display-only for now: the status appears beside the other raters but does
-  // not move verdicts — deprecation votes are community politics as well as
-  // quality judgements, and we want to watch real runs before giving it teeth.
-  let rspRows = 0;
-  const rspByDomain = new Map();
-  for (const p of RSP_PAGES) {
-    const page = `Wikipedia:Reliable sources/Perennial sources/${p}`;
-    const body = JSON.parse(await fetchText(
-      SOURCES.rsp + encodeURIComponent(page),
-      path.join(cache, `rsp-${p}.json`),
-    ));
-    // Rows start at `\n|-`; the one header row has no `s-*` class and drops out.
-    for (const row of String(body.parse?.wikitext ?? "").split(/\n\|-/).slice(1)) {
-      const classes = /class="([^"]*)"/.exec(row)?.[1] ?? "";
-      const statuses = [...classes.matchAll(/\bs-([a-z]+)\b/g)]
-        .map((m) => RSP_STATUS[m[1]]).filter(Boolean);
-      if (!statuses.length) continue;
-      rspRows++;
-      const name = /id="([^"]*)"/.exec(row)?.[1] || undefined;
-      const year = Number(/\{\{WP:RSPLAST\|(\d{4})/.exec(row)?.[1]) || undefined;
-      const worst = statuses.sort((a, b) => RSP_SEVERITY[b] - RSP_SEVERITY[a])[0];
-      for (const m of row.matchAll(/\{\{WP:RSPUSES\|([^}]*)\}\}/g)) {
-        for (const raw of m[1].split("|")) {
-          if (raw.includes("=")) continue; // named template params, not domains
-          const domain = norm(raw);
-          if (!domain || !domain.includes(".") || /\s/.test(domain)) continue;
-          const prev = rspByDomain.get(domain);
-          if (!prev) {
-            rspByDomain.set(domain, { status: worst, name, year });
-          } else if (prev.status !== worst) {
-            // The same domain under different verdicts (news vs politics desks):
-            // keep the worse standing, and say the decision was split rather
-            // than presenting one row's verdict as the whole story.
-            const keep = RSP_SEVERITY[worst] > RSP_SEVERITY[prev.status]
-              ? { status: worst, name, year } : prev;
-            rspByDomain.set(domain, { ...keep, split: true });
-          }
-        }
-      }
-    }
-  }
-  for (const [domain, r] of rspByDomain) upsert(domain, { rsp: r });
-  console.log(`  rsp        ${rspRows} rows → ${rspByDomain.size} domains`);
-
   // ── Verity (crawled, LLM-origin): the second bias axis ────────────────────
   // From scripts/refresh-verity.mjs — LR (left→right) plus CP (critical→
-  // pro-establishment), the axis no other rater measures. Cache-only like
-  // Wikidata: absent file, absent column, nothing breaks.
+  // pro-establishment), the axis no other rater measures. Cache-only: absent
+  // file, absent column, nothing breaks.
   const verityPath = path.join(DATA, "verity.json");
   if (fs.existsSync(verityPath)) {
     const v = JSON.parse(fs.readFileSync(verityPath, "utf8")).outlets ?? {};
@@ -294,50 +223,6 @@ async function main() {
     const s = JSON.parse(fs.readFileSync(scopePath, "utf8")).outlets ?? {};
     for (const [domain, r] of Object.entries(s)) upsert(domain, { scope: r });
     console.log(`  scope      ${Object.keys(s).length} outlets (self-generated)`);
-  }
-
-  // ── Wikidata (CC0): who owns the outlet ───────────────────────────────────
-  // Political alignment is a dead end here — only 403 of 168,000 news-outlet
-  // items carry it, and none of the outlets we actually cite. Ownership is a
-  // different story: 59× better covered, and for a reader deciding how to weigh
-  // a source, "owned by Alibaba" is both more useful than a left/right arrow
-  // and a verifiable fact rather than a judgement we would have to defend.
-  const wdPath = path.join(cache, "wikidata-outlets.json");
-  let wikidataRows = 0;
-  if (fs.existsSync(wdPath)) {
-    const bindings = JSON.parse(fs.readFileSync(wdPath, "utf8")).results?.bindings ?? [];
-    for (const b of bindings) {
-      const domain = norm(b.website?.value);
-      if (!domain) continue;
-      const owner = b.ownerLabel?.value;
-      const country = b.countryLabel?.value;
-      // Skip Wikidata's Q-id placeholders, which appear when a label is missing.
-      const patch = {};
-      if (owner && !/^Q\d+$/.test(owner)) patch.owner = owner;
-      if (country && !/^Q\d+$/.test(country)) patch.wdCountry = country;
-      if (Object.keys(patch).length) { upsert(domain, patch); wikidataRows++; }
-    }
-  } else {
-    // The Wikidata step is the one source with no URL to re-fetch: it comes
-    // from a SPARQL query someone ran by hand and cached. Rebuilding without
-    // that cache used to drop ownership for 10,560 outlets and country for
-    // 30,050 — silently, because the run still exits 0 and every other column
-    // looks right. Carrying the previous table's values forward makes a refresh
-    // safe to run on a machine that never had the cache.
-    const prev = path.join(DATA, "ratings.json");
-    if (fs.existsSync(prev)) {
-      const old = JSON.parse(fs.readFileSync(prev, "utf8")).outlets ?? {};
-      for (const [domain, v] of Object.entries(old)) {
-        const patch = {};
-        if (v.owner) patch.owner = v.owner;
-        if (v.wdCountry) patch.wdCountry = v.wdCountry;
-        if (Object.keys(patch).length) { upsert(domain, patch); wikidataRows++; }
-      }
-      console.log(`  wikidata   ${wikidataRows} rows carried over from the previous table (no cache)`);
-    }
-  }
-  if (fs.existsSync(wdPath) || !wikidataRows) {
-    console.log(`  wikidata   ${wikidataRows} rows${wikidataRows ? "" : "  (no cache — see scripts/README for the SPARQL query)"}`);
   }
 
   // ── Majestic (CC BY 3.0): link-graph authority for the long tail ──────────
@@ -362,10 +247,10 @@ async function main() {
   // ── AllSides (CC BY-NC 4.0): the second human bias rater ─────────────────
   // From the harvested ratings API dump (data/allsides.json, gitignored). The
   // API returns names without domains, so rows are joined to domains through
-  // names we already trust — the Pew hand-map, Wikipedia RSP row names and
-  // Verity crawl names — plus slug candidates verified against the Majestic
-  // million. A row that no route can pin to a domain is dropped, never
-  // guessed: a wrong join silently attaches one outlet's politics to another.
+  // names we already trust — the Pew hand-map and Verity crawl names — plus
+  // slug candidates verified against the Majestic million. A row that no
+  // route can pin to a domain is dropped, never guessed: a wrong join
+  // silently attaches one outlet's politics to another.
   const asPath = path.join(DATA, "allsides.json");
   if (fs.existsSync(asPath)) {
     const AS_BIAS = {
@@ -385,7 +270,6 @@ async function main() {
     };
     for (const [name, domain] of Object.entries(PEW_DOMAIN)) claim(name, domain);
     for (const [domain, v] of outlets) {
-      if (v.rsp?.name) claim(v.rsp.name, domain);
       if (v.verity?.name) claim(v.verity.name, domain);
     }
 
@@ -450,7 +334,6 @@ async function main() {
     licences: {
       idiap: "Apache-2.0", iffy: "MIT", ifcn: "CC0", majestic: "CC BY 3.0",
       pew: "Pew Research Center — free reuse with attribution",
-      rsp: "CC BY-SA 4.0 (Wikipedia:Reliable sources/Perennial sources)",
       allsides: "CC BY-NC 4.0 (AllSides) — noncommercial use only, attribution required",
     },
     outlets: table,

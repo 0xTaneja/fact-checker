@@ -298,10 +298,6 @@ export function rateOutlet(url, { signals, estimated } = {}) {
     // served seeing both than seeing them averaged into one number that means
     // neither.
     audience: rated.audience ?? null,
-    // Wikipedia's Perennial Sources consensus. Display-only: deprecation votes
-    // are community politics as well as quality judgements, so this informs the
-    // reader without moving the verdict — until real runs justify giving it teeth.
-    rsp: rated.rsp ?? null,
     /** AllSides bias rating, joined by verified name→domain routes. CC BY-NC:
      *  fine while this runs privately; a production release needs their
      *  commercial consent (see emails-for-production). */
@@ -319,7 +315,7 @@ export function rateOutlet(url, { signals, estimated } = {}) {
       : null,
     tier,
     authorityRank: rank,
-    country: rated.country ?? rated.wdCountry ?? null,
+    country: rated.country ?? null,
     owner: rated.owner ?? null,
     mediaType: rated.mediaType ?? null,
     blocklisted: Boolean(rated.blocklisted),

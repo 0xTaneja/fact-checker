@@ -60,15 +60,6 @@ export interface OutletRating {
     trustRepublican?: number; trustDemocrat?: number;
     from: string; year: number;
   } | null;
-  /** Wikipedia Perennial Sources community consensus. Display-only — never
-   *  moves the verdict. `split` = the community judged different desks of the
-   *  same outlet differently; the worse standing is shown. */
-  rsp: {
-    status: "generally-reliable" | "no-consensus" | "generally-unreliable" | "deprecated" | "blacklisted";
-    name?: string;
-    year?: number;
-    split?: boolean;
-  } | null;
   /** AllSides bias rating (CC BY-NC — private use now, license before prod).
    *  `split` = different desks of the outlet carry different verdicts. */
   allsides: { bias: string; name: string; split?: boolean } | null;

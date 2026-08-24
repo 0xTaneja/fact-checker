@@ -153,8 +153,8 @@ Three fixes worth knowing about, all from things that actually appeared:
   silently going unrated.
 
 **Where reliability comes from:** idiap (Apache-2.0) · Iffy Index blocklist
-(MIT, 2,005 domains) · IFCN signatories (CC0, 137) · Wikidata owner/country
-(CC0, 10,560) · Majestic top-million authority rank (CC BY 3.0) · our own
+(MIT, 2,005 domains) · IFCN signatories (CC0, 137) · Majestic top-million
+authority rank (CC BY 3.0) · our own
 3-tier list vendored from `news-worker/lib/news-outlets.ts` (28 tier-1, 77
 tier-2). 34,753 outlets total, ~9 MB, rebuilt with `npm run refresh-ratings`.
 
