@@ -268,6 +268,59 @@ async function main() {
       const k = nameKey(name);
       if (k && !name2dom.has(k)) name2dom.set(k, domain);
     };
+    // Hand-verified rows the automatic routes cannot pin — or would pin to
+    // the WRONG site: "The Free Press" is thefp.com, and the slug route would
+    // hand its lean-right to freepress.org, a different and progressive
+    // organisation; "Morning Star" is the UK socialist paper, not the
+    // investment-research firm at morningstar.com; "The Nation" is the US
+    // magazine, not the Pakistani daily at nation.com.pk. Names that used to
+    // resolve through Wikipedia RSP row names live here now that RSP is gone.
+    // Where an outlet moved domain (MSNBC → ms.now, The Times → thetimes.com)
+    // the rating goes to the row that already carries the other raters' data,
+    // so one row speaks for the outlet.
+    const AS_DOMAIN = {
+      "The Business Times": "businesstimes.com.sg", // the Singapore paper; IBT has its own row
+      "The Free Press": "thefp.com",
+      "Morning Star": "morningstaronline.co.uk",
+      "The Nation": "thenation.com",
+      "Yahoo News": "news.yahoo.com",
+      "International Business Times": "ibtimes.com",
+      "MS NOW": "msnbc.com",
+      "The Times": "thetimes.co.uk",
+      "GB News": "gbnews.uk",
+      "PinkNews": "pinknews.co.uk",
+      "Jacobin": "jacobinmag.com",
+      "Blaze Media": "theblaze.com",
+      "The Epoch Times": "theepochtimes.com",
+      "Infowars": "infowars.com",
+      "Occupy Democrats": "occupydemocrats.com",
+      "Christian Science Monitor": "csmonitor.com",
+      "Deseret News": "deseret.com",
+      "FrontPage Magazine": "frontpagemag.com",
+      "CNET": "cnet.com",
+      "NewsNation": "newsnationnow.com",
+      "Voice of America": "voanews.com",
+      "GLAAD": "glaad.org",
+      "Salon": "salon.com",
+      "Southern Poverty Law Center": "splcenter.org",
+      "Vox": "vox.com",
+      "Deutsche Welle": "dw.com",
+      "Heavy.com": "heavy.com",
+      "New York Daily News": "nydailynews.com",
+      "U.S. News & World Report": "usnews.com",
+      "Cato Institute": "cato.org",
+      "Daily Express": "express.co.uk",
+      "Independent Journal Review": "ijr.com",
+      "Media Research Center": "mrc.org",
+      "Sky News Australia": "skynews.com.au",
+      "Breitbart News": "breitbart.com",
+      "Daily Mail": "dailymail.co.uk",
+      "One America News Network": "oann.com",
+      "The Cradle": "thecradle.co",
+      "The Onion": "theonion.com",
+      "Vogue": "vogue.com",
+    };
+    for (const [name, domain] of Object.entries(AS_DOMAIN)) claim(name, domain);
     for (const [name, domain] of Object.entries(PEW_DOMAIN)) claim(name, domain);
     for (const [domain, v] of outlets) {
       if (v.verity?.name) claim(v.verity.name, domain);
