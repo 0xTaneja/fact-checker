@@ -260,11 +260,6 @@ export function rateOutlet(url, { signals, estimated } = {}) {
       bias: af.bias, biasLabel: af.biasLabel, cls: AF_CLASS(af.reliabilityLabel),
     });
   }
-  if (rated.rsp) {
-    const cls = rated.rsp.status === "generally-reliable" ? "High"
-      : rated.rsp.status === "no-consensus" ? "Medium" : "Low";
-    raters.push({ key: "wikipedia_rsp", kind: "reliability", label: rated.rsp.status, split: rated.rsp.split, cls });
-  }
   if (rated.verity) raters.push({ key: "verity_llm", kind: "bias", lr: rated.verity.lr, cp: rated.verity.cp, n: rated.verity.n });
   if (rated.scope) raters.push({ key: "scope_selfhosted", kind: "reliability", value: rated.scope.factual, bias: rated.scope.bias, cls: reliabilityLabel(rated.scope.factual) });
 
@@ -287,10 +282,6 @@ export function rateOutlet(url, { signals, estimated } = {}) {
     // served seeing both than seeing them averaged into one number that means
     // neither.
     audience: rated.audience ?? null,
-    // Wikipedia's Perennial Sources consensus. Display-only: deprecation votes
-    // are community politics as well as quality judgements, so this informs the
-    // reader without moving the verdict — until real runs justify giving it teeth.
-    rsp: rated.rsp ?? null,
     /** AllSides bias rating, joined by verified name→domain routes. CC BY-NC:
      *  fine while this runs privately; a production release needs their
      *  commercial consent (see emails-for-production). */
@@ -314,7 +305,7 @@ export function rateOutlet(url, { signals, estimated } = {}) {
       : null,
     tier,
     authorityRank: rank,
-    country: rated.country ?? rated.wdCountry ?? null,
+    country: rated.country ?? null,
     owner: rated.owner ?? null,
     mediaType: rated.mediaType ?? null,
     blocklisted: Boolean(rated.blocklisted),

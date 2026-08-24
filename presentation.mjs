@@ -158,8 +158,6 @@ export function raterLines(outlet) {
     } else if (r.key === "adfontes") {
       const bias = r.biasLabel ? ` · bias ${r.biasLabel} (${r.bias > 0 ? "+" : ""}${r.bias} of ±42)` : "";
       lines.push(`Ad Fontes: ${r.label} (${r.raw}/64)${bias}`);
-    } else if (r.key === "wikipedia_rsp") {
-      lines.push(`Wikipedia editors: ${r.label}${r.split ? " — split decision" : ""}`);
     } else if (r.key === "verity_llm") {
       lines.push(`Verity (LLM estimate): left-right ${r.lr}/5 · establishment ${r.cp}/5 · from ${r.n} stories`);
     } else if (r.key === "scope_selfhosted") {
