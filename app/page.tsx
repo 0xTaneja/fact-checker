@@ -350,7 +350,11 @@ function RewindView({ report }: { report: RewindReport }) {
           {report.entity.name}
           {report.entity.types.length ? ` (${report.entity.types.join(", ")})` : ""} —{" "}
           {report.facts.length} stored fact{report.facts.length === 1 ? "" : "s"} checked{" "}
-          {report.checked_at}.{report.note ? ` ${report.note}` : ""}
+          {report.checked_at}.
+          {report.quote_integrity?.shown
+            ? ` ${report.quote_integrity.shown} quote${report.quote_integrity.shown === 1 ? "" : "s"}, all verbatim from their sources.`
+            : ""}
+          {report.note ? ` ${report.note}` : ""}
         </div>
       </div>
       {report.facts.map((f, i) => <RewindFactCard key={i} fact={f} />)}
@@ -397,7 +401,21 @@ function RewindFactCard({ fact }: { fact: RewindFact }) {
                   {s.outlet?.reliability?.label ? ` · rated ${s.outlet.reliability.label}` : ""}
                 </span>
               </div>
-              {s.quote && <div className={styles.rwQuote}>“{s.quote}”</div>}
+              {/* Deep-linkable now that the quote is the page's own text —
+                  a text fragment only highlights characters that exist. */}
+              {s.quote && (
+                <a
+                  className={styles.rwQuote}
+                  href={quoteLink(s.url, s.quote)}
+                  target="_blank"
+                  rel="noreferrer"
+                  title={s.quote_repaired
+                    ? "The page's own sentence, matched to the judge's paraphrase of it"
+                    : "Verified verbatim against the source text"}
+                >
+                  “{s.quote}”
+                </a>
+              )}
             </div>
           ))}
         </div>
@@ -734,6 +752,19 @@ function ReportView({ report }: { report: Report }) {
             )}
           </div>
         )}
+
+        {/* Quote accuracy stated as a count, not a promise: every quote below
+            survived a verbatim check against its own document, and what failed
+            the check was repaired to the page's own sentence or removed. */}
+        {report.quote_integrity && report.quote_integrity.shown > 0 && (
+          <div className={styles.balanceLegend}>
+            <span>
+              {report.quote_integrity.shown} quote{report.quote_integrity.shown === 1 ? "" : "s"} — all verbatim from their sources
+              {report.quote_integrity.repaired ? ` · ${report.quote_integrity.repaired} snapped to the page's own sentence` : ""}
+              {report.quote_integrity.dropped ? ` · ${report.quote_integrity.dropped} removed (not found in the source)` : ""}
+            </span>
+          </div>
+        )}
       </div>
 
       {/* The rationale below comes from the research engine, so when the engine
@@ -1028,8 +1059,17 @@ function SourceCard({ source, kind }: { source: SourceStance; kind: SourceKind }
           the article scrolled to this sentence where the browser supports text
           fragments, and to the top where it doesn't. */}
       {quote && (
-        <a className={styles.quote} href={quoteLink(source.url, quote)} target="_blank" rel="noreferrer">
+        <a
+          className={styles.quote}
+          href={quoteLink(source.url, quote)}
+          target="_blank"
+          rel="noreferrer"
+          title={source.quote_repaired
+            ? "The page's own sentence, matched to the model's paraphrase of it"
+            : "Verified verbatim against the source text"}
+        >
           &ldquo;{quote}&rdquo;
+          <span className={styles.verbatim}>verbatim ✓</span>
         </a>
       )}
 

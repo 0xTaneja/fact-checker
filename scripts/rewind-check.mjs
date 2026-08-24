@@ -35,13 +35,21 @@ const report = await runRewind({
 
 const PILL = { accurate: "✓", outdated: "⏲", wrong: "✗", unverifiable: "?" };
 console.log(`\n${report.entity.name} — checked ${report.checked_at}`);
-console.log(`${report.facts.length} facts · ${report.tally.accurate} accurate · ${report.tally.outdated} outdated · ${report.tally.wrong} wrong · ${report.tally.unverifiable} unverifiable\n`);
+console.log(`${report.facts.length} facts · ${report.tally.accurate} accurate · ${report.tally.outdated} outdated · ${report.tally.wrong} wrong · ${report.tally.unverifiable} unverifiable`);
+const qi = report.quote_integrity;
+if (qi) {
+  console.log(`quotes: ${qi.shown} shown, all verbatim${qi.repaired ? ` · ${qi.repaired} snapped to the page's own sentence` : ""}${qi.dropped ? ` · ${qi.dropped} dropped (not in source)` : ""}`);
+}
+console.log();
 for (const f of report.facts) {
   console.log(`${PILL[f.verdict]} ${f.verdict.toUpperCase()}  ${f.property}: ${f.stored}`);
   if (f.rationale) console.log(`    ${f.rationale}`);
   if (f.proposed_fix) console.log(`    → propose: ${f.proposed_fix}`);
   for (const s of f.sources) {
-    if (s.stance !== "context") console.log(`    [${s.stance}] ${s.url}${s.date ? ` (${s.date})` : ""}`);
+    if (s.stance === "context") continue;
+    console.log(`    [${s.stance}] ${s.url}${s.date ? ` (${s.date})` : ""}`);
+    if (s.quote) console.log(`      "${s.quote.slice(0, 140)}${s.quote.length > 140 ? "…" : ""}"${s.quote_repaired ? " (snapped)" : ""}`);
+    if (s.quote_dropped) console.log(`      (quote dropped: ${s.quote_dropped})`);
   }
   console.log();
 }

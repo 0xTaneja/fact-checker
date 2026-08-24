@@ -565,6 +565,20 @@
   background: var(--accent-soft);
 }
 
+/* The receipt on the evidence: this exact text passed the verbatim check
+   against its source. Styled like .relatedTag so labels speak one language. */
+.verbatim {
+  display: inline-block;
+  margin-left: 10px;
+  font-size: 9.5px;
+  font-weight: 640;
+  font-style: normal;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--faint);
+}
+
 /* A passage that is on topic but settles nothing. Every cue here is the
    opposite of the quote above — no fill, dashed rule, muted text, and a label
    it cannot be read without — because the whole point is that it must never be
@@ -953,11 +967,18 @@
   font-size: 12.5px;
   line-height: 1.5;
   font-style: italic;
+  text-decoration: none;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.rwQuote:hover {
+  border-left-color: var(--accent);
+  color: var(--text);
 }
 
 /* Mode tabs — claim check vs entity rewind, one box shared. ──────────────── */

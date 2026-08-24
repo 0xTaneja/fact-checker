@@ -277,7 +277,10 @@ async function stanceHaiku(claim, pair, env) {
  *  model's copy of it; nothing else is allowed to. */
 const flatten = (s) =>
   String(s ?? "").toLowerCase()
-    .replace(/[‘’“”]/g, "'").replace(/[–—]/g, "-")
+    // Curly singles are apostrophes (Hathaway’s); curly doubles are quotation
+    // punctuation and must vanish like straight ones do, or a page's “…”
+    // never matches a model's "…".
+    .replace(/[‘’]/g, "'").replace(/[“”]/g, " ").replace(/[–—]/g, "-")
     .replace(/[^a-z0-9'\-]+/g, " ").trim();
 
 /**
@@ -294,6 +297,91 @@ export function quoteIsVerbatim(doc, quote) {
   const needle = flatten(quote);
   if (needle.length < 20) return false;
   return flatten(doc).includes(needle);
+}
+
+/**
+ * The document's own characters for a quote the model copied.
+ *
+ * quoteIsVerbatim answers "is this in the document?" after normalising curly
+ * quotes, dashes and punctuation away — so a quote can pass while its raw
+ * characters differ from the page's, and the deep-link text fragment built
+ * from those characters silently fails to highlight. This walks the document
+ * once, building the same normalisation with a map back to raw offsets, and
+ * returns the page's exact substring for the quote.
+ */
+export function rawFind(doc, quote) {
+  const needle = flatten(quote);
+  if (!doc || needle.length < 20) return null;
+  const src = String(doc);
+  const chars = [];
+  const at = [];
+  for (let i = 0; i < src.length; i++) {
+    let c = src[i].replace(/[‘’]/, "'").replace(/[–—]/, "-").toLowerCase();
+    if (c.length !== 1) c = " "; // rare expanding case-folds must not shift offsets
+    if (/[a-z0-9'-]/.test(c)) { chars.push(c); at.push(i); }
+    else if (chars.length && chars[chars.length - 1] !== " ") { chars.push(" "); at.push(i); }
+  }
+  const j = chars.join("").indexOf(needle);
+  if (j < 0) return null;
+  // The needle ends on a word, but the page's sentence ends on punctuation —
+  // carry the closing characters along so the display reads finished.
+  let end = at[j + needle.length - 1] + 1;
+  while (end < src.length && /[.!?…”'")\]]/.test(src[end])) end++;
+  return src.slice(at[j], end);
+}
+
+/**
+ * What survives of a model-extracted quote, in three grades: the page's own
+ * characters where the copy was faithful, the nearest real sentence where the
+ * model paraphrased, and nothing where the document holds nothing close.
+ *
+ * The middle grade is the point. A paraphrase used to be dropped outright,
+ * which was honest but wasteful — the sentence it paraphrased is sitting in a
+ * document we already read, and showing that sentence is strictly better than
+ * showing no evidence. The repair is deterministic (token containment against
+ * the document's own sentences), so nothing shown here can be worse than
+ * verbatim: either it was copied from the page, or it IS the page.
+ */
+/** Extracted text is often markdown-flavoured; the page a reader lands on is
+ *  not. Stripping the syntax moves a recovered sentence closer to the page's
+ *  actual characters — which is also what the text-fragment link needs. */
+const unmark = (s) => s
+  .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+  .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+  .replace(/\*\*([^*]+)\*\*/g, "$1")
+  .replace(/\s+/g, " ").trim();
+
+export function snapToSource(doc, quote) {
+  if (!doc || !quote || quote === "null") return null;
+  const exact = rawFind(doc, quote);
+  if (exact) return { text: unmark(exact), repaired: false };
+
+  // Possessives count as their base word — "Abel's" must match "Abel".
+  const tokens = (s) => flatten(s).split(" ").map((w) => w.replace(/'s$/, "")).filter((w) => w.length > 1);
+  const qTokens = new Set(tokens(quote));
+  if (qTokens.size < 6) return null; // too few words to trust a fuzzy match
+
+  const sentences = String(doc).split(/(?<=[.!?…])\s+|\n+/)
+    .map((s) => s.trim()).filter((s) => s.length >= 25).slice(0, 600);
+  // Singles plus adjacent pairs: models routinely fuse two sentences into one.
+  const candidates = sentences.concat(
+    sentences.slice(0, -1).map((s, i) => `${s} ${sentences[i + 1]}`),
+  );
+
+  let best = null;
+  for (const c of candidates) {
+    const cTokens = new Set(tokens(c));
+    let hit = 0;
+    for (const w of qTokens) if (cTokens.has(w)) hit++;
+    const score = hit / qTokens.size;
+    if (score < 0.72) continue;
+    // Ties go to the shorter candidate: the tightest span that still covers
+    // the quote's words, not a paragraph that happens to contain them.
+    if (!best || score > best.score || (score === best.score && c.length < best.text.length)) {
+      best = { text: c, score };
+    }
+  }
+  return best ? { text: unmark(best.text), repaired: true } : null;
 }
 
 /**
@@ -1376,21 +1464,25 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
     }
 
     // A sentence the model could not have copied from this document is either a
-    // paraphrase wearing quotation marks or an invention. Neither belongs on
-    // screen, and the deep-link would fail on both. Both fields face the same
-    // test — a fabricated "related" passage is no more acceptable than a
+    // paraphrase wearing quotation marks or an invention. Every quote is
+    // resolved against the document it claims to come from: a faithful copy is
+    // swapped for the page's exact characters (the deep-link needs them), a
+    // paraphrase is replaced by the sentence it paraphrased, and only when the
+    // document holds nothing close is the quote dropped. Both fields face the
+    // same test — a fabricated "related" passage is no more acceptable than a
     // fabricated quote just because it claims less.
-    const verbatim = quoteIsVerbatim(read.doc, r?.quote);
-    const relatedVerbatim = quoteIsVerbatim(read.doc, r?.related);
+    const q = snapToSource(read.doc, r?.quote);
+    const rel = snapToSource(read.doc, r?.related);
     let record = {
       url: c.url, title: c.title, via: c.via, modality: modality(c.url),
       date: c.date, score: c.score, extracted_via: read.via,
       account: c.account ?? null, authority: c.authority ?? null,
       correction: read.correction ?? null,
       ...r,
-      quote: verbatim ? r.quote : null,
-      related: relatedVerbatim ? r.related : null,
-      ...(r?.quote && r.quote !== "null" && !verbatim
+      quote: q?.text ?? null,
+      related: rel?.text ?? null,
+      ...(q?.repaired ? { quote_repaired: true } : {}),
+      ...(r?.quote && r.quote !== "null" && !q
         ? { quote_dropped: "not found verbatim in the source" }
         : {}),
       // A second post from an account already quoted, and a verified subject
@@ -1419,10 +1511,19 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
   const stanced = processed.filter(Boolean);
   say("stance", `Judged ${judged} source${judged === 1 ? "" : "s"} against the claim`, { done: judged, total: judged });
 
+  // The proof behind "are the quotes accurate?": every quote on screen either
+  // was copied from its page or IS its page, and the report carries the counts
+  // of what was recovered, repaired and refused on the way there.
+  const quoteIntegrity = {
+    shown: stanced.filter((s) => s.quote && s.quote !== "null").length,
+    repaired: stanced.filter((s) => s.quote_repaired).length,
+    dropped: stanced.filter((s) => s.quote_dropped?.startsWith("not found")).length,
+    demoted: stanced.filter((s) => s.quote_dropped?.startsWith("does not")).length,
+  };
   if (quotesChecked) {
-    const kept = stanced.filter((s) => s.quote && s.quote !== "null").length;
-    const notVerbatim = stanced.filter((s) => s.quote_dropped?.startsWith("not found")).length;
-    say("verify", `${kept} of ${quotesChecked} quotes carry the evidence${notVerbatim ? `, ${notVerbatim} were not verbatim` : ""}`);
+    say("verify", `${quoteIntegrity.shown} of ${quotesChecked} quotes carry the evidence`
+      + (quoteIntegrity.repaired ? `, ${quoteIntegrity.repaired} snapped to the page's own sentence` : "")
+      + (quoteIntegrity.dropped ? `, ${quoteIntegrity.dropped} dropped as not verbatim` : ""));
   }
 
   const withRatings = await Promise.all(stanced.map(async (s) => ({ ...s, outlet: await outlets.get(s.url) })));
@@ -1535,6 +1636,11 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
      *  The acceptance test for balance is counting pills on screen — so the
      *  report carries the count. */
     balance: { ...balanceMix, widened: balanceWidened },
+    /** Quote accuracy, demonstrated rather than asserted: shown quotes are
+     *  verbatim by construction, and these are the counts of how they got
+     *  there — recovered as the page's characters, repaired to the page's own
+     *  sentence, dropped as unfindable, or demoted to Related as non-evidence. */
+    quote_integrity: quoteIntegrity,
     stance_model: stanceName,
     supporting: groups.supporting,
     opposing: groups.opposing,

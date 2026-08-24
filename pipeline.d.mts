@@ -179,6 +179,8 @@ export interface SourceStance {
   correction?: string | null;
   /** Why a quote was removed: not verbatim, or not actually evidential. */
   quote_dropped?: string;
+  /** The quote is the page's own sentence, matched to a model paraphrase. */
+  quote_repaired?: boolean;
   /** Set when a non-authoritative post was moved out of supporting/opposing. */
   demoted_from?: Stance;
 }
@@ -313,6 +315,10 @@ export interface Report {
     left: number; right: number; center: number; unrated: number;
     widened: { for: string[]; added: number } | null;
   };
+  /** Quote accuracy as counts: every shown quote passed the verbatim gate,
+   *  `repaired` were snapped to the page's own sentence, `dropped` were
+   *  removed as unfindable, `demoted` moved to Related as non-evidence. */
+  quote_integrity?: { shown: number; repaired: number; dropped: number; demoted: number };
   stance_model: string;
   supporting: SourceStance[];
   opposing: SourceStance[];

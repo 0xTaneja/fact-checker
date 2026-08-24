@@ -24,7 +24,13 @@ export interface RewindSource {
   title: string | null;
   date: string | null;
   stance: RewindStance;
+  /** Verbatim by construction: the page's own characters, or the page's own
+   *  sentence where the judge paraphrased, or null where neither exists. */
   quote: string | null;
+  /** The quote is the source's sentence matched to a judge paraphrase. */
+  quote_repaired?: boolean;
+  /** Why a claimed quote was removed: not found in the source text. */
+  quote_dropped?: string;
   outlet: OutletRating | null;
 }
 
@@ -49,6 +55,8 @@ export interface RewindReport {
   checked_at: string;
   facts: RewindFact[];
   tally: { accurate: number; outdated: number; wrong: number; unverifiable: number };
+  /** Quote accuracy as counts: every shown quote passed the verbatim gate. */
+  quote_integrity?: { shown: number; repaired: number; dropped: number };
   note?: string;
   timings: { total_ms: number };
 }

@@ -15,6 +15,7 @@ import { geminiJson } from "./lib.mjs";
 import { tavilySearch } from "./retrievers.mjs";
 import { rateOutlet } from "./ratings.mjs";
 import { fetchEntity } from "./geo-claims.mjs";
+import { snapToSource } from "./pipeline.mjs";
 
 /** Relations that describe Geo's own structure rather than the world — a
  *  "Types" or "Cover" edge is not a fact anyone can check against reality.
@@ -168,12 +169,25 @@ async function checkFact(entity, fact, env, today) {
     confidence: typeof reply.confidence === "number" ? reply.confidence : null,
     rationale: reply.rationale ?? null,
     proposed_fix: reply.verdict === "outdated" || reply.verdict === "wrong" ? reply.proposed_fix ?? null : null,
-    sources: sources.map((s, i) => ({
-      url: s.url, title: s.title ?? null, date: s.date ?? null,
-      stance: stanceOf.get(i)?.stance ?? "context",
-      quote: stanceOf.get(i)?.quote ?? null,
-      outlet: rateOutlet(s.url),
-    })),
+    sources: sources.map((s, i) => {
+      // The prompt asks for verbatim quotes; this is where that stops being a
+      // request. Same gate as the claims lane: a faithful copy becomes the
+      // page's exact characters, a paraphrase snaps to the sentence it
+      // paraphrased, an invention is dropped — the card keeps its stance
+      // either way.
+      const claimed = stanceOf.get(i)?.quote;
+      const snap = claimed && claimed !== "null" ? snapToSource(s.raw ?? s.snippet ?? "", claimed) : null;
+      return {
+        url: s.url, title: s.title ?? null, date: s.date ?? null,
+        stance: stanceOf.get(i)?.stance ?? "context",
+        quote: snap?.text ?? null,
+        ...(snap?.repaired ? { quote_repaired: true } : {}),
+        ...(claimed && claimed !== "null" && !snap
+          ? { quote_dropped: "not found in the source text" }
+          : {}),
+        outlet: rateOutlet(s.url),
+      };
+    }),
   };
 }
 
@@ -230,8 +244,17 @@ export async function runRewind({ entityId, text, env, onProgress }) {
   const tally = { accurate: 0, outdated: 0, wrong: 0, unverifiable: 0 };
   for (const r of results) tally[r.verdict]++;
 
+  // Same shape as the claims report: shown quotes are verbatim by
+  // construction, and the counts say how they got there.
+  const all = results.flatMap((r) => r.sources);
+  const quote_integrity = {
+    shown: all.filter((s) => s.quote).length,
+    repaired: all.filter((s) => s.quote_repaired).length,
+    dropped: all.filter((s) => s.quote_dropped).length,
+  };
+
   const report = {
-    entity, checked_at: today, facts: results, tally,
+    entity, checked_at: today, facts: results, tally, quote_integrity,
     timings: { total_ms: Date.now() - t0 },
   };
 
