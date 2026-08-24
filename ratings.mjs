@@ -67,9 +67,19 @@ export function registrable(hostname) {
   return parts.slice(twoPart ? -3 : -2).join(".");
 }
 
-const lookup = (table, hostname) =>
-  table.get?.(hostname) ?? table.get?.(registrable(hostname)) ??
-  table[hostname] ?? table[registrable(hostname)];
+/** Outlets that moved domain after the rating tables listed them, resolved to
+ *  the domain the tables know. Renames of the same outlet only — never a
+ *  sister publication or a different edition. */
+const RENAMED = {
+  "jacobin.com": "jacobinmag.com",
+  "abcnews.com": "abcnews.go.com",
+};
+
+const lookup = (table, hostname) => {
+  const h = RENAMED[hostname] ?? hostname;
+  return table.get?.(h) ?? table.get?.(registrable(h)) ??
+    table[h] ?? table[registrable(h)];
+};
 
 /**
  * Ad Fontes ratings, as a runtime overlay rather than a build-time source.
@@ -260,8 +270,14 @@ export function rateOutlet(url, { signals, estimated } = {}) {
       bias: af.bias, biasLabel: af.biasLabel, cls: AF_CLASS(af.reliabilityLabel),
     });
   }
-  if (rated.verity) raters.push({ key: "verity_llm", kind: "bias", lr: rated.verity.lr, cp: rated.verity.cp, n: rated.verity.n });
-  if (rated.scope) raters.push({ key: "scope_selfhosted", kind: "reliability", value: rated.scope.factual, bias: rated.scope.bias, cls: reliabilityLabel(rated.scope.factual) });
+  if (rated.rsp) {
+    const cls = rated.rsp.status === "generally-reliable" ? "High"
+      : rated.rsp.status === "no-consensus" ? "Medium" : "Low";
+    raters.push({ key: "wikipedia_rsp", kind: "reliability", label: rated.rsp.status, split: rated.rsp.split, cls });
+  }
+  // Verity (LLM-origin) and SCOPE (self-generated) are deliberately absent:
+  // Armando's rule is that only published professional raters appear — an
+  // estimate we generated ourselves is not a rating, however labelled.
 
   // Raters disagreeing is information, not noise to average away: one says
   // High while another says Low, and a reader deserves to see the dispute.
@@ -290,12 +306,6 @@ export function rateOutlet(url, { signals, estimated } = {}) {
      *  scales (bias ±42, reliability 0-64). Absent on any machine without
      *  the file, and never part of the committed table. */
     adfontes: af ?? null,
-    /** Crawled Verity two-axis lean (LR left→right, CP critical→pro-establishment,
-     *  both 1–5). LLM-origin labels, so display-only like every estimate. */
-    verity: rated.verity ?? null,
-    /** Our own SCOPE-generated profile, for the trade-press outlets no rater
-     *  covers. Self-generated, so it may inform a reader and never a verdict. */
-    scope: rated.scope ?? null,
     /** Whether Geo's own registry accepts this outlet as a source — the
      *  alignment flag (null = registry file absent, alignment off). Acceptance
      *  overrides our reliability tables for counting: the space's decision is
