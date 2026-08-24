@@ -329,16 +329,28 @@ const REWIND_STANCE_CLASS: Record<string, string> = {
 
 function RewindView({ report }: { report: RewindReport }) {
   const t = report.tally;
+  // Zero-count buckets are noise ("0 wrong" says nothing) — the tally shows
+  // only what was actually found, colour-keyed like the verdict pills.
+  const buckets = ([
+    ["accurate", t.accurate, styles.supported],
+    ["outdated", t.outdated, styles.mixed],
+    ["wrong", t.wrong, styles.opposed],
+    ["unverifiable", t.unverifiable, styles.unverifiable],
+  ] as const).filter(([, n]) => n > 0);
+
   return (
     <div className={styles.result}>
       <div className={styles.verdictCard}>
-        <div className={styles.verdictValue}>
-          {report.facts.length} facts · {t.accurate} accurate · {t.outdated} outdated · {t.wrong} wrong · {t.unverifiable} unverifiable
+        <div className={styles.rwTally}>
+          {buckets.map(([label, n, cls]) => (
+            <span key={label} className={cls}>{n} {label}</span>
+          ))}
         </div>
         <div className={styles.verdictMeaning}>
           {report.entity.name}
-          {report.entity.types.length ? ` (${report.entity.types.join(", ")})` : ""} — stored facts
-          checked {report.checked_at}.{report.note ? ` ${report.note}` : ""}
+          {report.entity.types.length ? ` (${report.entity.types.join(", ")})` : ""} —{" "}
+          {report.facts.length} stored fact{report.facts.length === 1 ? "" : "s"} checked{" "}
+          {report.checked_at}.{report.note ? ` ${report.note}` : ""}
         </div>
       </div>
       {report.facts.map((f, i) => <RewindFactCard key={i} fact={f} />)}
@@ -350,28 +362,46 @@ function RewindFactCard({ fact }: { fact: RewindFact }) {
   const sources = fact.sources.filter((s) => s.stance !== "context");
   const edge = fact.verdict === "accurate" ? styles.sourceSupporting
     : fact.verdict === "unverifiable" ? styles.sourceContext : styles.sourceOpposing;
+  // "description (role)" facts repeat the whole statement as their stored
+  // value — showing both prints the same sentence twice.
+  const storedRepeatsProperty = fact.stored === fact.statement && fact.property.startsWith("description");
+
   return (
     <div className={`${styles.source} ${edge}`}>
-      <div className={styles.sourceTitle}>
-        <span className={`${styles.pill} ${REWIND_VERDICT_CLASS[fact.verdict] ?? ""}`}>{fact.verdict}</span>{" "}
-        <strong>{fact.property}</strong>
+      <div className={styles.rwHead}>
+        <span className={`${styles.rwVerdict} ${REWIND_VERDICT_CLASS[fact.verdict] ?? ""}`}>
+          {fact.verdict}
+        </span>
+        <span className={styles.rwProp}>{fact.property}</span>
+        {!storedRepeatsProperty && <span className={styles.rwStored}>{fact.stored}</span>}
       </div>
-      <div>{fact.stored}</div>
-      {fact.rationale && <div className={styles.rationale}>{fact.rationale}</div>}
+      {storedRepeatsProperty && <div className={styles.rwStored}>{fact.stored}</div>}
+      {fact.rationale && <p className={styles.rwWhy}>{fact.rationale}</p>}
       {fact.proposed_fix && (
         <div className={styles.correction}>
           <span className={styles.correctionTag}>Propose</span> {fact.proposed_fix}
         </div>
       )}
-      {sources.map((s) => (
-        <div key={s.url} className={styles.sourceNote}>
-          <span className={`${styles.pill} ${REWIND_STANCE_CLASS[s.stance] ?? ""}`}>{s.stance}</span>{" "}
-          <a href={s.url} target="_blank" rel="noreferrer">{s.title ?? hostOf(s.url)}</a>
-          {s.date ? ` · ${s.date.slice(0, 10)}` : ""}
-          {s.outlet?.reliability?.label ? ` · ${hostOf(s.url)} rated ${s.outlet.reliability.label}` : ""}
-          {s.quote && <div className={styles.quote}>“{s.quote}”</div>}
+      {sources.length > 0 && (
+        <div className={styles.rwSources}>
+          {sources.map((s) => (
+            <div key={s.url}>
+              <div className={styles.rwSrcTop}>
+                <span className={`${styles.rwStance} ${REWIND_STANCE_CLASS[s.stance] ?? ""}`}>
+                  {s.stance}
+                </span>
+                <a href={s.url} target="_blank" rel="noreferrer">{s.title ?? hostOf(s.url)}</a>
+                <span className={styles.rwMeta}>
+                  {hostOf(s.url)}
+                  {s.date ? ` · ${s.date.slice(0, 10)}` : ""}
+                  {s.outlet?.reliability?.label ? ` · rated ${s.outlet.reliability.label}` : ""}
+                </span>
+              </div>
+              {s.quote && <div className={styles.rwQuote}>“{s.quote}”</div>}
+            </div>
+          ))}
         </div>
-      ))}
+      )}
     </div>
   );
 }

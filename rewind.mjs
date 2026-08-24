@@ -89,7 +89,7 @@ checking whether a fact STORED in a knowledge graph is still accurate.
 Entity: ${entity.name} (${entity.types.join(", ") || "entity"})
 Stored fact — ${fact.property}: "${fact.stored}"
 
-Evidence (numbered; each has a date when known):
+Evidence (numbered, newest first; each has a date when known):
 ${sources.map((s, i) => `[${i}] ${s.title ?? s.url} (${s.date ?? "undated"})
 ${(s.raw ?? s.snippet ?? "").slice(0, 1500)}`).join("\n\n")}
 
@@ -110,6 +110,9 @@ When contradicted and genuinely unsure whether it was ever true, prefer
 A stored fact already phrased about a finished period ("from 2015 to 2024",
 "former", "until") is "accurate" when the evidence confirms that period —
 history correctly recorded is not outdated, even when life moved on since.
+Older sources confirming the stored fact do NOT outweigh a newer source
+showing it changed: one dated announcement of a change supersedes any number
+of pages still carrying the old wording.
 
 For "outdated" or "wrong", propose the corrected fact in one sentence, drawn
 only from the evidence above. Quotes must be verbatim from the evidence text.
@@ -121,10 +124,28 @@ Reply with JSON only:
  "sources": [{"n": 0, "stance": "confirms|contradicts|supersedes|context", "quote": null}]}`;
 
 async function checkFact(entity, fact, env, today) {
-  const hits = await tavilySearch(`${entity.name} ${fact.property.startsWith("description") ? fact.stored : `${fact.property} ${fact.stored}`}`.slice(0, 300), env, {
-    include_raw_content: true, max_results: SOURCES_PER_FACT + 2,
-  });
-  const sources = (hits ?? []).filter((h) => h.url && !h.error).slice(0, SOURCES_PER_FACT);
+  const isDesc = fact.property.startsWith("description");
+  // Searching the stored statement alone is confirmation-biased: the pages
+  // that rank for "chairman and CEO of Berkshire Hathaway" are the ones that
+  // still SAY that — exactly the stale ones. Whether news of a change cracked
+  // the top results was up to the search engine's mood, which is how the same
+  // entity flipped between accurate and outdated across runs. So every fact
+  // gets a second lane that hunts the change itself, and dated evidence is
+  // put in front of the judge newest-first.
+  const aspect = /\(([^)]+)\)/.exec(fact.property)?.[1];
+  const confirmQ = `${entity.name} ${isDesc ? fact.stored : `${fact.property} ${fact.stored}`}`.slice(0, 300);
+  const probeQ = `${entity.name} ${isDesc ? aspect ?? "" : fact.stored} ${today.slice(0, 4)}`.slice(0, 300);
+  const [confirm, probe] = await Promise.all([
+    tavilySearch(confirmQ, env, { include_raw_content: true, max_results: SOURCES_PER_FACT + 2 }),
+    tavilySearch(probeQ, env, { include_raw_content: true, max_results: SOURCES_PER_FACT, topic: "news" }),
+  ]);
+  const seen = new Set();
+  const pool = [...(confirm ?? []), ...(probe ?? [])]
+    .filter((h) => h.url && !h.error && !seen.has(h.url) && seen.add(h.url));
+  // Newest dated evidence first; undated pages (often official bios — useful,
+  // but dateless) keep their lane order behind the dated ones.
+  const when = (h) => (h.date ? Date.parse(h.date) || 0 : 0);
+  const sources = pool.sort((a, b) => when(b) - when(a)).slice(0, SOURCES_PER_FACT + 2);
   if (!sources.length) {
     return { ...fact, verdict: "unverifiable", confidence: null, rationale: "No sources found.", proposed_fix: null, sources: [] };
   }

@@ -857,6 +857,109 @@
   padding: 1px 8px;
 }
 
+/* Rewind fact cards ──────────────────────────────────────────────────────────
+   Rewind borrows the claim page's card shell (.source + edge rail) and the
+   amber .correction box, and nothing else: .verdictValue is 40px capitalized
+   for a one-word verdict, .rationale is the report-level engine panel, .quote
+   is the big evidence box — a six-fact report using those per fact reads as a
+   wall of panels. These classes are the compact anatomy instead. */
+
+.rwTally {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 20px;
+  font-size: 21px;
+  line-height: 1.2;
+  font-weight: 640;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+}
+
+.rwHead {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rwVerdict {
+  font-size: 11.5px;
+  font-weight: 660;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.rwProp {
+  font-weight: 620;
+  font-size: 14.5px;
+}
+
+.rwStored {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.rwWhy {
+  margin: 7px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 72ch;
+}
+
+.rwSources {
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.rwSrcTop {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.rwSrcTop a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.rwSrcTop a:hover { text-decoration: underline; }
+
+.rwStance {
+  font-size: 11px;
+  font-weight: 640;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.rwMeta {
+  color: var(--faint);
+  font-size: 12px;
+}
+
+.rwQuote {
+  margin: 3px 0 0 2px;
+  padding-left: 10px;
+  border-left: 2px solid var(--border-strong);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+  font-style: italic;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 /* Mode tabs — claim check vs entity rewind, one box shared. ──────────────── */
 
 .modeTabs {
