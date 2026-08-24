@@ -144,9 +144,9 @@ export function finalVerdict(report) {
 
 /**
  * One line per rater, for the trust-pill hover: every opinion under its own
- * name, never averaged. The order is the order they earn trust — published
- * human raters first, community consensus, then the LLM-origin estimates,
- * each labelled as what it is.
+ * name, never averaged. Published professional raters and community consensus
+ * only — LLM-origin and self-generated estimates were removed at Armando's
+ * direction: an estimate we produced ourselves is not a rating.
  */
 export function raterLines(outlet) {
   const lines = [];
@@ -160,11 +160,6 @@ export function raterLines(outlet) {
       lines.push(`Ad Fontes: ${r.label} (${r.raw}/64)${bias}`);
     } else if (r.key === "wikipedia_rsp") {
       lines.push(`Wikipedia editors: ${r.label}${r.split ? " — split decision" : ""}`);
-    } else if (r.key === "verity_llm") {
-      lines.push(`Verity (LLM estimate): left-right ${r.lr}/5 · establishment ${r.cp}/5 · from ${r.n} stories`);
-    } else if (r.key === "scope_selfhosted") {
-      const bias = r.bias != null ? ` · bias ${r.bias > 0 ? "+" : ""}${r.bias} of ±10` : "";
-      lines.push(`SCOPE (our own profile): reliability ${r.value ?? "?"}/100${bias}`);
     }
   }
   return lines;
