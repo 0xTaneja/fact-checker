@@ -238,17 +238,68 @@ export async function searchEntities({ query = "", first = 8, offset = 0, typeId
 }
 
 /**
+ * The entities most overdue a check, oldest-touched first.
+ *
+ * This is the sweep's worklist, and it is a Geo query rather than a local one
+ * on purpose: `updatedAt` already records when a record last changed, which is
+ * exactly the staleness the rewind lane exists to catch. Nothing has to be
+ * remembered on our side for the first pass.
+ *
+ * Two things about the field that are easy to get wrong. `updatedAt` is a
+ * string of **epoch seconds**, not a date — a cutoff of "2026-06-01" silently
+ * string-compares and matches everything. And it is filtered with a StringFilter,
+ * which is safe only because epoch seconds are fixed-width for the next
+ * two centuries, so lexicographic order is chronological order.
+ *
+ * `spaceId` is required, not optional. Sorting all of Geo by oldest-updated
+ * returns test accounts — "Nik test 447", "wow2" — because abandoned scratch
+ * entities are by definition the least recently touched. A sweep must aim at
+ * spaces someone actually curates.
+ */
+export async function staleEntities({ spaceId, typeId = null, before = null, first = 20, offset = 0 } = {}) {
+  if (!isId(spaceId)) throw new Error(`staleEntities needs a space id, got: ${spaceId}`);
+  const scope = isId(typeId) ? `typeId: "${typeId}", ` : "";
+  const filter = { spaceIds: { anyEqualTo: spaceId } };
+  if (before) {
+    const seconds = before instanceof Date ? Math.floor(before.getTime() / 1000) : Number(before);
+    if (Number.isFinite(seconds)) filter.updatedAt = { lessThan: String(Math.floor(seconds)) };
+  }
+  const data = await gql(
+    `query Stale($filter: EntityFilter, $first: Int!, $offset: Int!) {
+      entities(${scope}filter: $filter, orderBy: UPDATED_AT_ASC, first: $first, offset: $offset) {
+        id name description updatedAt spacesIn { id type }
+      }
+    }`,
+    { filter, first, offset },
+  );
+  return (data.entities ?? []).map((e) => ({
+    id: e.id,
+    name: e.name ?? null,
+    description: e.description ?? null,
+    /** Epoch seconds as a number, so callers never re-learn the unit. */
+    updatedAt: Number(e.updatedAt) || null,
+    spaces: (e.spacesIn ?? []).map((s) => ({ id: s.id, type: s.type })).filter((s) => s.id),
+  }));
+}
+
+/**
  * One entity in full: description, typed values, and relations — everything
  * rewind decomposes into checkable facts.
  */
 export async function fetchEntity(id) {
   if (!isId(id)) throw new Error(`not a Geo entity id: ${id}`);
+  // The ids and data types are selected because an edit cannot be built
+  // without them: `Ops.entities.update` needs a property id and the right
+  // typed field, and `Ops.relations.update` needs the relation's own id. They
+  // used to be fetched and then dropped by the flattening below, which is a
+  // cheap mistake to make and an expensive one to debug.
   const data = await gql(
     `{ entity(id: "${id}") {
       id name description spaceIds
+      spacesIn { id type }
       types { id name }
-      values(first: 100) { nodes { property { id name } text date boolean decimal integer float } }
-      relations(first: 100) { nodes { type { id name } toEntity { id name } } }
+      values(first: 100) { nodes { propertyId property { id name dataTypeName } text date datetime boolean decimal integer float } }
+      relations(first: 100) { nodes { id typeId type { id name } toEntity { id name } } }
     } }`,
   );
   const e = data.entity;
@@ -258,13 +309,35 @@ export async function fetchEntity(id) {
     name: e.name,
     description: e.description ?? null,
     spaceIds: e.spaceIds ?? [],
+    /** Spaces this entity lives in, with their governance type. A DAO space
+     *  votes on proposals; a PERSONAL space applies edits directly, which is
+     *  why nothing unattended may write to one. */
+    spaces: (e.spacesIn ?? []).map((s) => ({ id: s.id, type: s.type })).filter((s) => s.id),
     types: (e.types ?? []).map((t) => t.name).filter(Boolean),
+    /** Type ids, kept beside the names because a safety check must compare ids —
+     *  "Person" is a label anyone can reuse, the id is the type. */
+    typeIds: (e.types ?? []).map((t) => t.id).filter(Boolean),
     values: (e.values?.nodes ?? []).map((v) => ({
       property: v.property?.name ?? null,
-      value: v.text ?? v.date ?? v.boolean ?? v.decimal ?? v.integer ?? v.float ?? null,
+      propertyId: v.propertyId ?? v.property?.id ?? null,
+      /** Geo's own name for the type — "Text", "Number", "Time"… Which of the
+       *  typed columns below carries the value, and which one an edit must set. */
+      dataType: v.property?.dataTypeName ?? null,
+      // Kept as one field for every existing reader, and alongside the typed
+      // columns rather than instead of them: coalescing loses which type it
+      // was, and an op has to say.
+      value: v.text ?? v.date ?? v.datetime ?? v.boolean ?? v.decimal ?? v.integer ?? v.float ?? null,
+      typed: {
+        text: v.text ?? null, date: v.date ?? null, datetime: v.datetime ?? null,
+        boolean: v.boolean ?? null, decimal: v.decimal ?? null,
+        integer: v.integer ?? null, float: v.float ?? null,
+      },
     })).filter((v) => v.property && v.value !== null),
     relations: (e.relations?.nodes ?? []).map((r) => ({
+      /** The relation's own id — what `Ops.relations.update` addresses. */
+      id: r.id ?? null,
       type: r.type?.name ?? null,
+      typeId: r.typeId ?? r.type?.id ?? null,
       to: r.toEntity?.name ?? null,
       toId: r.toEntity?.id ?? null,
     })).filter((r) => r.type && r.to),

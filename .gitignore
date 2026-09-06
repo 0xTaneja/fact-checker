@@ -29,3 +29,7 @@ data/euvsdisinfo.json
 neo4j/data/
 # Graph write-ahead outbox — pending writes replayed on the next run.
 neo4j/outbox/
+
+
+REWIND-HATCHET-PLAN.md
+GEO_API_SCHEMA.json

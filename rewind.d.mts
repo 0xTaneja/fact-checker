@@ -8,8 +8,13 @@ export type { GeoEntityHit } from "./geo-claims.mjs";
 
 /** The rewind vocabulary. `outdated` is the value the claims side cannot
  *  express: was true, superseded — always shipped with a proposed fix.
- *  (`incomplete` is reserved for a later phase: right but missing something.) */
-export type RewindVerdict = "accurate" | "outdated" | "wrong" | "unverifiable";
+ *  (`incomplete` is reserved for a later phase: right but missing something.)
+ *
+ *  `unchecked` is not a judgement: it means the check could not run — a dead
+ *  search lane, a failed judge — and it is the only verdict the model never
+ *  produces. It exists so a failure can never be read as evidence of absence,
+ *  and no proposal may ever be composed from a fact carrying it. */
+export type RewindVerdict = "accurate" | "outdated" | "wrong" | "unverifiable" | "unchecked";
 
 /** One source's stance toward a STORED fact. `supersedes` is what separates a
  *  lie from time passing: newer information replacing older truth. */
@@ -54,7 +59,7 @@ export interface RewindReport {
   entity: RewindEntity;
   checked_at: string;
   facts: RewindFact[];
-  tally: { accurate: number; outdated: number; wrong: number; unverifiable: number };
+  tally: { accurate: number; outdated: number; wrong: number; unverifiable: number; unchecked: number };
   /** Quote accuracy as counts: every shown quote passed the verbatim gate. */
   quote_integrity?: { shown: number; repaired: number; dropped: number };
   note?: string;
