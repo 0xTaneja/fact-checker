@@ -55,8 +55,16 @@ const laneFailure = (hits) => {
  * different key each time changes nothing for anybody else.
  */
 function geminiKeys(env) {
-  const extra = Array.from({ length: 9 }, (_, i) => env[`GEMINI_API_KEY_${i + 2}`]);
-  return [env.GEMINI_API_KEY, ...extra].filter((k) => k && String(k).trim());
+  // Matches GEMINI_API_KEY, GEMINI_API_KEY2 and GEMINI_API_KEY_2 alike. The
+  // underscore is optional on purpose: both spellings are the obvious thing to
+  // type, and four keys silently sitting unused because of one character is a
+  // bad way to find out which one this file expected.
+  const seen = new Set();
+  return Object.keys(env)
+    .filter((k) => /^GEMINI_API_KEY_?\d*$/.test(k))
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+    .map((k) => String(env[k] ?? "").trim())
+    .filter((v) => v && !seen.has(v) && seen.add(v));
 }
 
 let keyTurn = 0;
@@ -72,7 +80,9 @@ export async function askGemini(prompt, env, opts) {
   const keys = geminiKeys(env);
   if (!keys.length) return { error: "no GEMINI_API_KEY" };
   let reply;
-  for (let attempt = 0; attempt < Math.min(keys.length, 3); attempt++) {
+  // Try every key before giving up. The cap used to be 3, which quietly wasted
+  // the 4th and 5th keys exactly when the rate limit made them worth having.
+  for (let attempt = 0; attempt < keys.length; attempt++) {
     const key = keys[keyTurn++ % keys.length];
     // retries: 0 makes one call here mean exactly one HTTP request. It matters
     // for the durable lane: Hatchet meters this against a declared per-minute

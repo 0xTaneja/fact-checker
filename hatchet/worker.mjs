@@ -34,9 +34,17 @@ if (mode === "send" && !env.REWIND_AUTHOR_SPACE_ID) {
   process.exit(1);
 }
 
+// Slots are parallelism, NOT rate limiting — the declared per-minute budgets do
+// that. Setting slots low to slow API calls deadlocks the worker instead: both
+// `sweep` and `check-facts` occupy a slot while awaiting children that need
+// slots of their own. With slots: 1 the sweep started, logged its entity count,
+// and hung forever. Keep enough headroom for the deepest parent chain
+// (sweep → rewind-entity → check-facts → children) plus the fan-out.
+const slots = Math.max(Number(env.WORKER_SLOTS ?? 10), 6);
+
 const worker = await hatchet.worker("rewind-worker", {
   workflows: [rewindEntity, checkFactTask, rewindSweep],
-  slots: Number(env.WORKER_SLOTS ?? 10),
+  slots,
 });
 
 console.log(`worker: registered rewind-entity, check-fact, rewind-sweep (cron ${env.SWEEP_CRON ?? "0 3 * * *"}) — waiting for work`);

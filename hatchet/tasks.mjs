@@ -11,7 +11,7 @@
 // because Hatchet retrying the step is exactly what we came for.
 
 import { decompose, checkFact } from "../rewind.mjs";
-import { fetchEntity, staleEntities } from "../geo-claims.mjs";
+import { fetchEntity, staleEntities, randomEntities } from "../geo-claims.mjs";
 import { composeDescription, descriptionOps, daoSpaceOf, proposalBlocker, proposeCorrection, wrongTypeToPropose, PERSON_TYPE_ID } from "../geo-publish.mjs";
 import { hatchet, env } from "./client.mjs";
 
@@ -41,7 +41,12 @@ export const checkFactTask = hatchet.task({
   // a free key allows 5 requests a minute, so a fact can legitimately wait
   // minutes for a slot. Three quick retries just burn the budget and give up.
   retries: 5,
-  backoff: { factor: 2, maxSeconds: 120 },
+  // Hatchet waits `factor ^ attempt` seconds, so the factor sets the FIRST
+  // interval, not just the growth. factor 2 gave 2s/4s/8s/16s/32s — every
+  // retry landed inside the same exhausted quota minute and all five were
+  // spent in under a minute. 4 gives 4s/16s/64s/120s/120s, which actually
+  // outlives a rate-limit window.
+  backoff: { factor: 4, maxSeconds: 120 },
   executionTimeout: "3m",
   rateLimits: [
     { staticKey: "tavily", units: 2 },
@@ -84,7 +89,12 @@ const decomposeTask = rewindEntity.task({
   // least as patiently as the checks do — a decompose lost to a rate limit
   // costs the whole entity, not one fact.
   retries: 5,
-  backoff: { factor: 2, maxSeconds: 120 },
+  // Hatchet waits `factor ^ attempt` seconds, so the factor sets the FIRST
+  // interval, not just the growth. factor 2 gave 2s/4s/8s/16s/32s — every
+  // retry landed inside the same exhausted quota minute and all five were
+  // spent in under a minute. 4 gives 4s/16s/64s/120s/120s, which actually
+  // outlives a rate-limit window.
+  backoff: { factor: 4, maxSeconds: 120 },
   rateLimits: [{ staticKey: "gemini", units: 1 }],
   fn: async (input, ctx) => {
     const { entity } = await ctx.parentOutput(resolveEntity);
@@ -254,16 +264,31 @@ const pickWorklist = rewindSweep.task({
     const spaceId = input?.spaceId ?? env.SWEEP_SPACE_ID;
     if (!spaceId) throw new Error("no SWEEP_SPACE_ID — a sweep must aim at a curated space");
     const budget = Number(input?.budget ?? env.SWEEP_BUDGET ?? 20);
-    // Only entities untouched for a while: a record edited yesterday is the one
-    // thing we know is not stale.
-    const before = Math.floor(Date.now() / 1000) - Number(env.SWEEP_MIN_AGE_DAYS ?? 30) * 86400;
-    // Persons by default, not "everything in the space". Unfiltered, the
-    // least-recently-updated rows of a real space are category entities and
-    // stale proposals — the budget would be spent on entities the proposal
-    // gate is going to refuse anyway.
+    // Persons by default, not "everything in the space". Unfiltered, a sample
+    // returns category entities and other people's proposals — slots spent on
+    // entities the type gate is going to refuse anyway.
     const typeId = input?.typeId ?? env.SWEEP_TYPE_ID ?? PERSON_TYPE_ID;
-    const rows = await staleEntities({ spaceId, typeId, before, first: budget });
-    return { spaceId, budget, entities: rows.map((e) => ({ id: e.id, name: e.name, updatedAt: e.updatedAt })) };
+
+    // Random by default. Oldest-updated-first sounds like the way to find rot,
+    // but the least-recently-touched rows of a real space are its abandoned
+    // test records — the sweep kept drawing "Walaa04" and "Vii Dohtem" while
+    // the space also held Tadashi Yanai and Travis Boersma. No age filter
+    // either: a record edited last week can still assert something that stopped
+    // being true, and the check is what decides that, not the timestamp.
+    const mode = input?.mode ?? env.SWEEP_ORDER ?? "random";
+    const rows = mode === "stale"
+      ? await staleEntities({
+        spaceId, typeId, first: budget,
+        before: Number(env.SWEEP_MIN_AGE_DAYS ?? 0) > 0
+          ? Math.floor(Date.now() / 1000) - Number(env.SWEEP_MIN_AGE_DAYS) * 86400
+          : null,
+      })
+      : await randomEntities({ spaceId, typeId, count: budget });
+
+    return {
+      spaceId, budget, mode,
+      entities: rows.map((e) => ({ id: e.id, name: e.name, updatedAt: e.updatedAt })),
+    };
   },
 });
 

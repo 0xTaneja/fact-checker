@@ -283,6 +283,66 @@ export async function staleEntities({ spaceId, typeId = null, before = null, fir
 }
 
 /**
+ * A random sample of entities from a space.
+ *
+ * The alternative — oldest-updated first — sounds like the right way to find
+ * rot and is not. The least-recently-touched rows of a real space are its
+ * abandoned scratch records: on Industries that lane returned "Walaa04",
+ * "Vii Dohtem", "Nik test 447", accounts typed as Person with nothing anyone
+ * has ever published about them. A random offset over the same space returns
+ * Tadashi Yanai, Travis Boersma, Stilson Hutchins — people the press writes
+ * about, which is the only kind of subject this check can say anything about.
+ *
+ * Implemented as one count plus one single-row read per pick, because the API
+ * has no random ordering. That is `count + 1` cheap queries, which at the
+ * budgets a sweep actually uses is nothing.
+ *
+ * `withDescription` defaults true: a proposal can only be built from a
+ * description today, so sampling an entity without one spends a slot to
+ * discover there was never anything to proposeated.
+ */
+export async function randomEntities({ spaceId, typeId = null, count = 2, withDescription = true } = {}) {
+  if (!isId(spaceId)) throw new Error(`randomEntities needs a space id, got: ${spaceId}`);
+  const scope = isId(typeId) ? `typeId: "${typeId}", ` : "";
+  const filter = { spaceIds: { anyEqualTo: spaceId } };
+  if (withDescription) filter.description = { isNull: false };
+
+  const counted = await gql(
+    `query Count($filter: EntityFilter) {
+      entitiesConnection(${scope}filter: $filter) { totalCount }
+    }`,
+    { filter },
+  );
+  const total = counted?.entitiesConnection?.totalCount ?? 0;
+  if (!total) return [];
+
+  // Distinct offsets, so one sweep never checks the same entity twice.
+  const wanted = Math.min(count, total);
+  const offsets = new Set();
+  while (offsets.size < wanted) offsets.add(Math.floor(Math.random() * total));
+
+  const rows = await Promise.all([...offsets].map(async (offset) => {
+    const d = await gql(
+      `query One($filter: EntityFilter, $offset: Int!) {
+        entities(${scope}filter: $filter, orderBy: NATURAL, first: 1, offset: $offset) {
+          id name description updatedAt spacesIn { id type }
+        }
+      }`,
+      { filter, offset },
+    );
+    return (d?.entities ?? [])[0] ?? null;
+  }));
+
+  return rows.filter(Boolean).map((e) => ({
+    id: e.id,
+    name: e.name ?? null,
+    description: e.description ?? null,
+    updatedAt: Number(e.updatedAt) || null,
+    spaces: (e.spacesIn ?? []).map((s) => ({ id: s.id, type: s.type })).filter((s) => s.id),
+  }));
+}
+
+/**
  * One entity in full: description, typed values, and relations — everything
  * rewind decomposes into checkable facts.
  */
