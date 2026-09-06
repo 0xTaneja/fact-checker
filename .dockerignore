@@ -1,0 +1,38 @@
+# Keep secrets, build output and benchmark history out of the image.
+#
+# .env especially: the worker signs on-chain proposals with PRIVATE_KEY, and a
+# key baked into an image layer is a key that leaks with the image. Inject it at
+# run time (--env-file, or the platform's secret store).
+.env
+.env.*
+!.env.example
+
+node_modules
+.next
+.vercel
+.git
+.gitignore
+
+# Benchmark output and past run reports — tens of MB, none of it read at runtime.
+results
+neo4j/outbox
+
+# Source data the build scripts fetch; the vendored tables the worker actually
+# reads (data/ratings.json, data/tiers.json, data/authority.txt.gz) are NOT
+# excluded and must stay in the image.
+data/majestic.csv
+data/idiap-mbfc.csv
+data/iffy.json
+data/ifcn.txt
+data/wikidata-outlets.json
+data/pew.json
+data/politifact-speakers.json
+data/allsides.json
+data/claimreview.json.gz
+data/verity.json
+data/rsp-*.json
+data/adfontes.json
+
+# Docs and plans — not needed to run.
+*.md
+!README.md

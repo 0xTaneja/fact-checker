@@ -301,45 +301,90 @@ export async function staleEntities({ spaceId, typeId = null, before = null, fir
  * description today, so sampling an entity without one spends a slot to
  * discover there was never anything to proposeated.
  */
-export async function randomEntities({ spaceId, typeId = null, count = 2, withDescription = true } = {}) {
-  if (!isId(spaceId)) throw new Error(`randomEntities needs a space id, got: ${spaceId}`);
-  const scope = isId(typeId) ? `typeId: "${typeId}", ` : "";
-  const filter = { spaceIds: { anyEqualTo: spaceId } };
-  if (withDescription) filter.description = { isNull: false };
+/** Geo refuses an offset above this, so a pool larger than it cannot be sampled
+ *  uniformly in one query — hence the pick-a-space-first strategy below. */
+const MAX_OFFSET = 1000;
 
-  const counted = await gql(
-    `query Count($filter: EntityFilter) {
-      entitiesConnection(${scope}filter: $filter) { totalCount }
+/**
+ * Every DAO space a given space is a member of.
+ *
+ * Membership is the permission that matters: it is what lets us file a proposal,
+ * so it is also the right definition of "everywhere this agent may work". Being
+ * an editor is a different thing — that is the right to *vote*, which we neither
+ * have nor want.
+ */
+export async function memberDaoSpaces(authorSpaceId) {
+  if (!isId(authorSpaceId)) throw new Error(`memberDaoSpaces needs a space id, got: ${authorSpaceId}`);
+  const data = await gql(
+    `query Mine($filter: MemberFilter) {
+      members(filter: $filter, first: 100) {
+        spaceId
+        space { id type page { name } }
+      }
     }`,
-    { filter },
+    { filter: { memberSpaceId: { is: authorSpaceId } } },
   );
-  const total = counted?.entitiesConnection?.totalCount ?? 0;
-  if (!total) return [];
+  return (data?.members ?? [])
+    .filter((m) => m.space?.type === "DAO" && m.spaceId)
+    .map((m) => ({ id: m.spaceId, name: m.space?.page?.name ?? null }));
+}
 
-  // Distinct offsets, so one sweep never checks the same entity twice.
-  const wanted = Math.min(count, total);
-  const offsets = new Set();
-  while (offsets.size < wanted) offsets.add(Math.floor(Math.random() * total));
+export async function randomEntities({ spaceId, spaceIds, typeId = null, count = 2, withDescription = true } = {}) {
+  const pool = (spaceIds ?? (spaceId ? [spaceId] : [])).filter((id) => isId(id));
+  if (!pool.length) throw new Error("randomEntities needs at least one space id");
+  const scope = isId(typeId) ? `typeId: "${typeId}", ` : "";
 
-  const rows = await Promise.all([...offsets].map(async (offset) => {
+  const filterFor = (id) => {
+    const f = { spaceIds: { anyEqualTo: id } };
+    if (withDescription) f.description = { isNull: false };
+    return f;
+  };
+
+  // A space is chosen first, then an offset inside it. The obvious approach —
+  // one `overlaps` filter across every space and a random offset over the whole
+  // population — cannot work: that pool is 8,400+ people and Geo rejects any
+  // offset above 1,000, so 88% of them would be unreachable. Sampling per space
+  // keeps every space in play and every offset legal.
+  const counts = new Map();
+  const countOf = async (id) => {
+    if (!counts.has(id)) {
+      const c = await gql(
+        `query Count($filter: EntityFilter) { entitiesConnection(${scope}filter: $filter) { totalCount } }`,
+        { filter: filterFor(id) },
+      );
+      counts.set(id, c?.entitiesConnection?.totalCount ?? 0);
+    }
+    return counts.get(id);
+  };
+
+  const picked = new Map();
+  // Bounded, because a small space plus an unlucky streak of repeats should not
+  // spin forever — a short sweep is better than a stuck one.
+  for (let attempt = 0; picked.size < count && attempt < count * 6; attempt++) {
+    const id = pool[Math.floor(Math.random() * pool.length)];
+    const total = await countOf(id);
+    if (!total) continue;
+    const offset = Math.floor(Math.random() * Math.min(total, MAX_OFFSET));
     const d = await gql(
       `query One($filter: EntityFilter, $offset: Int!) {
         entities(${scope}filter: $filter, orderBy: NATURAL, first: 1, offset: $offset) {
           id name description updatedAt spacesIn { id type }
         }
       }`,
-      { filter, offset },
+      { filter: filterFor(id), offset },
     );
-    return (d?.entities ?? [])[0] ?? null;
-  }));
-
-  return rows.filter(Boolean).map((e) => ({
-    id: e.id,
-    name: e.name ?? null,
-    description: e.description ?? null,
-    updatedAt: Number(e.updatedAt) || null,
-    spaces: (e.spacesIn ?? []).map((s) => ({ id: s.id, type: s.type })).filter((s) => s.id),
-  }));
+    const e = (d?.entities ?? [])[0];
+    if (e?.id && !picked.has(e.id)) {
+      picked.set(e.id, {
+        id: e.id,
+        name: e.name ?? null,
+        description: e.description ?? null,
+        updatedAt: Number(e.updatedAt) || null,
+        spaces: (e.spacesIn ?? []).map((s) => ({ id: s.id, type: s.type })).filter((s) => s.id),
+      });
+    }
+  }
+  return [...picked.values()];
 }
 
 /**

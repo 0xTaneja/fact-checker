@@ -11,7 +11,7 @@
 // because Hatchet retrying the step is exactly what we came for.
 
 import { decompose, checkFact } from "../rewind.mjs";
-import { fetchEntity, staleEntities, randomEntities } from "../geo-claims.mjs";
+import { fetchEntity, staleEntities, randomEntities, memberDaoSpaces } from "../geo-claims.mjs";
 import { composeDescription, descriptionOps, daoSpaceOf, proposalBlocker, proposeCorrection, wrongTypeToPropose, PERSON_TYPE_ID } from "../geo-publish.mjs";
 import { hatchet, env } from "./client.mjs";
 
@@ -261,8 +261,23 @@ const pickWorklist = rewindSweep.task({
   name: "pick-worklist",
   retries: 3,
   fn: async (input) => {
-    const spaceId = input?.spaceId ?? env.SWEEP_SPACE_ID;
-    if (!spaceId) throw new Error("no SWEEP_SPACE_ID — a sweep must aim at a curated space");
+    // Where to sweep, most explicit first:
+    //   1. whatever the trigger passed
+    //   2. SWEEP_SPACE_ID — one id, or a comma-separated list
+    //   3. every DAO space our author space is a member of
+    //
+    // (3) is the useful default. Membership is exactly the permission that lets
+    // us file a proposal, so "everywhere we may propose" and "everywhere we
+    // should look" are the same set — and it stays right when someone adds us
+    // to a new space, without an env var needing to be remembered.
+    const configured = (input?.spaceIds ?? env.SWEEP_SPACE_ID ?? "")
+      .toString().split(",").map((s) => s.trim()).filter(Boolean);
+    const spaceIds = configured.length
+      ? configured
+      : (await memberDaoSpaces(env.REWIND_AUTHOR_SPACE_ID)).map((s) => s.id);
+    if (!spaceIds.length) {
+      throw new Error("no spaces to sweep — set SWEEP_SPACE_ID, or REWIND_AUTHOR_SPACE_ID so its DAO memberships can be read");
+    }
     const budget = Number(input?.budget ?? env.SWEEP_BUDGET ?? 20);
     // Persons by default, not "everything in the space". Unfiltered, a sample
     // returns category entities and other people's proposals — slots spent on
@@ -277,16 +292,18 @@ const pickWorklist = rewindSweep.task({
     // being true, and the check is what decides that, not the timestamp.
     const mode = input?.mode ?? env.SWEEP_ORDER ?? "random";
     const rows = mode === "stale"
+      // `staleEntities` reads one space at a time, so the stale lane sweeps the
+      // first configured space only. The random lane is the one that spans them.
       ? await staleEntities({
-        spaceId, typeId, first: budget,
+        spaceId: spaceIds[0], typeId, first: budget,
         before: Number(env.SWEEP_MIN_AGE_DAYS ?? 0) > 0
           ? Math.floor(Date.now() / 1000) - Number(env.SWEEP_MIN_AGE_DAYS) * 86400
           : null,
       })
-      : await randomEntities({ spaceId, typeId, count: budget });
+      : await randomEntities({ spaceIds, typeId, count: budget });
 
     return {
-      spaceId, budget, mode,
+      spaceIds, spaceCount: spaceIds.length, budget, mode,
       entities: rows.map((e) => ({ id: e.id, name: e.name, updatedAt: e.updatedAt })),
     };
   },
