@@ -10,6 +10,7 @@
 // (serverless deploys), and a down database means the outbox grows.
 
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
@@ -18,7 +19,22 @@ import { registrable } from "./ratings.mjs";
 import { bucketRating } from "./pipeline.mjs";
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
-const OUTBOX = path.join(DIR, "neo4j", "outbox");
+
+/** The outbox prefers to live in the repo, where files survive restarts. On a
+ *  read-only filesystem (Vercel serverless) it falls back to the OS temp dir —
+ *  ephemeral, but the outbox is a retry buffer, not a ledger, and without the
+ *  fallback setting NEO4J_PASSWORD on Vercel would throw on every check. */
+function outboxDir() {
+  const preferred = path.join(DIR, "neo4j", "outbox");
+  try {
+    fs.mkdirSync(preferred, { recursive: true });
+    return preferred;
+  } catch {
+    const tmp = path.join(os.tmpdir(), "factchecker-neo4j-outbox");
+    fs.mkdirSync(tmp, { recursive: true });
+    return tmp;
+  }
+}
 
 const cfg = (env) => ({
   uri: env?.NEO4J_URI ?? process.env.NEO4J_URI ?? "bolt://localhost:7687",
@@ -115,8 +131,7 @@ const domainOf = (site) => {
 // ── The outbox ──────────────────────────────────────────────────────────────
 
 function outboxWrite(id, steps) {
-  fs.mkdirSync(OUTBOX, { recursive: true });
-  const file = path.join(OUTBOX, `${Date.now()}-${id}.json`);
+  const file = path.join(outboxDir(), `${Date.now()}-${id}.json`);
   fs.writeFileSync(file, JSON.stringify({ id, steps }));
   return file;
 }
@@ -127,8 +142,9 @@ function outboxWrite(id, steps) {
  * is down for the rest, and order is part of the contract.
  */
 export async function flushOutbox(env) {
+  const dir = outboxDir();
   let files = [];
-  try { files = fs.readdirSync(OUTBOX).filter((f) => f.endsWith(".json")).sort(); } catch { /* no outbox yet */ }
+  try { files = fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort(); } catch { /* no outbox yet */ }
   if (!files.length) return { applied: 0, pending: 0 };
   const driver = graphDriver(env);
   if (!driver) return { applied: 0, pending: files.length };
@@ -136,11 +152,11 @@ export async function flushOutbox(env) {
   const session = driver.session();
   try {
     for (const f of files) {
-      const { steps } = JSON.parse(fs.readFileSync(path.join(OUTBOX, f), "utf8"));
+      const { steps } = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
       await session.executeWrite(async (tx) => {
         for (const s of steps) await tx.run(s.cypher, s.params);
       });
-      fs.unlinkSync(path.join(OUTBOX, f));
+      fs.unlinkSync(path.join(dir, f));
       applied++;
     }
   } catch (e) {

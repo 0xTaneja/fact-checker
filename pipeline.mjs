@@ -10,6 +10,7 @@
 // raw fetch → Oxylabs Web Unblocker (C noise source); stance = Gemini 3 Flash
 // (C winner), attributed-claim rule in prompt; engine-vs-evidence disagreement
 // flag → human review.
+import { extractFromHtml } from "@extractus/article-extractor";
 import { parseJson, originHosts, resolveRedirect, unblockerFetch, geminiJson } from "./lib.mjs";
 import { host, modality, NOT_ACCEPTED } from "./presentation.mjs";
 import { assessAccounts } from "./authority.mjs";
@@ -41,10 +42,70 @@ export * from "./presentation.mjs";
 // return is kept, ranked and shown; what a source is worth is expressed by its
 // position and its rating, not by whether it survived a cut.
 
-const strip = (html) =>
-  html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, "")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/\s+/g, " ");
+// ── HTML → text ─────────────────────────────────────────────────────────────
+// Ported from news-worker's article-fetch (decodeEntities / dropNonContentMarkup
+// / htmlToMarkdownBody), flattened to plain text: nothing here renders markdown,
+// so links keep their anchor text and lose their URLs, emphasis loses its
+// markers. What the doc holds is what a quote can carry to the UI — so entities
+// are decoded and markup is removed HERE, not patched over at display time.
+
+// Named forms first, then numeric — a feed that double-encodes (&amp;#8217;)
+// decodes all the way down in the one chained pass. &lt;/&gt; can uncover
+// markup that was encoded in the source, so every caller re-strips after.
+const decodeEntities = (s) => String(s)
+  .replace(/&nbsp;/gi, " ")
+  .replace(/&amp;/gi, "&")
+  .replace(/&quot;|&ldquo;|&rdquo;/gi, '"')
+  .replace(/&apos;|&lsquo;|&rsquo;|&#0*39;|&#x0*27;/gi, "'")
+  .replace(/&mdash;/gi, "—")
+  .replace(/&ndash;/gi, "–")
+  .replace(/&hellip;/gi, "…")
+  // Soft hyphens are invisible on the page but poison text-fragment links.
+  .replace(/&shy;|&#0*173;|&#x0*ad;|­/gi, "")
+  .replace(/&lt;/gi, "<")
+  .replace(/&gt;/gi, ">")
+  .replace(/&#(\d{1,7});/g, (m, n) => (+n >= 32 && +n <= 0x10ffff ? String.fromCodePoint(+n) : m))
+  .replace(/&#x([0-9a-f]{1,6});/gi, (m, h) => {
+    const n = parseInt(h, 16);
+    return n >= 32 && n <= 0x10ffff ? String.fromCodePoint(n) : m;
+  });
+
+// Markup that never carries body text: script/style/svg/template subtrees and
+// stray SVG primitives (an icon's <path>, <g>, …). Applied twice on the way to
+// text — once literal, once after entity decoding — so markup that arrived
+// ENCODED (a verified-badge SVG serialized as &lt;path&gt;…) is removed
+// instead of resurfacing as literal text in a quote.
+const dropNonContentMarkup = (s) => s
+  .replace(/<(script|style|noscript|svg|template)\b[\s\S]*?<\/\1\s*>/gi, "")
+  .replace(
+    /<\/?(?:path|g|circle|rect|polygon|polyline|line|ellipse|use|defs|symbol|clippath|lineargradient|radialgradient|stop|mask|marker|filter)\b[^>]*>/gi,
+    "",
+  );
+
+// Final normalisation shared by every extraction path: decode entities, re-drop
+// markup the decode uncovered, collapse spaces but KEEP newlines — snapToSource
+// splits candidate sentences on them.
+const finishText = (s) => dropNonContentMarkup(decodeEntities(s))
+  .replace(/<[^>]+>/g, " ")
+  .replace(/[^\S\n]+/g, " ")
+  .replace(/[^\S\n]*\n[^\S\n]*/g, "\n")
+  .replace(/\n{3,}/g, "\n\n")
+  .trim();
+
+export function htmlToText(html) {
+  let s = dropNonContentMarkup(String(html));
+  // Drop tables wholesale — an infobox flattens into cell-mash that reads as a
+  // "sentence" and can win snapToSource's fuzzy repair, putting mash on the UI.
+  // Innermost-first so nested tables don't orphan a stray </table>.
+  const tableRe = /<table\b[^>]*>(?:(?!<\/?table\b)[\s\S])*?<\/table>/gi;
+  let prev;
+  do { prev = s; s = s.replace(tableRe, ""); } while (s !== prev);
+  return finishText(
+    s.replace(/<\s*br\s*\/?>/gi, "\n")
+      .replace(/<\/(?:p|div|blockquote|section|article|ul|ol|li|h[1-6]|tr|header|footer|figcaption)\s*>/gi, "\n")
+      .replace(/<[^>]+>/g, " "),
+  );
+}
 
 // ── Extraction tiers ────────────────────────────────────────────────────────
 
@@ -69,7 +130,7 @@ async function rawFetch(url) {
       headers: { "User-Agent": "Mozilla/5.0 (compatible; geo-pilot)" },
     });
     if (!res.ok) return { error: `direct fetch HTTP ${res.status}` };
-    return { text: strip(await res.text()) };
+    return { html: await res.text() };
   } catch (e) {
     return { error: `direct fetch failed (${String(e?.message ?? e).slice(0, 60)})` };
   }
@@ -78,15 +139,31 @@ async function rawFetch(url) {
 // Oxylabs Web Unblocker — the same product news-worker uses, on a separate
 // account, so reading heavily here cannot exhaust the news pipeline's quota.
 // The transport lives in lib.mjs because the reddit arm needs it too; here it
-// is only wrapped to strip the returned HTML down to text.
+// only reports failures readably — the HTML it returns is parsed by articleText.
 async function oxylabsFetch(url, env) {
   const res = await unblockerFetch(url, env);
   if (res.error) {
     // Keep the page's own words on an HTTP failure: "429 quota exceeded" is a
     // far more useful line in a run log than a bare status code.
-    return { error: res.body ? `${res.error} — ${strip(res.body).slice(0, 90).trim()}` : res.error };
+    return { error: res.body ? `${res.error} — ${htmlToText(res.body).replace(/\s+/g, " ").slice(0, 90).trim()}` : res.error };
   }
-  return { text: strip(res.body) };
+  return { html: res.body };
+}
+
+/**
+ * HTML → the article's own text. @extractus/article-extractor (the same parser
+ * news-worker publishes through) isolates the article body, so nav, cookie
+ * banners and comment threads never reach the doc — they can't leak into a
+ * displayed quote or eat the 6,000-character read budget. Pages it can't parse
+ * (registers, bot shells, non-articles) fall back to whole-page text.
+ */
+async function articleText(html, url) {
+  try {
+    const article = await extractFromHtml(html, url);
+    const text = article?.content ? htmlToText(article.content) : "";
+    if (text.length >= MIN_DOC_CHARS) return text;
+  } catch { /* not an article — whole-page text below */ }
+  return htmlToText(html);
 }
 
 const MIN_DOC_CHARS = 300;
@@ -126,24 +203,30 @@ export function findCorrection(doc) {
  * won or why all three lost.
  */
 async function extractDoc(candidate, tavilyText, env) {
-  if (tavilyText && tavilyText.length >= MIN_DOC_CHARS) {
-    return { doc: tavilyText, via: "tavily" };
+  // Tavily returns already-extracted text, no HTML for the article parser —
+  // finishText still decodes its entities and drops stray tags. Cleaned BEFORE
+  // the length gate, so junk characters can't carry a thin page over it.
+  const fromTavily = tavilyText ? finishText(tavilyText) : "";
+  if (fromTavily.length >= MIN_DOC_CHARS) {
+    return { doc: fromTavily, via: "tavily" };
   }
 
   const direct = await rawFetch(candidate.url);
-  if (direct.text && direct.text.length >= MIN_DOC_CHARS) {
-    return { doc: direct.text, via: "fetch" };
+  const directText = direct.html ? await articleText(direct.html, candidate.url) : "";
+  if (directText.length >= MIN_DOC_CHARS) {
+    return { doc: directText, via: "fetch" };
   }
 
   const unblocked = await oxylabsFetch(candidate.url, env);
-  if (unblocked.text && unblocked.text.length >= MIN_DOC_CHARS) {
-    return { doc: unblocked.text, via: "oxylabs" };
+  const unblockedText = unblocked.html ? await articleText(unblocked.html, candidate.url) : "";
+  if (unblockedText.length >= MIN_DOC_CHARS) {
+    return { doc: unblockedText, via: "oxylabs" };
   }
 
   // Every tier lost. Report the most informative reason: an infrastructure
   // failure explains more than "the page was short", and a short page explains
   // more than a generic miss.
-  const longest = Math.max(tavilyText?.length ?? 0, direct.text?.length ?? 0, unblocked.text?.length ?? 0);
+  const longest = Math.max(fromTavily.length, directText.length, unblockedText.length);
   if (unblocked.error) return { error: unblocked.error };
   if (longest > 0) return { error: `only ${longest} characters of readable text` };
   return { error: direct.error ?? "no readable text found" };
@@ -343,13 +426,15 @@ export function rawFind(doc, quote) {
  * verbatim: either it was copied from the page, or it IS the page.
  */
 /** Extracted text is often markdown-flavoured; the page a reader lands on is
- *  not. Stripping the syntax moves a recovered sentence closer to the page's
- *  actual characters — which is also what the text-fragment link needs. */
-const unmark = (s) => s
-  .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
-  .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
-  .replace(/\*\*([^*]+)\*\*/g, "$1")
-  .replace(/\s+/g, " ").trim();
+ *  not. Stripping the syntax — plus, via finishText, any tag or entity that
+ *  survived extraction — moves a recovered sentence closer to the page's
+ *  rendered characters, which is also what the text-fragment link needs. */
+const unmark = (s) => finishText(
+  s.replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/<[^>]+>/g, " "),
+).replace(/\s+/g, " ").trim();
 
 export function snapToSource(doc, quote) {
   if (!doc || !quote || quote === "null") return null;
