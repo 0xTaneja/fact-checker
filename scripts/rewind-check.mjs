@@ -33,9 +33,11 @@ const report = await runRewind({
   onProgress: (e) => console.log(`  [${(e.ms / 1000).toFixed(1)}s] ${e.message}`),
 });
 
-const PILL = { accurate: "✓", outdated: "⏲", wrong: "✗", unverifiable: "?" };
+// "!" not "?" for unchecked: a question mark reads as "we looked and could not
+// tell", which is exactly the confusion this verdict exists to end.
+const PILL = { accurate: "✓", outdated: "⏲", wrong: "✗", unverifiable: "?", unchecked: "!" };
 console.log(`\n${report.entity.name} — checked ${report.checked_at}`);
-console.log(`${report.facts.length} facts · ${report.tally.accurate} accurate · ${report.tally.outdated} outdated · ${report.tally.wrong} wrong · ${report.tally.unverifiable} unverifiable`);
+console.log(`${report.facts.length} facts · ${report.tally.accurate} accurate · ${report.tally.outdated} outdated · ${report.tally.wrong} wrong · ${report.tally.unverifiable} unverifiable${report.tally.unchecked ? ` · ${report.tally.unchecked} could not be checked` : ""}`);
 const qi = report.quote_integrity;
 if (qi) {
   console.log(`quotes: ${qi.shown} shown, all verbatim${qi.repaired ? ` · ${qi.repaired} snapped to the page's own sentence` : ""}${qi.dropped ? ` · ${qi.dropped} dropped (not in source)` : ""}`);

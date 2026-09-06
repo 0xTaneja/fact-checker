@@ -238,17 +238,173 @@ export async function searchEntities({ query = "", first = 8, offset = 0, typeId
 }
 
 /**
+ * The entities most overdue a check, oldest-touched first.
+ *
+ * This is the sweep's worklist, and it is a Geo query rather than a local one
+ * on purpose: `updatedAt` already records when a record last changed, which is
+ * exactly the staleness the rewind lane exists to catch. Nothing has to be
+ * remembered on our side for the first pass.
+ *
+ * Two things about the field that are easy to get wrong. `updatedAt` is a
+ * string of **epoch seconds**, not a date — a cutoff of "2026-06-01" silently
+ * string-compares and matches everything. And it is filtered with a StringFilter,
+ * which is safe only because epoch seconds are fixed-width for the next
+ * two centuries, so lexicographic order is chronological order.
+ *
+ * `spaceId` is required, not optional. Sorting all of Geo by oldest-updated
+ * returns test accounts — "Nik test 447", "wow2" — because abandoned scratch
+ * entities are by definition the least recently touched. A sweep must aim at
+ * spaces someone actually curates.
+ */
+export async function staleEntities({ spaceId, typeId = null, before = null, first = 20, offset = 0 } = {}) {
+  if (!isId(spaceId)) throw new Error(`staleEntities needs a space id, got: ${spaceId}`);
+  const scope = isId(typeId) ? `typeId: "${typeId}", ` : "";
+  const filter = { spaceIds: { anyEqualTo: spaceId } };
+  if (before) {
+    const seconds = before instanceof Date ? Math.floor(before.getTime() / 1000) : Number(before);
+    if (Number.isFinite(seconds)) filter.updatedAt = { lessThan: String(Math.floor(seconds)) };
+  }
+  const data = await gql(
+    `query Stale($filter: EntityFilter, $first: Int!, $offset: Int!) {
+      entities(${scope}filter: $filter, orderBy: UPDATED_AT_ASC, first: $first, offset: $offset) {
+        id name description updatedAt spacesIn { id type }
+      }
+    }`,
+    { filter, first, offset },
+  );
+  return (data.entities ?? []).map((e) => ({
+    id: e.id,
+    name: e.name ?? null,
+    description: e.description ?? null,
+    /** Epoch seconds as a number, so callers never re-learn the unit. */
+    updatedAt: Number(e.updatedAt) || null,
+    spaces: (e.spacesIn ?? []).map((s) => ({ id: s.id, type: s.type })).filter((s) => s.id),
+  }));
+}
+
+/**
+ * A random sample of entities from a space.
+ *
+ * The alternative — oldest-updated first — sounds like the right way to find
+ * rot and is not. The least-recently-touched rows of a real space are its
+ * abandoned scratch records: on Industries that lane returned "Walaa04",
+ * "Vii Dohtem", "Nik test 447", accounts typed as Person with nothing anyone
+ * has ever published about them. A random offset over the same space returns
+ * Tadashi Yanai, Travis Boersma, Stilson Hutchins — people the press writes
+ * about, which is the only kind of subject this check can say anything about.
+ *
+ * Implemented as one count plus one single-row read per pick, because the API
+ * has no random ordering. That is `count + 1` cheap queries, which at the
+ * budgets a sweep actually uses is nothing.
+ *
+ * `withDescription` defaults true: a proposal can only be built from a
+ * description today, so sampling an entity without one spends a slot to
+ * discover there was never anything to proposeated.
+ */
+/** Geo refuses an offset above this, so a pool larger than it cannot be sampled
+ *  uniformly in one query — hence the pick-a-space-first strategy below. */
+const MAX_OFFSET = 1000;
+
+/**
+ * Every DAO space a given space is a member of.
+ *
+ * Membership is the permission that matters: it is what lets us file a proposal,
+ * so it is also the right definition of "everywhere this agent may work". Being
+ * an editor is a different thing — that is the right to *vote*, which we neither
+ * have nor want.
+ */
+export async function memberDaoSpaces(authorSpaceId) {
+  if (!isId(authorSpaceId)) throw new Error(`memberDaoSpaces needs a space id, got: ${authorSpaceId}`);
+  const data = await gql(
+    `query Mine($filter: MemberFilter) {
+      members(filter: $filter, first: 100) {
+        spaceId
+        space { id type page { name } }
+      }
+    }`,
+    { filter: { memberSpaceId: { is: authorSpaceId } } },
+  );
+  return (data?.members ?? [])
+    .filter((m) => m.space?.type === "DAO" && m.spaceId)
+    .map((m) => ({ id: m.spaceId, name: m.space?.page?.name ?? null }));
+}
+
+export async function randomEntities({ spaceId, spaceIds, typeId = null, count = 2, withDescription = true } = {}) {
+  const pool = (spaceIds ?? (spaceId ? [spaceId] : [])).filter((id) => isId(id));
+  if (!pool.length) throw new Error("randomEntities needs at least one space id");
+  const scope = isId(typeId) ? `typeId: "${typeId}", ` : "";
+
+  const filterFor = (id) => {
+    const f = { spaceIds: { anyEqualTo: id } };
+    if (withDescription) f.description = { isNull: false };
+    return f;
+  };
+
+  // A space is chosen first, then an offset inside it. The obvious approach —
+  // one `overlaps` filter across every space and a random offset over the whole
+  // population — cannot work: that pool is 8,400+ people and Geo rejects any
+  // offset above 1,000, so 88% of them would be unreachable. Sampling per space
+  // keeps every space in play and every offset legal.
+  const counts = new Map();
+  const countOf = async (id) => {
+    if (!counts.has(id)) {
+      const c = await gql(
+        `query Count($filter: EntityFilter) { entitiesConnection(${scope}filter: $filter) { totalCount } }`,
+        { filter: filterFor(id) },
+      );
+      counts.set(id, c?.entitiesConnection?.totalCount ?? 0);
+    }
+    return counts.get(id);
+  };
+
+  const picked = new Map();
+  // Bounded, because a small space plus an unlucky streak of repeats should not
+  // spin forever — a short sweep is better than a stuck one.
+  for (let attempt = 0; picked.size < count && attempt < count * 6; attempt++) {
+    const id = pool[Math.floor(Math.random() * pool.length)];
+    const total = await countOf(id);
+    if (!total) continue;
+    const offset = Math.floor(Math.random() * Math.min(total, MAX_OFFSET));
+    const d = await gql(
+      `query One($filter: EntityFilter, $offset: Int!) {
+        entities(${scope}filter: $filter, orderBy: NATURAL, first: 1, offset: $offset) {
+          id name description updatedAt spacesIn { id type }
+        }
+      }`,
+      { filter: filterFor(id), offset },
+    );
+    const e = (d?.entities ?? [])[0];
+    if (e?.id && !picked.has(e.id)) {
+      picked.set(e.id, {
+        id: e.id,
+        name: e.name ?? null,
+        description: e.description ?? null,
+        updatedAt: Number(e.updatedAt) || null,
+        spaces: (e.spacesIn ?? []).map((s) => ({ id: s.id, type: s.type })).filter((s) => s.id),
+      });
+    }
+  }
+  return [...picked.values()];
+}
+
+/**
  * One entity in full: description, typed values, and relations — everything
  * rewind decomposes into checkable facts.
  */
 export async function fetchEntity(id) {
   if (!isId(id)) throw new Error(`not a Geo entity id: ${id}`);
+  // The ids and data types are selected because an edit cannot be built
+  // without them: `Ops.entities.update` needs a property id and the right
+  // typed field, and `Ops.relations.update` needs the relation's own id. They
+  // used to be fetched and then dropped by the flattening below, which is a
+  // cheap mistake to make and an expensive one to debug.
   const data = await gql(
     `{ entity(id: "${id}") {
       id name description spaceIds
+      spacesIn { id type }
       types { id name }
-      values(first: 100) { nodes { property { id name } text date boolean decimal integer float } }
-      relations(first: 100) { nodes { type { id name } toEntity { id name } } }
+      values(first: 100) { nodes { propertyId property { id name dataTypeName } text date datetime boolean decimal integer float } }
+      relations(first: 100) { nodes { id typeId type { id name } toEntity { id name } } }
     } }`,
   );
   const e = data.entity;
@@ -258,13 +414,35 @@ export async function fetchEntity(id) {
     name: e.name,
     description: e.description ?? null,
     spaceIds: e.spaceIds ?? [],
+    /** Spaces this entity lives in, with their governance type. A DAO space
+     *  votes on proposals; a PERSONAL space applies edits directly, which is
+     *  why nothing unattended may write to one. */
+    spaces: (e.spacesIn ?? []).map((s) => ({ id: s.id, type: s.type })).filter((s) => s.id),
     types: (e.types ?? []).map((t) => t.name).filter(Boolean),
+    /** Type ids, kept beside the names because a safety check must compare ids —
+     *  "Person" is a label anyone can reuse, the id is the type. */
+    typeIds: (e.types ?? []).map((t) => t.id).filter(Boolean),
     values: (e.values?.nodes ?? []).map((v) => ({
       property: v.property?.name ?? null,
-      value: v.text ?? v.date ?? v.boolean ?? v.decimal ?? v.integer ?? v.float ?? null,
+      propertyId: v.propertyId ?? v.property?.id ?? null,
+      /** Geo's own name for the type — "Text", "Number", "Time"… Which of the
+       *  typed columns below carries the value, and which one an edit must set. */
+      dataType: v.property?.dataTypeName ?? null,
+      // Kept as one field for every existing reader, and alongside the typed
+      // columns rather than instead of them: coalescing loses which type it
+      // was, and an op has to say.
+      value: v.text ?? v.date ?? v.datetime ?? v.boolean ?? v.decimal ?? v.integer ?? v.float ?? null,
+      typed: {
+        text: v.text ?? null, date: v.date ?? null, datetime: v.datetime ?? null,
+        boolean: v.boolean ?? null, decimal: v.decimal ?? null,
+        integer: v.integer ?? null, float: v.float ?? null,
+      },
     })).filter((v) => v.property && v.value !== null),
     relations: (e.relations?.nodes ?? []).map((r) => ({
+      /** The relation's own id — what `Ops.relations.update` addresses. */
+      id: r.id ?? null,
       type: r.type?.name ?? null,
+      typeId: r.typeId ?? r.type?.id ?? null,
       to: r.toEntity?.name ?? null,
       toId: r.toEntity?.id ?? null,
     })).filter((r) => r.type && r.to),

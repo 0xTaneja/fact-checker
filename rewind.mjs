@@ -23,8 +23,78 @@ import { snapToSource } from "./pipeline.mjs";
  *  posted, which is not an entity property that can go stale. */
 const STRUCTURAL = /^(types?|cover|avatar|blocks?|tabs?|data sources?|templates?|placeholder|foreign types|related (spaces|entities)|broader.*|sub ?topics?|tags?|sources?|source spaces?|tweeted|posts?|tweets?|posted|retweeted|quoted.*|repl(y|ied).*|community notes?|polls?)$/i;
 
+/** What the judge is allowed to return. `unchecked` is deliberately absent: it
+ *  is not a judgement, it is the absence of one, and only this file sets it. */
 const VERDICTS = ["accurate", "outdated", "wrong", "unverifiable"];
 const STANCES = ["confirms", "contradicts", "supersedes", "context"];
+
+/**
+ * Did a search lane fail, as opposed to finding nothing?
+ *
+ * `tavilySearch` reports both without throwing: `null` when the key is missing,
+ * `[{ error }]` when the API answered non-OK. Both used to be filtered out
+ * alongside genuine misses, so a rate limit reached the reader as "No sources
+ * found." — we never asked, and the report said we looked. Those are different
+ * claims and a fact-checker must not confuse them.
+ */
+const laneFailure = (hits) => {
+  if (hits === null) return "no TAVILY_API_KEY";
+  return hits.find((h) => h?.error)?.error ?? null;
+};
+
+// ── Gemini keys, round-robined ──────────────────────────────────────────────
+
+/**
+ * One entity costs ~13 model calls — one decompose plus one judge per fact —
+ * and a free-tier key allows 5 a minute, so a single key spends most of a run
+ * rate-limited. Every extra key multiplies that budget: put them in
+ * GEMINI_API_KEY_2, _3, … and each call takes the next one in turn.
+ *
+ * This lives here rather than inside `geminiJson` because that function is
+ * shared with the claims lane. It already takes `env` per call, so handing it a
+ * different key each time changes nothing for anybody else.
+ */
+function geminiKeys(env) {
+  // Matches GEMINI_API_KEY, GEMINI_API_KEY2 and GEMINI_API_KEY_2 alike. The
+  // underscore is optional on purpose: both spellings are the obvious thing to
+  // type, and four keys silently sitting unused because of one character is a
+  // bad way to find out which one this file expected.
+  const seen = new Set();
+  return Object.keys(env)
+    .filter((k) => /^GEMINI_API_KEY_?\d*$/.test(k))
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+    .map((k) => String(env[k] ?? "").trim())
+    .filter((v) => v && !seen.has(v) && seen.add(v));
+}
+
+let keyTurn = 0;
+
+/**
+ * One model call, rotating keys and stepping to the next key on a rate limit.
+ *
+ * Rotating beats waiting: Gemini's 429 asks for a ~14s pause, while a sibling
+ * key is usable immediately. `geminiJson` retries once after 1.5s, which can
+ * never clear that window — and it is shared code, so the fix belongs here.
+ */
+export async function askGemini(prompt, env, opts) {
+  const keys = geminiKeys(env);
+  if (!keys.length) return { error: "no GEMINI_API_KEY" };
+  let reply;
+  // Try every key before giving up. The cap used to be 3, which quietly wasted
+  // the 4th and 5th keys exactly when the rate limit made them worth having.
+  for (let attempt = 0; attempt < keys.length; attempt++) {
+    const key = keys[keyTurn++ % keys.length];
+    // retries: 0 makes one call here mean exactly one HTTP request. It matters
+    // for the durable lane: Hatchet meters this against a declared per-minute
+    // budget, and geminiJson's own retry would spend requests the meter never
+    // saw — the budget would read 5 while the API saw 10. Retrying is the
+    // orchestrator's job, and its backoff is long enough to clear a 429;
+    // geminiJson's 1.5s is not.
+    reply = await geminiJson(prompt, { ...env, GEMINI_API_KEY: key }, { ...opts, retries: 0 });
+    if (!reply?.error || !/\b429\b/.test(String(reply.error))) return reply;
+  }
+  return reply;
+}
 
 const MAX_RELATION_FACTS = 8;
 const MAX_DESCRIPTION_FACTS = 4;
@@ -48,7 +118,7 @@ description is out of date, state its version: the check happens later.
 Reply with JSON only:
 {"facts": [{"statement": "...", "aspect": "one or two words, e.g. role, employer"}]}`;
 
-async function decompose(entity, env, today, maxDescriptionFacts = MAX_DESCRIPTION_FACTS) {
+export async function decompose(entity, env, today, maxDescriptionFacts = MAX_DESCRIPTION_FACTS) {
   const facts = [];
   for (const r of entity.relations) {
     if (STRUCTURAL.test(r.type)) continue;
@@ -60,7 +130,13 @@ async function decompose(entity, env, today, maxDescriptionFacts = MAX_DESCRIPTI
     });
   }
   if (entity.description && entity.description.trim().length >= 40) {
-    const reply = await geminiJson(decomposePrompt(entity, today), env);
+    const reply = await askGemini(decomposePrompt(entity, today), env);
+    // Same rule as the checks themselves: a failed call is not an empty result.
+    // Swallowing it here silently shrinks the fact list — a rate limit turned a
+    // six-fact Buffett into a two-fact one, and the report still read as a
+    // complete run. The description is most of what a person's record asserts,
+    // so losing it quietly is worse than failing loudly.
+    if (reply?.error) throw new Error(`decompose failed: ${reply.error}`);
     for (const f of (reply?.facts ?? []).slice(0, maxDescriptionFacts)) {
       if (f?.statement) {
         facts.push({ property: `description (${f.aspect ?? "fact"})`, stored: f.statement, statement: f.statement });
@@ -73,7 +149,7 @@ async function decompose(entity, env, today, maxDescriptionFacts = MAX_DESCRIPTI
 /** Who a pasted blob is about — pasted text arrives with no entity attached,
  *  and every search query and judge prompt needs the subject's name. */
 async function subjectOf(text, env, today) {
-  const reply = await geminiJson(`Today is ${today}. This text describes one main
+  const reply = await askGemini(`Today is ${today}. This text describes one main
 subject — a person, organisation, project or product:
 
 """${text.slice(0, 4000)}"""
@@ -124,7 +200,16 @@ Reply with JSON only:
  "proposed_fix": null,
  "sources": [{"n": 0, "stance": "confirms|contradicts|supersedes|context", "quote": null}]}`;
 
-async function checkFact(entity, fact, env, today) {
+/**
+ * One stored fact, checked. Pure in `(entity, fact, env, today)` — no shared
+ * state with its siblings — which is what lets the durable lane run each fact
+ * as its own retryable task.
+ *
+ * Throws when the check could not run. The caller decides what that means:
+ * `runRewind` records the fact `unchecked` and continues, a Hatchet task lets
+ * the throw through so the step is retried.
+ */
+export async function checkFact(entity, fact, env, today) {
   const isDesc = fact.property.startsWith("description");
   // Searching the stored statement alone is confirmation-biased: the pages
   // that rank for "chairman and CEO of Berkshire Hathaway" are the ones that
@@ -140,6 +225,13 @@ async function checkFact(entity, fact, env, today) {
     tavilySearch(confirmQ, env, { include_raw_content: true, max_results: SOURCES_PER_FACT + 2 }),
     tavilySearch(probeQ, env, { include_raw_content: true, max_results: SOURCES_PER_FACT, topic: "news" }),
   ]);
+  // Either lane failing is fatal to this fact, not merely lossy. Losing the
+  // probe lane silently restores the confirmation bias the two-lane search was
+  // built to remove — the state in which the same entity flipped between
+  // accurate and outdated across runs. Throwing hands the retry to the caller:
+  // Hatchet retries the task, runRewind records the fact as unchecked.
+  const failure = laneFailure(confirm) ?? laneFailure(probe);
+  if (failure) throw new Error(`search failed: ${failure}`);
   const seen = new Set();
   const pool = [...(confirm ?? []), ...(probe ?? [])]
     .filter((h) => h.url && !h.error && !seen.has(h.url) && seen.add(h.url));
@@ -151,13 +243,12 @@ async function checkFact(entity, fact, env, today) {
     return { ...fact, verdict: "unverifiable", confidence: null, rationale: "No sources found.", proposed_fix: null, sources: [] };
   }
 
-  const reply = await geminiJson(judgePrompt(entity, fact, sources, today), env, { maxOutputTokens: 2048 });
+  const reply = await askGemini(judgePrompt(entity, fact, sources, today), env, { maxOutputTokens: 2048 });
+  // Same rule as the search lanes: a judge that errored or answered with a
+  // verdict outside the vocabulary did not judge this fact. Recording that as
+  // "unverifiable" would claim we weighed the evidence and could not decide.
   if (reply?.error || !VERDICTS.includes(reply?.verdict)) {
-    return {
-      ...fact, verdict: "unverifiable", confidence: null,
-      rationale: `Judge failed (${reply?.error ?? "bad verdict"}).`, proposed_fix: null,
-      sources: sources.map((s) => ({ url: s.url, title: s.title, date: s.date ?? null, stance: "context", quote: null, outlet: rateOutlet(s.url) })),
-    };
+    throw new Error(`judge failed: ${reply?.error ?? `bad verdict ${JSON.stringify(reply?.verdict)}`}`);
   }
 
   const stanceOf = new Map((reply.sources ?? [])
@@ -231,17 +322,30 @@ export async function runRewind({ entityId, text, env, onProgress }) {
 
   // A small pool: each fact is one search and one judge call, and Tavily's
   // rate limit is the binding constraint, not our patience.
+  //
+  // `checkFact` throws when it could not run — a dead search lane, a failed
+  // judge. This lane has nowhere to retry, so it records the fact as
+  // `unchecked` and carries on: one unreachable fact must not cost the other
+  // eleven. The durable lane does the opposite and lets the throw reach
+  // Hatchet, which retries it.
   const results = new Array(facts.length);
   let next = 0, done = 0;
   await Promise.all(Array.from({ length: Math.min(4, facts.length) }, async () => {
     while (next < facts.length) {
       const i = next++;
-      results[i] = await checkFact(entity, facts[i], env, today);
+      results[i] = await checkFact(entity, facts[i], env, today).catch((e) => ({
+        ...facts[i],
+        verdict: "unchecked",
+        confidence: null,
+        rationale: `Could not check: ${String(e?.message ?? e).slice(0, 140)}`,
+        proposed_fix: null,
+        sources: [],
+      }));
       say("check", `${++done}/${facts.length}: ${results[i].property} → ${results[i].verdict}`);
     }
   }));
 
-  const tally = { accurate: 0, outdated: 0, wrong: 0, unverifiable: 0 };
+  const tally = { accurate: 0, outdated: 0, wrong: 0, unverifiable: 0, unchecked: 0 };
   for (const r of results) tally[r.verdict]++;
 
   // Same shape as the claims report: shown quotes are verbatim by

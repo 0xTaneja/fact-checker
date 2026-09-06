@@ -17,15 +17,20 @@
     "refresh-euvsdisinfo": "node scripts/refresh-euvsdisinfo.mjs",
     "refresh-accepted-sources": "node scripts/refresh-accepted-sources.mjs",
     "seed-trackrecord": "node scripts/seed-trackrecord.mjs",
-    "rewind": "node scripts/rewind-check.mjs"
+    "rewind": "node scripts/rewind-check.mjs",
+    "worker": "node hatchet/worker.mjs"
   },
   "dependencies": {
+    "@geoprotocol/geo-sdk": "^0.20.3",
+    "@hatchet-dev/typescript-sdk": "^1.31.1",
     "@extractus/article-extractor": "^9.0.1",
     "neo4j-driver": "^6.2.0",
     "next": "^16.3.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "undici": "^7.16.0"
+    "undici": "^7.16.0",
+    "viem": "^2.56.3",
+    "zod": "^4.5.4"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
