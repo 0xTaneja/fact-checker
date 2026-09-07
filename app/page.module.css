@@ -14,6 +14,7 @@
 
 .masthead {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: 10px;
   margin-bottom: 10px;
@@ -35,6 +36,20 @@
   background: var(--accent-soft);
   padding: 2px 7px;
   border-radius: 20px;
+}
+
+/* Live proof the tool is plugged into its own database: label counts from the
+   Neo4j track-record graph. Neutral, not accent — it's plumbing, not status. */
+.graphChip {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--neutral-soft);
+  padding: 2px 7px;
+  border-radius: 20px;
+  white-space: nowrap;
 }
 
 .tagline {
@@ -463,6 +478,31 @@
   font-size: 12.5px;
   color: var(--faint);
   line-height: 1.5;
+}
+
+/* Our own graph's history rows. The verdict word takes its colour from the
+   verdict classes, so it sets none of its own. */
+.graphVerdictWord {
+  flex: none;
+  font-size: 11px;
+  font-weight: 640;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.graphDate {
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.graphTallyRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-weight: 560;
+  font-size: 13px;
 }
 
 /* Sources ────────────────────────────────────────────────────────────────── */

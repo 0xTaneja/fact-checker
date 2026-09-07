@@ -128,6 +128,12 @@ const domainOf = (site) => {
   return host.includes(".") ? registrable(host) : null;
 };
 
+/** The Claim node key: writes and reads must hash identically or a claim can
+ *  never find its own history. */
+export const claimKeyOf = (text) => crypto.createHash("sha256")
+  .update(String(text ?? "").toLowerCase().replace(/\s+/g, " ").trim())
+  .digest("hex");
+
 // ── The outbox ──────────────────────────────────────────────────────────────
 
 function outboxWrite(id, steps) {
@@ -152,11 +158,14 @@ export async function flushOutbox(env) {
   const session = driver.session();
   try {
     for (const f of files) {
-      const { steps } = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+      // turbopackIgnore: outbox files are runtime retry artifacts — tracing
+      // them statically would drag the whole project into the server bundle.
+      const file = path.join(/*turbopackIgnore: true*/ dir, f);
+      const { steps } = JSON.parse(fs.readFileSync(/*turbopackIgnore: true*/ file, "utf8"));
       await session.executeWrite(async (tx) => {
         for (const s of steps) await tx.run(s.cypher, s.params);
       });
-      fs.unlinkSync(path.join(dir, f));
+      fs.unlinkSync(/*turbopackIgnore: true*/ file);
       applied++;
     }
   } catch (e) {
@@ -172,9 +181,7 @@ export async function flushOutbox(env) {
 
 /** Build the write steps for one finished report — pure, no I/O, testable. */
 export function reportSteps(report, checkId, date) {
-  const claimKey = crypto.createHash("sha256")
-    .update(report.claim.toLowerCase().replace(/\s+/g, " ").trim())
-    .digest("hex");
+  const claimKey = claimKeyOf(report.claim);
 
   const steps = [{
     cypher: `
@@ -346,5 +353,121 @@ export async function writeReport(report, env) {
   } catch (e) {
     console.warn(`graph: write failed: ${String(e.message ?? e).slice(0, 140)}`);
     return { error: String(e.message ?? e).slice(0, 140) };
+  }
+}
+
+// ── The read side ───────────────────────────────────────────────────────────
+//
+// What the UI shows back out of the graph: has this exact claim been through
+// the checker before, what does the graph hold on this speaker (our own
+// verdicts plus the seeded professional rulings), and how an entity's rewinds
+// have gone over time.
+
+/** Keys a speaker might be filed under: the full slug, plus the base slug the
+ *  seeder's middle-initial merge may have folded it into ("donald-j-trump"
+ *  also looks at "donald-trump"). The Alias lane covers raw spellings. */
+function speakerKeyCandidates(name) {
+  const key = speakerKey(name);
+  if (!key) return [];
+  const t = tokensOf(name);
+  const base = t.filter((x) => x.length > 1);
+  return base.length >= 2 && base.length < t.length ? [key, `name:${base.join("-")}`] : [key];
+}
+
+/** Every Speaker node a name could refer to — by key variant or seeded alias.
+ *  A union, because a missed merge leaves the record split across nodes and
+ *  the display should still add it back up. */
+const SPEAKER_MATCH = `
+  CALL {
+    MATCH (s:Speaker) WHERE s.key IN $keys RETURN s
+    UNION
+    MATCH (:Alias {name: $name})-[:OF]->(s:Speaker) RETURN s
+  }
+  WITH DISTINCT s`;
+
+const tallied = (result, key) => Object.fromEntries(
+  result.records.map((r) => [r.get(key) ?? "other", r.get("n")]),
+);
+
+/**
+ * One round trip per section, nothing thrown at the caller: a down database
+ * reads as `connected: false` and the UI simply has no history to show.
+ * `withStats: false` lets the API route serve label counts from its cache
+ * instead of re-counting on every call.
+ */
+export async function readTrackRecord({ claimText, speakerName, entityId, withStats = true }, env) {
+  const driver = graphDriver(env);
+  if (!driver) return { connected: false };
+  const session = driver.session({ defaultAccessMode: neo4j.session.READ });
+  try {
+    const out = { connected: true };
+
+    if (withStats) {
+      // Per-label counts answer from the count store — no scan at any size.
+      const r = await session.run(`
+        MATCH (n:Ruling) RETURN 'rulings' AS k, count(n) AS n
+        UNION ALL MATCH (n:Check) RETURN 'checks' AS k, count(n) AS n
+        UNION ALL MATCH (n:Rewind) RETURN 'rewinds' AS k, count(n) AS n
+        UNION ALL MATCH (n:Claim) RETURN 'claims' AS k, count(n) AS n
+        UNION ALL MATCH (n:Speaker) RETURN 'speakers' AS k, count(n) AS n
+        UNION ALL MATCH (n:Outlet) RETURN 'outlets' AS k, count(n) AS n`);
+      // A union branch counting a label no node has ever carried returns no
+      // row at all (planner quirk), so every key gets a zero to fall back on.
+      out.stats = {
+        rulings: 0, checks: 0, rewinds: 0, claims: 0, speakers: 0, outlets: 0,
+        ...Object.fromEntries(r.records.map((rec) => [rec.get("k"), rec.get("n")])),
+      };
+    }
+
+    if (claimText) {
+      const r = await session.run(`
+        MATCH (:Claim {key: $key})<-[:ABOUT]-(k:Check)
+        RETURN k.verdict AS verdict, k.date AS date
+        ORDER BY k.date DESC LIMIT 12`,
+        { key: claimKeyOf(claimText) });
+      out.claim = {
+        checks: r.records.map((rec) => ({ verdict: rec.get("verdict"), date: rec.get("date") })),
+      };
+    }
+
+    if (speakerName) {
+      const params = { keys: speakerKeyCandidates(speakerName), name: String(speakerName).trim() };
+      const ours = await session.run(`${SPEAKER_MATCH}
+        MATCH (s)<-[:ATTRIBUTED_TO]-(:Claim)<-[:ABOUT]-(k:Check)
+        WITH DISTINCT k
+        RETURN coalesce(k.verdict, 'unverifiable') AS verdict, count(*) AS n`, params);
+      const rulings = await session.run(`${SPEAKER_MATCH}
+        MATCH (s)<-[:CLAIM_BY]-(r:Ruling)
+        WITH DISTINCT r
+        RETURN coalesce(r.bucket, 'other') AS bucket, count(*) AS n`, params);
+      out.speaker = {
+        name: params.name,
+        ourVerdicts: tallied(ours, "verdict"),
+        rulings: tallied(rulings, "bucket"),
+      };
+    }
+
+    if (entityId) {
+      const r = await session.run(`
+        MATCH (:Entity {key: $entityId})<-[:ABOUT]-(w:Rewind)
+        RETURN w.date AS date, w.accurate AS accurate, w.outdated AS outdated,
+               w.wrong AS wrong, w.unverifiable AS unverifiable
+        ORDER BY w.date DESC LIMIT 12`, { entityId });
+      out.entity = {
+        rewinds: r.records.map((rec) => ({
+          date: rec.get("date"),
+          accurate: rec.get("accurate") ?? 0, outdated: rec.get("outdated") ?? 0,
+          wrong: rec.get("wrong") ?? 0, unverifiable: rec.get("unverifiable") ?? 0,
+        })),
+      };
+    }
+
+    return out;
+  } catch (e) {
+    console.warn(`graph: read failed: ${String(e.message ?? e).slice(0, 140)}`);
+    return { connected: false };
+  } finally {
+    await session.close();
+    await driver.close();
   }
 }

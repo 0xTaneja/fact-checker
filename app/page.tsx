@@ -12,6 +12,8 @@ import {
 // each claim rather than making the client own a second copy of the map.
 import type { GeoClaim, GeoEntityHit } from "../geo-claims.mjs";
 import type { RewindFact, RewindReport } from "../rewind.mjs";
+// Type only, same reason: the module itself dials Neo4j.
+import type { TrackRecord } from "../graph.mjs";
 import styles from "./page.module.css";
 
 /**
@@ -72,6 +74,47 @@ function hostOf(url: string): string {
   try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return url; }
 }
 
+/* The track-record graph ─────────────────────────────────────────────────── */
+
+const COMPACT = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
+
+/** "2 supported · 1 mixed" from a verdict-count map, in a stable order. */
+const mixOf = (counts: Record<string, number>, order: string[]) =>
+  order.filter((k) => counts[k] > 0).map((k) => `${COMPACT.format(counts[k])} ${k}`).join(" · ");
+
+const sumOf = (counts: Record<string, number>) =>
+  Object.values(counts).reduce((a, b) => a + b, 0);
+
+/**
+ * What the Neo4j graph holds about the given query string ("" = just the
+ * connection and label counts). Null while loading and null when the graph is
+ * unreachable — either way the caller renders nothing, because a history
+ * panel that says "could not load" would read as a missing record.
+ */
+function useTrackRecord(query: string | null): TrackRecord | null {
+  const [record, setRecord] = useState<TrackRecord | null>(null);
+  useEffect(() => {
+    if (query === null) return;
+    let cancelled = false;
+    fetch(`/api/graph${query ? `?${query}` : ""}`)
+      .then((r) => r.json())
+      .then((d: TrackRecord) => { if (!cancelled && d.connected) setRecord(d); })
+      .catch(() => { /* no graph, no panel */ });
+    return () => { cancelled = true; };
+  }, [query]);
+  return record;
+}
+
+/** The non-zero rewind buckets as [label, count, colour class] tuples, shared
+ *  by the fresh report's tally and the history panel's rows. */
+const rewindBuckets = (t: { accurate: number; outdated: number; wrong: number; unverifiable: number }) =>
+  ([
+    ["accurate", t.accurate, styles.supported],
+    ["outdated", t.outdated, styles.mixed],
+    ["wrong", t.wrong, styles.opposed],
+    ["unverifiable", t.unverifiable, styles.unverifiable],
+  ] as const).filter(([, n]) => n > 0);
+
 export default function Page() {
   const [claim, setClaim] = useState("");
   const [date, setDate] = useState("");
@@ -95,6 +138,10 @@ export default function Page() {
   const [error, setError] = useState<string | null>(null);
 
   const logRef = useRef<HTMLPreElement>(null);
+
+  /** Masthead proof that the tool is plugged into its own database: label
+   *  counts straight from the Neo4j track-record graph. */
+  const graph = useTrackRecord("");
 
   useEffect(() => {
     setPassword(localStorage.getItem(PASSWORD_KEY) ?? "");
@@ -190,6 +237,15 @@ export default function Page() {
       <div className={styles.masthead}>
         <h1 className={styles.title}>Geo claim fact-checker</h1>
         <span className={styles.badge}>beta</span>
+        {graph?.stats && (
+          <span
+            className={styles.graphChip}
+            title="Connected to our Neo4j track-record graph — every check and rewind this tool runs is written there"
+          >
+            Neo4j · {COMPACT.format(graph.stats.rulings)} rulings
+            · {COMPACT.format(graph.stats.checks + graph.stats.rewinds)} runs
+          </span>
+        )}
       </div>
       <p className={styles.tagline}>
         {mode === "claim"
@@ -328,15 +384,9 @@ const REWIND_STANCE_CLASS: Record<string, string> = {
 };
 
 function RewindView({ report }: { report: RewindReport }) {
-  const t = report.tally;
   // Zero-count buckets are noise ("0 wrong" says nothing) — the tally shows
   // only what was actually found, colour-keyed like the verdict pills.
-  const buckets = ([
-    ["accurate", t.accurate, styles.supported],
-    ["outdated", t.outdated, styles.mixed],
-    ["wrong", t.wrong, styles.opposed],
-    ["unverifiable", t.unverifiable, styles.unverifiable],
-  ] as const).filter(([, n]) => n > 0);
+  const buckets = rewindBuckets(report.tally);
 
   return (
     <div className={styles.result}>
@@ -357,7 +407,39 @@ function RewindView({ report }: { report: RewindReport }) {
           {report.note ? ` ${report.note}` : ""}
         </div>
       </div>
+      <RewindHistory entityId={report.entity.id} />
       {report.facts.map((f, i) => <RewindFactCard key={i} fact={f} />)}
+    </div>
+  );
+}
+
+/** How this entity's rewinds have gone over time, out of the Neo4j graph —
+ *  the run that just finished is already the top row. Pasted-text rewinds
+ *  have no entity and no graph record, so the panel simply isn't there. */
+function RewindHistory({ entityId }: { entityId: string | null }) {
+  const record = useTrackRecord(entityId ? `entity=${entityId}` : null);
+  const rewinds = record?.entity?.rewinds ?? [];
+  if (rewinds.length === 0) return null;
+
+  return (
+    <div className={styles.priorChecks}>
+      <div className={styles.priorHead}>Rewind history · Neo4j graph</div>
+      {rewinds.slice(0, 6).map((w, i) => (
+        <div key={i} className={styles.priorRow}>
+          <span className={styles.graphDate}>
+            {w.date?.slice(0, 10)}{i === 0 ? " — this run" : ""}
+          </span>
+          <span className={styles.graphTallyRow}>
+            {rewindBuckets(w).map(([label, n, cls]) => (
+              <span key={label} className={cls}>{n} {label}</span>
+            ))}
+          </span>
+        </div>
+      ))}
+      <p className={styles.speakerNote}>
+        Every rewind this tool runs is written to our Neo4j track-record graph —
+        this is the entity&rsquo;s record so far.
+      </p>
     </div>
   );
 }
@@ -840,6 +922,8 @@ function ReportView({ report }: { report: Report }) {
         </div>
       )}
 
+      <GraphRecordPanel report={report} />
+
       {verdict === "opposed" ? [opposing, supporting] : [supporting, opposing]}
 
       {notAccepted.length > 0 && (
@@ -887,6 +971,80 @@ function ReportView({ report }: { report: Report }) {
         </section>
       )}
     </section>
+  );
+}
+
+/**
+ * What our own database has seen before, as opposed to what the professionals
+ * published: prior runs of this exact claim (the one just finished is already
+ * the top row — it lands in the graph before the report ships), plus the
+ * graph's whole record on the speaker. This is the Neo4j lane made visible.
+ */
+function GraphRecordPanel({ report }: { report: Report }) {
+  const query = new URLSearchParams({ claim: report.claim });
+  if (report.speaker?.name) query.set("speaker", report.speaker.name);
+  const record = useTrackRecord(query.toString());
+  if (!record) return null;
+
+  const checks = record.claim?.checks ?? [];
+  const ourVerdicts = record.speaker?.ourVerdicts ?? {};
+  const rulings = record.speaker?.rulings ?? {};
+  const ourTotal = sumOf(ourVerdicts);
+  const rulingTotal = sumOf(rulings);
+
+  return (
+    <div className={styles.priorChecks}>
+      <div className={styles.priorHead}>Our track record · Neo4j graph</div>
+      {checks.length > 1 ? (
+        <>
+          <p className={styles.speakerLine}>
+            This exact claim has been through the checker{" "}
+            <strong>{checks.length}</strong> times:
+          </p>
+          {checks.slice(0, 6).map((k, i) => (
+            <div key={i} className={styles.priorRow}>
+              <span className={`${styles.graphVerdictWord} ${VERDICT_CLASS[k.verdict as Verdict] ?? styles.unverifiable}`}>
+                {k.verdict ?? "unverifiable"}
+              </span>
+              <span className={styles.graphDate}>
+                {k.date?.slice(0, 10)}{i === 0 ? " — this run" : ""}
+              </span>
+            </div>
+          ))}
+        </>
+      ) : (
+        <p className={styles.speakerLine}>
+          First time through the checker — this verdict and its sources are now
+          in the graph.
+        </p>
+      )}
+      {record.speaker && (ourTotal > 0 || rulingTotal > 0) && (
+        <p className={styles.speakerLine}>
+          On {record.speaker.name}, the graph holds{" "}
+          {ourTotal > 0 && (
+            <>
+              <strong>{ourTotal}</strong> claim{ourTotal === 1 ? "" : "s"} this tool
+              checked ({mixOf(ourVerdicts, ["supported", "opposed", "mixed", "unverifiable"])})
+            </>
+          )}
+          {ourTotal > 0 && rulingTotal > 0 && " and "}
+          {rulingTotal > 0 && (
+            <>
+              <strong>{COMPACT.format(rulingTotal)}</strong> professional ruling{rulingTotal === 1 ? "" : "s"}
+              {mixOf(rulings, ["false", "mixed", "true"]) && (
+                <> ({mixOf(rulings, ["false", "mixed", "true"])} rated)</>
+              )}
+            </>
+          )}
+          .
+        </p>
+      )}
+      <p className={styles.speakerNote}>
+        Live from our Neo4j track-record graph — every check this tool runs is
+        written there, alongside {COMPACT.format(record.stats?.rulings ?? 0)} seeded
+        professional rulings.
+      </p>
+    </div>
   );
 }
 
