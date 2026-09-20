@@ -1,18 +1,19 @@
 {
- "fetched": "2026-08-24",
+ "fetched": "2026-09-13",
  "tag": "044f2dc2ce504281a69afda8b5285853",
  "tagName": "Source accepted by the space",
  "counts": {
-  "entities": 306,
-  "outlets": 243,
+  "entities": 312,
+  "outlets": 249,
   "persons": 63,
-  "domains": 272
+  "domains": 278
  },
  "domains": [
   "19thnews.org",
   "abc.net.au",
   "abc.xyz",
   "abcnews.com",
+  "aei.org",
   "afp.com",
   "africanews.com",
   "ajmc.com",
@@ -20,6 +21,7 @@
   "aljazeera.com",
   "alliekmiller.com",
   "ambcrypto.com",
+  "americanprogress.org",
   "americasquarterly.org",
   "analyticsindiamag.com",
   "andrewng.org",
@@ -48,9 +50,11 @@
   "boltsmag.org",
   "bostonglobe.com",
   "breakingdefense.com",
+  "brookings.edu",
   "businessinsider.com",
   "businesstimes.com.sg",
   "calcalistech.com",
+  "cato.org",
   "cbc.ca",
   "cbsnews.com",
   "centerforpolitics.org",
@@ -121,6 +125,7 @@
   "healthaffairs.org",
   "healthcaredive.com",
   "healthcareitnews.com",
+  "heritage.org",
   "hindustantimes.com",
   "huffpost.com",
   "ieee.org",
@@ -188,6 +193,7 @@
   "nzherald.co.nz",
   "openai.com",
   "perplexity.ai",
+  "pewresearch.org",
   "platformer.news",
   "politico.com",
   "politico.eu",
@@ -343,6 +349,23 @@
     "41e851610e13a19441c4d980f2f2ce6b",
     "52c7ae149838b6d47ce0f3b2a5974546",
     "c9f267dcb0d270718c2a3c45a64afd32",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "7d8063a3da774c7e7ed2da6a0f3b684e",
+   "name": "Heritage Foundation",
+   "types": [
+    "Think tank",
+    "Project"
+   ],
+   "kind": "outlet",
+   "website": "https://www.heritage.org",
+   "domain": "heritage.org",
+   "x": "https://x.com/Heritage",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
     "4582fbbee28a16589154f7e36f1ee3c5",
     "89bd89bf28ff8a0963faf92a8c905e20"
    ]
@@ -1188,6 +1211,24 @@
    ]
   },
   {
+   "id": "f36aacb8a5db937bfbda25203d97d367",
+   "name": "Brookings",
+   "types": [
+    "Think tank",
+    "Project"
+   ],
+   "kind": "outlet",
+   "website": "https://www.brookings.edu",
+   "domain": "brookings.edu",
+   "x": "https://x.com/BrookingsInst",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
    "id": "c7c405994522ad9ca41fa855d5841490",
    "name": "South China Morning Post",
    "types": [
@@ -1514,6 +1555,24 @@
    "spaces": [
     "41e851610e13a19441c4d980f2f2ce6b",
     "ddfd01098a71083119eb130a01a6d4c5"
+   ]
+  },
+  {
+   "id": "bc9dda28b31135f150f3931b0da9ffc4",
+   "name": "Pew Research Center",
+   "types": [
+    "Think tank",
+    "Project"
+   ],
+   "kind": "outlet",
+   "website": "https://www.pewresearch.org",
+   "domain": "pewresearch.org",
+   "x": "https://x.com/pewresearch",
+   "spaces": [
+    "41e851610e13a19441c4d980f2f2ce6b",
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
    ]
   },
   {
@@ -1860,6 +1919,23 @@
    ]
   },
   {
+   "id": "cd16bfc583883b2c1eaa563d3f711d83",
+   "name": "American Enterprise Institute",
+   "types": [
+    "Think tank",
+    "Project"
+   ],
+   "kind": "outlet",
+   "website": "https://www.aei.org",
+   "domain": "aei.org",
+   "x": "https://x.com/AEI",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
    "id": "9a06827b4e5ba130a5ddac4ebf3bc361",
    "name": "IEEE Spectrum",
    "types": [
@@ -1889,6 +1965,23 @@
    "spaces": [
     "41e851610e13a19441c4d980f2f2ce6b",
     "c9f267dcb0d270718c2a3c45a64afd32",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "94eeaf3c25f7152987471f3f49554e21",
+   "name": "Center for American Progress",
+   "types": [
+    "Think tank",
+    "Project"
+   ],
+   "kind": "outlet",
+   "website": "https://www.americanprogress.org",
+   "domain": "americanprogress.org",
+   "x": "https://x.com/amprog",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
     "89bd89bf28ff8a0963faf92a8c905e20"
    ]
   },
@@ -3106,6 +3199,7 @@
    "domain": "unchainedcrypto.com",
    "x": "https://x.com/Unchained_pod",
    "spaces": [
+    "5908c73ad336472ccbd983491d2d17e4",
     "c9f267dcb0d270718c2a3c45a64afd32"
    ]
   },
@@ -3374,6 +3468,23 @@
    "x": "https://x.com/dailymaverick",
    "spaces": [
     "52c7ae149838b6d47ce0f3b2a5974546",
+    "89bd89bf28ff8a0963faf92a8c905e20"
+   ]
+  },
+  {
+   "id": "0d2e69dc7ef67841b3bf36e6d61a4088",
+   "name": "CATO Institute",
+   "types": [
+    "Think tank",
+    "Project"
+   ],
+   "kind": "outlet",
+   "website": "https://www.cato.org",
+   "domain": "cato.org",
+   "x": "https://x.com/CatoInstitute",
+   "spaces": [
+    "52c7ae149838b6d47ce0f3b2a5974546",
+    "4582fbbee28a16589154f7e36f1ee3c5",
     "89bd89bf28ff8a0963faf92a8c905e20"
    ]
   },

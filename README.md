@@ -23,14 +23,27 @@ a plain request looks hung.
 
 ### Deploying to Vercel
 
-1. Import the repo. Framework preset **Next.js**, root directory **`/`**.
-2. Add every key from `.env.example` as an environment variable.
-3. Add **`ACCESS_PASSWORD`** — without it the deployment is an open tab on
-   whoever owns the API keys, since each check costs real credits. The UI asks
-   for it once and remembers it.
-4. Vercel caps a function at 300s; the route already asks for that ceiling. A
-   check that outruns it still streamed its progress, so nothing is silently
-   lost — re-run it.
+1. Keep the existing project: **Next.js**, repository root **`/`**, Node **24.x**,
+   and **Fluid compute** enabled. `vercel.json` selects `npm run build:vercel`.
+2. Keep the existing engine/search credentials and **`ACCESS_PASSWORD`**.
+   Confirm **`FACTCHECK_API_KEY`** is present for Google Fact Check Tools.
+   Public datasets, Real-Check and Cofacts need no new keys. Add
+   **`LENZ_API_KEY`** and **`FACTICITY_API_KEY`** only if enabling those accounts.
+   Local `.env` values do not transfer to Vercel through Git.
+3. The build downloads the five public integration snapshots and Data Commons
+   before Next bundles the app. It never calls a paid checker. A fresh build
+   fails if a required dataset cannot be downloaded, so missing local-only
+   data cannot silently disappear from a new deployment.
+4. Leave **`FACTCHECK_DATA_DIR`**, **`FACTCHECK_REPORT_DIR`** and
+   **`FACTCHECK_PUBLIC_URL`** unset on Vercel. Reports can be downloaded in the
+   browser; persistent report links, ClaimReview links and a durable human-review
+   queue require shared storage, which this deployment does not provision.
+5. The check route requests **300 seconds**, supported on Hobby with Fluid
+   compute. An overlong check has progress events but no completed report.
+
+No scheduled worker is started by deployment. Datasets refresh when the build
+runs. Full environment choices and the optional provider list are in
+[`VERCEL-DEPLOYMENT.md`](./VERCEL-DEPLOYMENT.md).
 
 ## Probe A — verdict engines head-to-head (this folder, ready)
 

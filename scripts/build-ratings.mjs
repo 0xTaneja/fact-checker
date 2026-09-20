@@ -15,6 +15,9 @@ import fs from "node:fs";
 import zlib from "node:zlib";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { fetchCachedText } from "../integrations/downloads.mjs";
+import { atomicWrite, saveSnapshot } from "../integrations/storage.mjs";
+import { parseIfcn } from "../integrations/parsers.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
@@ -27,8 +30,8 @@ const SOURCES = {
   idiap: "https://raw.githubusercontent.com/idiap/Factual-Reporting-and-Political-Bias-Web-Interactions/main/data/mbfc_raw.csv",
   // MIT. Unreliable-domains blocklist.
   iffy: "https://opensheet.elk.sh/1ck1_FZC-97uDLIlvRJDTrGqBk0FuDe9yHkluROgpGS8/Iffy-news",
-  // CC0. Verified fact-checking organisations.
-  ifcn: "https://raw.githubusercontent.com/IFCN/verified-signatories/main/list",
+  // IFCN's public signatory directory. Membership metadata, not a truth rating.
+  ifcn: "https://ifcn-cop-prod-server-8q9x7.ondigitalocean.app/api/organization/signatories",
   // CC BY 3.0. Link-graph authority for ~1M domains — the only free signal
   // that reaches the long tail no human rater covers.
   majestic: "https://downloads.majestic.com/majestic_million.csv",
@@ -103,15 +106,12 @@ const BIAS_LABEL = {
   "pro-science": "center", conspiracy: "fringe", "questionable sources": "fringe", satire: "satire",
 };
 
+const sourceSnapshots = {};
 async function fetchText(url, cachePath) {
-  if (cachePath && fs.existsSync(cachePath)) return fs.readFileSync(cachePath, "utf8");
-  process.stdout.write(`  fetching ${url.slice(0, 72)}… `);
-  const res = await fetch(url, { signal: AbortSignal.timeout(900_000) });
-  if (!res.ok) throw new Error(`${res.status} on ${url}`);
-  const text = await res.text();
-  console.log(`${(text.length / 1024 / 1024).toFixed(1)} MB`);
-  if (cachePath) fs.writeFileSync(cachePath, text);
-  return text;
+  const downloaded = await fetchCachedText(url, cachePath, { offline: process.argv.includes("--offline") });
+  sourceSnapshots[Object.keys(SOURCES).find((k) => SOURCES[k] === url) ?? path.basename(cachePath)] = downloaded.metadata;
+  console.log(`  ${path.basename(cachePath)}: ${downloaded.metadata.offline ? "offline cache" : "checked upstream"}`);
+  return downloaded.text;
 }
 
 /** Minimal CSV row splitter — handles the quoted fields these files contain. */
@@ -161,14 +161,16 @@ async function main() {
   for (const row of iffy) upsert(row.Domain, { blocklisted: true, blocklistFrom: "iffy" });
   console.log(`  iffy       ${iffy.length} rows`);
 
-  // ── IFCN (CC0): verified fact-checking organisations ──────────────────────
-  const ifcn = await fetchText(SOURCES.ifcn, path.join(cache, "ifcn.txt"));
+  // ── IFCN: current signatory directory ────────────────────────────────────
+  const ifcn = parseIfcn(JSON.parse(await fetchText(SOURCES.ifcn, path.join(cache, "ifcn-directory.json"))));
   let ifcnRows = 0;
-  for (const line of ifcn.split("\n")) {
-    if (!line.trim() || line.startsWith("#")) continue;
-    upsert(line, { ifcnVerified: true });
+  for (const row of ifcn) {
+    if (row.status !== "verified") continue;
+    upsert(row.domain, { ifcnVerified: true });
     ifcnRows++;
   }
+  if (!ifcnRows) throw new Error("IFCN returned no verified publishers; existing tables retained");
+  if (!process.argv.includes("--offline")) saveSnapshot("ifcn", ifcn, { sourceUrl: SOURCES.ifcn });
   console.log(`  ifcn       ${ifcnRows} rows`);
 
   // ── Pew (attribution): who actually reads it, and who trusts it ───────────
@@ -241,7 +243,7 @@ async function main() {
     if (domain) ranked.push(domain);
   }
   const authorityPath = path.join(DATA, "authority.txt.gz");
-  fs.writeFileSync(authorityPath, zlib.gzipSync(ranked.join("\n"), { level: 9 }));
+  atomicWrite(authorityPath, zlib.gzipSync(ranked.join("\n"), { level: 9 }));
   console.log(`  majestic   ${ranked.length} rows → authority.txt.gz`);
 
   // ── AllSides (CC BY-NC 4.0): the second human bias rater ─────────────────
@@ -382,10 +384,12 @@ async function main() {
   );
 
   const out = path.join(DATA, "ratings.json");
-  fs.writeFileSync(out, JSON.stringify({
+  atomicWrite(out, JSON.stringify({
+    generatedAt: new Date().toISOString(),
+    sourceSnapshots,
     builtFrom: Object.keys(SOURCES),
     licences: {
-      idiap: "Apache-2.0", iffy: "MIT", ifcn: "CC0", majestic: "CC BY 3.0",
+      idiap: "Apache-2.0", iffy: "MIT", ifcn: "Public signatory directory; redistribution terms not verified", majestic: "CC BY 3.0",
       pew: "Pew Research Center — free reuse with attribution",
       allsides: "CC BY-NC 4.0 (AllSides) — noncommercial use only, attribution required",
     },

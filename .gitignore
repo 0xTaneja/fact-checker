@@ -12,6 +12,8 @@ data/majestic.csv
 data/idiap-mbfc.csv
 data/iffy.json
 data/ifcn.txt
+data/ifcn-directory.json
+data/*.meta.json
 data/wikidata-outlets.json
 data/pew.json
 data/politifact-speakers.json
@@ -33,3 +35,8 @@ neo4j/outbox/
 
 REWIND-HATCHET-PLAN.md
 GEO_API_SCHEMA.json
+
+# Downloaded provider data, private reports, review queues and probe responses.
+# Portable imports and refresh commands are committed; credentials/data are not.
+data/integrations/
+results/integrations/

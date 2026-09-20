@@ -23,6 +23,25 @@ const nextConfig = {
       "./data/ratings.json",
       "./data/authority.txt.gz",
       "./data/tiers.json",
+      "./data/accepted-sources.json",
+      "./data/factcheck-publishers.json",
+      "./data/speaker-record.json",
+      "./data/claimreview.json.gz",
+      "./data/euvsdisinfo.json",
+      "./data/adfontes.json",
+      "./data/integrations/*.json.gz",
+      "./data/integrations/refresh-status.json",
+    ],
+    "/api/integrations": ["./data/ratings.json", "./data/accepted-sources.json", "./data/factcheck-publishers.json", "./data/speaker-record.json", "./data/claimreview.json.gz", "./data/integrations/*.json.gz", "./data/integrations/refresh-status.json"],
+  },
+  outputFileTracingExcludes: {
+    "/*": [
+      "./data/integrations/reports/**", "./data/integrations/review-queue/**", "./results/**", "./.env*",
+      // Input caches belong to the refresh worker, not the serving function.
+      "./data/*.csv", "./data/*.xlsx", "./data/*.meta.json", "./data/rsp-*.json",
+      "./data/ifcn.txt", "./data/ifcn-directory.json", "./data/iffy.json", "./data/wikidata-outlets.json",
+      "./data/pew.json", "./data/politifact-speakers.json", "./data/allsides.json", "./data/verity.json",
+      "./data/integrations/*.tmp", "./data/integrations/refresh.lock",
     ],
   },
 };

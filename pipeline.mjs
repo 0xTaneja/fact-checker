@@ -27,6 +27,9 @@ import {
 // dynamic specifier, and the web route is bundled.
 import { checkClaim as checkWithGemini } from "./engines/gemini.mjs";
 import { checkClaim as checkWithClaude } from "./engines/claude.mjs";
+import { assessProviders, providerCandidates, triageClaims } from "./integrations/providers.mjs";
+import { finalizeReport } from "./integrations/reports.mjs";
+import { sameSpeaker } from "./integrations/reviews.mjs";
 
 // ── Shared helpers ──────────────────────────────────────────────────────────
 
@@ -308,14 +311,14 @@ whether X actually made the statement — a document confirming X said Y is
 "supporting" even if it also debunks Y itself; put what the document says about
 Y's truth in content_note.
 
-QUOTE RULE: "quote" must be the sentence that CARRIES THE EVIDENCE — the one a
-reader could read on its own and see the claim confirmed or contradicted. Copy
-it verbatim from the document above, changing nothing.
+QUOTE RULE: "quote" must be the shortest contiguous passage that CARRIES THE
+EVIDENCE: a reader can see the claim confirmed or contradicted, including its
+material date, quantity and subject. Copy it verbatim from the document above.
+Use up to three consecutive sentences when an adjacent sentence supplies the
+subject or date. Never stitch together nonadjacent fragments or add words.
 
-If no single sentence does that — the document supports the claim only through
-several sentences together, or only by implication — return null. Do not
-stretch to fill this field. A merely on-topic sentence is a wrong answer here,
-and it has somewhere else to go.
+If no such passage establishes the claim, return null. Do not fill gaps by
+implication or outside knowledge. A merely on-topic passage belongs in related.
 
 RELATED RULE: "related" is that somewhere else. Give the sentence closest to
 what the claim is about, copied verbatim, even though it settles nothing on its
@@ -324,7 +327,7 @@ being merely on topic is the right answer in this field. Return null only when
 the document has nothing to do with the claim's subject at all.
 
 Respond with ONLY this JSON:
-{"stance":"supporting|opposing|context|irrelevant","confidence":0.0,"quote":"the verbatim evidence-carrying sentence, or null","related":"the verbatim closest-on-topic sentence, or null","content_note":"attributed claims only: what the doc says about the content's truth, else null"}`;
+{"stance":"supporting|opposing|context|irrelevant","confidence":0.0,"quote":"the verbatim evidence-carrying passage, or null","related":"the verbatim closest-on-topic sentence, or null","content_note":"attributed claims only: what the doc says about the content's truth, else null"}`;
 }
 
 async function stanceGemini(claim, pair, env) {
@@ -537,9 +540,9 @@ Respond with ONLY: {"carries_evidence":true|false,"why":"under 10 words"}`,
     env,
     { maxOutputTokens: 2048 },
   );
-  // A failed check leaves the quote alone: this pass exists to remove weak
-  // evidence, not to delete good evidence when the model errors.
-  return reply?.error ? true : reply?.carries_evidence !== false;
+  // Unknown verification is not successful verification. Keep the source in
+  // the report, but do not count an unverified passage as evidential support.
+  return reply?.error || typeof reply?.carries_evidence !== "boolean" ? null : reply.carries_evidence;
 }
 
 // ── Independence ────────────────────────────────────────────────────────────
@@ -621,7 +624,7 @@ export function scoreCandidate(candidate, claimText, storyDate) {
   // Only a published factual-reporting score counts here. The computed one is
   // built partly from tier and authority rank, which are already above.
   if (outlet.reliability?.basis === "rated") score += (outlet.reliability.score - 50) / 5;
-  if (outlet.ifcnVerified) score += 8;
+  if (outlet.ifcnVerified || outlet.efcsnVerified) score += 8;
   if (outlet.blocklisted) score -= 40;
 
   // How much of the web links to the outlet, log-scaled: ~+18 at the very top,
@@ -797,7 +800,8 @@ const TERTIARY = /(^|\.)(wikipedia|wikiwand|dbpedia|britannica)\.[a-z.]+$/;
  * Without this, five spam domains opposing twenty real ones cross the 20%
  * dissent line and turn a settled claim into "credible sources conflict".
  */
-function whyNotCounted(source) {
+export function whyNotCounted(source) {
+  if (["supporting", "opposing"].includes(source.stance) && (!source.quote || source.quote === "null")) return "no verified evidential quote";
   // Alignment (Armando, 2026-08-25): press evidence judges with the sources
   // Geo itself accepts. Acceptance overrides our tables — the space's decision
   // IS the credibility decision, so an accepted outlet counts even where our
@@ -1147,6 +1151,10 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
 
   say("retrieval", "Searching news, web, blogs, forums, X, and official documents…");
   const arm = (name, fn) => clock.time(`arm:${name}`, () => fn(claim, env)).catch(() => []);
+  const providerMode = env.FACTCHECK_PROVIDER_MODE === "evidence" ? "evidence" : "shadow";
+  const providersReady = clock.time("providers", () => assessProviders(claim, env));
+  // Triage is informational for an explicitly submitted claim; it never drops it.
+  const triageReady = clock.time("triage", () => triageClaims(claim.claim, env));
   // Who said it, and what fact-checkers have made of them before. Started here
   // and awaited only when the report is assembled: it is two model-and-API
   // round trips that nothing else depends on, and inside the retrieval barrier
@@ -1158,8 +1166,7 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
     // The API matches claim text, so a search for a name returns everything
     // written *about* them too. Only rulings that name them as the claimant are
     // their record.
-    const surname = who.name.toLowerCase().split(" ").pop();
-    const mine = (found?.reviews ?? []).filter((r) => r.claimant?.toLowerCase().includes(surname));
+    const mine = (found?.reviews ?? []).filter((r) => sameSpeaker(r.claimant, who.name));
     // PolitiFact's lifetime tally, which arrives whether or not the API did.
     const record = found?.record ?? null;
     const falses = record ? (record.counts.false ?? 0) + (record.counts.pantsOnFire ?? 0) : 0;
@@ -1172,7 +1179,7 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
           : `Claim attributed to ${who.name} — no prior rulings on their claims found`,
       { speaker: who.name },
     );
-    return { ...who, reviews: mine, ratings: summariseRatings(mine), record, error: found?.error ?? null };
+    return { ...who, reviews: mine, ratings: summariseRatings(mine), record, record_freshness: found?.record_freshness, error: found?.error ?? null };
   })();
 
   // What the claim is about. Started here so the model call overlaps retrieval;
@@ -1233,7 +1240,8 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
     return parts.length >= 3 && /^(dev|staging|stage|test|preview|uat|qa)$/.test(parts[0].split("-").pop());
   };
   const perVia = {};
-  const pool = [...(tavR ?? []), ...(exaR ?? []), ...(braveR ?? []), ...(xR ?? []),
+  const supplemental = providerMode === "evidence" ? providerCandidates(await providersReady) : [];
+  const pool = [...supplemental, ...(tavR ?? []), ...(exaR ?? []), ...(braveR ?? []), ...(xR ?? []),
     ...(redditR ?? []), ...(blogR ?? []), ...(gserpR ?? []), ...(wikiR ?? []), ...(docsR ?? []),
     ...(fcR ?? [])];
   const funnel = { found: 0, searchErrors: 0, originFiltered: 0, duplicates: 0, reprints: 0 };
@@ -1360,11 +1368,11 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
   // has to mean "nobody has ruled on this", and a misconfigured key returning
   // nothing would say the same thing while meaning something very different.
   if (priorChecks?.error) {
-    say("factcheck", `Could not look for existing fact-checks — ${priorChecks.error}`);
+    say("factcheck", `Published-check lookup has gaps; ${priorChecks.reviews?.length ?? 0} candidate checks retrieved`, { statuses: priorChecks.statuses });
   } else if (priorChecks?.reviews?.length) {
-    say("factcheck", `${priorChecks.reviews.length} professional fact-check${priorChecks.reviews.length === 1 ? "" : "s"} already published on this claim`);
+    say("factcheck", `${priorChecks.reviews.length} published or community checks retrieved for comparison`);
   } else {
-    say("factcheck", "No professional fact-checker has published on this claim");
+    say("factcheck", "No matching published checks were retrieved");
   }
 
 
@@ -1586,8 +1594,8 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
     if (needsQuoteCheck(record)) {
       quotesChecked++;
       const carries = await modelSlot(() => clock.time("verify", () => quoteCarriesEvidence(claim.claim, record, env)))
-        .catch(() => true);
-      if (!carries) record = demoteToRelated(record);
+        .catch(() => null);
+      if (carries !== true) record = { ...demoteToRelated(record), ...(carries === null ? { quote_dropped: "quote verification unavailable" } : {}) };
     }
 
     return done(record);
@@ -1687,6 +1695,8 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
     if (b) balanceMix[b]++; else balanceMix.unrated++;
   }
 
+  const providerAssessments = await providersReady;
+  const triage = await triageReady;
   const timings = clock.report();
   say("done", `Report ready in ${(timings.total_ms / 1000).toFixed(1)}s`, { timings });
 
@@ -1708,6 +1718,10 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
      *  make this a search engine for other people's verdicts. */
     fact_checks: priorChecks?.reviews ?? [],
     fact_checks_error: priorChecks?.error ?? null,
+    fact_check_statuses: priorChecks?.statuses ?? [],
+    provider_assessments: providerAssessments,
+    provider_mode: providerMode,
+    triage,
     /** Who the claim is attributed to, and what fact-checkers have made of
      *  their claims before. Null for claims about the world rather than about
      *  what somebody said. */
@@ -1741,6 +1755,8 @@ export async function runFactCheck({ claim, env, engineName = "gemini", stanceNa
     dropped_posts: dropped,
     retrieval,
   };
+
+  finalizeReport(report, env);
 
   // Track-record graph, best-effort: the module only loads when the env says a
   // database exists, and writeReport never throws — the answer must not depend

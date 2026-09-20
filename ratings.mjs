@@ -20,22 +20,23 @@ import zlib from "node:zlib";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { host, modality } from "./presentation.mjs";
+import { readJson } from "./integrations/storage.mjs";
+import { publisherCredentials } from "./integrations/datasets.mjs";
 
 const DATA = path.join(path.dirname(fileURLToPath(import.meta.url)), "data");
 
-// ── vendored tables, read once ──────────────────────────────────────────────
+// ── vendored tables, revalidated after replacement ─────────────────────────
 
-let _ratings, _tiers, _authority;
+let _tiers, _authority, _authoritySignature;
 
 function ratings() {
-  _ratings ??= JSON.parse(fs.readFileSync(path.join(DATA, "ratings.json"), "utf8")).outlets;
-  return _ratings;
+  return readJson(path.join(DATA, "ratings.json"))?.outlets ?? {};
 }
 
 function tiers() {
-  if (!_tiers) {
-    const raw = JSON.parse(fs.readFileSync(path.join(DATA, "tiers.json"), "utf8"));
-    _tiers = { 1: new Set(raw.tier1), 2: new Set(raw.tier2) };
+  const raw = readJson(path.join(DATA, "tiers.json"), {});
+  if (_tiers?.raw !== raw) {
+    _tiers = { raw, 1: new Set(raw.tier1), 2: new Set(raw.tier2) };
   }
   return _tiers;
 }
@@ -46,11 +47,15 @@ function tiers() {
  * ~25 sources per check, is the kind of thing that looks fine until it isn't.
  */
 function authority() {
-  if (!_authority) {
-    const text = zlib.gunzipSync(fs.readFileSync(path.join(DATA, "authority.txt.gz"))).toString();
+  const file = path.join(DATA, "authority.txt.gz");
+  const stat = fs.statSync(file);
+  const signature = `${stat.ino}:${stat.size}:${stat.mtimeMs}:${stat.ctimeMs}`;
+  if (!_authority || signature !== _authoritySignature) {
+    const text = zlib.gunzipSync(fs.readFileSync(file)).toString();
     _authority = new Map();
     const lines = text.split("\n");
     for (let i = 0; i < lines.length; i++) if (lines[i]) _authority.set(lines[i], i + 1);
+    _authoritySignature = signature;
   }
   return _authority;
 }
@@ -90,14 +95,8 @@ const lookup = (table, hostname) => {
  * prototype-only until their Data Platform is licensed. Every other rater
  * ships in ratings.json; this one must not.
  */
-let _adfontes;
 function adfontes() {
-  if (_adfontes === undefined) {
-    try {
-      _adfontes = JSON.parse(fs.readFileSync(path.join(DATA, "adfontes.json"), "utf8")).outlets ?? null;
-    } catch { _adfontes = null; }
-  }
-  return _adfontes;
+  return readJson(path.join(DATA, "adfontes.json"))?.outlets ?? null;
 }
 
 /** Ad Fontes' reliability wording → the coarse class the dispute flag compares.
@@ -132,7 +131,7 @@ export function reliabilityLabel(score) {
  * deliberately unopinionated 55: an outlet nobody has reviewed is not thereby
  * suspect, and this must never read as an accusation.
  */
-function computeReliability({ rank, blocklisted, ifcnVerified, tier, signals, official, platform }) {
+function computeReliability({ rank, blocklisted, ifcnVerified, efcsnVerified, tier, signals, official, platform }) {
   if (blocklisted) return { score: 15, why: ["listed as an unreliable source"] };
 
   // A government or court site publishing about its own procedures is a primary
@@ -142,7 +141,7 @@ function computeReliability({ rank, blocklisted, ifcnVerified, tier, signals, of
   let score = 55;
   const why = [];
 
-  if (ifcnVerified) { score += 20; why.push("verified fact-checking organisation"); }
+  if (ifcnVerified || efcsnVerified) { score += 20; why.push("verified fact-checking organisation"); }
 
   if (tier === 1) { score += 20; why.push("tier 1 outlet"); }
   else if (tier === 2) { score += 10; why.push("tier 2 outlet"); }
@@ -200,11 +199,12 @@ function computeReliability({ rank, blocklisted, ifcnVerified, tier, signals, of
  * sources the fact-checker is allowed to judge with. Null when the file is
  * missing, and every consumer must then behave as if alignment is off.
  */
-let _accepted;
+let _accepted, _acceptedRaw;
 export function acceptedSources() {
-  if (_accepted === undefined) {
+  const raw = readJson(path.join(DATA, "accepted-sources.json"));
+  if (_accepted === undefined || _acceptedRaw !== raw) {
     try {
-      const raw = JSON.parse(fs.readFileSync(path.join(DATA, "accepted-sources.json"), "utf8"));
+      if (!raw) throw new Error("Missing registry");
       const persons = new Map();
       for (const s of raw.sources ?? []) {
         const handle = s.kind === "person" && s.x ? s.x.split("/").pop()?.replace(/^@/, "").toLowerCase() : null;
@@ -214,6 +214,7 @@ export function acceptedSources() {
     } catch {
       _accepted = null;
     }
+    _acceptedRaw = raw;
   }
   return _accepted;
 }
@@ -222,7 +223,10 @@ export function rateOutlet(url, { signals, estimated } = {}) {
   const hostname = host(url);
   if (!hostname) return null;
 
-  const rated = lookup(ratings(), hostname) ?? {};
+  const credentials = publisherCredentials(hostname);
+  const rated = { ...(lookup(ratings(), hostname) ?? {}),
+    ifcnVerified: credentials.some((c) => c.provider === "ifcn" && c.verified),
+    efcsnVerified: credentials.some((c) => c.provider === "efcsn" && c.verified) };
   const kind = modality(url);
   const t = tiers();
   const tier = t[1].has(hostname) || t[1].has(registrable(hostname)) ? 1
@@ -235,7 +239,7 @@ export function rateOutlet(url, { signals, estimated } = {}) {
     ? { score: rated.factual, basis: RATED, from: rated.factualFrom ?? "mbfc", why: [] }
     : {
       ...computeReliability({
-        rank, blocklisted: rated.blocklisted, ifcnVerified: rated.ifcnVerified, tier, signals,
+        rank, blocklisted: rated.blocklisted, ifcnVerified: rated.ifcnVerified, efcsnVerified: rated.efcsnVerified, tier, signals,
         official: kind === "official",
         platform: kind === "x-post" || kind === "forum" || /^(en\.)?wikipedia\.org$/.test(hostname),
       }),
@@ -320,6 +324,8 @@ export function rateOutlet(url, { signals, estimated } = {}) {
     mediaType: rated.mediaType ?? null,
     blocklisted: Boolean(rated.blocklisted),
     ifcnVerified: Boolean(rated.ifcnVerified),
+    efcsnVerified: Boolean(rated.efcsnVerified),
+    credentials,
   };
 }
 

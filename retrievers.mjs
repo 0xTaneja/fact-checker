@@ -1,17 +1,18 @@
 // Probe B retrievers — one function per search API, normalized result shape:
 // { url, title, snippet?, date?, via } . Each returns [] when its key is absent.
 
-import fs from "node:fs";
-import zlib from "node:zlib";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { unblockerFetch } from "./lib.mjs";
+import { readJson, freshness } from "./integrations/storage.mjs";
+import { googleReviews, lookupReviews, localSpeakerReviews, mergeReviews, sameSpeaker } from "./integrations/reviews.mjs";
+import { discoveredPublishers } from "./integrations/datasets.mjs";
 
 const STOP = new Set("the a an and or of in on at to for with by from as is are was were has have had be been this that its their his her they it he she we you not no also over under about after before during between more most than up down out into amid".split(" "));
 
 // Deterministic keyword query: proper nouns, numbers, quoted phrases survive.
 export function keywordQuery(claim, max = 9) {
-  const words = claim.replace(/["""'']/g, "").split(/[^A-Za-z0-9$%.]+/).filter(Boolean);
+  const words = claim.replace(/["""'']/g, "").split(/[^\p{L}\p{N}$%.]+/u).filter(Boolean);
   const picked = [];
   for (const w of words) {
     const isNum = /\d/.test(w);
@@ -20,7 +21,7 @@ export function keywordQuery(claim, max = 9) {
     if ((isNum || isProper || isRare) && !picked.includes(w)) picked.push(w);
     if (picked.length >= max) break;
   }
-  return picked.join(" ");
+  return picked.join(" ") || words.filter((w) => !STOP.has(w.toLowerCase())).slice(0, max).join(" ");
 }
 
 // The two queries an arm makes are independent, so they go together rather than
@@ -366,40 +367,8 @@ export async function gserp(claim, env) {
  * would say the same thing while meaning something else entirely.
  */
 async function claimReviewSearch(query, env, { pageSize = 10, publisher = null } = {}) {
-  if (!env.FACTCHECK_API_KEY) return { error: "no FACTCHECK_API_KEY configured" };
   if (!query?.trim()) return { reviews: [] };
-  const params = new URLSearchParams({
-    query: query.slice(0, 200), languageCode: "en",
-    pageSize: String(pageSize), key: env.FACTCHECK_API_KEY,
-    ...(publisher ? { reviewPublisherSiteFilter: publisher } : {}),
-  });
-  try {
-    const res = await fetch(`https://factchecktools.googleapis.com/v1alpha1/claims:search?${params}`, {
-      signal: AbortSignal.timeout(20_000),
-    });
-    if (!res.ok) {
-      const body = await res.text().catch(() => "");
-      const reason = (() => {
-        try { return JSON.parse(body).error?.message; } catch { return null; }
-      })();
-      return { error: `fact-check API ${res.status}${reason ? `: ${reason.slice(0, 120)}` : ""}` };
-    }
-    const claims = (await res.json()).claims ?? [];
-    const reviews = claims.flatMap((c) => (c.claimReview ?? []).map((r) => ({
-      claim: c.text ?? null,
-      claimant: c.claimant ?? null,
-      claimDate: c.claimDate ?? null,
-      publisher: r.publisher?.name ?? r.publisher?.site ?? "unknown",
-      publisherSite: r.publisher?.site ?? null,
-      url: r.url ?? null,
-      title: r.title ?? null,
-      rating: r.textualRating ?? null,
-      reviewDate: r.reviewDate ?? null,
-    })));
-    return { reviews };
-  } catch (e) {
-    return { error: `fact-check search failed (${String(e?.message ?? e).slice(0, 60)})` };
-  }
+  return googleReviews(query, env, { pageSize, publisher });
 }
 
 // ── Professional fact-checkers as a search arm ──────────────────────────────
@@ -427,15 +396,18 @@ export async function factcheckers(claim, env) {
   const bucket = async () => {
     if (!env.TAVILY_API_KEY) return [];
     const domains = publisherScopes();
-    const national = [...domains.entries()].filter(([, s]) => s === "national").map(([d]) => d);
+    const national = [...new Set([...domains.entries()].filter(([, s]) => s === "national").map(([d]) => d).concat(discoveredPublishers(env)))];
+    // Every publisher gets a query batch; an alphabetical slice silently lost
+    // the tail of the directory. Keep the service's documented per-call limit.
+    const batches = [];
+    for (let i = 0; i < national.length; i += 300) batches.push(national.slice(i, i + 300));
+    return (await Promise.all(batches.map(async (batch) => {
     const res = await fetch("https://api.tavily.com/search", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.TAVILY_API_KEY}` },
       body: JSON.stringify({
         query: claim.claim.slice(0, 380), max_results: 8,
-        // Tavily caps the domain list; the bucket is alphabetical, so a plain
-        // slice keeps an arbitrary-but-stable 300 of the 369.
-        include_domains: national.slice(0, 300),
+        include_domains: batch,
       }),
       signal: AbortSignal.timeout(40_000),
     });
@@ -444,6 +416,7 @@ export async function factcheckers(claim, env) {
       url: r.url, title: r.title, snippet: r.content?.slice(0, 200), date: r.published_date,
       via: "tavily:factcheckers",
     }));
+    }))).flat();
   };
 
   const factcheckOrg = async () => {
@@ -492,20 +465,22 @@ export async function factcheckers(claim, env) {
 // feed's explanations and appearance URLs the API never returns). Where the
 // mirror file is absent — fresh clone, serverless — the lane is quietly empty.
 
-let _dc;
+let _dc, _dcRaw, _euRaw;
 export function dcCorpus() {
-  if (_dc === undefined) {
-    const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "data");
+  const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "data");
+  const dcRaw = readJson(path.join(dir, "claimreview.json.gz"));
+  const euRaw = readJson(path.join(dir, "euvsdisinfo.json"));
+  if (_dc === undefined || _dcRaw !== dcRaw || _euRaw !== euRaw) {
     let rows = null;
     try {
-      rows = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(dir, "claimreview.json.gz"))).toString()).reviews ?? null;
+      rows = dcRaw?.reviews ?? null;
     } catch { /* no mirror on this machine */ }
     // EUvsDisinfo cases ride the same lane: each is a professional ruling on a
     // claim, in the same row shape, from the one corpus outside ClaimReview.
     // The disproof lives behind their site's bot wall, so `explanation` is
     // null and the link carries the reader there.
     try {
-      const eu = JSON.parse(fs.readFileSync(path.join(dir, "euvsdisinfo.json"), "utf8")).cases ?? [];
+      const eu = euRaw?.cases ?? [];
       const mapped = eu.map((c) => ({
         claim: c.claim, claimant: null, claimDate: null,
         publisher: "EUvsDisinfo (EU StratCom)", publisherSite: "euvsdisinfo.eu",
@@ -515,6 +490,7 @@ export function dcCorpus() {
       rows = rows ? rows.concat(mapped) : mapped;
     } catch { /* no EU harvest on this machine */ }
     _dc = rows;
+    _dcRaw = dcRaw; _euRaw = euRaw; _dcRulingTerms = null;
   }
   return _dc;
 }
@@ -612,17 +588,10 @@ function dcSpeaker(name) {
  * we have. Ranking gets the same result where the data is right and costs
  * nothing where it is wrong.
  */
-let _scopes;
 function publisherScopes() {
-  if (!_scopes) {
-    const file = path.join(path.dirname(fileURLToPath(import.meta.url)), "data", "factcheck-publishers.json");
-    const raw = JSON.parse(fs.readFileSync(file, "utf8"));
-    _scopes = new Map();
-    for (const d of raw.local) _scopes.set(d, "local");
-    for (const d of raw.state) _scopes.set(d, "state");
-    for (const d of raw.national) _scopes.set(d, "national");
-  }
-  return _scopes;
+  const file = path.join(path.dirname(fileURLToPath(import.meta.url)), "data", "factcheck-publishers.json");
+  const raw = readJson(file, {});
+  return new Map([...(raw.local ?? []).map((d) => [d, "local"]), ...(raw.state ?? []).map((d) => [d, "state"]), ...(raw.national ?? []).map((d) => [d, "national"])]);
 }
 
 const SCOPE_RANK = { national: 0, state: 1, unknown: 2, local: 3 };
@@ -641,18 +610,9 @@ function scopeOfPublisher(site) {
  * into national coverage that was never fetched.
  */
 export async function factchecks(claim, env) {
-  // Both lanes at once — the API and the local mirror each hold rulings the
-  // other lacks, so neither is a fallback for the other.
-  const api = await claimReviewSearch(keywordQuery(claim.claim, 7), env, { pageSize: 30 });
-  const seen = new Set();
-  const ranked = [...(api.reviews ?? []), ...dcFactchecks(claim.claim)]
-    .filter((r) => r.url && !seen.has(r.url) && seen.add(r.url))
-    .map((r) => ({ ...r, scope: scopeOfPublisher(r.publisherSite) }))
-    .sort((a, b) => SCOPE_RANK[a.scope] - SCOPE_RANK[b.scope]);
-  // The API's error still matters when the mirror also found nothing — an empty
-  // section has to mean "nobody has ruled", not "the key is missing".
-  if (!ranked.length && api.error) return api;
-  return { reviews: ranked.slice(0, 10) };
+  const result = await lookupReviews(claim, env);
+  return { ...result, reviews: result.reviews.map((r) => ({ ...r, scope: r.scope ?? scopeOfPublisher(r.publisherSite) }))
+    .sort((a, b) => (b.matchScore ?? 0) - (a.matchScore ?? 0) || SCOPE_RANK[a.scope] - SCOPE_RANK[b.scope]) };
 }
 
 /**
@@ -681,18 +641,13 @@ const SPEAKER_INDEXED = ["politifact.com", "factcheck.org", "washingtonpost.com"
  * Ratings are PolitiFact's own, reproduced under CC BY 4.0 — see
  * scripts/build-speaker-record.mjs for provenance.
  */
-let _speakers;
 const speakerKey = (name) =>
   String(name ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "")
     .toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 
 export function publishedRecord(speaker) {
-  if (!_speakers) {
-    const file = path.join(path.dirname(fileURLToPath(import.meta.url)), "data", "speaker-record.json");
-    try { _speakers = JSON.parse(fs.readFileSync(file, "utf8")).speakers ?? {}; }
-    catch { _speakers = {}; }
-  }
-  return _speakers[speakerKey(speaker)] ?? null;
+  const file = path.join(path.dirname(fileURLToPath(import.meta.url)), "data", "speaker-record.json");
+  return readJson(file)?.speakers?.[speakerKey(speaker)] ?? null;
 }
 
 /**
@@ -713,16 +668,16 @@ export async function speakerRecord(speaker, env) {
     SPEAKER_INDEXED.map((publisher) => claimReviewSearch(speaker, env, { pageSize: 20, publisher })),
   );
   const failed = results.find((r) => r.error);
-  const seen = new Set();
   // The mirror joins by claimant across the whole corpus, so it reaches every
   // publisher that names speakers — not just the three the API path trusts.
-  const reviews = [...results.flatMap((r) => r.reviews ?? []), ...dcSpeaker(speaker)]
-    .filter((r) => r.url && !seen.has(r.url) && seen.add(r.url));
+  const reviews = mergeReviews([...results.flatMap((r) => r.reviews ?? []), ...dcSpeaker(speaker), ...localSpeakerReviews(speaker, env)])
+    .filter((r) => sameSpeaker(r.claimant, speaker));
+  const record_freshness = freshness(readJson(path.join(path.dirname(fileURLToPath(import.meta.url)), "data", "speaker-record.json")), 30);
   // Every publisher failing is an outage worth reporting; one failing is not —
   // and neither is worth reporting as a failure when the tally came through.
   return reviews.length || !failed || record
-    ? { reviews, record }
-    : { error: failed.error, reviews: [], record: null };
+    ? { reviews, record, record_freshness, error: failed?.error ?? null }
+    : { error: failed.error, reviews: [], record: null, record_freshness };
 }
 
 // ── Wikipedia references arm — keyless ──────────────────────────────────────

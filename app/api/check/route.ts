@@ -5,9 +5,8 @@ import benchmarkClaims from "../../../claims.json";
 import { searchClaims, type GeoClaim } from "../../../geo-claims.mjs";
 
 // A check runs a minute or so of API calls, so this must not be an edge function
-// and needs the long-duration ceiling. Vercel caps this at 300s on Hobby/Pro
-// with Fluid compute; a check that outruns it still streamed its progress, and
-// the client shows how far it got.
+// and needs a long-duration ceiling. 300s works on Hobby with Fluid compute;
+// a check that outruns it still streamed progress but has no completed report.
 export const runtime = "nodejs";
 export const maxDuration = 300;
 export const dynamic = "force-dynamic";
@@ -31,7 +30,7 @@ export async function POST(req: Request) {
   }
 
   let body: {
-    claim?: string; date?: string; id?: string; engine?: string; stance?: string;
+    claim?: string; date?: string; id?: string; engine?: string; stance?: string; language?: string;
     /** Where the claim was reported, when it came from the Geo picker. Used to
      *  rule the claim's own outlets out as evidence for it. */
     originUrls?: string[];
@@ -64,6 +63,10 @@ export async function POST(req: Request) {
       expected: null,
       kind: "adhoc" as const,
     };
+  }
+
+  if (typeof body.language === "string" && /^[a-z]{2,3}(?:-[A-Za-z]{2,8})?$/.test(body.language)) {
+    claim = { ...claim, language: body.language };
   }
 
   const encoder = new TextEncoder();

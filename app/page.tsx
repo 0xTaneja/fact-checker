@@ -15,6 +15,8 @@ import type { RewindFact, RewindReport } from "../rewind.mjs";
 // Type only, same reason: the module itself dials Neo4j.
 import type { TrackRecord } from "../graph.mjs";
 import styles from "./page.module.css";
+import { IntegrationResults } from "./components/IntegrationResults";
+import { ReportDownloads } from "./components/ReportDownloads";
 
 /**
  * A claim loaded from Geo, in the form the check needs.
@@ -790,8 +792,8 @@ function ReportView({ report }: { report: Report }) {
   const supporting = <SourceGroup key="s" name="Supporting" kind="Supporting" sources={aligned(report.supporting)} />;
   const opposing = <SourceGroup key="o" name="Opposing" kind="Opposing" sources={aligned(report.opposing)} />;
 
-  const sup = report.supporting.filter((x) => x.independent !== false).length;
-  const opp = report.opposing.filter((x) => x.independent !== false).length;
+  const sup = report.supporting.filter((x) => x.independent !== false && !x.notCounted).length;
+  const opp = report.opposing.filter((x) => x.independent !== false && !x.notCounted).length;
   const total = Math.max(1, sup + opp);
 
   return (
@@ -874,12 +876,17 @@ function ReportView({ report }: { report: Report }) {
           engine for other people's conclusions; hiding it would be worse. */}
       {report.fact_checks.length > 0 && (
         <div className={styles.priorChecks}>
-          <div className={styles.priorHead}>Already fact-checked</div>
+          <div className={styles.priorHead}>Published and community comparisons</div>
           {report.fact_checks.slice(0, 6).map((f, i) => (
-            <a key={f.url ?? i} className={styles.priorRow} href={f.url ?? "#"} target="_blank" rel="noreferrer">
+            <a key={`${f.url}-${f.providerId ?? i}`} className={styles.priorRow} href={f.url ?? "#"} target="_blank" rel="noreferrer">
               <span className={styles.priorRating}>{f.rating ?? "reviewed"}</span>
               <span>
                 <strong>{f.publisher}</strong>
+                <span className={styles.priorClaimant}> · {f.match === "exact" ? "same statement" : "related statement"}
+                  {f.reviewKind && f.reviewKind !== "published" ? ` · ${f.reviewKind.replaceAll("_", " ")}` : ""}
+                  {f.reviewDate ? ` · ${f.reviewDate.slice(0, 10)}` : " · publication date unknown"}
+                  {f.foundVia?.length ? ` · found via ${f.foundVia.join(", ")}` : ""}
+                </span>
                 {f.claimant && <span className={styles.priorClaimant}> · claim by {f.claimant}</span>}
                 {f.claim && <span className={styles.priorClaim}>{f.claim}</span>}
                 {/* The fact-checker's stated reason, carried by the bulk-feed
@@ -895,11 +902,19 @@ function ReportView({ report }: { report: Report }) {
         </div>
       )}
 
+      <IntegrationResults report={report} />
+      <ReportDownloads report={report} />
+
       {/* Armando's discourse integrity, as far as it goes without a store of our
           own: what other fact-checkers have made of this speaker before. */}
       {report.speaker && (
         <div className={styles.speaker}>
           <div className={styles.priorHead}>Attributed to {report.speaker.name}</div>
+          {report.speaker.error && <p className={styles.speakerNote}>History lookup incomplete: {report.speaker.error}</p>}
+          {report.speaker.record_freshness && <p className={styles.speakerNote}>
+            Archive last retrieved: {report.speaker.record_freshness.fetchedAt?.slice(0, 10) ?? "date unknown"}.
+            {report.speaker.record_freshness.upstreamUpdatedAt && <> Upstream record dated {report.speaker.record_freshness.upstreamUpdatedAt.slice(0, 10)}.</>}
+          </p>}
           {report.speaker.reviews.length > 0 ? (
             <>
               <p className={styles.speakerLine}>
@@ -1340,6 +1355,7 @@ function SourceCard({ source, kind }: { source: SourceStance; kind: SourceKind }
             </span>
           )}
           {o?.ifcnVerified && <span className={styles.flagGood}>IFCN fact-checker</span>}
+          {o?.efcsnVerified && <span className={styles.flagGood}>EFCSN fact-checker</span>}
           {o?.blocklisted && <span className={styles.flagBad}>flagged unreliable</span>}
         </div>
       )}

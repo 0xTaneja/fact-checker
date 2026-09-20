@@ -8,6 +8,7 @@ export interface ClaimInput {
   origin_urls?: string[];
   expected?: string | null;
   kind?: string;
+  language?: string;
 }
 
 export type Stance = "supporting" | "opposing" | "context" | "irrelevant" | "error";
@@ -115,6 +116,8 @@ export interface OutletRating {
   mediaType: string | null;
   blocklisted: boolean;
   ifcnVerified: boolean;
+  efcsnVerified?: boolean;
+  credentials?: Array<{ provider: string; verified: boolean; status: string; sourceUrl?: string; validUntil?: string | null }>;
 }
 
 export type AuthorityTier = "authoritative" | "notable" | "drop";
@@ -249,6 +252,46 @@ export interface FactCheck {
   explanation?: string | null;
   /** Mirror-only: URLs where the claim appeared. */
   appearances?: string[];
+  foundVia?: string[];
+  reviewKind?: "published" | "community" | "monitoring" | "manual_comparison";
+  match?: "exact" | "related";
+  matchScore?: number;
+  ratingVariants?: string[];
+  providerId?: string;
+}
+
+export interface Freshness {
+  status: string;
+  fetchedAt: string | null;
+  upstreamUpdatedAt?: string | null;
+  count?: number | null;
+  newestReviewAt?: string | null;
+}
+
+export interface ProviderStatus {
+  provider: string;
+  status: string;
+  error?: string | null;
+  freshness?: Freshness;
+  count?: number;
+  elapsedMs?: number;
+  checkedAt?: string;
+  taskId?: string;
+  reason?: string;
+  warnings?: string[];
+}
+
+export interface ProviderAssessment extends ProviderStatus {
+  assessments?: Array<{
+    claim: string;
+    claimMatch: "exact" | "related";
+    verdict: Verdict | null;
+    originalVerdict: string | boolean | null;
+    confidence: number | string | null;
+    confidenceScale: string;
+    explanation: string;
+    sources: Array<{ url: string; title?: string | null; date?: string | null }>;
+  }>;
 }
 
 /** Who the claim is attributed to, and their checked history. */
@@ -258,6 +301,7 @@ export interface Speaker {
   reviews: FactCheck[];
   ratings: { false: number; mixed: number; true: number; other: number };
   error: string | null;
+  record_freshness?: Freshness;
 }
 
 /** One organisation or person the claim turns on, with the pages where it
@@ -286,6 +330,17 @@ export interface About {
 }
 
 export interface Report {
+  report_id?: string;
+  checked_at?: string;
+  report_storage?: "saved" | "unavailable" | "download_only";
+  report_storage_error?: string;
+  review_required?: boolean;
+  review_reasons?: string[];
+  review_queue?: { status: string; id?: string; remoteId?: string | null };
+  provider_mode?: "shadow" | "evidence";
+  provider_assessments?: ProviderAssessment[];
+  fact_check_statuses?: ProviderStatus[];
+  triage?: ProviderStatus & { claims?: Array<{ claim: string; checkworthiness: number | null }> };
   timings: Timings;
   fact_checks: FactCheck[];
   fact_checks_error: string | null;

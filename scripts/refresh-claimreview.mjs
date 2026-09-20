@@ -10,9 +10,8 @@
 // record. Google retired ClaimReview search snippets in June 2025, so the feed
 // is also insurance: mirror it while it exists.
 //
-// The mirror is gitignored and local-only (~250k reviews). Where the file is
-// absent — a fresh clone, the serverless deploy — every consumer quietly runs
-// API-only, so this is an enrichment, never a dependency.
+// The mirror is gitignored. The Vercel build prepares and traces a fresh copy;
+// other installations can run this command independently.
 //
 //     npm run refresh-claimreview
 
@@ -20,48 +19,38 @@ import fs from "node:fs";
 import zlib from "node:zlib";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { atomicWrite } from "../integrations/storage.mjs";
+import { unpackReviews } from "../integrations/reviews.mjs";
 
 const FEED = "https://storage.googleapis.com/datacommons-feeds/claimreview/latest/data.json";
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data", "claimreview.json.gz");
 
-console.log("fetching the Data Commons ClaimReview feed (~200 MB)…");
-const res = await fetch(FEED, { signal: AbortSignal.timeout(900_000) });
-if (!res.ok) throw new Error(`feed returned ${res.status}`);
-const feed = JSON.parse(await res.text());
+export async function refreshClaimReview({ output = OUT, fetchImpl = fetch, log = console.log } = {}) {
+  log("Fetching the public Data Commons ClaimReview feed…");
+  const res = await fetchImpl(FEED, { signal: AbortSignal.timeout(900_000) });
+  if (!res.ok) throw new Error(`feed returned ${res.status}`);
+  const feed = JSON.parse(await res.text());
 
 // One compact record per review, in the exact field names claimReviewSearch()
 // returns — so the two backends merge without a translation layer.
-const seen = new Set();
-const reviews = [];
-for (const el of feed.dataFeedElement ?? []) {
-  for (const cr of el.item ?? []) {
-    if (cr?.["@type"] !== "ClaimReview" || !cr.url || seen.has(cr.url)) continue;
-    seen.add(cr.url);
-    reviews.push({
-      claim: cr.claimReviewed?.trim() || null,
-      claimant: cr.itemReviewed?.author?.name ?? null,
-      claimDate: cr.itemReviewed?.datePublished ?? null,
-      publisher: cr.author?.name ?? "unknown",
-      publisherSite: cr.author?.url ?? null,
-      url: cr.url,
-      title: null,
-      rating: cr.reviewRating?.alternateName ?? null,
-      reviewDate: cr.datePublished ?? null,
-      // The two fields the query API never returns.
-      explanation: cr.reviewRating?.ratingExplanation?.trim() || null,
-      appearances: (cr.itemReviewed?.appearance ?? []).map((a) => a?.url).filter(Boolean),
-    });
-  }
-}
+  const reviews = unpackReviews(feed, "datacommons");
+  if (!reviews.length) throw new Error("No valid ClaimReview records; previous snapshot retained");
 
-fs.writeFileSync(OUT, zlib.gzipSync(JSON.stringify({
+  const snapshot = {
   built: feed.dateModified ?? null,
   fetched: new Date().toISOString().slice(0, 10),
+  fetchedAt: new Date().toISOString(),
+  sourceUrl: FEED,
   licence: "CC BY (Data Commons fact-check feed)",
   count: reviews.length,
   reviews,
-}), { level: 9 }));
+  };
+  atomicWrite(output, zlib.gzipSync(JSON.stringify(snapshot), { level: 9 }));
 
-const withClaimant = reviews.filter((r) => r.claimant).length;
-console.log(`  ${reviews.length} reviews (${withClaimant} with a named claimant)`);
-console.log(`  → ${OUT} (${(fs.statSync(OUT).size / 1024 / 1024).toFixed(1)} MB)`);
+  const withClaimant = reviews.filter((r) => r.claimant).length;
+  log(`  ${reviews.length} reviews (${withClaimant} with a named claimant)`);
+  log(`  → ${output} (${(fs.statSync(output).size / 1024 / 1024).toFixed(1)} MB)`);
+  return snapshot;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await refreshClaimReview();

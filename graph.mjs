@@ -211,6 +211,16 @@ export function reportSteps(report, checkId, date) {
         // Run diagnostics stay on the Check node, as agreed — JSON because
         // Neo4j properties hold primitives, not nested maps.
         diagnostics: JSON.stringify({
+          report_id: report.report_id ?? null,
+          checked_at: report.checked_at ?? date,
+          provider_mode: report.provider_mode ?? null,
+          provider_assessments: report.provider_assessments ?? [],
+          fact_check_statuses: report.fact_check_statuses ?? [],
+          // Preserve all comparisons, including community/monitoring records
+          // and related statements, without asserting they rule on this claim.
+          fact_checks: report.fact_checks ?? [],
+          triage: report.triage ?? null,
+          review_reasons: report.review_reasons ?? [],
           one_sided: report.one_sided ?? null,
           unread: report.unread?.length ?? 0,
           dropped_posts: report.dropped_posts?.length ?? 0,
@@ -267,15 +277,15 @@ export function reportSteps(report, checkId, date) {
     });
   }
 
-  // Professional rulings the check surfaced — this is where (Ruling)-[:ABOUT]->
-  // (Claim) edges come from: a ruling only links to a claim once a check has
-  // put them side by side.
+  // Only a published ruling on the same statement gets an ABOUT edge. Nearby
+  // statements and non-editorial comparisons remain in the check diagnostics.
   const rulingRows = (report.fact_checks ?? [])
-    .filter((r) => r.url)
+    .filter((r) => r.url && r.match !== "related" && (!r.reviewKind || r.reviewKind === "published"))
     .map((r) => ({
       url: r.url, claim: r.claim ?? null, rating: r.rating ?? null,
       bucket: bucketRating(r.rating), publisher: r.publisher ?? null,
       reviewDate: r.reviewDate ?? null, domain: domainOf(r.publisherSite ?? r.url),
+      foundVia: r.foundVia ?? [],
     }));
   if (rulingRows.length) {
     steps.push({
@@ -287,7 +297,8 @@ export function reportSteps(report, checkId, date) {
         SET r.claim = coalesce(r.claim, row.claim), r.rating = coalesce(row.rating, r.rating),
             r.bucket = coalesce(row.bucket, r.bucket),
             r.publisher = coalesce(row.publisher, r.publisher),
-            r.reviewDate = coalesce(row.reviewDate, r.reviewDate)
+            r.reviewDate = coalesce(row.reviewDate, r.reviewDate),
+            r.foundVia = row.foundVia
         MERGE (r)-[:ABOUT]->(c)
         FOREACH (d IN CASE WHEN row.domain IS NULL THEN [] ELSE [row.domain] END |
           MERGE (o:Outlet {domain: d})
@@ -347,7 +358,7 @@ export async function writeRewind(report, env) {
 export async function writeReport(report, env) {
   if (!cfg(env).password) return { skipped: "no NEO4J_PASSWORD" };
   try {
-    const checkId = crypto.randomUUID();
+    const checkId = report.report_id ?? crypto.randomUUID();
     outboxWrite(checkId, reportSteps(report, checkId, new Date().toISOString()));
     return await flushOutbox(env);
   } catch (e) {

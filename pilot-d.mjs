@@ -32,6 +32,7 @@ if (arg("--id")) {
 }
 
 console.log(`\n══════ PILOT D · ${claim.id} · verdict=${engineName} stance=${stanceName} ══════`);
+if (arg("--language")) claim = { ...claim, language: arg("--language") };
 console.log(`claim: ${claim.claim}\n`);
 
 const report = await runFactCheck({
@@ -48,6 +49,12 @@ console.log(`\n──────── REPORT ────────`);
 console.log(`engine verdict:   ${report.engine.verdict ?? "ERROR: " + report.engine.error} (conf ${report.engine.confidence ?? "-"})`);
 console.log(`evidence verdict: ${report.evidence_verdict}  ${report.disagreement ? "⚠ DISAGREEMENT → human review" : "(agrees)"}`);
 if (report.engine.rationale) console.log(`rationale: ${String(report.engine.rationale).slice(0, 220)}`);
+console.log(`saved report: ${report.report_id ?? "unavailable"} · review ${report.review_queue?.status ?? "not required"}`);
+for (const p of report.provider_assessments ?? []) {
+  console.log(`assessment ${p.provider}: ${p.status}${p.error ? ` — ${p.error}` : ""}`);
+  for (const a of p.assessments ?? []) console.log(`  ${String(a.originalVerdict)} · ${a.claimMatch} statement · confidence ${a.confidence ?? "unspecified"} (${a.confidenceScale})`);
+}
+for (const s of report.fact_check_statuses ?? []) console.log(`lookup ${s.provider}: ${s.status}${s.freshness ? ` · data ${s.freshness.status}, fetched ${s.freshness.fetchedAt ?? "unknown"}` : ""}`);
 
 for (const g of ["supporting", "opposing", "context", "irrelevant"]) {
   console.log(`\n${g.toUpperCase()} (${report[g].length}):`);
