@@ -276,6 +276,11 @@ test("filesystem report finalization retains the queue and download metadata whe
 test("deployment preparation builds ignored public data from scratch without passing provider credentials", async (t) => {
   const root = temporary(t).FACTCHECK_DATA_DIR;
   const result = await prepareVercelData({ root, env: { FACTCHECK_API_KEY: "must-not-be-used", LENZ_API_KEY: "must-not-be-used" }, log: () => {},
+    sync: ({ output }) => atomicWrite(output, JSON.stringify({ domains: ["worker.example"] })),
+    accepted: async ({ root, ...options }) => {
+      assert.deepEqual(Object.keys(options), ["log"]);
+      atomicWrite(path.join(root, "data", "accepted-sources.json"), JSON.stringify({ domains: ["geo.example"] }));
+    },
     refresh: async (env, options) => {
       assert.deepEqual(Object.keys(env).sort(), ["FACTCHECK_DATA_DIR", "FACTCHECK_FEED_PAGES"]);
       assert.deepEqual(options.ids, PUBLIC_DATASETS);
@@ -292,7 +297,9 @@ test("deployment preparation builds ignored public data from scratch without pas
 
 test("deployment preparation stops an incomplete fresh build and checks Vercel settings before downloading", async (t) => {
   const root = temporary(t).FACTCHECK_DATA_DIR;
-  const options = { root, env: {}, log: () => {}, refresh: async () => [], archive: async () => { throw new Error("Unavailable"); } };
+  const options = { root, env: {}, log: () => {}, refresh: async () => [], archive: async () => { throw new Error("Unavailable"); },
+    sync: ({ output }) => atomicWrite(output, JSON.stringify({ domains: ["worker.example"] })),
+    accepted: async ({ root }) => atomicWrite(path.join(root, "data", "accepted-sources.json"), JSON.stringify({ domains: ["geo.example"] })) };
   await assert.rejects(prepareVercelData(options), /Deployment data missing: .*datacommons/);
   await assert.rejects(prepareVercelData({ ...options, env: { VERCEL: "1", ACCESS_PASSWORD: "test", FACTCHECK_DATA_DIR: "/tmp/wrong" } }), /Leave FACTCHECK_DATA_DIR unset/);
 });

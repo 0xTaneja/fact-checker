@@ -3,13 +3,11 @@ import { fileURLToPath } from "node:url";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Local preview and browser acceptance use both loopback hostnames.
+  allowedDevOrigins: ["localhost", "127.0.0.1"],
   // This repo sits inside a larger workspace; without an explicit root,
   // Turbopack walks up and picks the parent's lockfile.
   turbopack: { root: dirname(fileURLToPath(import.meta.url)) },
-
-  // The pipeline reads claims.json off disk and calls out to a dozen HTTP APIs;
-  // bundling it would break both. Keep it external and required at runtime.
-  serverExternalPackages: ["undici"],
 
   outputFileTracingIncludes: {
     // Files read from disk at runtime rather than imported. Nothing references
@@ -24,6 +22,7 @@ const nextConfig = {
       "./data/authority.txt.gz",
       "./data/tiers.json",
       "./data/accepted-sources.json",
+      "./data/news-worker-sources.json",
       "./data/factcheck-publishers.json",
       "./data/speaker-record.json",
       "./data/claimreview.json.gz",
@@ -32,18 +31,61 @@ const nextConfig = {
       "./data/integrations/*.json.gz",
       "./data/integrations/refresh-status.json",
     ],
-    "/api/integrations": ["./data/ratings.json", "./data/accepted-sources.json", "./data/factcheck-publishers.json", "./data/speaker-record.json", "./data/claimreview.json.gz", "./data/integrations/*.json.gz", "./data/integrations/refresh-status.json"],
+    "/api/integrations": [
+      "./data/ratings.json",
+      "./data/accepted-sources.json",
+      "./data/news-worker-sources.json",
+      "./data/factcheck-publishers.json",
+      "./data/speaker-record.json",
+      "./data/claimreview.json.gz",
+      "./data/integrations/*.json.gz",
+      "./data/integrations/refresh-status.json",
+    ],
   },
   outputFileTracingExcludes: {
     "/*": [
-      "./data/integrations/reports/**", "./data/integrations/review-queue/**", "./results/**", "./.env*",
+      "./data/integrations/reports/**",
+      "./data/integrations/review-queue/**",
+      // Local database volumes and retry buffers are never serving assets.
+      // The graph module's dynamic disk paths otherwise pull them into traces.
+      "./neo4j/data/**",
+      "./neo4j/outbox/**",
+      "./results/**",
+      "./.env*",
       // Input caches belong to the refresh worker, not the serving function.
-      "./data/*.csv", "./data/*.xlsx", "./data/*.meta.json", "./data/rsp-*.json",
-      "./data/ifcn.txt", "./data/ifcn-directory.json", "./data/iffy.json", "./data/wikidata-outlets.json",
-      "./data/pew.json", "./data/politifact-speakers.json", "./data/allsides.json", "./data/verity.json",
-      "./data/integrations/*.tmp", "./data/integrations/refresh.lock",
+      "./data/*.csv",
+      "./data/*.xlsx",
+      "./data/*.meta.json",
+      "./data/rsp-*.json",
+      "./data/ifcn.txt",
+      "./data/ifcn-directory.json",
+      "./data/iffy.json",
+      "./data/wikidata-outlets.json",
+      "./data/pew.json",
+      "./data/politifact-speakers.json",
+      "./data/allsides.json",
+      "./data/verity.json",
+      "./data/integrations/*.tmp",
+      "./data/integrations/refresh.lock",
     ],
   },
 };
+
+// Rewind's claim mode uses the same evidence pipeline as Fact Checker. Keep
+// runtime data in every route that now calls it; browser history needs no disk.
+nextConfig.outputFileTracingIncludes["/api/rewind"] =
+  nextConfig.outputFileTracingIncludes["/api/check"];
+nextConfig.outputFileTracingIncludes["/api/curation"] = [
+  "./data/ratings.json",
+  "./data/authority.txt.gz",
+  "./data/tiers.json",
+  "./data/accepted-sources.json",
+  "./data/news-worker-sources.json",
+  "./data/factcheck-publishers.json",
+];
+nextConfig.outputFileTracingIncludes["/api/workspace"] = [
+  "./data/accepted-sources.json",
+  "./data/news-worker-sources.json",
+];
 
 export default nextConfig;

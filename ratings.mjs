@@ -22,6 +22,8 @@ import { fileURLToPath } from "node:url";
 import { host, modality } from "./presentation.mjs";
 import { readJson } from "./integrations/storage.mjs";
 import { publisherCredentials } from "./integrations/datasets.mjs";
+import { sourceRegistry } from "./source-registry.mjs";
+import { acceptedSource } from "./source-policy.mjs";
 
 const DATA = path.join(path.dirname(fileURLToPath(import.meta.url)), "data");
 
@@ -192,31 +194,9 @@ function computeReliability({ rank, blocklisted, ifcnVerified, efcsnVerified, ti
  * @param estimated  optional { bias, why } from the grounded estimator, used
  *                   only when no rater covers the outlet
  */
-/**
- * The space's own source registry: every entity tagged "Source accepted by the
- * space" in Geo (all spaces, one Root tag), harvested by
- * scripts/refresh-accepted-sources.mjs. This is Armando's alignment list — the
- * sources the fact-checker is allowed to judge with. Null when the file is
- * missing, and every consumer must then behave as if alignment is off.
- */
-let _accepted, _acceptedRaw;
+/** Geo-tagged sources plus the imported news-worker configuration. */
 export function acceptedSources() {
-  const raw = readJson(path.join(DATA, "accepted-sources.json"));
-  if (_accepted === undefined || _acceptedRaw !== raw) {
-    try {
-      if (!raw) throw new Error("Missing registry");
-      const persons = new Map();
-      for (const s of raw.sources ?? []) {
-        const handle = s.kind === "person" && s.x ? s.x.split("/").pop()?.replace(/^@/, "").toLowerCase() : null;
-        if (handle) persons.set(handle, s.name);
-      }
-      _accepted = { domains: new Set(raw.domains ?? []), persons };
-    } catch {
-      _accepted = null;
-    }
-    _acceptedRaw = raw;
-  }
-  return _accepted;
+  return sourceRegistry();
 }
 
 export function rateOutlet(url, { signals, estimated } = {}) {
@@ -310,13 +290,10 @@ export function rateOutlet(url, { signals, estimated } = {}) {
      *  scales (bias ±42, reliability 0-64). Absent on any machine without
      *  the file, and never part of the committed table. */
     adfontes: af ?? null,
-    /** Whether Geo's own registry accepts this outlet as a source — the
-     *  alignment flag (null = registry file absent, alignment off). Acceptance
-     *  overrides our reliability tables for counting: the space's decision is
-     *  the credibility decision. */
-    accepted: acceptedSources()
-      ? acceptedSources().domains.has(hostname) || acceptedSources().domains.has(registrable(hostname))
-      : null,
+    /** Whether Geo's accepted tags or news-worker's configuration approve this
+     *  source. Approval controls eligibility; quotes and independence still
+     *  decide whether an article contributes to the verdict. */
+    accepted: acceptedSource(url, acceptedSources()),
     tier,
     authorityRank: rank,
     country: rated.country ?? null,

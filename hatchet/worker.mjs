@@ -7,6 +7,7 @@
 
 import { hatchet, declareRateLimits, RATE_LIMITS, env } from "./client.mjs";
 import { checkFactTask, rewindEntity, rewindSweep } from "./tasks.mjs";
+import { workspaceRewind } from "./workspace-task.mjs";
 
 // Fail loudly and early. A worker that starts without these connects fine and
 // then produces nothing but `unchecked` facts, which is a much slower way to
@@ -43,7 +44,7 @@ if (mode === "send" && !env.REWIND_AUTHOR_SPACE_ID) {
 const slots = Math.max(Number(env.WORKER_SLOTS ?? 10), 6);
 
 const worker = await hatchet.worker("rewind-worker", {
-  workflows: [rewindEntity, checkFactTask, rewindSweep],
+  workflows: [rewindEntity, checkFactTask, rewindSweep, workspaceRewind],
   slots,
 });
 

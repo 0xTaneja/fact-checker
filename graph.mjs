@@ -17,6 +17,7 @@ import { fileURLToPath } from "node:url";
 import neo4j from "neo4j-driver";
 import { registrable } from "./ratings.mjs";
 import { bucketRating } from "./pipeline.mjs";
+import { countedEvidence, exclusionReason } from "./source-policy.mjs";
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 
@@ -225,6 +226,7 @@ export function reportSteps(report, checkId, date) {
           unread: report.unread?.length ?? 0,
           dropped_posts: report.dropped_posts?.length ?? 0,
           retrieval: report.retrieval ?? null,
+          source_policy: report.source_policy ?? null,
         }),
       },
     },
@@ -253,8 +255,9 @@ export function reportSteps(report, checkId, date) {
       stance: s.stance,
       via: s.via ?? null,
       confidence: s.confidence ?? null,
-      counted: (s.stance === "supporting" || s.stance === "opposing") &&
-        s.independent !== false && !s.notCounted,
+      counted: countedEvidence(s),
+      approved: s.outlet?.accepted === true,
+      exclusionReason: exclusionReason(s),
       domain: s.outlet?.domain ?? null,
     })));
   if (stanceRows.length) {
@@ -264,7 +267,8 @@ export function reportSteps(report, checkId, date) {
         UNWIND $rows AS row
         MERGE (st:Stance {id: row.id})
         SET st.stance = row.stance, st.url = row.url, st.via = row.via,
-            st.confidence = row.confidence, st.counted = row.counted
+            st.confidence = row.confidence, st.counted = row.counted,
+            st.approved = row.approved, st.exclusionReason = row.exclusionReason
         MERGE (k)-[:HAS]->(st)
         MERGE (a:Article {url: row.url})
           ON CREATE SET a.origin = 'check'

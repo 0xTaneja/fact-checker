@@ -1,10 +1,8 @@
 # How the fact-checker works
 
-A walkthrough of the whole thing, ending with what changed in the last push
-(source reliability, bias, post authority, quote verification, independence).
-
-Read this, then tell me what looks wrong. Every threshold in here is a number in
-a file, not a prompt, so anything you disagree with is a one-line change.
+A walkthrough of claim research, updated September 21, 2026. The original probe
+measurements below describe their benchmark runs; current coverage, timing and
+search limitations are recorded in each report.
 
 ---
 
@@ -17,7 +15,7 @@ know about who published it.
 ```
 claim
   ├─ verdict engine (Gemini + Google grounding) ─────────┐   runs in parallel
-  └─ 9 search arms (news, web, blogs, X, reddit, docs) ──┤   with the search
+  └─ approved-domain searches (Tavily + Exa / Brave) ───┤   with the search
         ↓                                                 │
      candidates ── authority gate ── extraction ── stance ─┤
         ↓                                                 │
@@ -33,8 +31,9 @@ a disagreement flag. That was deliberate: on 4 of the 25 benchmark claims the
 engine said "supported" while 6 sources on screen opposed it, and a headline
 that contradicts the list beneath it is worse than no headline.
 
-Everything lives in `pipeline.mjs`. The CLI (`pilot-d.mjs`) and the web route
-(`app/api/check/route.ts`) are thin wrappers — they cannot behave differently.
+`pipeline.mjs` coordinates research; `source-registry.mjs` combines the approved
+lists and `accepted-research.mjs` handles restricted searches and retries. The
+CLI (`pilot-d.mjs`) and web route (`app/api/check/route.ts`) share this pipeline.
 
 ---
 
@@ -43,8 +42,9 @@ Everything lives in `pipeline.mjs`. The CLI (`pilot-d.mjs`) and the web route
 These are exactly the phases you see in the run log — but they do **not** run in
 order. Retrieval finishes first, and then everything else happens at once: each
 source reads, gets judged and has its quote verified in its own chain, while the
-authority gate and the outlet lookups run alongside. A check does ~380–615
-seconds of work in 50–80 seconds of wall clock.
+authority gate and the outlet lookups run alongside. Further search passes can
+follow failed extractions or quote checks. Duration depends on coverage and
+provider availability; the report records actual stage timings.
 
 That's why the log interleaves — `stance` lines appear while `extract` is still
 going, and `authority` reports its verdict in the middle of both. Reading it top
@@ -52,19 +52,41 @@ to bottom shows what was happening when, not a queue.
 
 ### 1. `retrieval` — find candidates
 
-Nine arms fire at once: Tavily (news + web), Brave (news + web), Exa (web +
-personal sites), twitterapi.io (X), Reddit, Bright Data blogs, Bright Data
-Google SERP, SEC EDGAR / Federal Register / CourtListener.
+The source registry is the union of the Geo **Source accepted by the space**
+snapshot and RSS, valid crawler and `trusted_extra` hosts from every space in
+`news-worker/spaces.yaml`. Geo-only entries remain approved. The current merge
+contains 300 unique domains (283 Geo + 225 worker) and preserves Geo-approved
+person handles. Missing registries stop the run; a failed live refresh retains
+the previous dated snapshot, with a visible notice.
 
-Then four filters, all counted in the run log so nothing vanishes silently:
+Verdict-evidence queries use Tavily (news + general) and Exa's native approved
+domain filters. Brave supplies a restricted fallback if both are unavailable.
+Results are checked against the registry before joining evidence research.
+
+Context keeps the original open-web retrieval arms, including X and Reddit.
+Approved hits can join the evidence candidates; other relevant sources can
+appear as context without publisher approval. Up to 12 outside background
+candidates are read alongside evidence research. They cannot enter supporting,
+opposing or unverified evidence, count toward a verdict, stop an evidence retry,
+or displace a verified source during syndication grouping.
+
+Insufficient **verified evidence**, rather than too few search hits, triggers
+another neutral query. The checker targets three independent publishers across
+up to three passes, reading at most 18 + 9 + 9 candidates. No further pass starts
+after 180 seconds. Deferred candidates stay in the queue; read URLs are not
+repeated. The report records search errors, skipped candidates and why research
+stopped. These limits can leave a claim unverifiable.
+
+Additional filters are recorded in the research diagnostics:
 
 | filter | what it removes | why |
 |---|---|---|
+| approval | domains absent from both lists | only approved publishers can enter the evidence pipeline |
 | origin hosts | the outlets the claim itself came from | a story citing itself is not confirmation |
 | not-a-publisher | news.google, bing, t.co, lnkd.in | a route to a source, never a source |
 | junk | Brainly/Chegg/Quizlet/YouTube/Instagram/… | restate things confidently with no reporting behind them |
 | draft hosts | `digital-dev.thehill.com` | a publisher's unfinished draft inheriting the publisher's rating |
-| per-arm caps | 1–4 per arm | cost. Each extra candidate = one extraction + one stance call |
+| research budget | candidates beyond the current pass or total limit | bounds extraction and assessment work; deferred counts remain visible |
 
 ### 2. `authority` — who is speaking (X / Reddit only)
 
@@ -73,7 +95,7 @@ judged; web sources don't, so it costs no wall clock at all. Detail below.
 
 ### 3. `extract` — read the page
 
-Three tiers in order: Tavily extract → raw fetch → Oxylabs Web Unblocker.
+Three tiers in order: Tavily extract → raw fetch → Firecrawl.
 Needs 300 characters of readable text to count as read. Every failure is named
 with its reason ("429 quota exceeded" rather than a bare status code) and lands
 in the report under `unread`.
@@ -87,9 +109,10 @@ Two rules in the prompt matter:
 - **Attributed claims**: for "X said Y", judge whether X actually said it. A
   document confirming X said Y is supporting even if it debunks Y — what it says
   about Y goes in a separate note.
-- **Quote rule**: the quote must be the sentence a reader could read *alone* and
-  see the claim confirmed. If no single sentence does that, return null. A null
-  quote is the right answer more often than a loosely related one.
+- **Quote rule**: up to three consecutive sentences must establish the material
+  subject, date and quantity without adding or stitching words. A merely related
+  passage is context. A quote that fails verification cannot count, even when
+  its publisher is approved.
 
 ### 5. `verify` — does the quote actually carry the evidence
 
@@ -104,8 +127,10 @@ Detail below.
 
 ### 7. independence + verdict
 
-Syndication grouping, then the verdict from the count of **independent**
-supporting vs opposing sources.
+Syndication grouping, then the verdict from **approved, independent, verified**
+supporting and opposing sources. Missing evidential quotes and repeated coverage
+move to context. Distinct monthly/yearly editions are read separately rather
+than discarded because their recurring headlines resemble each other.
 
 ### 8. `done`
 
@@ -401,11 +426,13 @@ New files: `presentation.mjs` (browser-safe naming/ordering/linking),
   Probe A recommended Claude as the independent second opinion — one-line swap,
   not done yet.
 - **Syndication changed no verdicts yet.** Worth watching whether it ever does.
-- **Every check costs ~$0.05–0.08** and takes 50–80 seconds. Parallelism made
-  it faster without making it cheaper — the same calls, just at once. The
-  per-arm caps in `CAPS` are the dial that changes both.
-- **No persistence.** Nothing records how an outlet's sources have scored over
-  time, so there's no track-record signal.
+- **Cost and duration vary.** Approved-source retries and extraction fallback
+  use the configured providers' credits. Research is bounded and actual stage
+  timings are included in the report; earlier probe prices are not a current
+  per-check guarantee.
+- **History is separate from approval.** Reports are retained locally in the
+  browser and optionally in Neo4j. Historical results do not automatically add
+  a publisher to the approved-source registry.
 
 ---
 
@@ -416,6 +443,8 @@ npm run dev          # http://localhost:3000
 node pilot-d.mjs --claim "..." --date 2026-08-03
 node pilot-d.mjs --id corrupt-79      # a deliberately false claim → opposed
 npm run refresh-ratings               # rebuild data/ from the upstream sources
+npm run refresh-accepted-sources      # refresh Geo tags + import worker sources
+npm run sync-news-sources             # import only news-worker/spaces.yaml
 ```
 
 Deployed on Vercel; auto-deploys on push. `ACCESS_PASSWORD` guards the API bill.

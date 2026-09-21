@@ -11,7 +11,8 @@
 // only ~0.5-0.64 with expert ratings and confabulates confidently on outlets it
 // has never seen; giving it the outlet's own words is a different question.
 
-import { unblockerFetch, geminiJson } from "./lib.mjs";
+import { geminiJson } from "./lib.mjs";
+import { firecrawlFetch } from "./firecrawl.mjs";
 import { host } from "./presentation.mjs";
 import { registrable } from "./ratings.mjs";
 
@@ -40,10 +41,10 @@ async function fetchHome(domain, env) {
       signal: AbortSignal.timeout(15_000),
     });
     if (res.ok) return await res.text();
-  } catch { /* fall through to the unblocker */ }
+  } catch { /* fall through to Firecrawl */ }
   // Many publishers refuse datacentre IPs outright — reuters and cryptobriefing
   // both 401/403 on a direct call — so the same tier the extractor uses.
-  const unblocked = await unblockerFetch(url, env, { timeoutMs: 30_000 });
+  const unblocked = await firecrawlFetch(url, env, { timeoutMs: 30_000 });
   return unblocked.error ? null : unblocked.body;
 }
 

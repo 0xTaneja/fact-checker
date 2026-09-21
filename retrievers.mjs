@@ -3,7 +3,7 @@
 
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { unblockerFetch } from "./lib.mjs";
+import { firecrawlFetch } from "./firecrawl.mjs";
 import { readJson, freshness } from "./integrations/storage.mjs";
 import { googleReviews, lookupReviews, localSpeakerReviews, mergeReviews, sameSpeaker } from "./integrations/reviews.mjs";
 import { discoveredPublishers } from "./integrations/datasets.mjs";
@@ -68,7 +68,7 @@ export async function tavilyBalance(claim, env, domains, bucket) {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.TAVILY_API_KEY}` },
     body: JSON.stringify({
-      query: claim.claim.slice(0, 380), search_depth: "advanced", max_results: 10, include_domains: domains,
+      query: claim.claim.slice(0, 380), search_depth: "advanced", max_results: 10, include_domains: domains, include_domains_mode: "restrict",
     }),
     signal: AbortSignal.timeout(40_000),
   });
@@ -292,7 +292,7 @@ function fromRedditJson(text, via) {
  * The search JSON is what we actually want — it is the only path that carries
  * upvotes and subreddit size, and without those a reddit post cannot be ranked
  * at all. Reddit blocks datacentre IPs, so when the direct call fails we go
- * back for the same JSON through the unblocker rather than settling for a SERP.
+ * back for the same raw JSON through Firecrawl rather than settling for a SERP.
  * The Bright Data site: search is the last resort: it finds the posts but knows
  * nothing about them.
  */
@@ -311,9 +311,9 @@ export async function reddit(claim, env) {
     }
   } catch {}
 
-  const unblocked = await unblockerFetch(searchUrl, env, { timeoutMs: 45_000 });
+  const unblocked = await firecrawlFetch(searchUrl, env, { timeoutMs: 45_000, format: "rawBase64" });
   if (!unblocked.error) {
-    const posts = fromRedditJson(unblocked.body, "reddit:unblocked");
+    const posts = fromRedditJson(unblocked.body, "reddit:firecrawl");
     if (posts.length) return posts;
   }
 
