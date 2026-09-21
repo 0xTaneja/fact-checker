@@ -92,6 +92,27 @@ export async function searchClaims({ query = "", first = 50, offset = 0 } = {}) 
   return attachStories(claims);
 }
 
+/** A single claim, loaded by id so a bookmarked selection retains provenance. */
+export async function fetchGeoClaim(id) {
+  if (!isId(id)) throw new Error("Invalid Geo claim ID");
+  const data = await gql(`{ entity(id: "${id}") {
+    id name types { id }
+    values(first: 100) { nodes { property { id } datetime date text } }
+    relations(first: 100) { nodes { type { id } toEntity { values(first: 20) { nodes { property { id } text } } } } }
+    backlinks(first: 100) { nodes { type { id } fromEntity { id name types { id } } } }
+  } }`);
+  const e = data.entity;
+  if (!e?.types?.some((t) => t.id === CLAIM)) return null;
+  const stories = (e.backlinks?.nodes ?? []).filter((b) => b.type?.id === NOTABLE_CLAIMS && b.fromEntity?.types?.some((t) => t.id === NEWS_STORY)).map((b) => b.fromEntity);
+  const ownDate = (e.values?.nodes ?? []).find((v) => v.property.id === PUBLISH_DATETIME);
+  const ownUrls = (e.relations?.nodes ?? []).filter((r) => r.type.id === SOURCES)
+    .map((r) => (r.toEntity?.values?.nodes ?? []).find((v) => v.property.id === WEB_URL)?.text).filter(Boolean);
+  const base = { id: e.id, claim: e.name, story: null, story_id: null, story_date: null, origin_urls: [] };
+  const joined = await attachStories(stories.length ? stories.map((s) => ({ ...base, story: s.name, story_id: s.id })) : [base], true);
+  return { ...joined[0], story_date: ownDate?.datetime ?? ownDate?.date ?? ownDate?.text ?? joined[0].story_date,
+    origin_urls: [...new Set([...ownUrls, ...joined.flatMap((c) => c.origin_urls)])] };
+}
+
 /**
  * Fill in each claim's story date and source URLs.
  *
@@ -99,7 +120,7 @@ export async function searchClaims({ query = "", first = 50, offset = 0 } = {}) 
  * claims arrive in story-sized clumps, so fifty claims are usually a handful of
  * stories. A failure here costs the origin filter, not the picker.
  */
-async function attachStories(claims) {
+async function attachStories(claims, strict = false) {
   const ids = [...new Set(claims.map((c) => c.story_id).filter(isId))];
   if (!ids.length) return claims;
 
@@ -107,18 +128,19 @@ async function attachStories(claims) {
   try {
     const data = await gql(`{ entities(filter: { id: { in: [${ids.map((i) => `"${i}"`).join(",")}] } }, first: ${ids.length}) {
       id
-      values(first: 30) { nodes { property { id } datetime } }
+      values(first: 30) { nodes { property { id } datetime date text } }
       relations(first: 100) { nodes { type { id } toEntity { values(first: 10) { nodes { property { id } text } } } } }
     } }`);
     stories = new Map((data.entities ?? []).map((s) => [s.id, {
-      date: (s.values?.nodes ?? []).find((v) => v.property.id === PUBLISH_DATETIME)?.datetime ?? null,
+      date: (() => { const v = (s.values?.nodes ?? []).find((v) => v.property.id === PUBLISH_DATETIME); return v?.datetime ?? v?.date ?? v?.text ?? null; })(),
       urls: (s.relations?.nodes ?? [])
         .filter((r) => r.type.id === SOURCES)
         .map((r) => (r.toEntity?.values?.nodes ?? []).find((v) => v.property.id === WEB_URL)?.text)
         .filter(Boolean)
         .slice(0, 6),
     }]));
-  } catch {
+  } catch (error) {
+    if (strict) throw error;
     return claims;
   }
 
@@ -401,7 +423,7 @@ export async function fetchEntity(id) {
   const data = await gql(
     `{ entity(id: "${id}") {
       id name description spaceIds
-      spacesIn { id type }
+      spacesIn { id type page { name } }
       types { id name }
       values(first: 100) { nodes { propertyId property { id name dataTypeName } text date datetime boolean decimal integer float } }
       relations(first: 100) { nodes { id typeId type { id name } toEntity { id name } } }
@@ -417,7 +439,7 @@ export async function fetchEntity(id) {
     /** Spaces this entity lives in, with their governance type. A DAO space
      *  votes on proposals; a PERSONAL space applies edits directly, which is
      *  why nothing unattended may write to one. */
-    spaces: (e.spacesIn ?? []).map((s) => ({ id: s.id, type: s.type })).filter((s) => s.id),
+    spaces: (e.spacesIn ?? []).map((s) => ({ id: s.id, type: s.type, name: s.page?.name ?? null })).filter((s) => s.id),
     types: (e.types ?? []).map((t) => t.name).filter(Boolean),
     /** Type ids, kept beside the names because a safety check must compare ids —
      *  "Person" is a label anyone can reuse, the id is the type. */

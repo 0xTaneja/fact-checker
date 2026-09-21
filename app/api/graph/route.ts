@@ -1,4 +1,5 @@
 import { readTrackRecord, type GraphStats } from "../../../graph.mjs";
+import { authorized, privateHeaders } from "../access";
 
 // Reads only — a handful of count-store hits and two indexed lookups — but it
 // still dials the database, so no edge runtime and no static caching.
@@ -16,10 +17,16 @@ let statsCache: { at: number; stats: GraphStats } | null = null;
  * the masthead badge wants.
  */
 export async function GET(req: Request) {
+  if (!authorized(req))
+    return Response.json(
+      { error: "Unlock the workspace to read shared history." },
+      { status: 401, headers: privateHeaders },
+    );
   const params = new URL(req.url).searchParams;
   // Bounded before they reach a hash or a query: these are browser-controlled.
   const claimText = (params.get("claim") ?? "").trim().slice(0, 2000) || null;
-  const speakerName = (params.get("speaker") ?? "").trim().slice(0, 120) || null;
+  const speakerName =
+    (params.get("speaker") ?? "").trim().slice(0, 120) || null;
   const entityRaw = params.get("entity") ?? "";
   const entityId = /^[0-9a-f]{32}$/.test(entityRaw) ? entityRaw : null;
 
@@ -32,5 +39,5 @@ export async function GET(req: Request) {
     if (record.stats) statsCache = { at: Date.now(), stats: record.stats };
     else if (statsCache) record.stats = statsCache.stats;
   }
-  return Response.json(record);
+  return Response.json(record, { headers: privateHeaders });
 }

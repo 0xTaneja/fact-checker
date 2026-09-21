@@ -330,6 +330,31 @@ export interface About {
 }
 
 export interface Report {
+  source_policy?: {
+    mode: "accepted-only";
+    origin: string;
+    domainCount: number;
+    personCount: number;
+    geoDomainCount: number;
+    newsDomainCount: number;
+    geoFetchedAt: string | null;
+    newsImportedAt: string | null;
+    newsConfigHash: string | null;
+    version: string;
+    refreshError?: string | null;
+    contextMode?: "open";
+    context?: { found: number; attempted: number; shown: number; unread: number; budgetSkipped: number; error?: string | null };
+    research: {
+      target: number;
+      attempted: number;
+      excluded: number;
+      duplicates: number;
+      budgetSkipped: number;
+      eligibleSources: number;
+      stopReason: string;
+      rounds: Array<{ round: number; found: number; assessed?: number; counted?: number; independentPublishers?: number; query?: string; searchErrors: string[] }>;
+    };
+  };
   report_id?: string;
   checked_at?: string;
   report_storage?: "saved" | "unavailable" | "download_only";

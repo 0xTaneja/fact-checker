@@ -5,12 +5,17 @@
   "type": "module",
   "description": "Geo claim fact-checker — CLI probes plus a web UI for checking a claim against independent sources",
   "scripts": {
+    "predev": "node scripts/sync-news-sources.mjs",
+    "prebuild": "node scripts/sync-news-sources.mjs",
+    "sync-news-sources": "node scripts/sync-news-sources.mjs",
     "dev": "next dev",
     "build": "next build",
     "build:vercel": "node scripts/prepare-vercel-data.mjs && next build",
     "start": "next start",
     "check": "node pilot-d.mjs",
-    "test": "node tests/integrations.test.mjs",
+    "test": "node tests/integrations.test.mjs && node tests/workspace.test.mjs && node tests/firecrawl.test.mjs && node tests/accepted-sources.test.mjs",
+    "test:ui": "node tests/workspace-browser.mjs",
+    "typecheck": "tsc --noEmit",
     "integrations": "node scripts/factcheck-integrations.mjs",
     "refresh-integrations": "node scripts/factcheck-integrations.mjs refresh",
     "probe-integrations": "node scripts/factcheck-integrations.mjs probe",
@@ -28,21 +33,23 @@
     "worker": "node hatchet/worker.mjs"
   },
   "dependencies": {
+    "@extractus/article-extractor": "^9.0.1",
     "@geoprotocol/geo-sdk": "^0.20.3",
     "@hatchet-dev/typescript-sdk": "^1.31.1",
-    "@extractus/article-extractor": "^9.0.1",
     "neo4j-driver": "^6.2.0",
     "next": "^16.3.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "undici": "^7.16.0",
     "viem": "^2.56.3",
+    "yaml": "^2.9.1",
     "zod": "^4.5.4"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
+    "playwright-core": "^1.47.2",
+    "prettier": "^3.5.3",
     "typescript": "^5.7.0"
   },
   "engines": {

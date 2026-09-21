@@ -3,6 +3,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { atomicWrite, readJson, dataDir, digest } from "./storage.mjs";
 import { publicUrl, request, runProvider, ProviderError } from "./http.mjs";
+import { countedEvidence } from "../source-policy.mjs";
 
 const reportDir = (env) => env.FACTCHECK_REPORT_DIR || path.join(dataDir(env), "reports");
 const validId = (id) => /^[a-f0-9-]{36}$/.test(id);
@@ -19,7 +20,7 @@ export function persistReport(report, env = process.env) {
   return { id, report: stored };
 }
 
-export const countedSources = (report) => [...report.supporting ?? [], ...report.opposing ?? []].filter((s) => s.independent !== false && !s.notCounted);
+export const countedSources = (report) => [...report.supporting ?? [], ...report.opposing ?? []].filter(countedEvidence);
 export function claimReviewExport(report, { baseUrl, author = "Geo automated fact checker" } = {}) {
   if (!validId(report.report_id)) throw new Error("Save the report before exporting ClaimReview");
   const origin = publicUrl(baseUrl);

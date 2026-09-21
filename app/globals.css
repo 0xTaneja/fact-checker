@@ -1,43 +1,23 @@
 :root {
-  --bg: #fbfbfa;
+  --bg: #f5f5f0;
   --panel: #ffffff;
-  --border: #e4e2dd;
-  --border-strong: #d3d0c9;
-  --text: #1b1a18;
-  --muted: #6f6b64;
-  --faint: #94908a;
-  --accent: #1f5f4d;
-  --accent-soft: #e8f2ee;
-  --good: #1d6b4f;
-  --good-soft: #e6f3ec;
-  --bad: #9a2f26;
-  --bad-soft: #fbeae8;
-  --warn: #8a5b09;
-  --warn-soft: #fdf2dd;
-  --neutral-soft: #f0efec;
-  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #161614;
-    --panel: #1e1e1c;
-    --border: #302f2c;
-    --border-strong: #403e3a;
-    --text: #ecebe8;
-    --muted: #a39f98;
-    --faint: #75716b;
-    --accent: #6dc0a5;
-    --accent-soft: #1b2f28;
-    --good: #6dc0a5;
-    --good-soft: #172a23;
-    --bad: #e5837a;
-    --bad-soft: #2e1c1a;
-    --warn: #d9a441;
-    --warn-soft: #2c2415;
-    --neutral-soft: #262623;
-  }
+  --border: #d9dbdf;
+  --border-strong: #b8bbbf;
+  --text: #272d37;
+  --muted: #5e6878;
+  --faint: #6d7178;
+  --accent: #355b87;
+  --accent-soft: #eaf0f8;
+  --good: #355b87;
+  --good-soft: #eaf0f8;
+  --bad: #b3453c;
+  --bad-soft: #f9edeb;
+  --warn: #92621a;
+  --warn-soft: #fbf2de;
+  --neutral-soft: #edf0f4;
+  --mono: var(--font-record), "SFMono-Regular", Consolas, monospace;
+  --sans: var(--font-interface), Arial, sans-serif;
+  --serif: var(--sans);
 }
 
 * {
@@ -55,12 +35,14 @@ body {
   color: var(--text);
   font-family: var(--sans);
   font-size: 15px;
-  line-height: 1.55;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
+  font-feature-settings: "cv11", "ss01";
 }
 
 a {
-  color: var(--accent);
+  color: inherit;
   text-decoration: none;
 }
 
@@ -74,4 +56,50 @@ textarea,
 select {
   font: inherit;
   color: inherit;
+}
+
+:root {
+  color-scheme: light;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+::selection {
+  background: #d8dee7;
+}
+svg {
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+input,
+textarea,
+select {
+  max-width: 100%;
+}
+textarea {
+  resize: vertical;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

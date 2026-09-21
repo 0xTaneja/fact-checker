@@ -1,7 +1,7 @@
-# Fact-check probes
+# Geo Verification
 
-Empirical tests of fact-checking APIs on real Geo claims, before deciding the
-pipeline flow. No integration with any repo.
+A research and curation workspace for fact-checking claims and keeping Geo
+records current. The original CLI probes remain available for evaluation.
 
 The composed checker (Pilot D) is the thing to actually use — as a web app or
 from the CLI. **`ARMANDO-HANDOFF.md` is the guide for non-engineers.**
@@ -17,9 +17,49 @@ cp .env.example .env    # fill in keys
 npm run dev             # http://localhost:3000
 ```
 
-Paste a claim, watch the run stream, read the report. The route streams
-progress over SSE because a check takes about a minute — far past the point where
-a plain request looks hung.
+The app has separate pages for Overview, Fact Checker, Rewind, the Geo claim
+library, Review queue, Activity, and Connections. Check a claim against approved
+evidence, compare published and automated ratings, rewind a person/project/claim,
+then review wording, dates, and supporting or opposing sources before preparing
+a DAO proposal. The checker and CLI share the same evidence pipeline.
+
+Reports and review drafts are saved in this browser using IndexedDB; export
+copies for sharing or backup. This browser history is separate from Neo4j's
+shared track record and Hatchet's background runs. In-tab runs continue during
+workspace navigation; keep the tab open until they finish.
+
+See [the goals implementation map](./GOALS-IMPLEMENTATION.md) for workflows,
+validation, and the remaining deployment configuration.
+
+### Approved sources
+
+Claim research uses the union of Geo's **Source accepted by the space** tag
+snapshot and every space's RSS, valid crawler and `trusted_extra` publishers in
+`news-worker/spaces.yaml`. The September 21 snapshot contains 283 Geo domains
+and 225 news-worker domains, or 300 unique domains after merging. Geo-approved
+person handles remain in the registry. News-worker adds to Geo; it never replaces it.
+
+Verdict-evidence searches use approved-domain restrictions in Tavily and Exa,
+with a restricted Brave fallback. The checker searches again when verified
+evidence is insufficient, up to three passes and 36 approved candidates. An
+approved publisher still needs a verified passage and independent evidence to
+count. Supporting, opposing and unverified evidence lists contain only approved
+sources. The report records search failures and limits.
+
+**Context is open:** the existing web, blog, X, Reddit and document discovery
+also runs, and sources outside the list can appear as relevant background. Up
+to 12 additional context candidates are assessed; they never count toward a
+verdict, stop an evidence retry, or displace verified evidence during duplicate
+detection. Unverified passages and repeated coverage also appear as context.
+
+`npm run refresh-accepted-sources` refreshes Geo and imports the sibling worker's
+YAML. `npm run sync-news-sources` imports only the YAML; dev/build also run it.
+Use `NEWS_WORKER_SOURCES_FILE` for a different local YAML path. Isolated Vercel
+and Railway deployments use the committed `data/news-worker-sources.json`;
+resync and deploy this file when the worker configuration changes. Geo refreshes
+at deployment preparation and on checks when its snapshot is over 24 hours old.
+Failed refreshes retain the dated snapshot. Old saved reports must be rerun to
+use the new policy. No new API key is needed for the combined registry.
 
 ### Deploying to Vercel
 
@@ -36,8 +76,9 @@ a plain request looks hung.
    data cannot silently disappear from a new deployment.
 4. Leave **`FACTCHECK_DATA_DIR`**, **`FACTCHECK_REPORT_DIR`** and
    **`FACTCHECK_PUBLIC_URL`** unset on Vercel. Reports can be downloaded in the
-   browser; persistent report links, ClaimReview links and a durable human-review
-   queue require shared storage, which this deployment does not provision.
+   browser and are also retained in browser Activity. Drafts are saved locally.
+   Shared report links, public ClaimReview links and a shared editorial queue
+   still require shared storage, which this deployment does not provision.
 5. The check route requests **300 seconds**, supported on Hobby with Fluid
    compute. An overlong check has progress events but no completed report.
 
@@ -125,7 +166,7 @@ Results: `results/probe-b.jsonl` + full printed source lists.
 grounded) ∥ 8-arm retrieval (Tavily, Brave, Exa personal-site, twitterapi.io
 X [AND + OR-phrases + date window], Reddit [public search + Bright Data
 site: fallback], Bright Data blogs/google SERP, SEC EDGAR + Federal Register
-[+ CourtListener with token]) → Tavily/fetch/Oxylabs extraction → Gemini
+[+ CourtListener with token]) → Tavily/fetch/Firecrawl extraction → Gemini
 Flash stance per source (attributed-claim rule) → supporting[]/opposing[]/
 context[] + engine-vs-evidence disagreement flag. Reports in `results/pilot-d/<id>.json`.
 Smoke-tested: corrupt-79 (13/0 opposing, both verdicts opposed), real-60 (11

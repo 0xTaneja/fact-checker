@@ -1,112 +1,59 @@
-import { runFactCheck, type ClaimInput, type ProgressEvent, type Report } from "../../../pipeline.mjs";
-// Imported, not read from disk: bundling moves the module away from the file,
-// and a runtime read would leave the benchmark picker silently empty.
+import { runFactCheck, type ClaimInput } from "../../../pipeline.mjs";
 import benchmarkClaims from "../../../claims.json";
 import { searchClaims, type GeoClaim } from "../../../geo-claims.mjs";
+import { resolveClaim } from "../../../workspace/checks.mjs";
+import { plainBody } from "../../../workspace/validation.mjs";
+import { authorized, privateHeaders } from "../access";
+import { eventStream } from "../stream";
 
-// A check runs a minute or so of API calls, so this must not be an edge function
-// and needs a long-duration ceiling. 300s works on Hobby with Fluid compute;
-// a check that outruns it still streamed progress but has no completed report.
 export const runtime = "nodejs";
 export const maxDuration = 300;
 export const dynamic = "force-dynamic";
 
-/**
- * Shared-password gate.
- *
- * The deployment holds live API keys and every check costs real credits, so a
- * public URL without this is an open tab on someone else's bill. When
- * ACCESS_PASSWORD is unset (local dev) the gate is open.
- */
-function authorized(req: Request): boolean {
-  const expected = process.env.ACCESS_PASSWORD;
-  if (!expected) return true;
-  return req.headers.get("x-access-password") === expected;
-}
-
 export async function POST(req: Request) {
-  if (!authorized(req)) {
-    return Response.json({ error: "Wrong password." }, { status: 401 });
-  }
-
-  let body: {
-    claim?: string; date?: string; id?: string; engine?: string; stance?: string; language?: string;
-    /** Where the claim was reported, when it came from the Geo picker. Used to
-     *  rule the claim's own outlets out as evidence for it. */
-    originUrls?: string[];
-  };
-  try {
-    body = await req.json();
-  } catch {
-    return Response.json({ error: "Expected a JSON body." }, { status: 400 });
-  }
-
+  if (!authorized(req))
+    return Response.json(
+      { error: "Unlock the workspace to run a check." },
+      { status: 401, headers: privateHeaders },
+    );
+  let body: Record<string, unknown>;
   let claim: ClaimInput;
-  if (body.id) {
-    const found = (benchmarkClaims as ClaimInput[]).find((c) => c.id === body.id);
-    if (!found) return Response.json({ error: `No benchmark claim with id "${body.id}".` }, { status: 404 });
-    claim = found;
-  } else {
-    const text = (body.claim ?? "").trim();
-    if (text.length < 15) {
-      return Response.json({ error: "Give me a full factual statement to check." }, { status: 400 });
-    }
-    claim = {
-      id: `web-${Date.now().toString(36)}`,
-      claim: text,
-      story_date: body.date?.trim() || null,
-      // Sent by the Geo picker, absent for a hand-typed claim. Bounded and
-      // type-checked because it reaches a URL parser and a model prompt.
-      origin_urls: (Array.isArray(body.originUrls) ? body.originUrls : [])
-        .filter((u): u is string => typeof u === "string" && /^https?:\/\//.test(u))
-        .slice(0, 8),
-      expected: null,
-      kind: "adhoc" as const,
-    };
+  try {
+    body = plainBody(await req.json());
+    if (body.id) {
+      const found = (benchmarkClaims as ClaimInput[]).find(
+        (c) => c.id === body.id,
+      );
+      if (!found)
+        return Response.json(
+          { error: "Benchmark claim not found." },
+          { status: 404 },
+        );
+      claim = found;
+    } else claim = await resolveClaim(body);
+    if (
+      typeof body.language === "string" &&
+      /^[a-z]{2,3}(?:-[A-Za-z]{2,8})?$/.test(body.language)
+    )
+      claim = { ...claim, language: body.language };
+  } catch (e) {
+    return Response.json(
+      { error: e instanceof Error ? e.message : "Invalid claim." },
+      {
+        status: (e as { status?: number }).status ?? 400,
+        headers: privateHeaders,
+      },
+    );
   }
-
-  if (typeof body.language === "string" && /^[a-z]{2,3}(?:-[A-Za-z]{2,8})?$/.test(body.language)) {
-    claim = { ...claim, language: body.language };
-  }
-
-  const encoder = new TextEncoder();
-  const stream = new ReadableStream({
-    async start(controller) {
-      const send = (event: string, data: unknown) => {
-        try {
-          controller.enqueue(encoder.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`));
-        } catch {
-          // Client disconnected mid-check; the run finishes but nobody is
-          // listening. Nothing to recover.
-        }
-      };
-
-      try {
-        const report: Report = await runFactCheck({
-          claim,
-          env: process.env,
-          engineName: body.engine === "claude" ? "claude" : "gemini",
-          stanceName: body.stance === "haiku" ? "haiku" : "gemini",
-          onProgress: (e: ProgressEvent) => send("progress", e),
-        });
-        send("report", report);
-      } catch (e) {
-        send("failed", { error: e instanceof Error ? e.message : String(e) });
-      } finally {
-        controller.close();
-      }
-    },
-  });
-
-  return new Response(stream, {
-    headers: {
-      "Content-Type": "text/event-stream; charset=utf-8",
-      "Cache-Control": "no-cache, no-transform",
-      Connection: "keep-alive",
-      // Nginx/proxy buffering would hold progress events until the very end,
-      // which defeats the point of streaming a 3-minute job.
-      "X-Accel-Buffering": "no",
-    },
+  return eventStream(async (send) => {
+    const report = await runFactCheck({
+      claim,
+      env: process.env,
+      engineName: body.engine === "claude" ? "claude" : "gemini",
+      stanceName: body.stance === "haiku" ? "haiku" : "gemini",
+      onProgress: (event) => send("progress", event),
+    });
+    send("report", report);
   });
 }
 
@@ -133,16 +80,11 @@ let geoCache: { at: number; claims: GeoClaim[] } | null = null;
 
 async function geoClaims(query: string, offset: number): Promise<GeoClaim[]> {
   const cacheable = !query && offset === 0;
-  if (cacheable && geoCache && Date.now() - geoCache.at < GEO_TTL_MS) return geoCache.claims;
-  try {
-    const claims = await searchClaims({ query, offset, first: PAGE });
-    if (cacheable) geoCache = { at: Date.now(), claims };
-    return claims;
-  } catch {
-    // Geo being unreachable costs the picker, not the page — the box still
-    // takes a pasted claim.
-    return cacheable ? geoCache?.claims ?? [] : [];
-  }
+  if (cacheable && geoCache && Date.now() - geoCache.at < GEO_TTL_MS)
+    return geoCache.claims;
+  const claims = await searchClaims({ query, offset, first: PAGE });
+  if (cacheable) geoCache = { at: Date.now(), claims };
+  return claims;
 }
 
 export async function GET(req: Request) {
@@ -151,14 +93,28 @@ export async function GET(req: Request) {
   // controls, and an enormous ILIKE pattern or a deep offset is a slow query
   // waiting to happen.
   const query = (params.get("q") ?? "").slice(0, 120);
-  const offset = Math.min(Math.max(0, Number(params.get("offset")) || 0), MAX_OFFSET);
-  const claims = await geoClaims(query, offset);
-  return Response.json({
-    authRequired: Boolean(process.env.ACCESS_PASSWORD),
-    claims,
-    // Whether asking again would return anything, so the picker never has to
-    // infer the end of the list from a page that merely came back short.
-    more: claims.length === PAGE && offset + PAGE <= MAX_OFFSET,
-    depthLimited: offset + PAGE > MAX_OFFSET,
-  });
+  const offset = Math.min(
+    Math.max(0, Math.trunc(Number(params.get("offset")) || 0)),
+    MAX_OFFSET,
+  );
+  let claims: GeoClaim[];
+  try {
+    claims = await geoClaims(query, offset);
+  } catch {
+    return Response.json(
+      { error: "Geo is unavailable. Try again or write a claim.", claims: [] },
+      { status: 502, headers: privateHeaders },
+    );
+  }
+  return Response.json(
+    {
+      authRequired: Boolean(process.env.ACCESS_PASSWORD),
+      claims,
+      // Whether asking again would return anything, so the picker never has to
+      // infer the end of the list from a page that merely came back short.
+      more: claims.length === PAGE && offset + PAGE <= MAX_OFFSET,
+      depthLimited: offset + PAGE > MAX_OFFSET,
+    },
+    { headers: privateHeaders },
+  );
 }

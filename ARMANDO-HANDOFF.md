@@ -1,10 +1,20 @@
 # Geo claim fact-checker — pilot (how to run)
 
-Checks one claim at a time: searches the web independently (news, blogs,
-official documents, X posts), classifies every source as supporting /
+Checks one claim at a time: searches approved publishers independently,
+classifies each source as supporting /
 opposing / context with a verbatim quote, and gives two verdicts — the
 research engine's and one derived purely from the evidence. When the two
 disagree, it flags the claim for human review instead of pretending.
+
+Approved sources combine Geo's tagged snapshot with all publishers configured
+in news-worker's five spaces. Evidence searches target that combined list and run
+additional passes when verified evidence is insufficient. An approved publisher
+still needs an independent, relevant, verified passage to influence the verdict.
+The report shows search limitations and explains why context does not count.
+Context can come from outside the approved list, including websites, X and
+Reddit. The approval restriction applies to supporting, opposing and unverified
+evidence; background context never changes the verdict.
+Rerun older saved reports to apply the new source policy.
 
 ## The easy way: the web app
 
@@ -75,17 +85,16 @@ node pilot-d.mjs --id real-60        # Gilead court ruling → supported, cites 
 
 ## What's under the hood (one line each)
 
-Gemini + Google Search grounding (verdict + research) · Tavily, Brave, Exa
-(web/news/blog search + article text extraction) · twitterapi.io (X posts,
-full archive) · Reddit public search + Bright Data Google SERP (reddit/blog/
-web arms) · SEC EDGAR + Federal Register (free primary-document search) ·
-Oxylabs (paywalled-page fallback) · Gemini Flash (per-source stance
-classification). Each component won its slot in a measured head-to-head on
-real Geo claims — see RESULTS-probe-a/b/c.md and RESULTS-pilot-d.md in this
-folder for the numbers.
+Gemini + Google grounding supplies the research-engine opinion. Tavily and Exa
+search approved domains, with Brave as fallback. Tavily extraction, direct
+fetching and Firecrawl read original pages. Gemini assesses stance and verifies
+quotations; approval, independence and duplicate checks govern the evidence
+verdict. Open web, X, Reddit and document searches supply background context.
 
 ## Cost note
 
-Each claim costs roughly $0.05–0.08 in API credits across the keys in .env —
-fine for testing freely, just don't script it over thousands of claims
-without checking in.
+Checks use the existing model and search accounts. Cost varies with the pages
+read, extraction fallback and additional searches. Claim research allows up to
+three evidence search passes and 36 approved candidates, plus up to 12 outside
+context candidates; provider limits are reported
+instead of being treated as evidence that a claim has no coverage.

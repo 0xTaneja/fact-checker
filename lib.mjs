@@ -97,41 +97,6 @@ export function parseJson(text) {
 }
 
 /**
- * Fetch a URL through the Oxylabs Web Unblocker.
- *
- * Routed through undici's ProxyAgent rather than shelling out to curl, so it
- * survives in serverless runtimes where no curl binary exists. Returns the raw
- * body — callers decide whether they want HTML stripped or JSON parsed — and
- * returns the failure reason rather than null, because a dead unblocker looks
- * exactly like an empty page and the difference is a billing problem.
- */
-export async function unblockerFetch(url, env, { timeoutMs = 45_000 } = {}) {
-  const user = env.OXYLABS_WU_USERNAME, pass = env.OXYLABS_WU_PASSWORD;
-  if (!user || !pass) return { error: "no unblocker credentials configured" };
-  const { ProxyAgent, fetch: undiciFetch } = await import("undici");
-  let agent;
-  try {
-    agent = new ProxyAgent({
-      uri: "http://unblock.oxylabs.io:60000",
-      token: `Basic ${Buffer.from(`${user}:${pass}`).toString("base64")}`,
-      requestTls: { rejectUnauthorized: false },
-    });
-    const res = await undiciFetch(url, {
-      dispatcher: agent,
-      headers: { "User-Agent": "Mozilla/5.0" },
-      signal: AbortSignal.timeout(timeoutMs),
-    });
-    const body = await res.text();
-    if (!res.ok) return { status: res.status, body, error: `unblocker HTTP ${res.status}` };
-    return { status: res.status, body };
-  } catch (e) {
-    return { error: `unblocker failed (${String(e?.message ?? e).slice(0, 60)})` };
-  } finally {
-    await agent?.close().catch(() => {});
-  }
-}
-
-/**
  * One JSON-returning Gemini Flash call. Shared by every classifier in the
  * pipeline (stance, authority) so the model, temperature and parsing behaviour
  * stay in one place instead of drifting apart per call site.

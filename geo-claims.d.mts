@@ -65,8 +65,10 @@ export interface GeoEntityHit {
 /** One entity in full, as rewind decomposes it. */
 export interface GeoEntityFull extends GeoEntityHit {
   spaceIds: string[];
-  values: Array<{ property: string; value: string | number | boolean }>;
-  relations: Array<{ type: string; to: string; toId: string | null }>;
+  spaces: Array<{ id: string; type: "DAO" | "PERSONAL"; name?: string | null }>;
+  typeIds: string[];
+  values: Array<{ property: string; propertyId: string; dataType: string | null; value: string | number | boolean; typed?: Record<string, unknown> }>;
+  relations: Array<{ id: string; type: string; typeId: string; to: string; toId: string | null }>;
 }
 
 /** Entities matching a name: exact-name lookup merged ahead of a contains
@@ -80,3 +82,4 @@ export function searchEntities(opts?: {
 }): Promise<GeoEntityHit[]>;
 
 export function fetchEntity(id: string): Promise<GeoEntityFull | null>;
+export function fetchGeoClaim(id: string): Promise<GeoClaim | null>;

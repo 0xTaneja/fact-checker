@@ -302,7 +302,7 @@ export async function runRewind({ entityId, text, env, onProgress }) {
     if (!subject) throw new Error("Couldn't tell what the pasted text is about.");
     entity = {
       id: null, name: subject.name, description: text,
-      spaceIds: [], types: subject.kind ? [subject.kind] : [],
+      spaceIds: [], spaces: [], typeIds: [], types: subject.kind ? [subject.kind] : [],
       values: [], relations: [],
     };
   }
@@ -313,7 +313,7 @@ export async function runRewind({ entityId, text, env, onProgress }) {
   if (!facts.length) {
     return {
       entity, checked_at: today, facts: [],
-      tally: { accurate: 0, outdated: 0, wrong: 0, unverifiable: 0 },
+      tally: { accurate: 0, outdated: 0, wrong: 0, unverifiable: 0, unchecked: 0 },
       note: "Nothing checkable: no world-facing relations and no substantive description.",
       timings: { total_ms: Date.now() - t0 },
     };

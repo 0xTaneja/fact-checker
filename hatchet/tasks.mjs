@@ -187,12 +187,12 @@ rewindEntity.task({
     { staticKey: "propose", units: 1 },
   ],
   executionTimeout: "5m",
-  fn: async (_input, ctx) => {
+  fn: async (input, ctx) => {
     const { entity } = await ctx.parentOutput(resolveEntity);
     const report = await ctx.parentOutput(aggregate);
 
-    if (PROPOSE_MODE === "off") {
-      return { mode: "off", filed: [], skipped: report.proposals.map((f) => ({ property: f.property, why: "REWIND_PROPOSE is off" })) };
+    if (input.reviewOnly === true || PROPOSE_MODE === "off") {
+      return { mode: "off", filed: [], skipped: report.proposals.map((f) => ({ property: f.property, why: input.reviewOnly ? "Workspace run: human review required" : "REWIND_PROPOSE is off" })) };
     }
 
     // Type gate, before any per-fact work. Deliberately here and not only in
